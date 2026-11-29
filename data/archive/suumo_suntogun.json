@@ -922,5 +922,27 @@
     "text": "☆　建築条件付きの物件です。→お気軽にお問い合わせください。",
     "removed_on": "2026-11-28",
     "site_name": "SUUMO 土地 駿東郡（清水/長泉）"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_21446476/|☆　建築条件はありません！お好きなハウスメーカーで建築可能です。": {
+    "first_seen": "2026-11-28",
+    "last_seen": "2026-11-28",
+    "location": "静岡県駿東郡長泉町南一色",
+    "price_man": 1595,
+    "area_sqm": 117.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_21446476/",
+    "text": "☆　建築条件はありません！お好きなハウスメーカーで建築可能です。",
+    "removed_on": "2026-11-29",
+    "site_name": "SUUMO 土地 駿東郡（清水/長泉）"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_78818854/|☆　建築条件はありません！→お気軽にお問い合わせください。": {
+    "first_seen": "2026-11-28",
+    "last_seen": "2026-11-28",
+    "location": "静岡県駿東郡長泉町南一色",
+    "price_man": 2200,
+    "area_sqm": 181.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_78818854/",
+    "text": "☆　建築条件はありません！→お気軽にお問い合わせください。",
+    "removed_on": "2026-11-29",
+    "site_name": "SUUMO 土地 駿東郡（清水/長泉）"
   }
 }

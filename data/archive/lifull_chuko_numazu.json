@@ -648,17 +648,6 @@
     "removed_on": "2026-11-27",
     "site_name": "LIFULL 中古戸建 沼津市"
   },
-  "https://www.homes.co.jp/kodate/b-1475010001944/|沼津市原　中古一戸建て": {
-    "first_seen": "2026-11-27",
-    "last_seen": "2026-11-27",
-    "location": "沼津市原　中古一戸建て",
-    "price_man": 2480,
-    "area_sqm": 128.6,
-    "url": "https://www.homes.co.jp/kodate/b-1475010001944/",
-    "text": "沼津市原　中古一戸建て",
-    "removed_on": "2026-11-28",
-    "site_name": "LIFULL 中古戸建 沼津市"
-  },
   "https://www.homes.co.jp/kodate/b-1475010001247/|沼津市大岡　分譲住宅　1号棟": {
     "first_seen": "2026-07-24",
     "last_seen": "2026-11-27",
@@ -681,15 +670,37 @@
     "removed_on": "2026-11-28",
     "site_name": "LIFULL 中古戸建 沼津市"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001716/|沼津市下香貫前角　中古戸建": {
-    "first_seen": "2026-11-26",
-    "last_seen": "2026-11-27",
-    "location": "沼津市下香貫前角　中古戸建",
-    "price_man": 498,
-    "area_sqm": 160.6,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001716/",
-    "text": "沼津市下香貫前角　中古戸建",
-    "removed_on": "2026-11-28",
+  "https://www.homes.co.jp/kodate/b-1316560005088/|沼津市西添町　中古戸建": {
+    "first_seen": "2026-11-28",
+    "last_seen": "2026-11-28",
+    "location": "沼津市西添町　中古戸建",
+    "price_man": 2480,
+    "area_sqm": 128.6,
+    "url": "https://www.homes.co.jp/kodate/b-1316560005088/",
+    "text": "沼津市西添町　中古戸建",
+    "removed_on": "2026-11-29",
+    "site_name": "LIFULL 中古戸建 沼津市"
+  },
+  "https://www.homes.co.jp/kodate/b-1475010001839/|沼津市原　分譲住宅　1号棟": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-11-28",
+    "location": "沼津市原　分譲住宅　1号棟",
+    "price_man": 2490,
+    "area_sqm": 153.7,
+    "url": "https://www.homes.co.jp/kodate/b-1475010001839/",
+    "text": "沼津市原　分譲住宅　1号棟",
+    "removed_on": "2026-11-29",
+    "site_name": "LIFULL 中古戸建 沼津市"
+  },
+  "https://www.homes.co.jp/kodate/b-1436870001932/|沼津市下香貫藤井原　中古戸建": {
+    "first_seen": "2026-11-28",
+    "last_seen": "2026-11-28",
+    "location": "沼津市下香貫藤井原　中古戸建",
+    "price_man": 2500,
+    "area_sqm": 148.1,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001932/",
+    "text": "沼津市下香貫藤井原　中古戸建",
+    "removed_on": "2026-11-29",
     "site_name": "LIFULL 中古戸建 沼津市"
   }
 }

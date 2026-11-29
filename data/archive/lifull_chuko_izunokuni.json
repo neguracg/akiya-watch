@@ -428,17 +428,6 @@
     "removed_on": "2026-11-22",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001906/|伊豆の国市田京　中古戸建": {
-    "first_seen": "2026-11-18",
-    "last_seen": "2026-11-23",
-    "location": "伊豆の国市田京　中古戸建",
-    "price_man": 3450,
-    "area_sqm": 245.5,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001906/",
-    "text": "伊豆の国市田京　中古戸建",
-    "removed_on": "2026-11-24",
-    "site_name": "LIFULL 中古戸建 伊豆の国市"
-  },
   "https://www.homes.co.jp/kodate/b-1436870001953/|伊豆の国市奈古谷　中古戸建": {
     "first_seen": "2026-11-23",
     "last_seen": "2026-11-23",
@@ -448,17 +437,6 @@
     "url": "https://www.homes.co.jp/kodate/b-1436870001953/",
     "text": "伊豆の国市奈古谷　中古戸建",
     "removed_on": "2026-11-24",
-    "site_name": "LIFULL 中古戸建 伊豆の国市"
-  },
-  "https://www.homes.co.jp/kodate/b-1436870001946/|伊豆の国市南條　中古戸建": {
-    "first_seen": "2026-11-18",
-    "last_seen": "2026-11-24",
-    "location": "伊豆の国市南條　中古戸建",
-    "price_man": 1780,
-    "area_sqm": 184.1,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001946/",
-    "text": "伊豆の国市南條　中古戸建",
-    "removed_on": "2026-11-25",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
   "https://www.homes.co.jp/kodate/b-33310640001107/|伊豆エメラルドタウン": {
@@ -481,6 +459,28 @@
     "url": "https://www.homes.co.jp/kodate/b-33323360001178/",
     "text": "伊豆箱根鉄道駿豆線 韮山駅 徒歩2分",
     "removed_on": "2026-11-28",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-1436870001889/|伊豆の国市三福　中古戸建": {
+    "first_seen": "2026-11-25",
+    "last_seen": "2026-11-28",
+    "location": "伊豆の国市三福　中古戸建",
+    "price_man": 1980,
+    "area_sqm": 128.1,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001889/",
+    "text": "伊豆の国市三福　中古戸建",
+    "removed_on": "2026-11-29",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-1436870001803/|伊豆の国市原木　中古戸建": {
+    "first_seen": "2026-11-25",
+    "last_seen": "2026-11-28",
+    "location": "伊豆の国市原木　中古戸建",
+    "price_man": 1890,
+    "area_sqm": 313.2,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001803/",
+    "text": "伊豆の国市原木　中古戸建",
+    "removed_on": "2026-11-29",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   }
 }

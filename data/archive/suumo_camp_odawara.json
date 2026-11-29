@@ -1208,5 +1208,16 @@
     "text": "城山４（小田原駅） 3480万円",
     "removed_on": "2026-11-28",
     "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21161747/|栄町２（小田原駅） 2780万円": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-11-28",
+    "location": "神奈川県小田原市栄町２",
+    "price_man": 2780,
+    "area_sqm": 99.7,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21161747/",
+    "text": "栄町２（小田原駅） 2780万円",
+    "removed_on": "2026-11-29",
+    "site_name": "SUUMO 土地 小田原市"
   }
 }
