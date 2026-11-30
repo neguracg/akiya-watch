@@ -2,7 +2,7 @@
   "keys": {
     "https://buy.s-est.co.jp/land/210625/|【価格改定】御殿場市二枚橋　売土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "location": "静岡県御殿場市二枚橋514-16",
       "price_man": 1050,
       "area_sqm": 246.0,
@@ -31,7 +31,7 @@
     },
     "https://buy.s-est.co.jp/land/365577/|御殿場市神山　売土地　神山小学校・富士岡中学校区": {
       "first_seen": "2026-09-28",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "location": "静岡県御殿場市神山1316-22",
       "price_man": 950,
       "area_sqm": 207.2,
@@ -62,7 +62,7 @@
     },
     "https://buy.s-est.co.jp/land/358883/|御殿場市　萩原（御殿場駅）住宅用地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "location": "静岡県御殿場市萩原348-2",
       "price_man": 2500,
       "area_sqm": 258.0,
@@ -90,6 +90,6 @@
       "tab": "camp"
     }
   },
-  "hash": "95451820c5c86436",
-  "fetched_at": "2026-11-29T11:51:50.725161"
+  "hash": "f292d8d95cde5fd0",
+  "fetched_at": "2026-11-30T12:13:19.051447"
 }

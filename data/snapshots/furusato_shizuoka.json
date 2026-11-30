@@ -2,9 +2,9 @@
   "keys": {
     "https://furusato-net.co.jp/bukken/18603a|静岡県 伊豆の国市": {
       "first_seen": "2026-11-01",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "location": "静岡県 伊豆の国市",
-      "price_man": 580,
+      "price_man": 530,
       "area_sqm": 222.0,
       "url": "https://furusato-net.co.jp/bukken/18603a",
       "text": "静岡県 伊豆の国市",
@@ -20,7 +20,7 @@
       "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
-      "tsubo_man": 8.6,
+      "tsubo_man": 7.9,
       "verdict": "不適合",
       "interest": [],
       "caution": [],
@@ -31,7 +31,7 @@
     },
     "https://furusato-net.co.jp/bukken/18397a|静岡県 伊東市": {
       "first_seen": "2026-08-05",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "location": "静岡県 伊東市",
       "price_man": 880,
       "area_sqm": 281.0,
@@ -62,7 +62,7 @@
     },
     "https://furusato-net.co.jp/bukken/18396a|静岡県 伊東市": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "location": "静岡県 伊東市",
       "price_man": 2780,
       "area_sqm": 510.1,
@@ -93,7 +93,7 @@
     },
     "https://furusato-net.co.jp/bukken/18277a|静岡県 南伊豆町": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "location": "静岡県 南伊豆町",
       "price_man": null,
       "area_sqm": 501.8,
@@ -121,6 +121,6 @@
       "tab": "camp"
     }
   },
-  "hash": "8994b6a0c4b0af8f",
-  "fetched_at": "2026-11-29T11:57:43.735999"
+  "hash": "ca920c740537c8ef",
+  "fetched_at": "2026-11-30T12:19:06.063550"
 }

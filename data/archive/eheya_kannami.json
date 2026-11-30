@@ -824,26 +824,37 @@
     "removed_on": "2026-11-29",
     "site_name": "いい部屋ネット 田方郡函南町"
   },
-  "https://www.eheya.net/detail/300000142004262000001/|サンロード伊豆": {
-    "first_seen": "2026-10-31",
-    "last_seen": "2026-11-28",
-    "location": "静岡県田方郡函南町柏谷",
-    "price_man": 5.7,
-    "area_sqm": 47.4,
-    "url": "https://www.eheya.net/detail/300000142004262000001/",
-    "text": "サンロード伊豆",
-    "removed_on": "2026-11-29",
+  "https://www.eheya.net/detail/300000142002421000004/|KMT沙稀（ｹｲｴﾑﾃｨｻｷ）": {
+    "first_seen": "2026-11-28",
+    "last_seen": "2026-11-29",
+    "location": "静岡県田方郡函南町間宮",
+    "price_man": 6.8,
+    "area_sqm": 45.8,
+    "url": "https://www.eheya.net/detail/300000142002421000004/",
+    "text": "KMT沙稀（ｹｲｴﾑﾃｨｻｷ）",
+    "removed_on": "2026-11-30",
     "site_name": "いい部屋ネット 田方郡函南町"
   },
-  "https://www.eheya.net/detail/300000142004504000001/|タウニーくわはら": {
-    "first_seen": "2026-10-31",
-    "last_seen": "2026-11-28",
+  "https://www.eheya.net/detail/300001603005035000001/|サンロード伊豆": {
+    "first_seen": "2026-11-29",
+    "last_seen": "2026-11-29",
+    "location": "静岡県田方郡函南町柏谷",
+    "price_man": 5.7,
+    "area_sqm": 53.3,
+    "url": "https://www.eheya.net/detail/300001603005035000001/",
+    "text": "サンロード伊豆",
+    "removed_on": "2026-11-30",
+    "site_name": "いい部屋ネット 田方郡函南町"
+  },
+  "https://www.eheya.net/detail/300001603004503000001/|タウニーくわはら": {
+    "first_seen": "2026-11-29",
+    "last_seen": "2026-11-29",
     "location": "静岡県田方郡函南町桑原",
-    "price_man": 3.4,
+    "price_man": 3.5,
     "area_sqm": 38.8,
-    "url": "https://www.eheya.net/detail/300000142004504000001/",
+    "url": "https://www.eheya.net/detail/300001603004503000001/",
     "text": "タウニーくわはら",
-    "removed_on": "2026-11-29",
+    "removed_on": "2026-11-30",
     "site_name": "いい部屋ネット 田方郡函南町"
   }
 }

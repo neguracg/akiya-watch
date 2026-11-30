@@ -2,7 +2,7 @@
   "keys": {
     "https://buy.s-est.co.jp/land/141827/|小山町須走　幼稚園、小学校、中学校が徒歩圏内": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "location": "静岡県駿東郡小山町須走58-174",
       "price_man": 90,
       "area_sqm": 530.7,
@@ -30,6 +30,6 @@
       "tab": "camp"
     }
   },
-  "hash": "8666aeba181a5ffb",
-  "fetched_at": "2026-11-29T12:09:10.974673"
+  "hash": "925fa08f2db6f600",
+  "fetched_at": "2026-11-30T12:30:14.091688"
 }
