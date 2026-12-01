@@ -318,15 +318,37 @@
     "removed_on": "2026-11-30",
     "site_name": "LIFULL 中古戸建 函南町"
   },
-  "https://www.homes.co.jp/kodate/b-33303660000992/|JR東海道本線 熱海駅 13km": {
-    "first_seen": "2026-11-29",
-    "last_seen": "2026-11-29",
-    "location": "JR東海道本線 熱海駅 13km",
+  "https://www.homes.co.jp/kodate/b-1444230000054/|田方郡函南町平井エメラルドタウン　ヘーベルハウス": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-11-30",
+    "location": "田方郡函南町平井エメラルドタウン　ヘーベルハウス",
+    "price_man": 600,
+    "area_sqm": 302.7,
+    "url": "https://www.homes.co.jp/kodate/b-1444230000054/",
+    "text": "田方郡函南町平井エメラルドタウン　ヘーベルハウス",
+    "removed_on": "2026-12-01",
+    "site_name": "LIFULL 中古戸建 函南町"
+  },
+  "https://www.homes.co.jp/kodate/b-1500050000489/|売中古戸建　田方郡函南町丹那": {
+    "first_seen": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "location": "売中古戸建　田方郡函南町丹那",
     "price_man": 2650,
     "area_sqm": 370.5,
-    "url": "https://www.homes.co.jp/kodate/b-33303660000992/",
-    "text": "JR東海道本線 熱海駅 13km",
-    "removed_on": "2026-11-30",
+    "url": "https://www.homes.co.jp/kodate/b-1500050000489/",
+    "text": "売中古戸建　田方郡函南町丹那",
+    "removed_on": "2026-12-01",
+    "site_name": "LIFULL 中古戸建 函南町"
+  },
+  "https://www.homes.co.jp/kodate/b-39049880000718/|（南箱根ダイヤランド）温泉権利付き": {
+    "first_seen": "2026-11-23",
+    "last_seen": "2026-11-30",
+    "location": "（南箱根ダイヤランド）温泉権利付き",
+    "price_man": 3500,
+    "area_sqm": 1401.0,
+    "url": "https://www.homes.co.jp/kodate/b-39049880000718/",
+    "text": "（南箱根ダイヤランド）温泉権利付き",
+    "removed_on": "2026-12-01",
     "site_name": "LIFULL 中古戸建 函南町"
   }
 }

@@ -1,5 +1,41 @@
 {
-  "keys": {},
-  "hash": "2b67014ea6fe5b15",
-  "fetched_at": "2026-11-30T12:08:42.560646"
+  "keys": {
+    "https://www.ieichiba.com/project/P202500691函南町平井A2|静岡県函南町": {
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "location": "静岡県函南町",
+      "price_man": 99,
+      "area_sqm": null,
+      "url": "https://www.ieichiba.com/project/P202500691函南町平井A2",
+      "text": "静岡県函南町",
+      "shubetsu": "更地",
+      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "△",
+      "rebuild_reason": "市街化調整区域は原則新築不可・許可要件次第＝本命候補",
+      "chimoku": "保安林",
+      "toshikeikaku": "市街化調整区域",
+      "setsudo": "接道は長さ19. もっと見る",
+      "tsubo_man": null,
+      "verdict": "数値不明",
+      "interest": [
+        "市街化調整区域",
+        "調整区域"
+      ],
+      "caution": [
+        "別荘地",
+        "温泉"
+      ],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "函南町",
+      "tab": "home"
+    }
+  },
+  "hash": "680b82545af98baf",
+  "fetched_at": "2026-12-01T19:23:21.659448"
 }

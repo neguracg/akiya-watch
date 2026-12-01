@@ -28775,17 +28775,6 @@
     "removed_on": "2026-11-29",
     "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
   },
-  "https://suumo.jp/chintai/jnc_000111364932/?bc=100522513243|柏谷戸建": {
-    "first_seen": "2026-11-29",
-    "last_seen": "2026-11-29",
-    "location": "静岡県田方郡函南町柏谷",
-    "price_man": 6.5,
-    "area_sqm": 94.1,
-    "url": "https://suumo.jp/chintai/jnc_000111364932/?bc=100522513243",
-    "text": "柏谷戸建",
-    "removed_on": "2026-11-30",
-    "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
-  },
   "https://suumo.jp/chintai/jnc_000013976258/?bc=100539016095|メゾンミタ": {
     "first_seen": "2026-11-27",
     "last_seen": "2026-11-29",
@@ -28828,6 +28817,72 @@
     "url": "https://suumo.jp/chintai/jnc_000033342267/?bc=100539016091",
     "text": "メゾンミタ",
     "removed_on": "2026-11-30",
+    "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000111364932/?bc=100526420475|柏谷戸建": {
+    "first_seen": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "location": "静岡県田方郡函南町柏谷",
+    "price_man": 6.5,
+    "area_sqm": 94.1,
+    "url": "https://suumo.jp/chintai/jnc_000111364932/?bc=100526420475",
+    "text": "柏谷戸建",
+    "removed_on": "2026-12-01",
+    "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000013976258/?bc=100539015216|メゾンミタ": {
+    "first_seen": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "location": "静岡県田方郡函南町柏谷",
+    "price_man": 7.6,
+    "area_sqm": 68.7,
+    "url": "https://suumo.jp/chintai/jnc_000013976258/?bc=100539015216",
+    "text": "メゾンミタ",
+    "removed_on": "2026-12-01",
+    "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000039395862/?bc=100484180764|メゾンミタ": {
+    "first_seen": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "location": "静岡県田方郡函南町柏谷",
+    "price_man": 7.8,
+    "area_sqm": 68.7,
+    "url": "https://suumo.jp/chintai/jnc_000039395862/?bc=100484180764",
+    "text": "メゾンミタ",
+    "removed_on": "2026-12-01",
+    "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000042418539/?bc=100539015204|メゾンミタ": {
+    "first_seen": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "location": "静岡県田方郡函南町柏谷",
+    "price_man": 8.0,
+    "area_sqm": 68.7,
+    "url": "https://suumo.jp/chintai/jnc_000042418539/?bc=100539015204",
+    "text": "メゾンミタ",
+    "removed_on": "2026-12-01",
+    "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000033342267/?bc=100539015203|メゾンミタ": {
+    "first_seen": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "location": "静岡県田方郡函南町柏谷",
+    "price_man": 8.0,
+    "area_sqm": 68.7,
+    "url": "https://suumo.jp/chintai/jnc_000033342267/?bc=100539015203",
+    "text": "メゾンミタ",
+    "removed_on": "2026-12-01",
+    "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000110501323/?bc=100491470032|ＪＲ東海道本線 函南駅 地上2階建 築54年": {
+    "first_seen": "2026-10-16",
+    "last_seen": "2026-11-30",
+    "location": "静岡県田方郡函南町平井",
+    "price_man": 5.7,
+    "area_sqm": 121.7,
+    "url": "https://suumo.jp/chintai/jnc_000110501323/?bc=100491470032",
+    "text": "ＪＲ東海道本線 函南駅 地上2階建 築54年",
+    "removed_on": "2026-12-01",
     "site_name": "SUUMO 賃貸 田方郡（函南町） 4K以上"
   }
 }

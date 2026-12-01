@@ -614,5 +614,38 @@
     "text": "桜木町 1億6600万円",
     "removed_on": "2026-11-28",
     "site_name": "SUUMO 中古戸建 熱海市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_20104036/|緑溢れる立地 駅徒歩圏 南向きで日照良好＆庭付中古戸建": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-30",
+    "location": "静岡県熱海市梅園町6-8",
+    "price_man": 3380,
+    "area_sqm": 397.7,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_20104036/",
+    "text": "緑溢れる立地 駅徒歩圏 南向きで日照良好＆庭付中古戸建",
+    "removed_on": "2026-12-01",
+    "site_name": "SUUMO 中古戸建 熱海市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_22007960/|上多賀 2680万円": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-30",
+    "location": "静岡県熱海市上多賀",
+    "price_man": 2680,
+    "area_sqm": 826.0,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_22007960/",
+    "text": "上多賀 2680万円",
+    "removed_on": "2026-12-01",
+    "site_name": "SUUMO 中古戸建 熱海市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_70350773/|伊豆山 1億3995万円": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-30",
+    "location": "静岡県熱海市伊豆山",
+    "price_man": 13995,
+    "area_sqm": 721.0,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_70350773/",
+    "text": "伊豆山 1億3995万円",
+    "removed_on": "2026-12-01",
+    "site_name": "SUUMO 中古戸建 熱海市"
   }
 }

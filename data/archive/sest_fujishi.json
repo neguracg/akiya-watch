@@ -75,5 +75,27 @@
     "text": "新富士駅南地区土地区画整理地内　売土地【富士市中丸】",
     "removed_on": "2026-11-29",
     "site_name": "しずなび 富士市 土地"
+  },
+  "https://buy.s-est.co.jp/land/253037/|富士市富士見台七丁目　約73.8坪　建築条件なし": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-11-30",
+    "location": "静岡県富士市富士見台7-3-2",
+    "price_man": 1180,
+    "area_sqm": 244.3,
+    "url": "https://buy.s-est.co.jp/land/253037/",
+    "text": "富士市富士見台七丁目　約73.8坪　建築条件なし",
+    "removed_on": "2026-12-01",
+    "site_name": "しずなび 富士市 土地"
+  },
+  "https://buy.s-est.co.jp/land/305396/|富士市大渕　５８．８坪の宅地　５００万　（解体更地渡し）": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-11-30",
+    "location": "静岡県富士市大淵3913-28",
+    "price_man": 500,
+    "area_sqm": 194.4,
+    "url": "https://buy.s-est.co.jp/land/305396/",
+    "text": "富士市大渕　５８．８坪の宅地　５００万　（解体更地渡し）",
+    "removed_on": "2026-12-01",
+    "site_name": "しずなび 富士市 土地"
   }
 }
