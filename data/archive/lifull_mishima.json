@@ -2858,5 +2858,16 @@
     "text": "三島市青木 (三島二日町駅)",
     "removed_on": "2026-11-29",
     "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-33323360000874/|三島市萩 (三島駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-01",
+    "location": "三島市萩 (三島駅)",
+    "price_man": 380,
+    "area_sqm": 177.0,
+    "url": "https://www.homes.co.jp/tochi/b-33323360000874/",
+    "text": "三島市萩 (三島駅)",
+    "removed_on": "2026-12-03",
+    "site_name": "LIFULL 土地 三島市"
   }
 }

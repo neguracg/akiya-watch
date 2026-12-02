@@ -472,17 +472,6 @@
     "removed_on": "2026-11-03",
     "site_name": "SUUMO 中古戸建 伊豆の国市"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_97670552/|敷地広々約１００坪！駐車７台可能！ゆとりある６ＬＤＫ＋大容量の納戸！": {
-    "first_seen": "2026-09-13",
-    "last_seen": "2026-11-02",
-    "location": "静岡県伊豆の国市古奈",
-    "price_man": 5600,
-    "area_sqm": 331.6,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_97670552/",
-    "text": "敷地広々約１００坪！駐車７台可能！ゆとりある６ＬＤＫ＋大容量の納戸！",
-    "removed_on": "2026-11-03",
-    "site_name": "SUUMO 中古戸建 伊豆の国市"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_21965957/|南條立花台（伊豆長岡駅） 780万円": {
     "first_seen": "2026-10-20",
     "last_seen": "2026-11-03",
@@ -789,6 +778,50 @@
     "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_79025794/",
     "text": "☆　おしゃれな別荘です→各所にこだわりがあり。素敵なデザイン物件です。",
     "removed_on": "2026-12-01",
+    "site_name": "SUUMO 中古戸建 伊豆の国市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_22086911/|立花台に建つ敷地も建物も大き目の中古住宅です": {
+    "first_seen": "2026-11-25",
+    "last_seen": "2026-12-01",
+    "location": "静岡県伊豆の国市南條立花台",
+    "price_man": 780,
+    "area_sqm": 278.3,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_22086911/",
+    "text": "立花台に建つ敷地も建物も大き目の中古住宅です",
+    "removed_on": "2026-12-03",
+    "site_name": "SUUMO 中古戸建 伊豆の国市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_22082067/|◇伊豆箱根鉄道駿豆線「伊豆長岡」駅まで徒歩４分♪": {
+    "first_seen": "2026-11-04",
+    "last_seen": "2026-12-01",
+    "location": "静岡県伊豆の国市南條",
+    "price_man": 3490,
+    "area_sqm": 199.9,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_22082067/",
+    "text": "◇伊豆箱根鉄道駿豆線「伊豆長岡」駅まで徒歩４分♪",
+    "removed_on": "2026-12-03",
+    "site_name": "SUUMO 中古戸建 伊豆の国市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_22086966/|水屋や月見台のある平屋建ての日本邸宅です": {
+    "first_seen": "2026-11-25",
+    "last_seen": "2026-12-01",
+    "location": "静岡県伊豆の国市三福",
+    "price_man": 3650,
+    "area_sqm": 307.7,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_22086966/",
+    "text": "水屋や月見台のある平屋建ての日本邸宅です",
+    "removed_on": "2026-12-03",
+    "site_name": "SUUMO 中古戸建 伊豆の国市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_22086525/|敷地広々約１００坪！駐車７台可能！ゆとりある６ＬＤＫ＋大容量の納戸！": {
+    "first_seen": "2026-11-04",
+    "last_seen": "2026-12-01",
+    "location": "静岡県伊豆の国市古奈",
+    "price_man": 5600,
+    "area_sqm": 331.6,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/nc_22086525/",
+    "text": "敷地広々約１００坪！駐車７台可能！ゆとりある６ＬＤＫ＋大容量の納戸！",
+    "removed_on": "2026-12-03",
     "site_name": "SUUMO 中古戸建 伊豆の国市"
   }
 }

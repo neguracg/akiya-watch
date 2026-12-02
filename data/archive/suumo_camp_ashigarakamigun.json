@@ -427,5 +427,16 @@
     "text": "上大井（上大井駅） 1300万円",
     "removed_on": "2026-12-01",
     "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_21906812/|松田惣領（新松田駅） 1300万円": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-01",
+    "location": "神奈川県足柄上郡松田町松田惣領",
+    "price_man": 1300,
+    "area_sqm": 138.8,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_21906812/",
+    "text": "松田惣領（新松田駅） 1300万円",
+    "removed_on": "2026-12-03",
+    "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
   }
 }

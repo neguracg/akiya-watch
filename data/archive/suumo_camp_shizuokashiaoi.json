@@ -1989,5 +1989,16 @@
     "text": "上伝馬 1798万円～1860万円",
     "removed_on": "2026-12-01",
     "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21043164/|竜南１（長沼駅） 2500万円": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-01",
+    "location": "静岡県静岡市葵区竜南１-181番2",
+    "price_man": 2500,
+    "area_sqm": 100.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21043164/",
+    "text": "竜南１（長沼駅） 2500万円",
+    "removed_on": "2026-12-03",
+    "site_name": "SUUMO 土地 静岡市葵区"
   }
 }
