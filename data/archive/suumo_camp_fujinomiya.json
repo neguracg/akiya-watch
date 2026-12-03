@@ -769,17 +769,6 @@
     "removed_on": "2026-11-21",
     "site_name": "SUUMO 土地 富士宮市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/|キャンプ好きなアクティブ世帯に是非！敷地約68坪、アウトドアにも便利な立地": {
-    "first_seen": "2026-11-20",
-    "last_seen": "2026-11-20",
-    "location": "静岡県富士宮市杉田509-18",
-    "price_man": 600,
-    "area_sqm": 226.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/",
-    "text": "キャンプ好きなアクティブ世帯に是非！敷地約68坪、アウトドアにも便利な立地",
-    "removed_on": "2026-11-21",
-    "site_name": "SUUMO 土地 富士宮市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/|南側道路で明るい暮らしを叶える敷地約６８坪！車１０分圏内のスーパーも充実！": {
     "first_seen": "2026-11-21",
     "last_seen": "2026-11-23",
@@ -954,6 +943,39 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_22086603/",
     "text": "大岩（富士宮駅） 5000万円",
     "removed_on": "2026-12-03",
+    "site_name": "SUUMO 土地 富士宮市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/|約68坪で駐車もしやすくゆとりのある敷地です。コンビニ徒歩約５分の便利立地": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-03",
+    "location": "静岡県富士宮市杉田509-18",
+    "price_man": 600,
+    "area_sqm": 226.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/",
+    "text": "約68坪で駐車もしやすくゆとりのある敷地です。コンビニ徒歩約５分の便利立地",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 富士宮市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_77584122/|万野原新田（富士宮駅） 600万円": {
+    "first_seen": "2026-11-27",
+    "last_seen": "2026-12-03",
+    "location": "静岡県富士宮市万野原新田3042-13",
+    "price_man": 600,
+    "area_sqm": 213.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_77584122/",
+    "text": "万野原新田（富士宮駅） 600万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 富士宮市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78477448/|万野原新田（富士宮駅） 2050万円": {
+    "first_seen": "2026-11-06",
+    "last_seen": "2026-12-03",
+    "location": "静岡県富士宮市万野原新田",
+    "price_man": 2050,
+    "area_sqm": 462.4,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78477448/",
+    "text": "万野原新田（富士宮駅） 2050万円",
+    "removed_on": "2026-12-04",
     "site_name": "SUUMO 土地 富士宮市"
   }
 }

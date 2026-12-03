@@ -241,17 +241,6 @@
     "removed_on": "2026-11-15",
     "site_name": "LIFULL 土地 清水町"
   },
-  "https://www.homes.co.jp/tochi/b-17000130016151/|【ダイワハウス】セキュレア清水堂庭(分譲宅地)": {
-    "first_seen": "2026-08-22",
-    "last_seen": "2026-11-18",
-    "location": "【ダイワハウス】セキュレア清水堂庭(分譲宅地)",
-    "price_man": 2680,
-    "area_sqm": 180.6,
-    "url": "https://www.homes.co.jp/tochi/b-17000130016151/",
-    "text": "【ダイワハウス】セキュレア清水堂庭(分譲宅地)",
-    "removed_on": "2026-11-19",
-    "site_name": "LIFULL 土地 清水町"
-  },
   "https://www.homes.co.jp/tochi/b-1540930000043/|駿東郡清水町徳倉 (沼津駅)": {
     "first_seen": "2026-06-19",
     "last_seen": "2026-11-29",
@@ -272,6 +261,17 @@
     "url": "https://www.homes.co.jp/tochi/b-1436870001763/",
     "text": "駿東郡清水町柿田 (沼津駅)",
     "removed_on": "2026-12-03",
+    "site_name": "LIFULL 土地 清水町"
+  },
+  "https://www.homes.co.jp/tochi/b-1540930000262/|駿東郡清水町徳倉 (沼津駅)": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-12-03",
+    "location": "駿東郡清水町徳倉 (沼津駅)",
+    "price_man": 2200,
+    "area_sqm": 337.0,
+    "url": "https://www.homes.co.jp/tochi/b-1540930000262/",
+    "text": "駿東郡清水町徳倉 (沼津駅)",
+    "removed_on": "2026-12-04",
     "site_name": "LIFULL 土地 清水町"
   }
 }

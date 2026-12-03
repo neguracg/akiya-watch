@@ -1000,17 +1000,6 @@
     "removed_on": "2026-11-13",
     "site_name": "いい部屋ネット 三島市"
   },
-  "https://www.eheya.net/detail/300001603005252000001/|ペアシティ榊": {
-    "first_seen": "2026-11-11",
-    "last_seen": "2026-11-12",
-    "location": "静岡県三島市徳倉４丁目",
-    "price_man": 5.8,
-    "area_sqm": 51.0,
-    "url": "https://www.eheya.net/detail/300001603005252000001/",
-    "text": "ペアシティ榊",
-    "removed_on": "2026-11-13",
-    "site_name": "いい部屋ネット 三島市"
-  },
   "https://www.eheya.net/detail/300001603005136000001/|シレンシオ パティオ": {
     "first_seen": "2026-10-27",
     "last_seen": "2026-11-13",
@@ -1140,17 +1129,6 @@
     "area_sqm": 29.8,
     "url": "https://www.eheya.net/detail/300001603004507000001/",
     "text": "サンモール中島A",
-    "removed_on": "2026-11-16",
-    "site_name": "いい部屋ネット 三島市"
-  },
-  "https://www.eheya.net/detail/300001603005484000001/|アクアハイム三島": {
-    "first_seen": "2026-11-06",
-    "last_seen": "2026-11-15",
-    "location": "静岡県三島市大宮町２丁目",
-    "price_man": 3.7,
-    "area_sqm": 24.6,
-    "url": "https://www.eheya.net/detail/300001603005484000001/",
-    "text": "アクアハイム三島",
     "removed_on": "2026-11-16",
     "site_name": "いい部屋ネット 三島市"
   },
@@ -2540,17 +2518,6 @@
     "removed_on": "2026-12-01",
     "site_name": "いい部屋ネット 三島市"
   },
-  "https://www.eheya.net/detail/300001603005499000001/|アンソレイユ": {
-    "first_seen": "2026-11-30",
-    "last_seen": "2026-11-30",
-    "location": "静岡県三島市若松町",
-    "price_man": 5.4,
-    "area_sqm": 31.5,
-    "url": "https://www.eheya.net/detail/300001603005499000001/",
-    "text": "アンソレイユ",
-    "removed_on": "2026-12-01",
-    "site_name": "いい部屋ネット 三島市"
-  },
   "https://www.eheya.net/detail/300000142004585000001/|アベニュー加茂": {
     "first_seen": "2026-11-30",
     "last_seen": "2026-11-30",
@@ -2780,6 +2747,215 @@
     "url": "https://www.eheya.net/detail/300000142002433000001/",
     "text": "サンパティオ",
     "removed_on": "2026-12-03",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005659000001/|パティオトテラス": {
+    "first_seen": "2026-11-24",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市大場",
+    "price_man": 7.4,
+    "area_sqm": 69.5,
+    "url": "https://www.eheya.net/detail/300001603005659000001/",
+    "text": "パティオトテラス",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300059832003401000002/|アンソレイユ": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市若松町",
+    "price_man": 4.5,
+    "area_sqm": 31.5,
+    "url": "https://www.eheya.net/detail/300059832003401000002/",
+    "text": "アンソレイユ",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300059832003472000001/|ソレイユ ノーブル": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市南町",
+    "price_man": 8.7,
+    "area_sqm": 68.8,
+    "url": "https://www.eheya.net/detail/300059832003472000001/",
+    "text": "ソレイユ ノーブル",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142002620000009/|フォンテーヌu．": {
+    "first_seen": "2026-11-24",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市一番町",
+    "price_man": 8.0,
+    "area_sqm": 40.0,
+    "url": "https://www.eheya.net/detail/300000142002620000009/",
+    "text": "フォンテーヌu．",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142004523000004/|アクアハイム三島": {
+    "first_seen": "2026-11-16",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市大宮町２丁目",
+    "price_man": 3.7,
+    "area_sqm": 24.4,
+    "url": "https://www.eheya.net/detail/300000142004523000004/",
+    "text": "アクアハイム三島",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005439000001/|シティコート東町": {
+    "first_seen": "2026-11-14",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市東町",
+    "price_man": 6.9,
+    "area_sqm": 67.2,
+    "url": "https://www.eheya.net/detail/300001603005439000001/",
+    "text": "シティコート東町",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005464000001/|ロイヤルハイツセブン": {
+    "first_seen": "2026-11-14",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市松本",
+    "price_man": 6.0,
+    "area_sqm": 51.5,
+    "url": "https://www.eheya.net/detail/300001603005464000001/",
+    "text": "ロイヤルハイツセブン",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005036000001/|シティハイムスズキ": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市大場",
+    "price_man": 4.5,
+    "area_sqm": 38.9,
+    "url": "https://www.eheya.net/detail/300001603005036000001/",
+    "text": "シティハイムスズキ",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005048000001/|シティハイムスズキ": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市大場",
+    "price_man": 4.5,
+    "area_sqm": 38.9,
+    "url": "https://www.eheya.net/detail/300001603005048000001/",
+    "text": "シティハイムスズキ",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005054000001/|エクセレントTAKA": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市長伏",
+    "price_man": 5.8,
+    "area_sqm": 50.6,
+    "url": "https://www.eheya.net/detail/300001603005054000001/",
+    "text": "エクセレントTAKA",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603004740000001/|ペアシティ榊": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市徳倉４丁目",
+    "price_man": 5.8,
+    "area_sqm": 51.0,
+    "url": "https://www.eheya.net/detail/300001603004740000001/",
+    "text": "ペアシティ榊",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005023000001/|はぴねすHouse": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市大場",
+    "price_man": 4.3,
+    "area_sqm": 23.8,
+    "url": "https://www.eheya.net/detail/300001603005023000001/",
+    "text": "はぴねすHouse",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005075000001/|アビタシオンタカダ": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市安久",
+    "price_man": 5.8,
+    "area_sqm": 49.8,
+    "url": "https://www.eheya.net/detail/300001603005075000001/",
+    "text": "アビタシオンタカダ",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005077000001/|レジデンス淳": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市松本",
+    "price_man": 6.2,
+    "area_sqm": 52.5,
+    "url": "https://www.eheya.net/detail/300001603005077000001/",
+    "text": "レジデンス淳",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005078000001/|レジデンス淳": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市松本",
+    "price_man": 6.2,
+    "area_sqm": 52.5,
+    "url": "https://www.eheya.net/detail/300001603005078000001/",
+    "text": "レジデンス淳",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005085000001/|カーサK－2": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市梅名",
+    "price_man": 4.3,
+    "area_sqm": 38.9,
+    "url": "https://www.eheya.net/detail/300001603005085000001/",
+    "text": "カーサK－2",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142002222000001/|フォーレストモリカワ": {
+    "first_seen": "2026-10-27",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市芝本町",
+    "price_man": 4.2,
+    "area_sqm": 22.6,
+    "url": "https://www.eheya.net/detail/300000142002222000001/",
+    "text": "フォーレストモリカワ",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603003705000001/|セボージャ": {
+    "first_seen": "2026-10-27",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市徳倉２丁目",
+    "price_man": 5.2,
+    "area_sqm": 29.4,
+    "url": "https://www.eheya.net/detail/300001603003705000001/",
+    "text": "セボージャ",
+    "removed_on": "2026-12-04",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603001336000001/|エトワール窪田": {
+    "first_seen": "2026-10-27",
+    "last_seen": "2026-12-03",
+    "location": "静岡県三島市谷田",
+    "price_man": 4.9,
+    "area_sqm": 42.1,
+    "url": "https://www.eheya.net/detail/300001603001336000001/",
+    "text": "エトワール窪田",
+    "removed_on": "2026-12-04",
     "site_name": "いい部屋ネット 三島市"
   }
 }

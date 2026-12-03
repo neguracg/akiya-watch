@@ -273,5 +273,16 @@
     "text": "大嵐 3200万円",
     "removed_on": "2026-12-03",
     "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22214669/|鳴沢 150万円": {
+    "first_seen": "2026-11-19",
+    "last_seen": "2026-12-03",
+    "location": "山梨県南都留郡鳴沢村鳴沢",
+    "price_man": 150,
+    "area_sqm": 296.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22214669/",
+    "text": "鳴沢 150万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
   }
 }

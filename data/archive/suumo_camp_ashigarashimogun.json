@@ -109,17 +109,6 @@
     "removed_on": "2026-10-09",
     "site_name": "SUUMO 土地 足柄下郡（箱根町・湯河原町）"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_21020658/|緑とせせらぎ、心地よい環境で生活便利。『湯河原町中央』全５区画の新規分譲地": {
-    "first_seen": "2026-09-04",
-    "last_seen": "2026-10-09",
-    "location": "神奈川県足柄下郡湯河原町中央４",
-    "price_man": 1640,
-    "area_sqm": 143.6,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_21020658/",
-    "text": "緑とせせらぎ、心地よい環境で生活便利。『湯河原町中央』全５区画の新規分譲地",
-    "removed_on": "2026-10-10",
-    "site_name": "SUUMO 土地 足柄下郡（箱根町・湯河原町）"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_21448297/|価格大幅変更！別荘と言えば箱根！春山荘の約368坪、ゆとりの広々土地です！": {
     "first_seen": "2026-09-28",
     "last_seen": "2026-10-11",
@@ -272,6 +261,28 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_21448297/",
     "text": "価格大幅変更！325坪！家庭菜園・ドッグラン・BBQなど楽しみ方自由自在！",
     "removed_on": "2026-12-01",
+    "site_name": "SUUMO 土地 足柄下郡（箱根町・湯河原町）"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20466494/|宮下 850万円": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-12-03",
+    "location": "神奈川県足柄下郡湯河原町宮下",
+    "price_man": 850,
+    "area_sqm": 161.7,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20466494/",
+    "text": "宮下 850万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 足柄下郡（箱根町・湯河原町）"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20479096/|駅まで徒歩12分の立地！南接道の為日当たり良好♪様々な用途で利用可能です◎": {
+    "first_seen": "2026-11-13",
+    "last_seen": "2026-12-03",
+    "location": "神奈川県足柄下郡湯河原町中央２",
+    "price_man": 9500,
+    "area_sqm": 751.1,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20479096/",
+    "text": "駅まで徒歩12分の立地！南接道の為日当たり良好♪様々な用途で利用可能です◎",
+    "removed_on": "2026-12-04",
     "site_name": "SUUMO 土地 足柄下郡（箱根町・湯河原町）"
   }
 }

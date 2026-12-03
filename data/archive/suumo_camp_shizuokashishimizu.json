@@ -1209,17 +1209,6 @@
     "removed_on": "2026-11-29",
     "site_name": "SUUMO 土地 静岡市清水区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_77318514/|静岡鉄道「新清水駅」徒歩３分、角地、更地渡し": {
-    "first_seen": "2026-11-07",
-    "last_seen": "2026-11-30",
-    "location": "静岡県静岡市清水区旭町",
-    "price_man": 850,
-    "area_sqm": 98.5,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_77318514/",
-    "text": "静岡鉄道「新清水駅」徒歩３分、角地、更地渡し",
-    "removed_on": "2026-12-01",
-    "site_name": "SUUMO 土地 静岡市清水区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21660219/|アクセス良好でマイカー通勤に便利！お好きなハウスメーカーで建てられます！": {
     "first_seen": "2026-09-18",
     "last_seen": "2026-11-30",
@@ -1262,6 +1251,61 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21059268/",
     "text": "☆　建築条件なし！　　→お好きなハウスメーカーでお家が建てられます。",
     "removed_on": "2026-12-03",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_78798003/|【ダイワハウス】通勤も子育ても便利に暮らす草薙杉道１丁目": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-03",
+    "location": "静岡県静岡市清水区草薙杉道１-1598-3",
+    "price_man": 2890,
+    "area_sqm": 175.8,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_78798003/",
+    "text": "【ダイワハウス】通勤も子育ても便利に暮らす草薙杉道１丁目",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_20268896/|【売土地】開放感ある分譲地B区画【清水区北矢部町一丁目】": {
+    "first_seen": "2026-11-05",
+    "last_seen": "2026-12-03",
+    "location": "静岡県静岡市清水区北矢部町１-3-23",
+    "price_man": 1790,
+    "area_sqm": 163.8,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_20268896/",
+    "text": "【売土地】開放感ある分譲地B区画【清水区北矢部町一丁目】",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21828553/|渋川１（桜橋駅） 1390万円": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-03",
+    "location": "静岡県静岡市清水区渋川１",
+    "price_man": 1390,
+    "area_sqm": 132.4,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21828553/",
+    "text": "渋川１（桜橋駅） 1390万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_78504811/|【ダイワハウス】静岡鉄道「御門台」駅まで徒歩8分の立地！": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-03",
+    "location": "静岡県静岡市清水区七ツ新屋１-86-1他",
+    "price_man": 2620,
+    "area_sqm": 153.6,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_78504811/",
+    "text": "【ダイワハウス】静岡鉄道「御門台」駅まで徒歩8分の立地！",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21457531/|【ダイワハウス】草薙駅近くの南東道路の陽当たり良好な土地": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-03",
+    "location": "静岡県静岡市清水区中之郷２-78-2・79の一部",
+    "price_man": 4670,
+    "area_sqm": 177.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21457531/",
+    "text": "【ダイワハウス】草薙駅近くの南東道路の陽当たり良好な土地",
+    "removed_on": "2026-12-04",
     "site_name": "SUUMO 土地 静岡市清水区"
   }
 }
