@@ -116,14 +116,14 @@
       "machi": "富士河口湖町",
       "tab": "camp"
     },
-    "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21008104/|鳴沢 100万円": {
-      "first_seen": "2026-10-31",
+    "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_78900708/|100万円": {
+      "first_seen": "2026-09-04",
       "last_seen": "2026-12-04",
-      "location": "山梨県南都留郡鳴沢村鳴沢",
+      "location": "山梨県南都留郡鳴沢村",
       "price_man": 100,
-      "area_sqm": 382.0,
-      "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21008104/",
-      "text": "鳴沢 100万円",
+      "area_sqm": 384.0,
+      "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_78900708/",
+      "text": "100万円",
       "shubetsu": "更地",
       "shubetsu_reason": "土地カテゴリ（建物表記なし）",
       "madori": null,
@@ -145,14 +145,14 @@
       "machi": "鳴沢村",
       "tab": "camp"
     },
-    "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_78900708/|100万円": {
-      "first_seen": "2026-09-04",
+    "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21008104/|鳴沢 100万円": {
+      "first_seen": "2026-10-31",
       "last_seen": "2026-12-04",
-      "location": "山梨県南都留郡鳴沢村",
+      "location": "山梨県南都留郡鳴沢村鳴沢",
       "price_man": 100,
-      "area_sqm": 384.0,
-      "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_78900708/",
-      "text": "100万円",
+      "area_sqm": 382.0,
+      "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21008104/",
+      "text": "鳴沢 100万円",
       "shubetsu": "更地",
       "shubetsu_reason": "土地カテゴリ（建物表記なし）",
       "madori": null,
@@ -462,6 +462,35 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "西桂町",
+      "tab": "camp"
+    },
+    "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22334241/|平野（富士山駅） 840万円": {
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "location": "山梨県南都留郡山中湖村平野1307-2",
+      "price_man": 840,
+      "area_sqm": 829.0,
+      "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22334241/",
+      "text": "平野（富士山駅） 840万円",
+      "shubetsu": "更地",
+      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 3.3,
+      "verdict": "不適合",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "山中湖村",
       "tab": "camp"
     },
     "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_20452538/|小立（河口湖駅） 900万円": {
@@ -1248,6 +1277,6 @@
       "tab": "camp"
     }
   },
-  "hash": "fb8f1d15ced8ef9d",
-  "fetched_at": "2026-12-04T06:43:41.546854"
+  "hash": "5899b0bc0f67f4ce",
+  "fetched_at": "2026-12-04T20:17:57.312872"
 }

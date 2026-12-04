@@ -269,14 +269,14 @@
       "machi": "裾野市",
       "tab": "home"
     },
-    "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/|自宅から富士山が見える絶景な立地☆広々340坪以上、都心から100km圏内": {
+    "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/|雄大な富士山が間近に見える☆都心から100km圏内の移住先としても良い立地": {
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "location": "静岡県裾野市須山",
       "price_man": 1390,
       "area_sqm": 1149.0,
       "url": "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/",
-      "text": "自宅から富士山が見える絶景な立地☆広々340坪以上、都心から100km圏内",
+      "text": "雄大な富士山が間近に見える☆都心から100km圏内の移住先としても良い立地",
       "shubetsu": "更地",
       "shubetsu_reason": "土地カテゴリ（建物表記なし）",
       "madori": null,
@@ -651,6 +651,6 @@
       "tab": "home"
     }
   },
-  "hash": "663ce8dbbe0d5d32",
-  "fetched_at": "2026-12-04T06:22:33.200387"
+  "hash": "b837cc84c96c668d",
+  "fetched_at": "2026-12-04T19:57:37.089165"
 }

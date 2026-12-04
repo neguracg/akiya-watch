@@ -246,38 +246,6 @@
       "machi": "東伊豆町",
       "tab": "camp"
     },
-    "https://resort-bukken.com/detail/2711|伊東市 赤沢 「名鉄赤沢別荘地」 売地 150万円 名鉄赤沢別荘地内。温泉も利用できます。 株式会社ほそい住宅FP": {
-      "first_seen": "2026-07-04",
-      "last_seen": "2026-12-04",
-      "location": "伊東市 赤沢",
-      "price_man": 150,
-      "area_sqm": null,
-      "url": "https://resort-bukken.com/detail/2711",
-      "text": "伊東市 赤沢 「名鉄赤沢別荘地」 売地 150万円 名鉄赤沢別荘地内。温泉も利用できます。 株式会社ほそい住宅FP",
-      "shubetsu": "更地",
-      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": null,
-      "verdict": "数値不明",
-      "interest": [],
-      "caution": [
-        "別荘地",
-        "温泉"
-      ],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "伊東市",
-      "tab": "camp"
-    },
     "https://resort-bukken.com/detail/1226|伊東市 八幡野 売地 180万円 伊豆高原駅まで徒歩圏内の距離の住宅用地です。 伊豆高原駅まで約1.7㎞！ぐらんぱる公園": {
       "first_seen": "2026-08-29",
       "last_seen": "2026-12-04",
@@ -1014,6 +982,6 @@
       "tab": "camp"
     }
   },
-  "hash": "085395c28738ec4c",
-  "fetched_at": "2026-12-04T06:21:34.325547"
+  "hash": "ba7fd3f9af2d8fba",
+  "fetched_at": "2026-12-04T19:56:45.687118"
 }

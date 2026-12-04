@@ -667,35 +667,6 @@
       "machi": "南足柄市",
       "tab": "camp"
     },
-    "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21099490/|86坪超の広々敷地×陽当たり良好な建築条件なし売地": {
-      "first_seen": "2026-10-25",
-      "last_seen": "2026-12-04",
-      "location": "神奈川県南足柄市竹松",
-      "price_man": 1480,
-      "area_sqm": 284.6,
-      "url": "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21099490/",
-      "text": "86坪超の広々敷地×陽当たり良好な建築条件なし売地",
-      "shubetsu": "更地",
-      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 17.2,
-      "verdict": "不適合",
-      "interest": [],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "南足柄市",
-      "tab": "camp"
-    },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21732193/|関本（富士フイルム前駅） 1650万円": {
       "first_seen": "2026-10-25",
       "last_seen": "2026-12-04",
@@ -813,6 +784,6 @@
       "tab": "camp"
     }
   },
-  "hash": "a447bdb171d47688",
-  "fetched_at": "2026-12-04T06:41:54.215967"
+  "hash": "833420e63e577e8b",
+  "fetched_at": "2026-12-04T20:16:13.284676"
 }

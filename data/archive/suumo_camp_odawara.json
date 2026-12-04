@@ -802,61 +802,6 @@
     "removed_on": "2026-11-03",
     "site_name": "SUUMO 土地 小田原市"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21589970/|建築条件なし！お好きなメーカーで建築可能！": {
-    "first_seen": "2026-09-05",
-    "last_seen": "2026-11-04",
-    "location": "神奈川県小田原市北ノ窪",
-    "price_man": 800,
-    "area_sqm": 210.0,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21589970/",
-    "text": "建築条件なし！お好きなメーカーで建築可能！",
-    "removed_on": "2026-11-05",
-    "site_name": "SUUMO 土地 小田原市"
-  },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_76114837/|４４坪超のゆとりある住宅用地！": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-04",
-    "location": "神奈川県小田原市東町３",
-    "price_man": 1580,
-    "area_sqm": 147.1,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_76114837/",
-    "text": "４４坪超のゆとりある住宅用地！",
-    "removed_on": "2026-11-05",
-    "site_name": "SUUMO 土地 小田原市"
-  },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_78470838/|売主物件！箱根板橋駅徒歩約５分。": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-04",
-    "location": "神奈川県小田原市板橋",
-    "price_man": 2500,
-    "area_sqm": 163.5,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_78470838/",
-    "text": "売主物件！箱根板橋駅徒歩約５分。",
-    "removed_on": "2026-11-05",
-    "site_name": "SUUMO 土地 小田原市"
-  },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_20821331/|小田原駅徒歩約７分！現駐車場としてのオーナーチェンジも可能◎": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-04",
-    "location": "神奈川県小田原市城山３",
-    "price_man": 3500,
-    "area_sqm": 447.0,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_20821331/",
-    "text": "小田原駅徒歩約７分！現駐車場としてのオーナーチェンジも可能◎",
-    "removed_on": "2026-11-05",
-    "site_name": "SUUMO 土地 小田原市"
-  },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21904894/|箱根板橋駅まで徒歩４分！利便性の良い立地が魅力！": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-04",
-    "location": "神奈川県小田原市板橋",
-    "price_man": 3500,
-    "area_sqm": 452.0,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21904894/",
-    "text": "箱根板橋駅まで徒歩４分！利便性の良い立地が魅力！",
-    "removed_on": "2026-11-05",
-    "site_name": "SUUMO 土地 小田原市"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21555385/|成田 1500万円": {
     "first_seen": "2026-10-25",
     "last_seen": "2026-11-05",
@@ -1261,6 +1206,72 @@
     "area_sqm": 147.7,
     "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_22309221/",
     "text": "☆「鴨宮」駅まで徒歩10分☆南道路なので日当たり良好！！",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21589970/|北ノ窪（相模沼田駅） 800万円": {
+    "first_seen": "2026-11-05",
+    "last_seen": "2026-12-04",
+    "location": "神奈川県小田原市北ノ窪",
+    "price_man": 800,
+    "area_sqm": 210.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21589970/",
+    "text": "北ノ窪（相模沼田駅） 800万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_76114837/|東町３（小田原駅） 1580万円": {
+    "first_seen": "2026-11-05",
+    "last_seen": "2026-12-04",
+    "location": "神奈川県小田原市東町３",
+    "price_man": 1580,
+    "area_sqm": 147.1,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_76114837/",
+    "text": "東町３（小田原駅） 1580万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_78470838/|板橋（箱根板橋駅） 2500万円": {
+    "first_seen": "2026-11-05",
+    "last_seen": "2026-12-04",
+    "location": "神奈川県小田原市板橋",
+    "price_man": 2500,
+    "area_sqm": 163.5,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_78470838/",
+    "text": "板橋（箱根板橋駅） 2500万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_22224403/|堀之内（富水駅） 3250万円": {
+    "first_seen": "2026-11-21",
+    "last_seen": "2026-12-04",
+    "location": "神奈川県小田原市堀之内",
+    "price_man": 3250,
+    "area_sqm": 483.7,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_22224403/",
+    "text": "堀之内（富水駅） 3250万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_20821331/|城山３（小田原駅） 3500万円": {
+    "first_seen": "2026-11-05",
+    "last_seen": "2026-12-04",
+    "location": "神奈川県小田原市城山３",
+    "price_man": 3500,
+    "area_sqm": 447.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_20821331/",
+    "text": "城山３（小田原駅） 3500万円",
+    "removed_on": "2026-12-04",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21904894/|板橋（箱根板橋駅） 3500万円": {
+    "first_seen": "2026-11-05",
+    "last_seen": "2026-12-04",
+    "location": "神奈川県小田原市板橋",
+    "price_man": 3500,
+    "area_sqm": 452.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21904894/",
+    "text": "板橋（箱根板橋駅） 3500万円",
     "removed_on": "2026-12-04",
     "site_name": "SUUMO 土地 小田原市"
   }

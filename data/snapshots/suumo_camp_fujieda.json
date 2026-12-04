@@ -1570,14 +1570,14 @@
       "machi": "藤枝市",
       "tab": "camp"
     },
-    "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20933964/|高岡３（藤枝駅） 2430万円": {
-      "first_seen": "2026-11-28",
+    "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20933964/|高岡３（藤枝駅） 2380万円": {
+      "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "location": "静岡県藤枝市高岡３-5-5",
-      "price_man": 2430,
+      "price_man": 2380,
       "area_sqm": 208.0,
       "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20933964/",
-      "text": "高岡３（藤枝駅） 2430万円",
+      "text": "高岡３（藤枝駅） 2380万円",
       "shubetsu": "更地",
       "shubetsu_reason": "土地カテゴリ（建物表記なし）",
       "madori": null,
@@ -1590,7 +1590,7 @@
       "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
-      "tsubo_man": 38.6,
+      "tsubo_man": 37.8,
       "verdict": "不適合",
       "interest": [],
       "caution": [],
@@ -1629,6 +1629,6 @@
       "tab": "camp"
     }
   },
-  "hash": "4b0e0d560f389d65",
-  "fetched_at": "2026-12-04T06:39:53.845525"
+  "hash": "58aba1f8e0cb3768",
+  "fetched_at": "2026-12-04T20:14:22.416052"
 }

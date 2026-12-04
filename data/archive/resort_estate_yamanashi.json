@@ -406,17 +406,6 @@
     "removed_on": "2026-12-03",
     "site_name": "日本マウント 山梨県 リゾート・田舎物件"
   },
-  "https://resort-estate.com/detail/5481|物件No.5481 山梨県山中湖村平野「芙蓉台別荘地」 3LDK 1,470万円 建築士設計のユニークな建物屋根、外壁等": {
-    "first_seen": "2026-09-04",
-    "last_seen": "2026-12-03",
-    "location": "",
-    "price_man": 1470,
-    "area_sqm": null,
-    "url": "https://resort-estate.com/detail/5481",
-    "text": "物件No.5481 山梨県山中湖村平野「芙蓉台別荘地」 3LDK 1,470万円 建築士設計のユニークな建物屋根、外壁等",
-    "removed_on": "2026-12-04",
-    "site_name": "日本マウント 山梨県 リゾート・田舎物件"
-  },
   "https://resort-estate.com/detail/5506|更新 物件No.5506 山梨県南都留郡山中湖村山中 5LDK 4,300万円 〇自然豊かな山中湖エリア〇富士急行「富士": {
     "first_seen": "2026-12-03",
     "last_seen": "2026-12-03",
@@ -425,6 +414,28 @@
     "area_sqm": null,
     "url": "https://resort-estate.com/detail/5506",
     "text": "更新 物件No.5506 山梨県南都留郡山中湖村山中 5LDK 4,300万円 〇自然豊かな山中湖エリア〇富士急行「富士",
+    "removed_on": "2026-12-04",
+    "site_name": "日本マウント 山梨県 リゾート・田舎物件"
+  },
+  "https://resort-estate.com/detail/5481|更新 物件No.5481 山梨県山中湖村平野「芙蓉台別荘地」 3LDK 1,470万円 建築士設計のユニークな建物屋根、": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-04",
+    "location": "",
+    "price_man": 1470,
+    "area_sqm": null,
+    "url": "https://resort-estate.com/detail/5481",
+    "text": "更新 物件No.5481 山梨県山中湖村平野「芙蓉台別荘地」 3LDK 1,470万円 建築士設計のユニークな建物屋根、",
+    "removed_on": "2026-12-04",
+    "site_name": "日本マウント 山梨県 リゾート・田舎物件"
+  },
+  "https://resort-estate.com/detail/10081|物件No.10081 南都留郡山中湖村 平野字中尾 中古別荘 こちらの物件は、現在会員様のみ閲覧可能です": {
+    "first_seen": "2026-11-26",
+    "last_seen": "2026-12-04",
+    "location": "",
+    "price_man": null,
+    "area_sqm": null,
+    "url": "https://resort-estate.com/detail/10081",
+    "text": "物件No.10081 南都留郡山中湖村 平野字中尾 中古別荘 こちらの物件は、現在会員様のみ閲覧可能です",
     "removed_on": "2026-12-04",
     "site_name": "日本マウント 山梨県 リゾート・田舎物件"
   }

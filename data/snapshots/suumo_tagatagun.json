@@ -339,7 +339,7 @@
       "first_seen": "2026-11-13",
       "last_seen": "2026-12-04",
       "location": "静岡県田方郡函南町畑毛",
-      "price_man": 650,
+      "price_man": 600,
       "area_sqm": 135.5,
       "url": "https://suumo.jp/tochi/shizuoka/sc_tagatagun/nc_22164765/",
       "text": "☆建築条件なし。好きなメーカーで、理想の住まいを。",
@@ -355,7 +355,7 @@
       "chimoku": "畑",
       "toshikeikaku": "—",
       "setsudo": null,
-      "tsubo_man": 15.9,
+      "tsubo_man": 14.6,
       "verdict": "不適合",
       "interest": [],
       "caution": [],
@@ -684,6 +684,6 @@
       "tab": "home"
     }
   },
-  "hash": "84e6cd008d9a3b4e",
-  "fetched_at": "2026-12-04T06:26:09.773856"
+  "hash": "bb15a835d2fa1739",
+  "fetched_at": "2026-12-04T20:00:43.727339"
 }

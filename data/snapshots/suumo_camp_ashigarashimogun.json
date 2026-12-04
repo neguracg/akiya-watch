@@ -348,35 +348,6 @@
       "machi": "箱根町",
       "tab": "camp"
     },
-    "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20892494/|仙石原 880万円": {
-      "first_seen": "2026-09-04",
-      "last_seen": "2026-12-04",
-      "location": "神奈川県足柄下郡箱根町仙石原",
-      "price_man": 880,
-      "area_sqm": 1036.0,
-      "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20892494/",
-      "text": "仙石原 880万円",
-      "shubetsu": "更地",
-      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 2.8,
-      "verdict": "適合",
-      "interest": [],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "箱根町",
-      "tab": "camp"
-    },
     "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_21589020/|◆建築条件なし◆45坪超◆リゾート向けも可": {
       "first_seen": "2026-09-04",
       "last_seen": "2026-12-04",
@@ -404,6 +375,35 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "湯河原町",
+      "tab": "camp"
+    },
+    "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20892494/|仙石原 880万円": {
+      "first_seen": "2026-09-04",
+      "last_seen": "2026-12-04",
+      "location": "神奈川県足柄下郡箱根町仙石原",
+      "price_man": 880,
+      "area_sqm": 1036.0,
+      "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20892494/",
+      "text": "仙石原 880万円",
+      "shubetsu": "更地",
+      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 2.8,
+      "verdict": "適合",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "箱根町",
       "tab": "camp"
     },
     "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_21682601/|【建築条件なしの売地】　☆平坦地×角地×更地☆": {
@@ -1625,6 +1625,6 @@
       "tab": "camp"
     }
   },
-  "hash": "716c0edc8a84e5a9",
-  "fetched_at": "2026-12-04T06:42:45.706600"
+  "hash": "ea84d0e9ca94447a",
+  "fetched_at": "2026-12-04T20:17:03.649898"
 }

@@ -31,18 +31,18 @@
       "machi": "三島市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000110845628/?bc=100534769309|ロイヤルテラス・カモＡ棟": {
+    "https://suumo.jp/chintai/jnc_000110845628/?bc=100539014860|ロイヤルテラス・カモ": {
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "location": "静岡県三島市加茂",
       "price_man": 8.5,
       "area_sqm": 86.4,
-      "url": "https://suumo.jp/chintai/jnc_000110845628/?bc=100534769309",
-      "text": "ロイヤルテラス・カモＡ棟",
-      "shubetsu": "賃貸マンション",
+      "url": "https://suumo.jp/chintai/jnc_000110845628/?bc=100539014860",
+      "text": "ロイヤルテラス・カモ",
+      "shubetsu": "賃貸その他",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
       "madori": "4DK",
-      "chikunen": "築30年 2階建",
+      "chikunen": "築30年 地上2階建",
       "kanrihi": null,
       "shikikin": "17万円",
       "reikin": "8.5万円",
@@ -120,21 +120,21 @@
       "machi": "三島市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000103091706/?bc=100539332305|富士ビレッジP戸建": {
-      "first_seen": "2026-11-29",
+    "https://suumo.jp/chintai/jnc_000111079156/?bc=100539015465|徳倉一戸建": {
+      "first_seen": "2026-11-27",
       "last_seen": "2026-12-04",
-      "location": "静岡県三島市富士ビレッジ",
-      "price_man": 7.0,
-      "area_sqm": 102.7,
-      "url": "https://suumo.jp/chintai/jnc_000103091706/?bc=100539332305",
-      "text": "富士ビレッジP戸建",
+      "location": "静岡県三島市徳倉",
+      "price_man": 10.0,
+      "area_sqm": 82.8,
+      "url": "https://suumo.jp/chintai/jnc_000111079156/?bc=100539015465",
+      "text": "徳倉一戸建",
       "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
       "madori": "4DK",
-      "chikunen": "築53年 2階建",
+      "chikunen": "築38年 2階建",
       "kanrihi": null,
-      "shikikin": "14万円",
-      "reikin": "7万円",
+      "shikikin": null,
+      "reikin": "10万円",
       "rebuild_mark": "—",
       "rebuild_reason": "賃貸のため対象外",
       "chimoku": "—",
@@ -151,21 +151,21 @@
       "machi": "三島市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000111079156/?bc=100539015465|徳倉一戸建": {
-      "first_seen": "2026-11-27",
+    "https://suumo.jp/chintai/jnc_000101841429/?bc=100539332305|富士ビレッジP戸建": {
+      "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
-      "location": "静岡県三島市徳倉",
-      "price_man": 10.0,
-      "area_sqm": 82.8,
-      "url": "https://suumo.jp/chintai/jnc_000111079156/?bc=100539015465",
-      "text": "徳倉一戸建",
+      "location": "静岡県三島市富士ビレッジ",
+      "price_man": 9.8,
+      "area_sqm": 102.7,
+      "url": "https://suumo.jp/chintai/jnc_000101841429/?bc=100539332305",
+      "text": "富士ビレッジP戸建",
       "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
       "madori": "4DK",
-      "chikunen": "築38年 2階建",
+      "chikunen": "築53年 2階建",
       "kanrihi": null,
-      "shikikin": null,
-      "reikin": "10万円",
+      "shikikin": "19.6万円",
+      "reikin": "9.8万円",
       "rebuild_mark": "—",
       "rebuild_reason": "賃貸のため対象外",
       "chimoku": "—",
@@ -240,13 +240,13 @@
       "machi": "三島市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000105944336/?bc=100498445818|錦が丘戸建": {
+    "https://suumo.jp/chintai/jnc_000105944336/?bc=100497548493|錦が丘戸建": {
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "location": "静岡県三島市錦が丘",
       "price_man": 11.0,
       "area_sqm": 113.8,
-      "url": "https://suumo.jp/chintai/jnc_000105944336/?bc=100498445818",
+      "url": "https://suumo.jp/chintai/jnc_000105944336/?bc=100497548493",
       "text": "錦が丘戸建",
       "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -271,18 +271,18 @@
       "machi": "三島市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000108742906/?bc=100503455600|グリーンパレス三島": {
+    "https://suumo.jp/chintai/jnc_000108742906/?bc=100503911512|グリーンパレス三島": {
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "location": "静岡県三島市幸原町１",
       "price_man": 13.8,
       "area_sqm": 107.9,
-      "url": "https://suumo.jp/chintai/jnc_000108742906/?bc=100503455600",
+      "url": "https://suumo.jp/chintai/jnc_000108742906/?bc=100503911512",
       "text": "グリーンパレス三島",
       "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
-      "madori": "4SLDK",
-      "chikunen": "築37年 2階建",
+      "madori": "4LDK",
+      "chikunen": "築37年 地上2階建",
       "kanrihi": null,
       "shikikin": null,
       "reikin": "9万円",
@@ -511,13 +511,13 @@
       "machi": "三島市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000110812109/?bc=100523694695|ロイヤルヒルズ加茂": {
+    "https://suumo.jp/chintai/jnc_000110812109/?bc=100524338978|ロイヤルヒルズ加茂": {
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "location": "静岡県三島市加茂",
       "price_man": 9.5,
       "area_sqm": 93.0,
-      "url": "https://suumo.jp/chintai/jnc_000110812109/?bc=100523694695",
+      "url": "https://suumo.jp/chintai/jnc_000110812109/?bc=100524338978",
       "text": "ロイヤルヒルズ加茂",
       "shubetsu": "賃貸その他",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -833,6 +833,6 @@
       "tab": "rent"
     }
   },
-  "hash": "6b75ec1c8ecf8988",
-  "fetched_at": "2026-12-04T06:22:26.179935"
+  "hash": "151e401fbdef9592",
+  "fetched_at": "2026-12-04T19:57:28.584454"
 }
