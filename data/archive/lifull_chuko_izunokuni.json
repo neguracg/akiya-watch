@@ -230,17 +230,6 @@
     "removed_on": "2026-09-01",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
-  "https://www.homes.co.jp/kodate/b-1500050000713/|売中古戸建　伊豆の国市墹之上": {
-    "first_seen": "2026-09-01",
-    "last_seen": "2026-09-10",
-    "location": "売中古戸建　伊豆の国市墹之上",
-    "price_man": 3480,
-    "area_sqm": 330.2,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000713/",
-    "text": "売中古戸建　伊豆の国市墹之上",
-    "removed_on": "2026-09-11",
-    "site_name": "LIFULL 中古戸建 伊豆の国市"
-  },
   "https://www.homes.co.jp/kodate/b-33303660000945/|JR東海道本線 熱海駅 17km": {
     "first_seen": "2026-06-21",
     "last_seen": "2026-09-15",
@@ -483,17 +472,6 @@
     "removed_on": "2026-12-01",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001906/|伊豆の国市田京　中古戸建": {
-    "first_seen": "2026-12-03",
-    "last_seen": "2026-12-04",
-    "location": "伊豆の国市田京　中古戸建",
-    "price_man": 3450,
-    "area_sqm": 245.5,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001906/",
-    "text": "伊豆の国市田京　中古戸建",
-    "removed_on": "2026-12-04",
-    "site_name": "LIFULL 中古戸建 伊豆の国市"
-  },
   "https://www.homes.co.jp/kodate/b-1436870001953/|伊豆の国市奈古谷　中古戸建": {
     "first_seen": "2026-12-03",
     "last_seen": "2026-12-04",
@@ -503,6 +481,17 @@
     "url": "https://www.homes.co.jp/kodate/b-1436870001953/",
     "text": "伊豆の国市奈古谷　中古戸建",
     "removed_on": "2026-12-04",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-1490460002362/|伊豆の国市花坂　中古戸建": {
+    "first_seen": "2026-10-27",
+    "last_seen": "2026-12-04",
+    "location": "伊豆の国市花坂　中古戸建",
+    "price_man": 650,
+    "area_sqm": 1059.9,
+    "url": "https://www.homes.co.jp/kodate/b-1490460002362/",
+    "text": "伊豆の国市花坂　中古戸建",
+    "removed_on": "2026-12-05",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   }
 }

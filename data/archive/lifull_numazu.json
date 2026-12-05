@@ -3530,39 +3530,6 @@
     "removed_on": "2026-11-20",
     "site_name": "LIFULL 土地 沼津市"
   },
-  "https://www.homes.co.jp/tochi/b-33312110000012/|沼津市下香貫塩満": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-11-26",
-    "location": "沼津市下香貫塩満",
-    "price_man": 1850,
-    "area_sqm": 301.0,
-    "url": "https://www.homes.co.jp/tochi/b-33312110000012/",
-    "text": "沼津市下香貫塩満",
-    "removed_on": "2026-11-27",
-    "site_name": "LIFULL 土地 沼津市"
-  },
-  "https://www.homes.co.jp/tochi/b-33312110000015/|沼津市西間門 (沼津駅)": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-11-26",
-    "location": "沼津市西間門 (沼津駅)",
-    "price_man": 780,
-    "area_sqm": 116.7,
-    "url": "https://www.homes.co.jp/tochi/b-33312110000015/",
-    "text": "沼津市西間門 (沼津駅)",
-    "removed_on": "2026-11-27",
-    "site_name": "LIFULL 土地 沼津市"
-  },
-  "https://www.homes.co.jp/tochi/b-33312110000031/|沼津市下河原町1丁目": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-11-26",
-    "location": "沼津市下河原町1丁目",
-    "price_man": 1666,
-    "area_sqm": 247.9,
-    "url": "https://www.homes.co.jp/tochi/b-33312110000031/",
-    "text": "沼津市下河原町1丁目",
-    "removed_on": "2026-11-27",
-    "site_name": "LIFULL 土地 沼津市"
-  },
   "https://www.homes.co.jp/tochi/b-89420000417/|沼津市青野 (原駅)": {
     "first_seen": "2026-11-10",
     "last_seen": "2026-11-28",
@@ -3618,15 +3585,15 @@
     "removed_on": "2026-12-04",
     "site_name": "LIFULL 土地 沼津市"
   },
-  "https://www.homes.co.jp/tochi/b-1316560005126/|沼津市中沢田 (沼津駅)": {
-    "first_seen": "2026-11-10",
+  "https://www.homes.co.jp/tochi/b-17000130015849/|【ダイワハウス】セキュレア沼津南小林 (建築条件付宅地分譲)": {
+    "first_seen": "2026-12-04",
     "last_seen": "2026-12-04",
-    "location": "沼津市中沢田 (沼津駅)",
-    "price_man": 2380,
-    "area_sqm": 279.2,
-    "url": "https://www.homes.co.jp/tochi/b-1316560005126/",
-    "text": "沼津市中沢田 (沼津駅)",
-    "removed_on": "2026-12-04",
+    "location": "【ダイワハウス】セキュレア沼津南小林 (建築条件付宅地分譲)",
+    "price_man": 1490,
+    "area_sqm": 191.5,
+    "url": "https://www.homes.co.jp/tochi/b-17000130015849/",
+    "text": "【ダイワハウス】セキュレア沼津南小林 (建築条件付宅地分譲)",
+    "removed_on": "2026-12-05",
     "site_name": "LIFULL 土地 沼津市"
   }
 }

@@ -834,5 +834,38 @@
     "text": "沼津市北今沢　戸建て",
     "removed_on": "2026-12-04",
     "site_name": "LIFULL 中古戸建 沼津市"
+  },
+  "https://www.homes.co.jp/kodate/b-1540930000271/|中古戸建　沼津市大岡": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-04",
+    "location": "中古戸建　沼津市大岡",
+    "price_man": 4000,
+    "area_sqm": 150.1,
+    "url": "https://www.homes.co.jp/kodate/b-1540930000271/",
+    "text": "中古戸建　沼津市大岡",
+    "removed_on": "2026-12-05",
+    "site_name": "LIFULL 中古戸建 沼津市"
+  },
+  "https://www.homes.co.jp/kodate/b-1436870001800/|沼津市足高　中古戸建": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-04",
+    "location": "沼津市足高　中古戸建",
+    "price_man": 2980,
+    "area_sqm": 706.6,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001800/",
+    "text": "沼津市足高　中古戸建",
+    "removed_on": "2026-12-05",
+    "site_name": "LIFULL 中古戸建 沼津市"
+  },
+  "https://www.homes.co.jp/kodate/b-89420000414/|沼津市共栄町中古戸建": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-04",
+    "location": "沼津市共栄町中古戸建",
+    "price_man": 7000,
+    "area_sqm": 264.7,
+    "url": "https://www.homes.co.jp/kodate/b-89420000414/",
+    "text": "沼津市共栄町中古戸建",
+    "removed_on": "2026-12-05",
+    "site_name": "LIFULL 中古戸建 沼津市"
   }
 }
