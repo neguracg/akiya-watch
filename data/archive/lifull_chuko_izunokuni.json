@@ -439,28 +439,6 @@
     "removed_on": "2026-11-28",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001889/|伊豆の国市三福　中古戸建": {
-    "first_seen": "2026-11-25",
-    "last_seen": "2026-11-28",
-    "location": "伊豆の国市三福　中古戸建",
-    "price_man": 1980,
-    "area_sqm": 128.1,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001889/",
-    "text": "伊豆の国市三福　中古戸建",
-    "removed_on": "2026-11-29",
-    "site_name": "LIFULL 中古戸建 伊豆の国市"
-  },
-  "https://www.homes.co.jp/kodate/b-1436870001803/|伊豆の国市原木　中古戸建": {
-    "first_seen": "2026-11-25",
-    "last_seen": "2026-11-28",
-    "location": "伊豆の国市原木　中古戸建",
-    "price_man": 1890,
-    "area_sqm": 313.2,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001803/",
-    "text": "伊豆の国市原木　中古戸建",
-    "removed_on": "2026-11-29",
-    "site_name": "LIFULL 中古戸建 伊豆の国市"
-  },
   "https://www.homes.co.jp/kodate/b-1500050000602/|売中古戸建　伊豆の国市大仁": {
     "first_seen": "2026-10-01",
     "last_seen": "2026-11-30",
@@ -483,15 +461,26 @@
     "removed_on": "2026-12-04",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
-  "https://www.homes.co.jp/kodate/b-1490460002362/|伊豆の国市花坂　中古戸建": {
-    "first_seen": "2026-10-27",
-    "last_seen": "2026-12-04",
-    "location": "伊豆の国市花坂　中古戸建",
-    "price_man": 650,
-    "area_sqm": 1059.9,
-    "url": "https://www.homes.co.jp/kodate/b-1490460002362/",
-    "text": "伊豆の国市花坂　中古戸建",
-    "removed_on": "2026-12-05",
+  "https://www.homes.co.jp/kodate/b-1436870001906/|伊豆の国市田京　中古戸建": {
+    "first_seen": "2026-12-05",
+    "last_seen": "2026-12-05",
+    "location": "伊豆の国市田京　中古戸建",
+    "price_man": 3450,
+    "area_sqm": 245.5,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001906/",
+    "text": "伊豆の国市田京　中古戸建",
+    "removed_on": "2026-12-06",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-1436870001946/|伊豆の国市南條　中古戸建": {
+    "first_seen": "2026-11-29",
+    "last_seen": "2026-12-05",
+    "location": "伊豆の国市南條　中古戸建",
+    "price_man": 1780,
+    "area_sqm": 184.1,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001946/",
+    "text": "伊豆の国市南條　中古戸建",
+    "removed_on": "2026-12-06",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   }
 }
