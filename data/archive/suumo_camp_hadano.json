@@ -1197,5 +1197,49 @@
     "text": "本町１（秦野駅） 2680万円",
     "removed_on": "2026-12-05",
     "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22242630/|東田原 1290万円": {
+    "first_seen": "2026-11-23",
+    "last_seen": "2026-12-06",
+    "location": "神奈川県秦野市東田原658",
+    "price_man": 1290,
+    "area_sqm": 139.2,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22242630/",
+    "text": "東田原 1290万円",
+    "removed_on": "2026-12-07",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_78596526/|南が丘５（秦野駅） 1780万円": {
+    "first_seen": "2026-11-27",
+    "last_seen": "2026-12-06",
+    "location": "神奈川県秦野市南が丘５",
+    "price_man": 1780,
+    "area_sqm": 239.1,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_78596526/",
+    "text": "南が丘５（秦野駅） 1780万円",
+    "removed_on": "2026-12-07",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_21695946/|若松町（渋沢駅） 2350万円": {
+    "first_seen": "2026-11-27",
+    "last_seen": "2026-12-06",
+    "location": "神奈川県秦野市若松町",
+    "price_man": 2350,
+    "area_sqm": 215.3,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_21695946/",
+    "text": "若松町（渋沢駅） 2350万円",
+    "removed_on": "2026-12-07",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22075167/|曽屋（秦野駅） 3000万円": {
+    "first_seen": "2026-11-27",
+    "last_seen": "2026-12-06",
+    "location": "神奈川県秦野市曽屋",
+    "price_man": 3000,
+    "area_sqm": 457.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22075167/",
+    "text": "曽屋（秦野駅） 3000万円",
+    "removed_on": "2026-12-07",
+    "site_name": "SUUMO 土地 秦野市"
   }
 }

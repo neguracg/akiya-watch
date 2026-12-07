@@ -845,5 +845,27 @@
     "text": "沼津市共栄町中古戸建",
     "removed_on": "2026-12-05",
     "site_name": "LIFULL 中古戸建 沼津市"
+  },
+  "https://www.homes.co.jp/kodate/b-89420000415/|沼津市高尾台中古戸建": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-12-06",
+    "location": "沼津市高尾台中古戸建",
+    "price_man": 2700,
+    "area_sqm": 155.2,
+    "url": "https://www.homes.co.jp/kodate/b-89420000415/",
+    "text": "沼津市高尾台中古戸建",
+    "removed_on": "2026-12-07",
+    "site_name": "LIFULL 中古戸建 沼津市"
+  },
+  "https://www.homes.co.jp/kodate/b-1436870001716/|沼津市下香貫前角　中古戸建": {
+    "first_seen": "2026-12-06",
+    "last_seen": "2026-12-06",
+    "location": "沼津市下香貫前角　中古戸建",
+    "price_man": 498,
+    "area_sqm": 160.6,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001716/",
+    "text": "沼津市下香貫前角　中古戸建",
+    "removed_on": "2026-12-07",
+    "site_name": "LIFULL 中古戸建 沼津市"
   }
 }

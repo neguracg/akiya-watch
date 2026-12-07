@@ -373,17 +373,6 @@
     "removed_on": "2026-09-29",
     "site_name": "SUUMO 土地 静岡市葵区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_72279501/|麻機街道沿い　接道に上下水道ガス配管あり引き込み可": {
-    "first_seen": "2026-09-29",
-    "last_seen": "2026-09-29",
-    "location": "静岡県静岡市葵区有永町",
-    "price_man": 450,
-    "area_sqm": 97.8,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_72279501/",
-    "text": "麻機街道沿い　接道に上下水道ガス配管あり引き込み可",
-    "removed_on": "2026-09-30",
-    "site_name": "SUUMO 土地 静岡市葵区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_77972631/|南西道路の７３坪": {
     "first_seen": "2026-09-04",
     "last_seen": "2026-09-29",
@@ -2076,6 +2065,17 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21504421/",
     "text": "国一バイパス「瀬名」インターまで近く、車通勤に便利です！",
     "removed_on": "2026-12-05",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_86332360/|更地渡し、スーパー 徒歩10分以内、市街地が近い、前道６ｍ以上、整形地、建築": {
+    "first_seen": "2026-11-08",
+    "last_seen": "2026-12-06",
+    "location": "静岡県静岡市葵区川越町",
+    "price_man": 1800,
+    "area_sqm": 108.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_86332360/",
+    "text": "更地渡し、スーパー 徒歩10分以内、市街地が近い、前道６ｍ以上、整形地、建築",
+    "removed_on": "2026-12-07",
     "site_name": "SUUMO 土地 静岡市葵区"
   }
 }

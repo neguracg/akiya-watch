@@ -2858,5 +2858,38 @@
     "text": "三島市萩 (三島駅)",
     "removed_on": "2026-12-03",
     "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-1529140000725/|三島市萩 (長泉なめり駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-06",
+    "location": "三島市萩 (長泉なめり駅)",
+    "price_man": 1680,
+    "area_sqm": 113.8,
+    "url": "https://www.homes.co.jp/tochi/b-1529140000725/",
+    "text": "三島市萩 (長泉なめり駅)",
+    "removed_on": "2026-12-07",
+    "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-1436870001875/|三島市青木 (三島二日町駅)": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-06",
+    "location": "三島市青木 (三島二日町駅)",
+    "price_man": 2980,
+    "area_sqm": 335.5,
+    "url": "https://www.homes.co.jp/tochi/b-1436870001875/",
+    "text": "三島市青木 (三島二日町駅)",
+    "removed_on": "2026-12-07",
+    "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-33320560000021/|三島市芙蓉台1丁目 (三島駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-06",
+    "location": "三島市芙蓉台1丁目 (三島駅)",
+    "price_man": 850,
+    "area_sqm": 225.0,
+    "url": "https://www.homes.co.jp/tochi/b-33320560000021/",
+    "text": "三島市芙蓉台1丁目 (三島駅)",
+    "removed_on": "2026-12-07",
+    "site_name": "LIFULL 土地 三島市"
   }
 }
