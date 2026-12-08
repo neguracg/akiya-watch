@@ -857,15 +857,26 @@
     "removed_on": "2026-12-07",
     "site_name": "LIFULL 中古戸建 沼津市"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001716/|沼津市下香貫前角　中古戸建": {
-    "first_seen": "2026-12-06",
-    "last_seen": "2026-12-06",
-    "location": "沼津市下香貫前角　中古戸建",
-    "price_man": 498,
-    "area_sqm": 160.6,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001716/",
-    "text": "沼津市下香貫前角　中古戸建",
-    "removed_on": "2026-12-07",
+  "https://www.homes.co.jp/kodate/b-1541500000001/|沼津市吉田町戸建": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-07",
+    "location": "沼津市吉田町戸建",
+    "price_man": 2000,
+    "area_sqm": 102.5,
+    "url": "https://www.homes.co.jp/kodate/b-1541500000001/",
+    "text": "沼津市吉田町戸建",
+    "removed_on": "2026-12-08",
+    "site_name": "LIFULL 中古戸建 沼津市"
+  },
+  "https://www.homes.co.jp/kodate/b-1541500000003/|沼津市吉田町戸建（一階店舗利用可能）": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-07",
+    "location": "沼津市吉田町戸建（一階店舗利用可能）",
+    "price_man": 1000,
+    "area_sqm": 80.3,
+    "url": "https://www.homes.co.jp/kodate/b-1541500000003/",
+    "text": "沼津市吉田町戸建（一階店舗利用可能）",
+    "removed_on": "2026-12-08",
     "site_name": "LIFULL 中古戸建 沼津市"
   }
 }

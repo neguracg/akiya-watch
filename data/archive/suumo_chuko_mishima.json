@@ -2287,17 +2287,6 @@
     "removed_on": "2026-11-04",
     "site_name": "SUUMO 中古戸建 三島市"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_21305301/|◆4LDKの広々間取り×土地約64坪、1段高い暮らしを叶える高台の邸宅！": {
-    "first_seen": "2026-08-16",
-    "last_seen": "2026-11-03",
-    "location": "静岡県三島市千枚原",
-    "price_man": 2380,
-    "area_sqm": 212.5,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_21305301/",
-    "text": "◆4LDKの広々間取り×土地約64坪、1段高い暮らしを叶える高台の邸宅！",
-    "removed_on": "2026-11-04",
-    "site_name": "SUUMO 中古戸建 三島市"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_21369748/|錦が丘（三島二日町駅） 2450万円": {
     "first_seen": "2026-08-20",
     "last_seen": "2026-11-03",
@@ -2868,6 +2857,28 @@
     "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22129478/",
     "text": "大場駅徒歩12分。ゆとりある5SLDKで、穏やかな毎日を。",
     "removed_on": "2026-12-07",
+    "site_name": "SUUMO 中古戸建 三島市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22118044/|物件から富士山を眺望できます！5LDKの間取りは家族が多くなっても安心。": {
+    "first_seen": "2026-11-27",
+    "last_seen": "2026-12-07",
+    "location": "静岡県三島市徳倉３",
+    "price_man": 999,
+    "area_sqm": 155.1,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22118044/",
+    "text": "物件から富士山を眺望できます！5LDKの間取りは家族が多くなっても安心。",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 中古戸建 三島市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22118043/|『長泉なめり』駅まで車で約5分！ 小中学校まで徒歩10分以内！": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-07",
+    "location": "静岡県三島市芙蓉台１",
+    "price_man": 1340,
+    "area_sqm": 198.4,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22118043/",
+    "text": "『長泉なめり』駅まで車で約5分！ 小中学校まで徒歩10分以内！",
+    "removed_on": "2026-12-08",
     "site_name": "SUUMO 中古戸建 三島市"
   }
 }

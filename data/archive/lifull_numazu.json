@@ -3606,5 +3606,16 @@
     "text": "沼津市真砂町 (沼津駅)",
     "removed_on": "2026-12-06",
     "site_name": "LIFULL 土地 沼津市"
+  },
+  "https://www.homes.co.jp/tochi/b-1500050000446/|沼津市原 (原駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-07",
+    "location": "沼津市原 (原駅)",
+    "price_man": 780,
+    "area_sqm": 300.2,
+    "url": "https://www.homes.co.jp/tochi/b-1500050000446/",
+    "text": "沼津市原 (原駅)",
+    "removed_on": "2026-12-08",
+    "site_name": "LIFULL 土地 沼津市"
   }
 }

@@ -977,5 +977,38 @@
     "text": "タウニーくわはら",
     "removed_on": "2026-12-07",
     "site_name": "いい部屋ネット 田方郡函南町"
+  },
+  "https://www.eheya.net/detail/300001603005100000001/|WIT": {
+    "first_seen": "2026-11-28",
+    "last_seen": "2026-12-07",
+    "location": "静岡県田方郡函南町上沢",
+    "price_man": 6.4,
+    "area_sqm": 47.9,
+    "url": "https://www.eheya.net/detail/300001603005100000001/",
+    "text": "WIT",
+    "removed_on": "2026-12-08",
+    "site_name": "いい部屋ネット 田方郡函南町"
+  },
+  "https://www.eheya.net/detail/300000140001280007227/|アルソールA": {
+    "first_seen": "2026-11-27",
+    "last_seen": "2026-12-07",
+    "location": "静岡県田方郡函南町平井",
+    "price_man": 7.25,
+    "area_sqm": 60.1,
+    "url": "https://www.eheya.net/detail/300000140001280007227/",
+    "text": "アルソールA",
+    "removed_on": "2026-12-08",
+    "site_name": "いい部屋ネット 田方郡函南町"
+  },
+  "https://www.eheya.net/detail/300000142001905000011/|プレミールS": {
+    "first_seen": "2026-11-15",
+    "last_seen": "2026-12-07",
+    "location": "静岡県田方郡函南町間宮",
+    "price_man": 7.1,
+    "area_sqm": 56.0,
+    "url": "https://www.eheya.net/detail/300000142001905000011/",
+    "text": "プレミールS",
+    "removed_on": "2026-12-08",
+    "site_name": "いい部屋ネット 田方郡函南町"
   }
 }

@@ -263,17 +263,6 @@
     "removed_on": "2026-11-28",
     "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
   },
-  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_20702123/|大嵐 3200万円": {
-    "first_seen": "2026-11-26",
-    "last_seen": "2026-12-01",
-    "location": "山梨県南都留郡富士河口湖町大嵐",
-    "price_man": 3200,
-    "area_sqm": 1028.0,
-    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_20702123/",
-    "text": "大嵐 3200万円",
-    "removed_on": "2026-12-03",
-    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
-  },
   "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22214669/|鳴沢 150万円": {
     "first_seen": "2026-11-19",
     "last_seen": "2026-12-03",
@@ -305,6 +294,83 @@
     "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22301719/",
     "text": "平野 1980万円",
     "removed_on": "2026-12-07",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21365687/|富士ヶ嶺 50万円": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-07",
+    "location": "山梨県南都留郡富士河口湖町富士ヶ嶺",
+    "price_man": 50,
+    "area_sqm": 1093.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21365687/",
+    "text": "富士ヶ嶺 50万円",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21008104/|鳴沢 100万円": {
+    "first_seen": "2026-10-31",
+    "last_seen": "2026-12-07",
+    "location": "山梨県南都留郡鳴沢村鳴沢",
+    "price_man": 100,
+    "area_sqm": 382.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21008104/",
+    "text": "鳴沢 100万円",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_77992670/|勝山 756万円": {
+    "first_seen": "2026-10-31",
+    "last_seen": "2026-12-07",
+    "location": "山梨県南都留郡富士河口湖町勝山",
+    "price_man": 756,
+    "area_sqm": 250.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_77992670/",
+    "text": "勝山 756万円",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22263722/|山中 1500万円": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-07",
+    "location": "山梨県南都留郡山中湖村山中1099-151",
+    "price_man": 1500,
+    "area_sqm": 996.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22263722/",
+    "text": "山中 1500万円",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21559839/|勝山 3525万円": {
+    "first_seen": "2026-10-31",
+    "last_seen": "2026-12-07",
+    "location": "山梨県南都留郡富士河口湖町勝山",
+    "price_man": 3525,
+    "area_sqm": 1556.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21559839/",
+    "text": "勝山 3525万円",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_77893617/|山中 3967万円": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-07",
+    "location": "山梨県南都留郡山中湖村山中758",
+    "price_man": 3967,
+    "area_sqm": 2623.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_77893617/",
+    "text": "山中 3967万円",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_73288838/|平野 1億円": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-07",
+    "location": "山梨県南都留郡山中湖村平野473-1他",
+    "price_man": 10000,
+    "area_sqm": 3936.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_73288838/",
+    "text": "平野 1億円",
+    "removed_on": "2026-12-08",
     "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
   }
 }

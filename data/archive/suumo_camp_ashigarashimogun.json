@@ -295,5 +295,16 @@
     "text": "【建築条件なしの売地】　☆平坦地×角地×更地☆",
     "removed_on": "2026-12-07",
     "site_name": "SUUMO 土地 足柄下郡（箱根町・湯河原町）"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20698940/|鍛冶屋 1億2800万円": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-12-07",
+    "location": "神奈川県足柄下郡湯河原町鍛冶屋",
+    "price_man": 12800,
+    "area_sqm": 592.9,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/nc_20698940/",
+    "text": "鍛冶屋 1億2800万円",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 足柄下郡（箱根町・湯河原町）"
   }
 }

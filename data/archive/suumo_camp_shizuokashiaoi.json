@@ -1990,28 +1990,6 @@
     "removed_on": "2026-12-03",
     "site_name": "SUUMO 土地 静岡市葵区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897487/|【ダイワハウス】横内小学校まで徒歩6分の城東町という選択": {
-    "first_seen": "2026-11-07",
-    "last_seen": "2026-12-03",
-    "location": "静岡県静岡市葵区城東町33-1",
-    "price_man": 3530,
-    "area_sqm": 101.0,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897487/",
-    "text": "【ダイワハウス】横内小学校まで徒歩6分の城東町という選択",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 静岡市葵区"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897488/|【ダイワハウス】富士を望む天下の名城跡、駿府城公園まで徒歩６分": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-03",
-    "location": "静岡県静岡市葵区水落町59-8",
-    "price_man": 7250,
-    "area_sqm": 204.1,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897488/",
-    "text": "【ダイワハウス】富士を望む天下の名城跡、駿府城公園まで徒歩６分",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 静岡市葵区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_78663911/|【ダイワハウス】小学校 徒歩3分！近くに利便施設が充実した立地": {
     "first_seen": "2026-10-25",
     "last_seen": "2026-12-03",
@@ -2076,6 +2054,61 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_86332360/",
     "text": "更地渡し、スーパー 徒歩10分以内、市街地が近い、前道６ｍ以上、整形地、建築",
     "removed_on": "2026-12-07",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21503890/|☆１１月３０日更新☆売主☆全３区画☆建築条件なし☆": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-07",
+    "location": "静岡県静岡市葵区羽高町",
+    "price_man": 1080,
+    "area_sqm": 155.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21503890/",
+    "text": "☆１１月３０日更新☆売主☆全３区画☆建築条件なし☆",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_22311522/|☆12月1日新着☆きれいな形の土地で前面道路も広く駐車もらくらく☆": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-07",
+    "location": "静岡県静岡市葵区松富２",
+    "price_man": 1600,
+    "area_sqm": 120.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_22311522/",
+    "text": "☆12月1日新着☆きれいな形の土地で前面道路も広く駐車もらくらく☆",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_77150773/|☆１２月１日更新☆ひろびろ５６・５坪☆建築条件はありません☆解体更地渡し": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-07",
+    "location": "静岡県静岡市葵区上足洗２",
+    "price_man": 4250,
+    "area_sqm": 186.9,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_77150773/",
+    "text": "☆１２月１日更新☆ひろびろ５６・５坪☆建築条件はありません☆解体更地渡し",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897487/|城東町（音羽町駅） 3530万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-07",
+    "location": "静岡県静岡市葵区城東町33-1",
+    "price_man": 3530,
+    "area_sqm": 101.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897487/",
+    "text": "城東町（音羽町駅） 3530万円",
+    "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897488/|水落町（新静岡駅） 7250万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-07",
+    "location": "静岡県静岡市葵区水落町59-8",
+    "price_man": 7250,
+    "area_sqm": 204.1,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897488/",
+    "text": "水落町（新静岡駅） 7250万円",
+    "removed_on": "2026-12-08",
     "site_name": "SUUMO 土地 静岡市葵区"
   }
 }
