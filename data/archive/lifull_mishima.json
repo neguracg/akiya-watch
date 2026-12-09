@@ -2880,5 +2880,27 @@
     "text": "三島市栄町 (三島広小路駅)",
     "removed_on": "2026-12-08",
     "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-17069030000019/|三島市大場分譲地": {
+    "first_seen": "2026-08-17",
+    "last_seen": "2026-12-08",
+    "location": "三島市大場分譲地",
+    "price_man": 1880,
+    "area_sqm": 173.2,
+    "url": "https://www.homes.co.jp/tochi/b-17069030000019/",
+    "text": "三島市大場分譲地",
+    "removed_on": "2026-12-09",
+    "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-17069030000013/|三島市谷田分譲地 4区画": {
+    "first_seen": "2026-08-17",
+    "last_seen": "2026-12-08",
+    "location": "三島市谷田分譲地 4区画",
+    "price_man": 1570,
+    "area_sqm": 212.6,
+    "url": "https://www.homes.co.jp/tochi/b-17069030000013/",
+    "text": "三島市谷田分譲地 4区画",
+    "removed_on": "2026-12-09",
+    "site_name": "LIFULL 土地 三島市"
   }
 }

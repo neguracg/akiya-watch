@@ -1143,17 +1143,6 @@
     "removed_on": "2026-11-01",
     "site_name": "SUUMO 土地 静岡市葵区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_76702674/|梅ケ島 980万円": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-02",
-    "location": "静岡県静岡市葵区梅ケ島",
-    "price_man": 980,
-    "area_sqm": 661.0,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_76702674/",
-    "text": "梅ケ島 980万円",
-    "removed_on": "2026-11-03",
-    "site_name": "SUUMO 土地 静岡市葵区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21795881/|◇建築条件なし◇更地渡し◇JR「静岡」駅徒歩約27分◇": {
     "first_seen": "2026-10-25",
     "last_seen": "2026-11-02",
@@ -2109,6 +2098,28 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20897488/",
     "text": "水落町（新静岡駅） 7250万円",
     "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_22125483/|【注目エリア】文教の落ち着きと都市の利便性を享受する、大岩本町の住環境。": {
+    "first_seen": "2026-11-24",
+    "last_seen": "2026-12-08",
+    "location": "静岡県静岡市葵区大岩本町7-14",
+    "price_man": 2840,
+    "area_sqm": 97.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_22125483/",
+    "text": "【注目エリア】文教の落ち着きと都市の利便性を享受する、大岩本町の住環境。",
+    "removed_on": "2026-12-09",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21924711/|利便性と住環境のバランスが良い上足洗エリアで、新しい暮らしを始めませんか。": {
+    "first_seen": "2026-11-04",
+    "last_seen": "2026-12-08",
+    "location": "静岡県静岡市葵区上足洗２",
+    "price_man": 3680,
+    "area_sqm": 181.5,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21924711/",
+    "text": "利便性と住環境のバランスが良い上足洗エリアで、新しい暮らしを始めませんか。",
+    "removed_on": "2026-12-09",
     "site_name": "SUUMO 土地 静岡市葵区"
   }
 }
