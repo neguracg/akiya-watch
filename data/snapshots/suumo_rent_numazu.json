@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/chintai/jnc_000108742903/?bc=100518538617|沼津市吉田町ヘーベルハウス": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市吉田町",
       "price_man": 21.0,
       "area_sqm": 225.0,
@@ -31,7 +31,7 @@
     },
     "https://suumo.jp/chintai/jnc_000108856257/?bc=100519519132|サンヴィレッジフォルテシモ": {
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市大岡",
       "price_man": 6.0,
       "area_sqm": 63.9,
@@ -58,21 +58,21 @@
       "machi": "沼津市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000047595594/?bc=100496546215|ＪＲ御殿場線 大岡駅 2階建 築33年": {
+    "https://suumo.jp/chintai/jnc_000108539315/?bc=100517030042|西間門戸建": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
-      "location": "静岡県沼津市大岡",
-      "price_man": 5.5,
-      "area_sqm": 61.6,
-      "url": "https://suumo.jp/chintai/jnc_000047595594/?bc=100496546215",
-      "text": "ＪＲ御殿場線 大岡駅 2階建 築33年",
-      "shubetsu": "賃貸アパート",
+      "last_seen": "2026-12-10",
+      "location": "静岡県沼津市西間門",
+      "price_man": 14.0,
+      "area_sqm": 96.7,
+      "url": "https://suumo.jp/chintai/jnc_000108539315/?bc=100517030042",
+      "text": "西間門戸建",
+      "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
-      "madori": "4DK",
-      "chikunen": "築33年 2階建",
-      "kanrihi": 3000,
-      "shikikin": "11万円",
-      "reikin": null,
+      "madori": "4LDK",
+      "chikunen": "築7年 地上2階建",
+      "kanrihi": null,
+      "shikikin": "28万円",
+      "reikin": "14万円",
       "rebuild_mark": "—",
       "rebuild_reason": "賃貸のため対象外",
       "chimoku": "—",
@@ -80,7 +80,71 @@
       "setsudo": null,
       "tsubo_man": null,
       "verdict": "適合",
-      "interest": [],
+      "interest": [
+        "戸建"
+      ],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "沼津市",
+      "tab": "rent"
+    },
+    "https://suumo.jp/chintai/jnc_000108479461/?bc=100520526536|西間門戸建": {
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "location": "静岡県沼津市西間門",
+      "price_man": 14.0,
+      "area_sqm": 96.7,
+      "url": "https://suumo.jp/chintai/jnc_000108479461/?bc=100520526536",
+      "text": "西間門戸建",
+      "shubetsu": "賃貸戸建",
+      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
+      "madori": "4LDK",
+      "chikunen": "築7年 地上2階建",
+      "kanrihi": null,
+      "shikikin": "28万円",
+      "reikin": "14万円",
+      "rebuild_mark": "—",
+      "rebuild_reason": "賃貸のため対象外",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "適合",
+      "interest": [
+        "戸建"
+      ],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "沼津市",
+      "tab": "rent"
+    },
+    "https://suumo.jp/chintai/jnc_000108614577/?bc=100517527767|西間門戸建": {
+      "first_seen": "2026-11-09",
+      "last_seen": "2026-12-10",
+      "location": "静岡県沼津市西間門",
+      "price_man": 14.0,
+      "area_sqm": 96.7,
+      "url": "https://suumo.jp/chintai/jnc_000108614577/?bc=100517527767",
+      "text": "西間門戸建",
+      "shubetsu": "賃貸戸建",
+      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
+      "madori": "4LDK",
+      "chikunen": "築7年 地上2階建",
+      "kanrihi": null,
+      "shikikin": "28万円",
+      "reikin": "14万円",
+      "rebuild_mark": "—",
+      "rebuild_reason": "賃貸のため対象外",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "適合",
+      "interest": [
+        "戸建"
+      ],
       "caution": [],
       "ng_areas": [],
       "zokujinsei": false,
@@ -89,7 +153,7 @@
     },
     "https://suumo.jp/chintai/jnc_000052397064/?bc=100507248082|リヴァティーマンション": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市大岡",
       "price_man": 5.4,
       "area_sqm": 62.8,
@@ -118,7 +182,7 @@
     },
     "https://suumo.jp/chintai/jnc_000051302189/?bc=100474324112|ＪＲ御殿場線 大岡駅 3階建 築38年": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市大岡",
       "price_man": 5.4,
       "area_sqm": 62.8,
@@ -147,7 +211,7 @@
     },
     "https://suumo.jp/chintai/jnc_000110455420/?bc=100330981522|松長44番2": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市松長",
       "price_man": 7.5,
       "area_sqm": 106.2,
@@ -176,7 +240,7 @@
     },
     "https://suumo.jp/chintai/jnc_000079002254/?bc=100522328306|サンヴィレッジフォルテシモ": {
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市大岡",
       "price_man": 6.0,
       "area_sqm": 66.2,
@@ -205,7 +269,7 @@
     },
     "https://suumo.jp/chintai/jnc_000101270873/?bc=100539018219|ＪＲ東海道本線 片浜駅 2階建 築29年": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市松長",
       "price_man": 9.5,
       "area_sqm": 137.0,
@@ -232,13 +296,13 @@
       "machi": "沼津市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000102806736/?bc=100483826914|マンションＳＵＭＩＫＯ": {
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+    "https://suumo.jp/chintai/jnc_000102806736/?bc=100500872790|マンションＳＵＭＩＫＯ": {
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市下香貫前原",
       "price_man": 4.2,
       "area_sqm": 65.0,
-      "url": "https://suumo.jp/chintai/jnc_000102806736/?bc=100483826914",
+      "url": "https://suumo.jp/chintai/jnc_000102806736/?bc=100500872790",
       "text": "マンションＳＵＭＩＫＯ",
       "shubetsu": "賃貸マンション",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -263,7 +327,7 @@
     },
     "https://suumo.jp/chintai/jnc_000102831900/?bc=100526891813|マンションＳＵＭＩＫＯ": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市下香貫前原",
       "price_man": 4.7,
       "area_sqm": 65.0,
@@ -292,7 +356,7 @@
     },
     "https://suumo.jp/chintai/jnc_000110059371/?bc=100130599781|北今沢戸建": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市北今沢",
       "price_man": 8.0,
       "area_sqm": 96.9,
@@ -323,7 +387,7 @@
     },
     "https://suumo.jp/chintai/jnc_000111049310/?bc=100539017874|ＪＲ東海道本線 片浜駅 2階建 築43年": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市北今沢",
       "price_man": 7.5,
       "area_sqm": 96.9,
@@ -352,7 +416,7 @@
     },
     "https://suumo.jp/chintai/jnc_000110455421/?bc=100414004240|松長44番10": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市松長",
       "price_man": 9.5,
       "area_sqm": 137.0,
@@ -381,7 +445,7 @@
     },
     "https://suumo.jp/chintai/jnc_000110088495/?bc=100529006392|ＪＲ東海道本線 片浜駅 平屋 築63年": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市松長",
       "price_man": 6.5,
       "area_sqm": 75.0,
@@ -412,7 +476,7 @@
     },
     "https://suumo.jp/chintai/jnc_000110528192/?bc=100539017841|沼津大塚戸建": {
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市大塚",
       "price_man": 7.9,
       "area_sqm": 110.0,
@@ -443,7 +507,7 @@
     },
     "https://suumo.jp/chintai/jnc_000107425829/?bc=100481299571|沼津青野455番一戸建": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市青野",
       "price_man": 8.0,
       "area_sqm": 101.0,
@@ -474,7 +538,7 @@
     },
     "https://suumo.jp/chintai/jnc_000110377000/?bc=100531111376|青木戸建": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市大岡",
       "price_man": 13.0,
       "area_sqm": 106.5,
@@ -505,7 +569,7 @@
     },
     "https://suumo.jp/chintai/jnc_000091775068/?bc=100535273744|松沢町中村様貸家": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市松沢町",
       "price_man": 7.0,
       "area_sqm": 73.0,
@@ -534,7 +598,7 @@
     },
     "https://suumo.jp/chintai/jnc_000108586202/?bc=100539018128|奥田戸建": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市上香貫",
       "price_man": 8.0,
       "area_sqm": 78.2,
@@ -565,7 +629,7 @@
     },
     "https://suumo.jp/chintai/jnc_000111297766/?bc=100538284826|馬込戸建て": {
       "first_seen": "2026-11-23",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市馬込",
       "price_man": 5.8,
       "area_sqm": 100.6,
@@ -596,7 +660,7 @@
     },
     "https://suumo.jp/chintai/jnc_000102407208/?bc=100434874930|高島本町戸建て": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市高島本町",
       "price_man": 27.0,
       "area_sqm": 150.4,
@@ -625,13 +689,13 @@
       "machi": "沼津市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000106593940/?bc=100539017908|イズヤハイツ": {
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+    "https://suumo.jp/chintai/jnc_000106593940/?bc=100539017910|イズヤハイツ": {
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市西椎路",
       "price_man": 7.9,
       "area_sqm": 100.0,
-      "url": "https://suumo.jp/chintai/jnc_000106593940/?bc=100539017908",
+      "url": "https://suumo.jp/chintai/jnc_000106593940/?bc=100539017910",
       "text": "イズヤハイツ",
       "shubetsu": "賃貸マンション",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -654,13 +718,13 @@
       "machi": "沼津市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000099909302/?bc=100440809429|イズヤハイツ": {
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+    "https://suumo.jp/chintai/jnc_000099909303/?bc=100450661769|イズヤハイツ": {
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市西椎路",
       "price_man": 8.5,
       "area_sqm": 92.0,
-      "url": "https://suumo.jp/chintai/jnc_000099909302/?bc=100440809429",
+      "url": "https://suumo.jp/chintai/jnc_000099909303/?bc=100450661769",
       "text": "イズヤハイツ",
       "shubetsu": "賃貸マンション",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -683,13 +747,13 @@
       "machi": "沼津市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000099909303/?bc=100440809427|イズヤハイツ": {
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+    "https://suumo.jp/chintai/jnc_000099909302/?bc=100450661757|イズヤハイツ": {
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市西椎路",
       "price_man": 8.5,
       "area_sqm": 92.0,
-      "url": "https://suumo.jp/chintai/jnc_000099909303/?bc=100440809427",
+      "url": "https://suumo.jp/chintai/jnc_000099909302/?bc=100450661757",
       "text": "イズヤハイツ",
       "shubetsu": "賃貸マンション",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -712,13 +776,13 @@
       "machi": "沼津市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000103404999/?bc=100333161740|イズヤハイツ": {
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+    "https://suumo.jp/chintai/jnc_000103404999/?bc=100477215990|イズヤハイツ": {
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市西椎路",
       "price_man": 9.5,
       "area_sqm": 92.0,
-      "url": "https://suumo.jp/chintai/jnc_000103404999/?bc=100333161740",
+      "url": "https://suumo.jp/chintai/jnc_000103404999/?bc=100477215990",
       "text": "イズヤハイツ",
       "shubetsu": "賃貸マンション",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -743,7 +807,7 @@
     },
     "https://suumo.jp/chintai/jnc_000106593939/?bc=100539017829|香貫山ビル": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市上香貫",
       "price_man": 8.0,
       "area_sqm": 73.0,
@@ -772,7 +836,7 @@
     },
     "https://suumo.jp/chintai/jnc_000111325254/?bc=100539014958|ＣＨＩＮＴＡＩ　本田町ビル": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市本田町",
       "price_man": 10.0,
       "area_sqm": 194.4,
@@ -801,7 +865,7 @@
     },
     "https://suumo.jp/chintai/jnc_000110185693/?bc=100539017557|鈴木一戸建　北": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市下香貫",
       "price_man": 7.5,
       "area_sqm": 97.5,
@@ -830,102 +894,9 @@
       "machi": "沼津市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000108539315/?bc=100517030042|西間門戸建": {
-      "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
-      "location": "静岡県沼津市西間門",
-      "price_man": 14.0,
-      "area_sqm": 96.7,
-      "url": "https://suumo.jp/chintai/jnc_000108539315/?bc=100517030042",
-      "text": "西間門戸建",
-      "shubetsu": "賃貸戸建",
-      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
-      "madori": "4LDK",
-      "chikunen": "築7年 地上2階建",
-      "kanrihi": null,
-      "shikikin": "28万円",
-      "reikin": "14万円",
-      "rebuild_mark": "—",
-      "rebuild_reason": "賃貸のため対象外",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": null,
-      "verdict": "適合",
-      "interest": [
-        "戸建"
-      ],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "沼津市",
-      "tab": "rent"
-    },
-    "https://suumo.jp/chintai/jnc_000108614577/?bc=100517527767|西間門戸建": {
-      "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
-      "location": "静岡県沼津市西間門",
-      "price_man": 14.0,
-      "area_sqm": 96.7,
-      "url": "https://suumo.jp/chintai/jnc_000108614577/?bc=100517527767",
-      "text": "西間門戸建",
-      "shubetsu": "賃貸戸建",
-      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
-      "madori": "4LDK",
-      "chikunen": "築7年 地上2階建",
-      "kanrihi": null,
-      "shikikin": "28万円",
-      "reikin": "14万円",
-      "rebuild_mark": "—",
-      "rebuild_reason": "賃貸のため対象外",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": null,
-      "verdict": "適合",
-      "interest": [
-        "戸建"
-      ],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "沼津市",
-      "tab": "rent"
-    },
-    "https://suumo.jp/chintai/jnc_000108479461/?bc=100520477413|西間門戸建": {
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
-      "location": "静岡県沼津市西間門",
-      "price_man": 14.0,
-      "area_sqm": 96.7,
-      "url": "https://suumo.jp/chintai/jnc_000108479461/?bc=100520477413",
-      "text": "西間門戸建",
-      "shubetsu": "賃貸戸建",
-      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
-      "madori": "4LDK",
-      "chikunen": "築7年 地上2階建",
-      "kanrihi": null,
-      "shikikin": "28万円",
-      "reikin": "14万円",
-      "rebuild_mark": "—",
-      "rebuild_reason": "賃貸のため対象外",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": null,
-      "verdict": "適合",
-      "interest": [
-        "戸建"
-      ],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "沼津市",
-      "tab": "rent"
-    },
     "https://suumo.jp/chintai/jnc_000111437876/?bc=100539483662|大岡東戸建": {
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市大岡",
       "price_man": 8.0,
       "area_sqm": 91.1,
@@ -956,7 +927,7 @@
     },
     "https://suumo.jp/chintai/jnc_000044511587/?bc=100536322948|ドリーミー片浜": {
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市松長",
       "price_man": 12.5,
       "area_sqm": 83.5,
@@ -985,7 +956,7 @@
     },
     "https://suumo.jp/chintai/jnc_000108967899/?bc=100520078076|ＪＲ東海道本線 沼津駅 6階建 築31年": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市江原町",
       "price_man": 11.0,
       "area_sqm": 87.0,
@@ -1014,7 +985,7 @@
     },
     "https://suumo.jp/chintai/jnc_000103483105/?bc=100539018143|鈴木戸建": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市下小路町",
       "price_man": 15.0,
       "area_sqm": 102.7,
@@ -1045,7 +1016,7 @@
     },
     "https://suumo.jp/chintai/jnc_000068471769/?bc=100522328410|吉田町一戸建": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市吉田町",
       "price_man": 13.0,
       "area_sqm": 105.4,
@@ -1076,7 +1047,7 @@
     },
     "https://suumo.jp/chintai/jnc_000101270871/?bc=100539018220|ＪＲ東海道本線 片浜駅 2階建 築35年": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市松長",
       "price_man": 7.5,
       "area_sqm": 99.0,
@@ -1105,7 +1076,7 @@
     },
     "https://suumo.jp/chintai/jnc_000072090158/?bc=100539017537|サンライフ瀬奈　Ａ": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市玉江町",
       "price_man": 7.0,
       "area_sqm": 63.5,
@@ -1134,7 +1105,7 @@
     },
     "https://suumo.jp/chintai/jnc_000101193512/?bc=100529082376|山田様戸建": {
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市豊町",
       "price_man": 6.0,
       "area_sqm": 74.4,
@@ -1165,7 +1136,7 @@
     },
     "https://suumo.jp/chintai/jnc_000103875570/?bc=100333161831|柳町1番二戸建": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市柳町",
       "price_man": 6.0,
       "area_sqm": 80.2,
@@ -1196,7 +1167,7 @@
     },
     "https://suumo.jp/chintai/jnc_000108640409/?bc=100511793824|沼津市平沼邸宅": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市平沼",
       "price_man": 36.0,
       "area_sqm": 398.2,
@@ -1225,7 +1196,7 @@
     },
     "https://suumo.jp/chintai/jnc_000073484224/?bc=100163817230|ＪＲ東海道本線 片浜駅 3階建 築40年": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県沼津市西椎路",
       "price_man": 8.5,
       "area_sqm": 92.0,
@@ -1253,6 +1224,6 @@
       "tab": "rent"
     }
   },
-  "hash": "c6be97d88083d50a",
-  "fetched_at": "2026-12-09T15:28:14.676238"
+  "hash": "7fa37d61d34c73b9",
+  "fetched_at": "2026-12-10T19:12:33.247672"
 }

@@ -1979,39 +1979,6 @@
     "removed_on": "2026-12-03",
     "site_name": "SUUMO 土地 静岡市葵区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_78663911/|【ダイワハウス】小学校 徒歩3分！近くに利便施設が充実した立地": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-03",
-    "location": "静岡県静岡市葵区川合２-1120-5他",
-    "price_man": 2150,
-    "area_sqm": 120.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_78663911/",
-    "text": "【ダイワハウス】小学校 徒歩3分！近くに利便施設が充実した立地",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 静岡市葵区"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_77952971/|【ダイワハウス】徒歩圏内にお買い物施設が揃った便利な立地": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-03",
-    "location": "静岡県静岡市葵区千代田４-95-10他",
-    "price_man": 2730,
-    "area_sqm": 116.7,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_77952971/",
-    "text": "【ダイワハウス】徒歩圏内にお買い物施設が揃った便利な立地",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 静岡市葵区"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_79159409/|【ダイワハウス】徒歩圏内に利便施設が揃った子育てしやすい環境です。": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-03",
-    "location": "静岡県静岡市葵区北安東３-666-1の一部",
-    "price_man": 4160,
-    "area_sqm": 158.1,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_79159409/",
-    "text": "【ダイワハウス】徒歩圏内に利便施設が揃った子育てしやすい環境です。",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 静岡市葵区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21117251/|【線引き前宅地にて再建築可能！】60坪以上の整形地♪お好きなメーカーで◎": {
     "first_seen": "2026-11-23",
     "last_seen": "2026-12-04",
@@ -2120,6 +2087,39 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21924711/",
     "text": "利便性と住環境のバランスが良い上足洗エリアで、新しい暮らしを始めませんか。",
     "removed_on": "2026-12-09",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_78663911/|川合２（古庄駅） 2150万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県静岡市葵区川合２-1120-5他",
+    "price_man": 2150,
+    "area_sqm": 120.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_78663911/",
+    "text": "川合２（古庄駅） 2150万円",
+    "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_77952971/|千代田４ 2730万円～3420万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県静岡市葵区千代田４-95-10他",
+    "price_man": 2730,
+    "area_sqm": 116.7,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_77952971/",
+    "text": "千代田４ 2730万円～3420万円",
+    "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_79159409/|北安東３（日吉町駅） 4160万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県静岡市葵区北安東３-666-1の一部",
+    "price_man": 4160,
+    "area_sqm": 158.1,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_79159409/",
+    "text": "北安東３（日吉町駅） 4160万円",
+    "removed_on": "2026-12-10",
     "site_name": "SUUMO 土地 静岡市葵区"
   }
 }

@@ -571,50 +571,6 @@
     "removed_on": "2026-12-04",
     "site_name": "SUUMO 土地 藤枝市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78644770/|【ダイワハウス】藤枝駅まで徒歩圏内！子育てしやすい環境です。": {
-    "first_seen": "2026-10-09",
-    "last_seen": "2026-12-03",
-    "location": "静岡県藤枝市高岡３-2-26他",
-    "price_man": 1400,
-    "area_sqm": 105.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78644770/",
-    "text": "【ダイワハウス】藤枝駅まで徒歩圏内！子育てしやすい環境です。",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 藤枝市"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78572882/|【ダイワハウス】藤枝駅まで徒歩圏内！子育てしやすい環境です。": {
-    "first_seen": "2026-10-09",
-    "last_seen": "2026-12-03",
-    "location": "静岡県藤枝市高岡１-17-5の一部他",
-    "price_man": 1580,
-    "area_sqm": 125.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78572882/",
-    "text": "【ダイワハウス】藤枝駅まで徒歩圏内！子育てしやすい環境です。",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 藤枝市"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20367388/|【ダイワハウス】【全10区画の分譲地】高柳四丁目で始める新たな暮らし": {
-    "first_seen": "2026-10-09",
-    "last_seen": "2026-12-03",
-    "location": "静岡県藤枝市高柳４-882番4他",
-    "price_man": 1610,
-    "area_sqm": 137.3,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20367388/",
-    "text": "【ダイワハウス】【全10区画の分譲地】高柳四丁目で始める新たな暮らし",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 藤枝市"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78789928/|【ダイワハウス】藤枝市立高洲小学校まで徒歩9分！全4区画の分譲地": {
-    "first_seen": "2026-10-09",
-    "last_seen": "2026-12-03",
-    "location": "静岡県藤枝市高柳３-540-3",
-    "price_man": 1680,
-    "area_sqm": 174.7,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78789928/",
-    "text": "【ダイワハウス】藤枝市立高洲小学校まで徒歩9分！全4区画の分譲地",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 藤枝市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20933964/|高岡３（藤枝駅） 2430万円": {
     "first_seen": "2026-11-28",
     "last_seen": "2026-12-04",
@@ -646,6 +602,50 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20599007/",
     "text": "陽当り良好、前道６ｍ以上、家庭菜園、小学校 徒歩10分以内、建物プラン例有り",
     "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 藤枝市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78644770/|高岡３（藤枝駅） 1400万円～1790万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県藤枝市高岡３-2-26他",
+    "price_man": 1400,
+    "area_sqm": 105.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78644770/",
+    "text": "高岡３（藤枝駅） 1400万円～1790万円",
+    "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 藤枝市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78572882/|高岡１（藤枝駅） 1580万円～1740万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県藤枝市高岡１-17-5の一部他",
+    "price_man": 1580,
+    "area_sqm": 125.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78572882/",
+    "text": "高岡１（藤枝駅） 1580万円～1740万円",
+    "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 藤枝市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20367388/|高柳４（藤枝駅） 1610万円～1760万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県藤枝市高柳４-882番4他",
+    "price_man": 1610,
+    "area_sqm": 137.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20367388/",
+    "text": "高柳４（藤枝駅） 1610万円～1760万円",
+    "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 藤枝市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78789928/|高柳３（藤枝駅） 1680万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県藤枝市高柳３-540-3",
+    "price_man": 1680,
+    "area_sqm": 174.7,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78789928/",
+    "text": "高柳３（藤枝駅） 1680万円",
+    "removed_on": "2026-12-10",
     "site_name": "SUUMO 土地 藤枝市"
   }
 }

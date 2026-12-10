@@ -4200,5 +4200,16 @@
     "text": "グリーンパレス三島",
     "removed_on": "2026-12-07",
     "site_name": "LIFULL 賃貸 三島市 4LDK以上"
+  },
+  "https://www.homes.co.jp/chintai/room/af53fce67e351683267b0e4c958e45b9b6dffded/|JR東海道本線 三島駅 徒歩18分": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-12-07",
+    "location": "静岡県三島市幸原町1丁目",
+    "price_man": 13.8,
+    "area_sqm": 107.9,
+    "url": "https://www.homes.co.jp/chintai/room/af53fce67e351683267b0e4c958e45b9b6dffded/",
+    "text": "JR東海道本線 三島駅 徒歩18分",
+    "removed_on": "2026-12-10",
+    "site_name": "LIFULL 賃貸 三島市 4LDK以上"
   }
 }

@@ -515,5 +515,16 @@
     "text": "ホームポジション◆建築条件なし◆田子重 徒歩2分！南面道路、陽あたり良好",
     "removed_on": "2026-12-05",
     "site_name": "SUUMO 土地 焼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_yaizu/nc_22324109/|大住（西焼津駅） 1350万円～1460万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県焼津市大住字横上44番6他",
+    "price_man": 1350,
+    "area_sqm": 138.8,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_yaizu/nc_22324109/",
+    "text": "大住（西焼津駅） 1350万円～1460万円",
+    "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 焼津市"
   }
 }

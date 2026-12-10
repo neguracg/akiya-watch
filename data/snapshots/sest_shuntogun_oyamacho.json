@@ -2,7 +2,7 @@
   "keys": {
     "https://buy.s-est.co.jp/land/384560/|駿東郡小山町中島　建築条件なし　約117.67坪　売土地": {
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "駿東郡小山町中島273番1",
       "price_man": 870,
       "area_sqm": 389.0,
@@ -33,7 +33,7 @@
     },
     "https://buy.s-est.co.jp/land/141827/|小山町須走　幼稚園、小学校、中学校が徒歩圏内": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "location": "静岡県駿東郡小山町須走58-174",
       "price_man": 90,
       "area_sqm": 530.7,
@@ -61,6 +61,6 @@
       "tab": "camp"
     }
   },
-  "hash": "65eb226e9aae0c9e",
-  "fetched_at": "2026-12-09T15:45:19.479678"
+  "hash": "ca5110d526e98ad1",
+  "fetched_at": "2026-12-10T19:29:45.950224"
 }

@@ -2760,28 +2760,6 @@
     "removed_on": "2026-12-04",
     "site_name": "SUUMO 土地 富士市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_77427786/|【ダイワハウス】竪堀駅徒歩7分！ゆとりの街区設計・全25区画＜即時予約可＞": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-03",
-    "location": "静岡県富士市松本字砂田47番15他",
-    "price_man": 1400,
-    "area_sqm": 181.6,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_77427786/",
-    "text": "【ダイワハウス】竪堀駅徒歩7分！ゆとりの街区設計・全25区画＜即時予約可＞",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 富士市"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21147391/|【ダイワハウス】竪堀駅徒歩6分！ゆとりの街区設計・全25区画＜即時予約可＞": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-03",
-    "location": "静岡県富士市中島字北村35番18他",
-    "price_man": 1690,
-    "area_sqm": 165.5,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21147391/",
-    "text": "【ダイワハウス】竪堀駅徒歩6分！ゆとりの街区設計・全25区画＜即時予約可＞",
-    "removed_on": "2026-12-04",
-    "site_name": "SUUMO 土地 富士市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21007955/|約１５０坪の広々とした敷地！米之宮公園すぐ近く！": {
     "first_seen": "2026-12-03",
     "last_seen": "2026-12-03",
@@ -2846,6 +2824,39 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21777655/",
     "text": "■総区画数：７区画■販売区画中区画数：3区画　■４号地",
     "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 富士市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_77427786/|松本（竪堀駅） 1400万円～1650万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県富士市松本字砂田47番15他",
+    "price_man": 1400,
+    "area_sqm": 181.6,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_77427786/",
+    "text": "松本（竪堀駅） 1400万円～1650万円",
+    "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 富士市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21458679/|吉原４（吉原本町駅） 1580万円": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-12-09",
+    "location": "静岡県富士市吉原４",
+    "price_man": 1580,
+    "area_sqm": 242.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21458679/",
+    "text": "吉原４（吉原本町駅） 1580万円",
+    "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 富士市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21147391/|中島（竪堀駅） 1690万円～1830万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-09",
+    "location": "静岡県富士市中島字北村35番18他",
+    "price_man": 1690,
+    "area_sqm": 165.5,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21147391/",
+    "text": "中島（竪堀駅） 1690万円～1830万円",
+    "removed_on": "2026-12-10",
     "site_name": "SUUMO 土地 富士市"
   }
 }

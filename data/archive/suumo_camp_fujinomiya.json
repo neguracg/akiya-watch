@@ -593,17 +593,6 @@
     "removed_on": "2026-11-07",
     "site_name": "SUUMO 土地 富士宮市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/|敷地68坪！近隣に幼稚園・コンビニ徒歩約5分！バス停「子安神社」徒歩約3分": {
-    "first_seen": "2026-11-06",
-    "last_seen": "2026-11-06",
-    "location": "静岡県富士宮市杉田509-18",
-    "price_man": 600,
-    "area_sqm": 226.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/",
-    "text": "敷地68坪！近隣に幼稚園・コンビニ徒歩約5分！バス停「子安神社」徒歩約3分",
-    "removed_on": "2026-11-07",
-    "site_name": "SUUMO 土地 富士宮市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_21982965/|※　建築要件がないので住宅の建築は出来ません。": {
     "first_seen": "2026-10-20",
     "last_seen": "2026-11-08",
@@ -976,6 +965,17 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/",
     "text": "敷地約68坪の豊かな暮らし！バス停「子安神社」徒歩約3分！コンビニ徒歩約5分",
     "removed_on": "2026-12-08",
+    "site_name": "SUUMO 土地 富士宮市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/|働き盛りに！コンビニ徒歩約5分、スーパードラッグストアが車10分圏内に充実": {
+    "first_seen": "2026-12-08",
+    "last_seen": "2026-12-09",
+    "location": "静岡県富士宮市杉田509-18",
+    "price_man": 600,
+    "area_sqm": 226.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/",
+    "text": "働き盛りに！コンビニ徒歩約5分、スーパードラッグストアが車10分圏内に充実",
+    "removed_on": "2026-12-10",
     "site_name": "SUUMO 土地 富士宮市"
   }
 }
