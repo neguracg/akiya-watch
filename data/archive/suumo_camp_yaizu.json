@@ -526,5 +526,38 @@
     "text": "大住（西焼津駅） 1350万円～1460万円",
     "removed_on": "2026-12-10",
     "site_name": "SUUMO 土地 焼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_yaizu/nc_92767708/|小川 320万円": {
+    "first_seen": "2026-10-28",
+    "last_seen": "2026-12-10",
+    "location": "静岡県焼津市小川",
+    "price_man": 320,
+    "area_sqm": 132.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_yaizu/nc_92767708/",
+    "text": "小川 320万円",
+    "removed_on": "2026-12-11",
+    "site_name": "SUUMO 土地 焼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_yaizu/nc_21101238/|石津 477万円": {
+    "first_seen": "2026-10-28",
+    "last_seen": "2026-12-10",
+    "location": "静岡県焼津市石津",
+    "price_man": 477,
+    "area_sqm": 172.9,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_yaizu/nc_21101238/",
+    "text": "石津 477万円",
+    "removed_on": "2026-12-11",
+    "site_name": "SUUMO 土地 焼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_yaizu/nc_21100822/|小川 582万円": {
+    "first_seen": "2026-10-28",
+    "last_seen": "2026-12-10",
+    "location": "静岡県焼津市小川",
+    "price_man": 582,
+    "area_sqm": 203.4,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_yaizu/nc_21100822/",
+    "text": "小川 582万円",
+    "removed_on": "2026-12-11",
+    "site_name": "SUUMO 土地 焼津市"
   }
 }

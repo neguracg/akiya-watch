@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/chintai/jnc_000111606482/?bc=100540759259|熱海市上多賀戸建": {
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "location": "静岡県熱海市上多賀",
       "price_man": 13.0,
       "area_sqm": 86.0,
@@ -33,7 +33,7 @@
     },
     "https://suumo.jp/chintai/jnc_000102944607/?bc=100473637542|西島アパート": {
       "first_seen": "2026-11-13",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "location": "静岡県熱海市下多賀",
       "price_man": 5.5,
       "area_sqm": 49.5,
@@ -60,40 +60,9 @@
       "machi": "熱海市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000087554657/?bc=100540165862|熱海市桃山町戸建": {
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-10",
-      "location": "静岡県熱海市桃山町",
-      "price_man": 13.8,
-      "area_sqm": 123.9,
-      "url": "https://suumo.jp/chintai/jnc_000087554657/?bc=100540165862",
-      "text": "熱海市桃山町戸建",
-      "shubetsu": "賃貸戸建",
-      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
-      "madori": "4LDK",
-      "chikunen": "築43年 2階建",
-      "kanrihi": 20000,
-      "shikikin": "13.8万円",
-      "reikin": "13.8万円",
-      "rebuild_mark": "—",
-      "rebuild_reason": "賃貸のため対象外",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": null,
-      "verdict": "適合",
-      "interest": [
-        "戸建"
-      ],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "熱海市",
-      "tab": "rent"
-    },
     "https://suumo.jp/chintai/jnc_000107544709/?bc=100509575161|サンサン貸家": {
       "first_seen": "2026-11-13",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "location": "静岡県熱海市下多賀",
       "price_man": 8.8,
       "area_sqm": 79.5,
@@ -122,7 +91,7 @@
     },
     "https://suumo.jp/chintai/jnc_000109880901/?bc=100527631818|ＪＲ東海道本線 熱海駅 地上2階建 築50年": {
       "first_seen": "2026-10-24",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "location": "静岡県熱海市桃山町",
       "price_man": 13.0,
       "area_sqm": 144.5,
@@ -148,8 +117,39 @@
       "zokujinsei": false,
       "machi": "熱海市",
       "tab": "rent"
+    },
+    "https://suumo.jp/chintai/jnc_000087554657/?bc=100540165862|熱海市桃山町戸建": {
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-11",
+      "location": "静岡県熱海市桃山町",
+      "price_man": 13.8,
+      "area_sqm": 123.9,
+      "url": "https://suumo.jp/chintai/jnc_000087554657/?bc=100540165862",
+      "text": "熱海市桃山町戸建",
+      "shubetsu": "賃貸戸建",
+      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
+      "madori": "4LDK",
+      "chikunen": "築43年 2階建",
+      "kanrihi": 20000,
+      "shikikin": "13.8万円",
+      "reikin": "13.8万円",
+      "rebuild_mark": "—",
+      "rebuild_reason": "賃貸のため対象外",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "適合",
+      "interest": [
+        "戸建"
+      ],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "熱海市",
+      "tab": "rent"
     }
   },
-  "hash": "c86e81bc312013bc",
-  "fetched_at": "2026-12-10T19:13:38.681564"
+  "hash": "a6f149d532c77dff",
+  "fetched_at": "2026-12-11T20:27:40.224883"
 }

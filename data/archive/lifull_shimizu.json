@@ -273,5 +273,27 @@
     "text": "駿東郡清水町中徳倉 (沼津駅)",
     "removed_on": "2026-12-08",
     "site_name": "LIFULL 土地 清水町"
+  },
+  "https://www.homes.co.jp/tochi/b-1436870001763/|駿東郡清水町柿田 (沼津駅)": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-10",
+    "location": "駿東郡清水町柿田 (沼津駅)",
+    "price_man": 2200,
+    "area_sqm": 280.2,
+    "url": "https://www.homes.co.jp/tochi/b-1436870001763/",
+    "text": "駿東郡清水町柿田 (沼津駅)",
+    "removed_on": "2026-12-11",
+    "site_name": "LIFULL 土地 清水町"
+  },
+  "https://www.homes.co.jp/tochi/b-33314970000076/|駿東郡清水町柿田 (三島広小路駅)": {
+    "first_seen": "2026-10-31",
+    "last_seen": "2026-12-10",
+    "location": "駿東郡清水町柿田 (三島広小路駅)",
+    "price_man": 3900,
+    "area_sqm": 468.0,
+    "url": "https://www.homes.co.jp/tochi/b-33314970000076/",
+    "text": "駿東郡清水町柿田 (三島広小路駅)",
+    "removed_on": "2026-12-11",
+    "site_name": "LIFULL 土地 清水町"
   }
 }

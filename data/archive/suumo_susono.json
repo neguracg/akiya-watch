@@ -868,17 +868,6 @@
     "removed_on": "2026-11-14",
     "site_name": "SUUMO 土地 裾野市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/|家族で楽しく思い出を作れる！富士山が見えるゆったりとした敷地は解放感あり": {
-    "first_seen": "2026-11-14",
-    "last_seen": "2026-11-16",
-    "location": "静岡県裾野市須山",
-    "price_man": 1390,
-    "area_sqm": 1149.0,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/",
-    "text": "家族で楽しく思い出を作れる！富士山が見えるゆったりとした敷地は解放感あり",
-    "removed_on": "2026-11-17",
-    "site_name": "SUUMO 土地 裾野市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/|第二の家に！富士山が見えるので見学から楽しい時間が過ごせます！": {
     "first_seen": "2026-11-17",
     "last_seen": "2026-11-17",
@@ -1064,6 +1053,39 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/",
     "text": "雄大な富士山が間近に見える☆都心から100km圏内の移住先としても良い立地",
     "removed_on": "2026-12-10",
+    "site_name": "SUUMO 土地 裾野市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_susono/nc_77114614/|【建築条件無】12/3更新・裾野市伊豆島田分譲地": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-10",
+    "location": "静岡県裾野市伊豆島田",
+    "price_man": 1920,
+    "area_sqm": 141.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_susono/nc_77114614/",
+    "text": "【建築条件無】12/3更新・裾野市伊豆島田分譲地",
+    "removed_on": "2026-12-11",
+    "site_name": "SUUMO 土地 裾野市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_susono/nc_77533939/|建築条件無■12/3更新■裾野市水窪１区画": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-10",
+    "location": "静岡県裾野市水窪",
+    "price_man": 2830,
+    "area_sqm": 200.7,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_susono/nc_77533939/",
+    "text": "建築条件無■12/3更新■裾野市水窪１区画",
+    "removed_on": "2026-12-11",
+    "site_name": "SUUMO 土地 裾野市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/|都心100km圏富士山が見える別荘地！ひろびろ340坪以上の敷地は時間もゆったり": {
+    "first_seen": "2026-12-10",
+    "last_seen": "2026-12-10",
+    "location": "静岡県裾野市須山",
+    "price_man": 1390,
+    "area_sqm": 1149.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_susono/nc_78216986/",
+    "text": "都心100km圏富士山が見える別荘地！ひろびろ340坪以上の敷地は時間もゆったり",
+    "removed_on": "2026-12-11",
     "site_name": "SUUMO 土地 裾野市"
   }
 }
