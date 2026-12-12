@@ -802,17 +802,6 @@
     "removed_on": "2026-11-03",
     "site_name": "SUUMO 土地 小田原市"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21555385/|成田 1500万円": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-05",
-    "location": "神奈川県小田原市成田",
-    "price_man": 1500,
-    "area_sqm": 123.0,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21555385/",
-    "text": "成田 1500万円",
-    "removed_on": "2026-11-06",
-    "site_name": "SUUMO 土地 小田原市"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21420893/|堀之内（富水駅） 2400万円": {
     "first_seen": "2026-11-06",
     "last_seen": "2026-11-06",
@@ -1000,17 +989,6 @@
     "removed_on": "2026-11-17",
     "site_name": "SUUMO 土地 小田原市"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_77191223/|久野（足柄駅） 1600万円": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-20",
-    "location": "神奈川県小田原市久野",
-    "price_man": 1600,
-    "area_sqm": 115.0,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_77191223/",
-    "text": "久野（足柄駅） 1600万円",
-    "removed_on": "2026-11-21",
-    "site_name": "SUUMO 土地 小田原市"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_22168760/|堀之内（富水駅） 3250万円": {
     "first_seen": "2026-11-14",
     "last_seen": "2026-11-20",
@@ -1075,17 +1053,6 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_77513680/",
     "text": "城山３（小田原駅） 2350万円",
     "removed_on": "2026-11-25",
-    "site_name": "SUUMO 土地 小田原市"
-  },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21990734/|都心アクセス×歴史×自然　建築条件なし！": {
-    "first_seen": "2026-10-31",
-    "last_seen": "2026-11-25",
-    "location": "神奈川県小田原市南町３",
-    "price_man": 2400,
-    "area_sqm": 142.4,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21990734/",
-    "text": "都心アクセス×歴史×自然　建築条件なし！",
-    "removed_on": "2026-11-26",
     "site_name": "SUUMO 土地 小田原市"
   },
   "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_20817818/|日当たり良好◎お家の前には樹木も多く、自然豊かな眺望が広がります♪": {
@@ -1374,17 +1341,6 @@
     "removed_on": "2026-12-08",
     "site_name": "SUUMO 土地 小田原市"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_78936050/|中曽根（螢田駅） 1100万円": {
-    "first_seen": "2026-11-23",
-    "last_seen": "2026-12-08",
-    "location": "神奈川県小田原市中曽根",
-    "price_man": 1100,
-    "area_sqm": 165.3,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_78936050/",
-    "text": "中曽根（螢田駅） 1100万円",
-    "removed_on": "2026-12-09",
-    "site_name": "SUUMO 土地 小田原市"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21265338/|飯泉（鴨宮駅） 2400万円": {
     "first_seen": "2026-10-25",
     "last_seen": "2026-12-08",
@@ -1427,6 +1383,39 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_79086467/",
     "text": "◇敷地面積ゆとりの132坪超◇「螢田」駅まで徒歩7分◇南・北側の両面道路◇",
     "removed_on": "2026-12-11",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21585463/|イーカム標準仕様にて自由設計フリープランで建築出来ます！！": {
+    "first_seen": "2026-11-28",
+    "last_seen": "2026-12-11",
+    "location": "神奈川県小田原市酒匂５",
+    "price_man": 2580,
+    "area_sqm": 194.3,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21585463/",
+    "text": "イーカム標準仕様にて自由設計フリープランで建築出来ます！！",
+    "removed_on": "2026-12-12",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21186168/|城山２（小田原駅） 980万円": {
+    "first_seen": "2026-09-12",
+    "last_seen": "2026-12-11",
+    "location": "神奈川県小田原市城山２",
+    "price_man": 980,
+    "area_sqm": 97.6,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21186168/",
+    "text": "城山２（小田原駅） 980万円",
+    "removed_on": "2026-12-12",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21870613/|■■11/10価格改定■■お問合せは家族経営・迅速対応・地域密着の当社まで♪": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-11",
+    "location": "神奈川県小田原市蓮正寺",
+    "price_man": 1690,
+    "area_sqm": 207.8,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21870613/",
+    "text": "■■11/10価格改定■■お問合せは家族経営・迅速対応・地域密着の当社まで♪",
+    "removed_on": "2026-12-12",
     "site_name": "SUUMO 土地 小田原市"
   }
 }

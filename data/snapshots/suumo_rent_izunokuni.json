@@ -1,5 +1,37 @@
 {
-  "keys": {},
-  "hash": "2b035a6612968984",
-  "fetched_at": "2026-12-11T20:22:57.801796"
+  "keys": {
+    "https://suumo.jp/chintai/jnc_000111778265/?bc=100541773513|四日町戸建て": {
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "location": "静岡県伊豆の国市四日町",
+      "price_man": 14.0,
+      "area_sqm": 103.3,
+      "url": "https://suumo.jp/chintai/jnc_000111778265/?bc=100541773513",
+      "text": "四日町戸建て",
+      "shubetsu": "賃貸戸建",
+      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
+      "madori": "4LDK",
+      "chikunen": "築14年 平屋",
+      "kanrihi": null,
+      "shikikin": "14万円",
+      "reikin": "14万円",
+      "rebuild_mark": "—",
+      "rebuild_reason": "賃貸のため対象外",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "適合",
+      "interest": [
+        "戸建"
+      ],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "伊豆の国市",
+      "tab": "rent"
+    }
+  },
+  "hash": "0f31865b57ead523",
+  "fetched_at": "2026-12-12T20:42:52.503377"
 }

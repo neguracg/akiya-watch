@@ -615,17 +615,6 @@
     "removed_on": "2026-11-02",
     "site_name": "SUUMO 土地 静岡市清水区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_74165348/|高橋４（清水駅） 480万円": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-02",
-    "location": "静岡県静岡市清水区高橋４",
-    "price_man": 480,
-    "area_sqm": 121.4,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_74165348/",
-    "text": "高橋４（清水駅） 480万円",
-    "removed_on": "2026-11-03",
-    "site_name": "SUUMO 土地 静岡市清水区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21742068/|清水区松井町、約23.6坪、前面道路の幅員約9.0m、建築条件無": {
     "first_seen": "2026-10-25",
     "last_seen": "2026-11-02",
@@ -1416,6 +1405,17 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_22240853/",
     "text": "庵原町 1180万円",
     "removed_on": "2026-12-11",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_77803672/|☆清水第八中学校近く☆解体更地渡し☆約30坪☆静鉄「桜橋」駅まで徒歩13分☆国": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-11",
+    "location": "静岡県静岡市清水区追分４",
+    "price_man": 800,
+    "area_sqm": 99.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_77803672/",
+    "text": "☆清水第八中学校近く☆解体更地渡し☆約30坪☆静鉄「桜橋」駅まで徒歩13分☆国",
+    "removed_on": "2026-12-12",
     "site_name": "SUUMO 土地 静岡市清水区"
   }
 }

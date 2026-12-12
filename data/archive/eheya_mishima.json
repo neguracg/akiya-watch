@@ -1671,17 +1671,6 @@
     "removed_on": "2026-11-27",
     "site_name": "いい部屋ネット 三島市"
   },
-  "https://www.eheya.net/detail/300001603005857000001/|タウニー A": {
-    "first_seen": "2026-11-24",
-    "last_seen": "2026-11-27",
-    "location": "静岡県三島市西若町",
-    "price_man": 5.2,
-    "area_sqm": 53.0,
-    "url": "https://www.eheya.net/detail/300001603005857000001/",
-    "text": "タウニー A",
-    "removed_on": "2026-11-28",
-    "site_name": "いい部屋ネット 三島市"
-  },
   "https://www.eheya.net/detail/300001603005685000001/|ロイヤルコンフォート大宮": {
     "first_seen": "2026-11-15",
     "last_seen": "2026-11-27",
@@ -2020,17 +2009,6 @@
     "area_sqm": 32.9,
     "url": "https://www.eheya.net/detail/300001603005912000001/",
     "text": "TTE",
-    "removed_on": "2026-11-30",
-    "site_name": "いい部屋ネット 三島市"
-  },
-  "https://www.eheya.net/detail/300001603005500000001/|アンソレイユ": {
-    "first_seen": "2026-11-29",
-    "last_seen": "2026-11-29",
-    "location": "静岡県三島市若松町",
-    "price_man": 5.6,
-    "area_sqm": 31.5,
-    "url": "https://www.eheya.net/detail/300001603005500000001/",
-    "text": "アンソレイユ",
     "removed_on": "2026-11-30",
     "site_name": "いい部屋ネット 三島市"
   },
@@ -2584,17 +2562,6 @@
     "removed_on": "2026-12-01",
     "site_name": "いい部屋ネット 三島市"
   },
-  "https://www.eheya.net/detail/300059832001297000007/|コンフォート ヴィラ": {
-    "first_seen": "2026-11-02",
-    "last_seen": "2026-12-01",
-    "location": "静岡県三島市徳倉４丁目",
-    "price_man": 5.9,
-    "area_sqm": 33.6,
-    "url": "https://www.eheya.net/detail/300059832001297000007/",
-    "text": "コンフォート ヴィラ",
-    "removed_on": "2026-12-03",
-    "site_name": "いい部屋ネット 三島市"
-  },
   "https://www.eheya.net/detail/300001603005659000001/|パティオトテラス": {
     "first_seen": "2026-11-24",
     "last_seen": "2026-12-03",
@@ -2933,17 +2900,6 @@
     "area_sqm": 48.7,
     "url": "https://www.eheya.net/detail/300059832003337000001/",
     "text": "タウニイエード B",
-    "removed_on": "2026-12-07",
-    "site_name": "いい部屋ネット 三島市"
-  },
-  "https://www.eheya.net/detail/300059832003465000001/|Sha Maison シェル B": {
-    "first_seen": "2026-11-30",
-    "last_seen": "2026-12-06",
-    "location": "静岡県三島市若松町",
-    "price_man": 6.8,
-    "area_sqm": 42.5,
-    "url": "https://www.eheya.net/detail/300059832003465000001/",
-    "text": "Sha Maison シェル B",
     "removed_on": "2026-12-07",
     "site_name": "いい部屋ネット 三島市"
   },
@@ -3528,6 +3484,116 @@
     "url": "https://www.eheya.net/detail/300059832003061000003/",
     "text": "コトー萩",
     "removed_on": "2026-12-11",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000140001173006414/|ヴィオラ N": {
+    "first_seen": "2026-12-10",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市長伏",
+    "price_man": 5.2,
+    "area_sqm": 31.0,
+    "url": "https://www.eheya.net/detail/300000140001173006414/",
+    "text": "ヴィオラ N",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142004383000002/|アンソレイユ": {
+    "first_seen": "2026-11-30",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市若松町",
+    "price_man": 5.2,
+    "area_sqm": 31.5,
+    "url": "https://www.eheya.net/detail/300000142004383000002/",
+    "text": "アンソレイユ",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142004693000001/|Sha Maison シェル B": {
+    "first_seen": "2026-12-08",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市若松町",
+    "price_man": 6.8,
+    "area_sqm": 42.5,
+    "url": "https://www.eheya.net/detail/300000142004693000001/",
+    "text": "Sha Maison シェル B",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142003546000001/|SUNMALL DAIBA A": {
+    "first_seen": "2026-12-06",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市大場",
+    "price_man": 6.0,
+    "area_sqm": 49.8,
+    "url": "https://www.eheya.net/detail/300000142003546000001/",
+    "text": "SUNMALL DAIBA A",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142004593000008/|Dreamio": {
+    "first_seen": "2026-12-07",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市大宮町３丁目",
+    "price_man": 7.1,
+    "area_sqm": 31.4,
+    "url": "https://www.eheya.net/detail/300000142004593000008/",
+    "text": "Dreamio",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142004279000002/|タウニーA": {
+    "first_seen": "2026-11-29",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市西若町",
+    "price_man": 5.2,
+    "area_sqm": 53.0,
+    "url": "https://www.eheya.net/detail/300000142004279000002/",
+    "text": "タウニーA",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300001603005664000001/|コンフォートヴィラ": {
+    "first_seen": "2026-12-03",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市徳倉４丁目",
+    "price_man": 5.9,
+    "area_sqm": 33.6,
+    "url": "https://www.eheya.net/detail/300001603005664000001/",
+    "text": "コンフォートヴィラ",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142002458000002/|サニーハウス": {
+    "first_seen": "2026-10-27",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市大場",
+    "price_man": 6.3,
+    "area_sqm": 50.0,
+    "url": "https://www.eheya.net/detail/300000142002458000002/",
+    "text": "サニーハウス",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300059832003055000010/|グランドゥール壱町田": {
+    "first_seen": "2026-11-02",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市壱町田",
+    "price_man": 6.9,
+    "area_sqm": 31.1,
+    "url": "https://www.eheya.net/detail/300059832003055000010/",
+    "text": "グランドゥール壱町田",
+    "removed_on": "2026-12-12",
+    "site_name": "いい部屋ネット 三島市"
+  },
+  "https://www.eheya.net/detail/300000142003118000001/|セルカ・シャロン": {
+    "first_seen": "2026-12-07",
+    "last_seen": "2026-12-11",
+    "location": "静岡県三島市文教町２丁目",
+    "price_man": 6.7,
+    "area_sqm": 40.6,
+    "url": "https://www.eheya.net/detail/300000142003118000001/",
+    "text": "セルカ・シャロン",
+    "removed_on": "2026-12-12",
     "site_name": "いい部屋ネット 三島市"
   }
 }

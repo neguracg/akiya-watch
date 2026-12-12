@@ -2,7 +2,7 @@
   "keys": {
     "https://www.ieichiba.com/project/P202601076伊東富戸先原|静岡県伊東市": {
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "location": "静岡県伊東市",
       "price_man": 60,
       "area_sqm": null,
@@ -34,7 +34,7 @@
     },
     "https://www.ieichiba.com/project/P202601054熱海上多賀O|静岡県熱海市": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "location": "静岡県熱海市",
       "price_man": 1980,
       "area_sqm": null,
@@ -66,7 +66,7 @@
     },
     "https://www.ieichiba.com/project/P202500691函南町平井A2|静岡県函南町": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "location": "静岡県函南町",
       "price_man": 99,
       "area_sqm": null,
@@ -101,7 +101,7 @@
     },
     "https://www.ieichiba.com/project/P202500508南伊豆町入間|静岡県南伊豆町": {
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "location": "静岡県南伊豆町",
       "price_man": 380,
       "area_sqm": null,
@@ -130,7 +130,7 @@
     },
     "https://www.ieichiba.com/project/P202600451伊東十足N|静岡県伊東市": {
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "location": "静岡県伊東市",
       "price_man": 200,
       "area_sqm": null,
@@ -162,7 +162,7 @@
     },
     "https://www.ieichiba.com/project/P202200550伊東松原K|静岡県伊東市": {
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "location": "静岡県伊東市",
       "price_man": 10,
       "area_sqm": null,
@@ -192,6 +192,6 @@
       "tab": "camp"
     }
   },
-  "hash": "bfae7021631daa2b",
-  "fetched_at": "2026-12-11T20:42:26.751662"
+  "hash": "15776b4efff408e1",
+  "fetched_at": "2026-12-12T21:02:31.629929"
 }
