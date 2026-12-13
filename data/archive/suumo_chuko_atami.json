@@ -307,17 +307,6 @@
     "removed_on": "2026-11-24",
     "site_name": "SUUMO 中古戸建 熱海市"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_21559710/|高台より相模湾＆島々望む木漏れ日映える温泉付中古戸建": {
-    "first_seen": "2026-11-09",
-    "last_seen": "2026-11-26",
-    "location": "静岡県熱海市網代591-37",
-    "price_man": 5000,
-    "area_sqm": 200.6,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_21559710/",
-    "text": "高台より相模湾＆島々望む木漏れ日映える温泉付中古戸建",
-    "removed_on": "2026-11-27",
-    "site_name": "SUUMO 中古戸建 熱海市"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_22150188/|網代（網代駅） 480万円": {
     "first_seen": "2026-11-13",
     "last_seen": "2026-11-27",
@@ -811,6 +800,17 @@
     "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_22315363/",
     "text": "木々に囲まれた階段を上った先に佇む、隠れ家のような一邸",
     "removed_on": "2026-12-12",
+    "site_name": "SUUMO 中古戸建 熱海市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_78537098/|林ガ丘町（熱海駅） 980万円": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-12-12",
+    "location": "静岡県熱海市林ガ丘町",
+    "price_man": 980,
+    "area_sqm": 100.0,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_atami/nc_78537098/",
+    "text": "林ガ丘町（熱海駅） 980万円",
+    "removed_on": "2026-12-13",
     "site_name": "SUUMO 中古戸建 熱海市"
   }
 }

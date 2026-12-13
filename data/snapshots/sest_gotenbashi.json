@@ -2,7 +2,7 @@
   "keys": {
     "https://buy.s-est.co.jp/land/210625/|【価格改定】御殿場市二枚橋　売土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-13",
       "location": "静岡県御殿場市二枚橋514-16",
       "price_man": 1050,
       "area_sqm": 246.0,
@@ -31,7 +31,7 @@
     },
     "https://buy.s-est.co.jp/land/358883/|御殿場市　萩原（御殿場駅）住宅用地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-13",
       "location": "静岡県御殿場市萩原348-2",
       "price_man": 2500,
       "area_sqm": 258.0,
@@ -59,6 +59,6 @@
       "tab": "camp"
     }
   },
-  "hash": "27642ae6f29b6051",
-  "fetched_at": "2026-12-12T20:47:30.485510"
+  "hash": "fb3e965f50c6b9f5",
+  "fetched_at": "2026-12-13T18:31:16.450534"
 }

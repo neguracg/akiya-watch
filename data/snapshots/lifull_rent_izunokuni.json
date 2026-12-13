@@ -1,12 +1,12 @@
 {
   "keys": {
-    "https://www.homes.co.jp/chintai/room/2cefee971e26bc74990f6e57f400749cfd5a7d22/|四日町戸建て": {
-      "first_seen": "2026-12-12",
-      "last_seen": "2026-12-12",
+    "https://www.homes.co.jp/chintai/room/65eb45b1e35c9303a0a4a7a9db6fcfd5e4e5e292/|四日町戸建て": {
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
       "location": "静岡県伊豆の国市四日町344-13",
       "price_man": 14.0,
       "area_sqm": 103.3,
-      "url": "https://www.homes.co.jp/chintai/room/2cefee971e26bc74990f6e57f400749cfd5a7d22/",
+      "url": "https://www.homes.co.jp/chintai/room/65eb45b1e35c9303a0a4a7a9db6fcfd5e4e5e292/",
       "text": "四日町戸建て",
       "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -33,7 +33,7 @@
     },
     "https://www.homes.co.jp/chintai/room/f0521f913ef697f101b21bd208102c6b28d03ea5/|パールマンション": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-12",
+      "last_seen": "2026-12-13",
       "location": "静岡県伊豆の国市長岡1349-59",
       "price_man": 15.0,
       "area_sqm": 154.1,
@@ -61,6 +61,6 @@
       "tab": "rent"
     }
   },
-  "hash": "c659597ecae828b6",
-  "fetched_at": "2026-12-12T21:08:21.691921"
+  "hash": "c44de01c1e0593e9",
+  "fetched_at": "2026-12-13T18:57:03.614498"
 }

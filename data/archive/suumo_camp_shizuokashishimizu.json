@@ -197,17 +197,6 @@
     "removed_on": "2026-09-29",
     "site_name": "SUUMO 土地 静岡市清水区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_73333654/|南西道路の全６区画残り１区画": {
-    "first_seen": "2026-09-04",
-    "last_seen": "2026-09-28",
-    "location": "静岡県静岡市清水区楠",
-    "price_man": 1100,
-    "area_sqm": 146.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_73333654/",
-    "text": "南西道路の全６区画残り１区画",
-    "removed_on": "2026-09-29",
-    "site_name": "SUUMO 土地 静岡市清水区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_75953234/|☆９月２４日更新☆早くも２区画ご成約！残り１区画！静鉄狐ヶ崎駅から徒歩７分": {
     "first_seen": "2026-09-25",
     "last_seen": "2026-09-28",
@@ -1297,17 +1286,6 @@
     "removed_on": "2026-12-08",
     "site_name": "SUUMO 土地 静岡市清水区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_20389063/|浸水履歴無しのエリアです！建築会社ご紹介可能です♪": {
-    "first_seen": "2026-11-21",
-    "last_seen": "2026-12-07",
-    "location": "静岡県静岡市清水区大手３",
-    "price_man": 1450,
-    "area_sqm": 164.9,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_20389063/",
-    "text": "浸水履歴無しのエリアです！建築会社ご紹介可能です♪",
-    "removed_on": "2026-12-08",
-    "site_name": "SUUMO 土地 静岡市清水区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_75953234/|１１月３０日更新☆早くも２区画ご成約！残り１区画！静鉄狐ヶ崎駅から徒歩７分": {
     "first_seen": "2026-12-01",
     "last_seen": "2026-12-07",
@@ -1416,6 +1394,17 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_77803672/",
     "text": "☆清水第八中学校近く☆解体更地渡し☆約30坪☆静鉄「桜橋」駅まで徒歩13分☆国",
     "removed_on": "2026-12-12",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21742068/|松井町（新清水駅） 620万円": {
+    "first_seen": "2026-11-03",
+    "last_seen": "2026-12-12",
+    "location": "静岡県静岡市清水区松井町",
+    "price_man": 620,
+    "area_sqm": 78.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21742068/",
+    "text": "松井町（新清水駅） 620万円",
+    "removed_on": "2026-12-13",
     "site_name": "SUUMO 土地 静岡市清水区"
   }
 }
