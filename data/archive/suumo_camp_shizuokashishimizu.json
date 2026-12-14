@@ -1187,17 +1187,6 @@
     "removed_on": "2026-12-01",
     "site_name": "SUUMO 土地 静岡市清水区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_20396434/|清水区御門台の分譲地です。道路、調整池、下水道の検査も済んでいます。": {
-    "first_seen": "2026-11-06",
-    "last_seen": "2026-11-30",
-    "location": "静岡県静岡市清水区御門台",
-    "price_man": 3339,
-    "area_sqm": 169.8,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_20396434/",
-    "text": "清水区御門台の分譲地です。道路、調整池、下水道の検査も済んでいます。",
-    "removed_on": "2026-12-01",
-    "site_name": "SUUMO 土地 静岡市清水区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21059268/|☆　建築条件なし！　　→お好きなハウスメーカーでお家が建てられます。": {
     "first_seen": "2026-11-21",
     "last_seen": "2026-12-01",
@@ -1405,6 +1394,28 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21742068/",
     "text": "松井町（新清水駅） 620万円",
     "removed_on": "2026-12-13",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21287763/|795㎡の南向き平坦地、山を望む広さを活かしやすい更地です": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-13",
+    "location": "静岡県静岡市清水区但沼町主要地",
+    "price_man": 950,
+    "area_sqm": 795.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21287763/",
+    "text": "795㎡の南向き平坦地、山を望む広さを活かしやすい更地です",
+    "removed_on": "2026-12-14",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_75953234/|☆１２月７日更新☆早くも２区画ご成約！残り１区画！静鉄狐ヶ崎駅から徒歩７分": {
+    "first_seen": "2026-12-08",
+    "last_seen": "2026-12-13",
+    "location": "静岡県静岡市清水区吉川",
+    "price_man": 1990,
+    "area_sqm": 183.5,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_75953234/",
+    "text": "☆１２月７日更新☆早くも２区画ご成約！残り１区画！静鉄狐ヶ崎駅から徒歩７分",
+    "removed_on": "2026-12-14",
     "site_name": "SUUMO 土地 静岡市清水区"
   }
 }

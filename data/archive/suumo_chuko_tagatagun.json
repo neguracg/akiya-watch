@@ -769,17 +769,6 @@
     "removed_on": "2026-11-04",
     "site_name": "SUUMO 中古戸建 田方郡（函南）"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22089675/|平井南箱根ダイヤランド 2780万円": {
-    "first_seen": "2026-11-03",
-    "last_seen": "2026-11-03",
-    "location": "静岡県田方郡函南町平井南箱根ダイヤランド",
-    "price_man": 2780,
-    "area_sqm": 356.0,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22089675/",
-    "text": "平井南箱根ダイヤランド 2780万円",
-    "removed_on": "2026-11-04",
-    "site_name": "SUUMO 中古戸建 田方郡（函南）"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22016539/|平井南箱根ダイヤランド 3000万円": {
     "first_seen": "2026-10-24",
     "last_seen": "2026-11-03",
@@ -1207,6 +1196,28 @@
     "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22072115/",
     "text": "平井 980万円",
     "removed_on": "2026-12-13",
+    "site_name": "SUUMO 中古戸建 田方郡（函南）"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21687386/|カースペース完備＆部屋数充実の収益・リノベ向け戸建": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-13",
+    "location": "静岡県田方郡函南町平井字鶴巻1327番地5",
+    "price_man": 400,
+    "area_sqm": 103.6,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21687386/",
+    "text": "カースペース完備＆部屋数充実の収益・リノベ向け戸建",
+    "removed_on": "2026-12-14",
+    "site_name": "SUUMO 中古戸建 田方郡（函南）"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22129458/|土地50坪以上、システムキッチン、和室、２階建": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-13",
+    "location": "静岡県田方郡函南町上沢666-5",
+    "price_man": 900,
+    "area_sqm": 193.2,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22129458/",
+    "text": "土地50坪以上、システムキッチン、和室、２階建",
+    "removed_on": "2026-12-14",
     "site_name": "SUUMO 中古戸建 田方郡（函南）"
   }
 }

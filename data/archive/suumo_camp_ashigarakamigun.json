@@ -450,17 +450,6 @@
     "removed_on": "2026-12-04",
     "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_21734853/|＜QUOカード5000円分＞店舗初来場＆アンケート回答でプレゼント": {
-    "first_seen": "2026-12-08",
-    "last_seen": "2026-12-09",
-    "location": "神奈川県足柄上郡大井町金子",
-    "price_man": 1190,
-    "area_sqm": 176.5,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_21734853/",
-    "text": "＜QUOカード5000円分＞店舗初来場＆アンケート回答でプレゼント",
-    "removed_on": "2026-12-10",
-    "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_22275318/|＜QUOカード5000円分＞店舗初来場＆アンケート回答でプレゼント": {
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-09",
@@ -492,6 +481,17 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_20849793/",
     "text": "吉田島（開成駅） 1000万円",
     "removed_on": "2026-12-13",
+    "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_20588081/|上大井（上大井駅） 580万円": {
+    "first_seen": "2026-11-17",
+    "last_seen": "2026-12-13",
+    "location": "神奈川県足柄上郡大井町上大井913-2",
+    "price_man": 580,
+    "area_sqm": 171.3,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_20588081/",
+    "text": "上大井（上大井駅） 580万円",
+    "removed_on": "2026-12-14",
     "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
   }
 }
