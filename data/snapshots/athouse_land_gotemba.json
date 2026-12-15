@@ -2,7 +2,7 @@
   "keys": {
     "https://www.at-house.jp/uri-tochi/detail-6a505e1e5fafe31e804a5a8a/|御殿場市竈": {
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "location": "御殿場市竈",
       "price_man": 1080,
       "area_sqm": 275.9,
@@ -31,7 +31,7 @@
     },
     "https://www.at-house.jp/uri-tochi/detail-6323c530ce03c249fa43532d/|御殿場市西田中": {
       "first_seen": "2026-09-22",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "location": "御殿場市西田中",
       "price_man": 1230,
       "area_sqm": 175.0,
@@ -60,7 +60,7 @@
     },
     "https://www.at-house.jp/uri-tochi/detail-6aed6087b8d4db315cc7897b/|御殿場市川島田": {
       "first_seen": "2026-11-07",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "location": "御殿場市川島田",
       "price_man": 1280,
       "area_sqm": 353.9,
@@ -89,7 +89,7 @@
     },
     "https://www.at-house.jp/uri-tochi/detail-6473f11c83588c13d54fe09b/|御殿場市川島田": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "location": "御殿場市川島田",
       "price_man": 1300,
       "area_sqm": 188.2,
@@ -118,7 +118,7 @@
     },
     "https://www.at-house.jp/uri-tochi/detail-693a198bf8a8a4e1d7e9bc59/|御殿場市塚原": {
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "location": "御殿場市塚原",
       "price_man": 1585,
       "area_sqm": 338.1,
@@ -146,6 +146,6 @@
       "tab": "camp"
     }
   },
-  "hash": "96fc22a05ff8aa24",
-  "fetched_at": "2026-12-14T18:54:39.264971"
+  "hash": "3aba8cb8d45b50d0",
+  "fetched_at": "2026-12-16T00:59:50.200979"
 }

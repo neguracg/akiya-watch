@@ -472,17 +472,6 @@
     "removed_on": "2026-12-12",
     "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_20849793/|吉田島（開成駅） 1000万円": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-12",
-    "location": "神奈川県足柄上郡開成町吉田島",
-    "price_man": 1000,
-    "area_sqm": 126.0,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_20849793/",
-    "text": "吉田島（開成駅） 1000万円",
-    "removed_on": "2026-12-13",
-    "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_20588081/|上大井（上大井駅） 580万円": {
     "first_seen": "2026-11-17",
     "last_seen": "2026-12-13",
@@ -492,6 +481,17 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_20588081/",
     "text": "上大井（上大井駅） 580万円",
     "removed_on": "2026-12-14",
+    "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_22035338/|中之名 1000万円～1320万円": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-14",
+    "location": "神奈川県足柄上郡開成町中之名",
+    "price_man": 1000,
+    "area_sqm": 118.8,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/nc_22035338/",
+    "text": "中之名 1000万円～1320万円",
+    "removed_on": "2026-12-16",
     "site_name": "SUUMO 土地 足柄上郡（山北町ほか）"
   }
 }

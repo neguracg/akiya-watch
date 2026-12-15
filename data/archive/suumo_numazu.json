@@ -2837,17 +2837,6 @@
     "removed_on": "2026-11-24",
     "site_name": "SUUMO 土地 沼津市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_73896964/|共働き世帯におすすめ！根方街道・高速IC車3分圏内、ららぽーと沼津車約4分": {
-    "first_seen": "2026-11-24",
-    "last_seen": "2026-11-26",
-    "location": "静岡県沼津市東椎路1303-37",
-    "price_man": 850,
-    "area_sqm": 115.7,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_73896964/",
-    "text": "共働き世帯におすすめ！根方街道・高速IC車3分圏内、ららぽーと沼津車約4分",
-    "removed_on": "2026-11-27",
-    "site_name": "SUUMO 土地 沼津市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_78345343/|家族で住みやすい学生も嬉しい立地☆徒歩で「原」駅約19分、近隣バス停約3分": {
     "first_seen": "2026-11-24",
     "last_seen": "2026-11-26",
@@ -2881,17 +2870,6 @@
     "removed_on": "2026-11-28",
     "site_name": "SUUMO 土地 沼津市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_78345343/|共働きにおすすめ！スーパー・飲食が徒歩圏内で、忙しくても生活利便性が高い！": {
-    "first_seen": "2026-11-27",
-    "last_seen": "2026-11-27",
-    "location": "静岡県沼津市原町中３-10-17",
-    "price_man": 1420,
-    "area_sqm": 194.5,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_78345343/",
-    "text": "共働きにおすすめ！スーパー・飲食が徒歩圏内で、忙しくても生活利便性が高い！",
-    "removed_on": "2026-11-28",
-    "site_name": "SUUMO 土地 沼津市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_73849716/|家族みんなで嬉しい立地！小中学校徒歩圏内で安心☆沼津駅まで徒歩約16分": {
     "first_seen": "2026-11-27",
     "last_seen": "2026-11-27",
@@ -2911,17 +2889,6 @@
     "area_sqm": 169.5,
     "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_79047272/",
     "text": "閑静な住宅街の分譲地！小学校まで徒歩約７分の立地です。",
-    "removed_on": "2026-11-28",
-    "site_name": "SUUMO 土地 沼津市"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_22006574/|車の便が良く、セリア・ワークマンが近く急な入用にも心強い！敷地290坪以上": {
-    "first_seen": "2026-11-27",
-    "last_seen": "2026-11-27",
-    "location": "静岡県沼津市原2027-1",
-    "price_man": 6800,
-    "area_sqm": 987.3,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_22006574/",
-    "text": "車の便が良く、セリア・ワークマンが近く急な入用にも心強い！敷地290坪以上",
     "removed_on": "2026-11-28",
     "site_name": "SUUMO 土地 沼津市"
   },
@@ -3539,6 +3506,72 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_22373737/",
     "text": "大岡（下土狩駅） 980万円",
     "removed_on": "2026-12-14",
+    "site_name": "SUUMO 土地 沼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_21976436/|暮らしに便利な施設が身近にそろう地域☆": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-14",
+    "location": "静岡県沼津市西椎路",
+    "price_man": 780,
+    "area_sqm": 100.7,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_21976436/",
+    "text": "暮らしに便利な施設が身近にそろう地域☆",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 沼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_73896964/|豊かな暮らしを叶える閑静な立地。ららぽーと・根方街道・高速IC車4分圏内☆": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14",
+    "location": "静岡県沼津市東椎路1303-37",
+    "price_man": 850,
+    "area_sqm": 115.7,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_73896964/",
+    "text": "豊かな暮らしを叶える閑静な立地。ららぽーと・根方街道・高速IC車4分圏内☆",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 沼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_20374403/|日当たりの良い４９坪整形地☆": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-14",
+    "location": "静岡県沼津市大岡",
+    "price_man": 1080,
+    "area_sqm": 165.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_20374403/",
+    "text": "日当たりの良い４９坪整形地☆",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 沼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_78345343/|家族で住みやすい学生にも嬉しい立地☆徒歩で「原」駅約19分、近隣バス停約3分": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14",
+    "location": "静岡県沼津市原町中３-10-17",
+    "price_man": 1420,
+    "area_sqm": 194.5,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_78345343/",
+    "text": "家族で住みやすい学生にも嬉しい立地☆徒歩で「原」駅約19分、近隣バス停約3分",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 沼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_20728680/|広々約99坪の敷地☆日当たりのいい角地☆": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-14",
+    "location": "静岡県沼津市西間門442",
+    "price_man": 1990,
+    "area_sqm": 330.6,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_20728680/",
+    "text": "広々約99坪の敷地☆日当たりのいい角地☆",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 沼津市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_22006574/|国一　車約3分、高速スマートIC車約9分だから遠方へのアクセスも良好！": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14",
+    "location": "静岡県沼津市原2027-1",
+    "price_man": 6800,
+    "area_sqm": 987.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_numazu/nc_22006574/",
+    "text": "国一　車約3分、高速スマートIC車約9分だから遠方へのアクセスも良好！",
+    "removed_on": "2026-12-16",
     "site_name": "SUUMO 土地 沼津市"
   }
 }

@@ -538,28 +538,6 @@
     "removed_on": "2026-11-29",
     "site_name": "SUUMO 土地 藤枝市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78298041/|藤枝駅まで徒歩約７分♪青島東・青島中エリア駅近くでお探しの方にお勧め！": {
-    "first_seen": "2026-10-09",
-    "last_seen": "2026-12-01",
-    "location": "静岡県藤枝市駅前１-16-9",
-    "price_man": 2355,
-    "area_sqm": 140.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78298041/",
-    "text": "藤枝駅まで徒歩約７分♪青島東・青島中エリア駅近くでお探しの方にお勧め！",
-    "removed_on": "2026-12-03",
-    "site_name": "SUUMO 土地 藤枝市"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78145055/|【全2区画】藤枝駅まで徒歩約9分♪南向き日当たり良好！建築条件はありません": {
-    "first_seen": "2026-11-25",
-    "last_seen": "2026-12-01",
-    "location": "静岡県藤枝市駅前３",
-    "price_man": 3725,
-    "area_sqm": 176.0,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_78145055/",
-    "text": "【全2区画】藤枝駅まで徒歩約9分♪南向き日当たり良好！建築条件はありません",
-    "removed_on": "2026-12-03",
-    "site_name": "SUUMO 土地 藤枝市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_21562665/|ホームポジション◆建築条件なし◆県道381号線至近、交通・買い物便利": {
     "first_seen": "2026-09-04",
     "last_seen": "2026-12-03",
@@ -657,6 +635,17 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_21185393/",
     "text": "JR藤枝駅徒歩圏内　/　建築条件付き南向きで陽当たり良好！",
     "removed_on": "2026-12-12",
+    "site_name": "SUUMO 土地 藤枝市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20273239/|藤枝駅まで徒歩約18分☆3方向道路南向きお好きなメーカーで建築可能です♪": {
+    "first_seen": "2026-11-04",
+    "last_seen": "2026-12-14",
+    "location": "静岡県藤枝市高岡３",
+    "price_man": 1390,
+    "area_sqm": 189.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujieda/nc_20273239/",
+    "text": "藤枝駅まで徒歩約18分☆3方向道路南向きお好きなメーカーで建築可能です♪",
+    "removed_on": "2026-12-16",
     "site_name": "SUUMO 土地 藤枝市"
   }
 }

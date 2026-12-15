@@ -2913,5 +2913,16 @@
     "text": "神谷（神谷駅） 2800万円",
     "removed_on": "2026-12-13",
     "site_name": "SUUMO 土地 富士市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21252082/|今泉１（本吉原駅） 900万円": {
+    "first_seen": "2026-11-03",
+    "last_seen": "2026-12-14",
+    "location": "静岡県富士市今泉１",
+    "price_man": 900,
+    "area_sqm": 132.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fuji/nc_21252082/",
+    "text": "今泉１（本吉原駅） 900万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 富士市"
   }
 }

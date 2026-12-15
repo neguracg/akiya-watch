@@ -1252,5 +1252,27 @@
     "text": "小田急電鉄（株）旧分譲地内の閑静な住宅地",
     "removed_on": "2026-12-14",
     "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20563259/|西田原 1280万円": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-14",
+    "location": "神奈川県秦野市西田原",
+    "price_man": 1280,
+    "area_sqm": 155.9,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20563259/",
+    "text": "西田原 1280万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_21967665/|東田原 1380万円": {
+    "first_seen": "2026-10-18",
+    "last_seen": "2026-12-14",
+    "location": "神奈川県秦野市東田原",
+    "price_man": 1380,
+    "area_sqm": 216.6,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_21967665/",
+    "text": "東田原 1380万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 秦野市"
   }
 }

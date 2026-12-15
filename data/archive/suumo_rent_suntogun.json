@@ -135959,17 +135959,6 @@
     "removed_on": "2026-12-08",
     "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
   },
-  "https://suumo.jp/chintai/jnc_000103601809/?bc=100478852543|ロイヤルガーデン": {
-    "first_seen": "2026-12-07",
-    "last_seen": "2026-12-08",
-    "location": "静岡県駿東郡清水町畑中",
-    "price_man": 17.0,
-    "area_sqm": 132.3,
-    "url": "https://suumo.jp/chintai/jnc_000103601809/?bc=100478852543",
-    "text": "ロイヤルガーデン",
-    "removed_on": "2026-12-09",
-    "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
-  },
   "https://suumo.jp/chintai/jnc_000069719394/?bc=100516677466|ロイヤルコート富士見": {
     "first_seen": "2026-12-09",
     "last_seen": "2026-12-09",
@@ -136047,28 +136036,6 @@
     "removed_on": "2026-12-12",
     "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
   },
-  "https://suumo.jp/chintai/jnc_000099655728/?bc=100050360956|ロイヤルコート富士見": {
-    "first_seen": "2026-12-12",
-    "last_seen": "2026-12-12",
-    "location": "静岡県駿東郡清水町柿田",
-    "price_man": 9.5,
-    "area_sqm": 75.0,
-    "url": "https://suumo.jp/chintai/jnc_000099655728/?bc=100050360956",
-    "text": "ロイヤルコート富士見",
-    "removed_on": "2026-12-13",
-    "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
-  },
-  "https://suumo.jp/chintai/jnc_000069719394/?bc=100521610426|ロイヤルコート富士見": {
-    "first_seen": "2026-12-12",
-    "last_seen": "2026-12-12",
-    "location": "静岡県駿東郡清水町柿田",
-    "price_man": 10.0,
-    "area_sqm": 77.3,
-    "url": "https://suumo.jp/chintai/jnc_000069719394/?bc=100521610426",
-    "text": "ロイヤルコート富士見",
-    "removed_on": "2026-12-13",
-    "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
-  },
   "https://suumo.jp/chintai/jnc_000069719394/?bc=100516677986|ロイヤルコート富士見": {
     "first_seen": "2026-12-13",
     "last_seen": "2026-12-13",
@@ -136078,6 +136045,39 @@
     "url": "https://suumo.jp/chintai/jnc_000069719394/?bc=100516677986",
     "text": "ロイヤルコート富士見",
     "removed_on": "2026-12-14",
+    "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000103601809/?bc=100538515219|ロイヤルガーデン": {
+    "first_seen": "2026-12-09",
+    "last_seen": "2026-12-14",
+    "location": "静岡県駿東郡清水町畑中",
+    "price_man": 17.0,
+    "area_sqm": 132.3,
+    "url": "https://suumo.jp/chintai/jnc_000103601809/?bc=100538515219",
+    "text": "ロイヤルガーデン",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000099655728/?bc=100539468523|ロイヤルコート富士見": {
+    "first_seen": "2026-12-13",
+    "last_seen": "2026-12-14",
+    "location": "静岡県駿東郡清水町柿田",
+    "price_man": 9.5,
+    "area_sqm": 75.0,
+    "url": "https://suumo.jp/chintai/jnc_000099655728/?bc=100539468523",
+    "text": "ロイヤルコート富士見",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000069719394/?bc=100537830452|ロイヤルコート富士見": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-14",
+    "location": "静岡県駿東郡清水町柿田",
+    "price_man": 10.0,
+    "area_sqm": 75.0,
+    "url": "https://suumo.jp/chintai/jnc_000069719394/?bc=100537830452",
+    "text": "ロイヤルコート富士見",
+    "removed_on": "2026-12-16",
     "site_name": "SUUMO 賃貸 駿東郡（清水/長泉） 4K以上"
   }
 }

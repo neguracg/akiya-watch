@@ -1,8 +1,39 @@
 {
   "keys": {
+    "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_22421466/|☆　建築条件なし！→お好きなハウスメーカーでお家が建てられます。": {
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "location": "静岡県駿東郡小山町中島",
+      "price_man": 870,
+      "area_sqm": 389.0,
+      "url": "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_22421466/",
+      "text": "☆　建築条件なし！→お好きなハウスメーカーでお家が建てられます。",
+      "shubetsu": "更地",
+      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 7.4,
+      "verdict": "不適合",
+      "interest": [
+        "外輪山西麓"
+      ],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "小山町",
+      "tab": "camp"
+    },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_77183215/|田園風景の長閑な環境！約175坪の広くて平坦な土地！古家有！菜園可能！": {
       "first_seen": "2026-11-06",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "location": "静岡県駿東郡小山町大胡田",
       "price_man": 2000,
       "area_sqm": 580.1,
@@ -31,7 +62,7 @@
     },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_22306093/|広々土地99.82坪！資材置き場に最適です☆建築条件はございません♪": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "location": "静岡県駿東郡小山町菅沼",
       "price_man": 800,
       "area_sqm": 330.0,
@@ -60,7 +91,7 @@
     },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_21705458/|藤曲（駿河小山駅） 880万円": {
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "location": "静岡県駿東郡小山町藤曲",
       "price_man": 880,
       "area_sqm": 272.4,
@@ -88,6 +119,6 @@
       "tab": "camp"
     }
   },
-  "hash": "eb4a6e696bfe852e",
-  "fetched_at": "2026-12-14T19:05:01.015992"
+  "hash": "73f6e3a0ccaf8918",
+  "fetched_at": "2026-12-16T01:10:08.050555"
 }

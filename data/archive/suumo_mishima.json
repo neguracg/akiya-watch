@@ -1198,28 +1198,6 @@
     "removed_on": "2026-12-11",
     "site_name": "SUUMO 土地 三島市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21714297/|前面公道約4m　敷地面積約62㎡": {
-    "first_seen": "2026-11-03",
-    "last_seen": "2026-12-11",
-    "location": "静岡県三島市青木",
-    "price_man": 610,
-    "area_sqm": 62.0,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21714297/",
-    "text": "前面公道約4m　敷地面積約62㎡",
-    "removed_on": "2026-12-12",
-    "site_name": "SUUMO 土地 三島市"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21714298/|敷地面積約48.7坪 接道間口約11.6ｍ 前面公道４ｍ": {
-    "first_seen": "2026-11-03",
-    "last_seen": "2026-12-11",
-    "location": "静岡県三島市藤代町",
-    "price_man": 2180,
-    "area_sqm": 161.1,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21714298/",
-    "text": "敷地面積約48.7坪 接道間口約11.6ｍ 前面公道４ｍ",
-    "removed_on": "2026-12-12",
-    "site_name": "SUUMO 土地 三島市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21920830/|◇建築条件なし！お好きなハウスメーカーで建築可能！！": {
     "first_seen": "2026-12-03",
     "last_seen": "2026-12-13",
@@ -1229,6 +1207,50 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21920830/",
     "text": "◇建築条件なし！お好きなハウスメーカーで建築可能！！",
     "removed_on": "2026-12-14",
+    "site_name": "SUUMO 土地 三島市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_20697228/|４／２０価格改定■住宅用地■敷地約３０．０５坪■南西角地": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-14",
+    "location": "静岡県三島市富士ビレッジ204-57",
+    "price_man": 895,
+    "area_sqm": 99.3,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_20697228/",
+    "text": "４／２０価格改定■住宅用地■敷地約３０．０５坪■南西角地",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 三島市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_20727667/|三島市大場分譲地！大場駅まで徒歩約4分☆": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-14",
+    "location": "静岡県三島市大場246-18",
+    "price_man": 1780,
+    "area_sqm": 172.4,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_20727667/",
+    "text": "三島市大場分譲地！大場駅まで徒歩約4分☆",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 三島市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_77233691/|広々80坪建築条件無し☆日当たり良好☆": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-14",
+    "location": "静岡県三島市三恵台",
+    "price_man": 1980,
+    "area_sqm": 267.4,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_77233691/",
+    "text": "広々80坪建築条件無し☆日当たり良好☆",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 三島市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21990374/|◆大場駅徒歩４分の新規分譲地☆◆全区画５０坪以上のゆとりある敷地": {
+    "first_seen": "2026-11-28",
+    "last_seen": "2026-12-14",
+    "location": "静岡県三島市大場246-18",
+    "price_man": 1780,
+    "area_sqm": 172.4,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21990374/",
+    "text": "◆大場駅徒歩４分の新規分譲地☆◆全区画５０坪以上のゆとりある敷地",
+    "removed_on": "2026-12-16",
     "site_name": "SUUMO 土地 三島市"
   }
 }
