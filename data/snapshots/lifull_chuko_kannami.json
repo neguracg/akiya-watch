@@ -281,6 +281,37 @@
       "machi": "",
       "tab": "home"
     },
+    "https://www.homes.co.jp/kodate/b-1111450005841/|南箱根ダイヤランド　売戸建": {
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "location": "南箱根ダイヤランド　売戸建",
+      "price_man": 1650,
+      "area_sqm": 263.7,
+      "url": "https://www.homes.co.jp/kodate/b-1111450005841/",
+      "text": "南箱根ダイヤランド　売戸建",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "畑",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 20.7,
+      "verdict": "不適合",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [
+        "南箱根ダイヤランド"
+      ],
+      "zokujinsei": false,
+      "machi": "",
+      "tab": "home"
+    },
     "https://www.homes.co.jp/kodate/b-33317990000182/|伊豆箱根鉄道駿豆線 大場駅 徒歩27分": {
       "first_seen": "2026-07-03",
       "last_seen": "2026-12-16",
@@ -1175,16 +1206,16 @@
       "machi": "函南町",
       "tab": "home"
     },
-    "https://www.homes.co.jp/kodate/b-1500050000489/|売中古戸建　田方郡函南町丹那": {
-      "first_seen": "2026-12-13",
+    "https://www.homes.co.jp/kodate/b-1111450004468/|南箱根ダイヤランド　売戸建": {
+      "first_seen": "2026-11-10",
       "last_seen": "2026-12-16",
-      "location": "売中古戸建　田方郡函南町丹那",
-      "price_man": 2650,
-      "area_sqm": 370.5,
-      "url": "https://www.homes.co.jp/kodate/b-1500050000489/",
-      "text": "売中古戸建　田方郡函南町丹那",
-      "shubetsu": "空き家",
-      "shubetsu_reason": "掲載に空き家表記",
+      "location": "南箱根ダイヤランド　売戸建",
+      "price_man": 580,
+      "area_sqm": 269.0,
+      "url": "https://www.homes.co.jp/kodate/b-1111450004468/",
+      "text": "南箱根ダイヤランド　売戸建",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -1195,13 +1226,17 @@
       "chimoku": "田",
       "toshikeikaku": "—",
       "setsudo": null,
-      "tsubo_man": 23.6,
-      "verdict": "適合",
+      "tsubo_man": 7.1,
+      "verdict": "不適合",
       "interest": [],
-      "caution": [],
-      "ng_areas": [],
+      "caution": [
+        "温泉"
+      ],
+      "ng_areas": [
+        "南箱根ダイヤランド"
+      ],
       "zokujinsei": false,
-      "machi": "函南町",
+      "machi": "",
       "tab": "home"
     },
     "https://www.homes.co.jp/kodate/b-1111450005833/|南箱根ダイヤランド　売戸建": {
@@ -1226,39 +1261,6 @@
       "setsudo": null,
       "tsubo_man": 13.1,
       "verdict": "適合",
-      "interest": [],
-      "caution": [
-        "温泉"
-      ],
-      "ng_areas": [
-        "南箱根ダイヤランド"
-      ],
-      "zokujinsei": false,
-      "machi": "",
-      "tab": "home"
-    },
-    "https://www.homes.co.jp/kodate/b-1111450004468/|南箱根ダイヤランド　売戸建": {
-      "first_seen": "2026-11-10",
-      "last_seen": "2026-12-16",
-      "location": "南箱根ダイヤランド　売戸建",
-      "price_man": 580,
-      "area_sqm": 269.0,
-      "url": "https://www.homes.co.jp/kodate/b-1111450004468/",
-      "text": "南箱根ダイヤランド　売戸建",
-      "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 7.1,
-      "verdict": "不適合",
       "interest": [],
       "caution": [
         "温泉"
@@ -1329,6 +1331,37 @@
       "caution": [
         "別荘地"
       ],
+      "ng_areas": [
+        "南箱根ダイヤランド"
+      ],
+      "zokujinsei": false,
+      "machi": "",
+      "tab": "home"
+    },
+    "https://www.homes.co.jp/kodate/b-1111450005840/|南箱根ダイヤランド　売戸建": {
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "location": "南箱根ダイヤランド　売戸建",
+      "price_man": 950,
+      "area_sqm": 193.0,
+      "url": "https://www.homes.co.jp/kodate/b-1111450005840/",
+      "text": "南箱根ダイヤランド　売戸建",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "田",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 16.3,
+      "verdict": "不適合",
+      "interest": [],
+      "caution": [],
       "ng_areas": [
         "南箱根ダイヤランド"
       ],
@@ -1554,16 +1587,16 @@
       "machi": "",
       "tab": "home"
     },
-    "https://www.homes.co.jp/kodate/b-1436870001941/|函南町柏谷　中古戸建": {
-      "first_seen": "2026-12-16",
+    "https://www.homes.co.jp/kodate/b-1500050000489/|売中古戸建　田方郡函南町丹那": {
+      "first_seen": "2026-12-13",
       "last_seen": "2026-12-16",
-      "location": "函南町柏谷　中古戸建",
-      "price_man": 1075,
-      "area_sqm": 217.1,
-      "url": "https://www.homes.co.jp/kodate/b-1436870001941/",
-      "text": "函南町柏谷　中古戸建",
-      "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "location": "売中古戸建　田方郡函南町丹那",
+      "price_man": 2650,
+      "area_sqm": 370.5,
+      "url": "https://www.homes.co.jp/kodate/b-1500050000489/",
+      "text": "売中古戸建　田方郡函南町丹那",
+      "shubetsu": "空き家",
+      "shubetsu_reason": "掲載に空き家表記",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -1571,11 +1604,11 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "田",
       "toshikeikaku": "—",
       "setsudo": null,
-      "tsubo_man": 16.4,
-      "verdict": "不適合",
+      "tsubo_man": 23.6,
+      "verdict": "適合",
       "interest": [],
       "caution": [],
       "ng_areas": [],
@@ -1869,39 +1902,6 @@
       "machi": "",
       "tab": "home"
     },
-    "https://www.homes.co.jp/kodate/b-1111450005470/|南箱根ダイヤランド　売戸建": {
-      "first_seen": "2026-11-10",
-      "last_seen": "2026-12-16",
-      "location": "南箱根ダイヤランド　売戸建",
-      "price_man": 918,
-      "area_sqm": 298.0,
-      "url": "https://www.homes.co.jp/kodate/b-1111450005470/",
-      "text": "南箱根ダイヤランド　売戸建",
-      "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "畑",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 10.2,
-      "verdict": "不適合",
-      "interest": [],
-      "caution": [
-        "温泉"
-      ],
-      "ng_areas": [
-        "南箱根ダイヤランド"
-      ],
-      "zokujinsei": false,
-      "machi": "",
-      "tab": "home"
-    },
     "https://www.homes.co.jp/kodate/b-1370150000668/|JR東海道本線 熱海駅 13.3km": {
       "first_seen": "2026-11-10",
       "last_seen": "2026-12-16",
@@ -1923,6 +1923,39 @@
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 38.7,
+      "verdict": "不適合",
+      "interest": [],
+      "caution": [
+        "温泉"
+      ],
+      "ng_areas": [
+        "南箱根ダイヤランド"
+      ],
+      "zokujinsei": false,
+      "machi": "",
+      "tab": "home"
+    },
+    "https://www.homes.co.jp/kodate/b-1111450005470/|南箱根ダイヤランド　売戸建": {
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-12-16",
+      "location": "南箱根ダイヤランド　売戸建",
+      "price_man": 918,
+      "area_sqm": 298.0,
+      "url": "https://www.homes.co.jp/kodate/b-1111450005470/",
+      "text": "南箱根ダイヤランド　売戸建",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "畑",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 10.2,
       "verdict": "不適合",
       "interest": [],
       "caution": [
@@ -2000,6 +2033,35 @@
       "machi": "",
       "tab": "home"
     },
+    "https://www.homes.co.jp/kodate/b-1265050002777/|函南町上沢中古住宅": {
+      "first_seen": "2026-11-29",
+      "last_seen": "2026-12-16",
+      "location": "函南町上沢中古住宅",
+      "price_man": 1480,
+      "area_sqm": 397.0,
+      "url": "https://www.homes.co.jp/kodate/b-1265050002777/",
+      "text": "函南町上沢中古住宅",
+      "shubetsu": "空き家",
+      "shubetsu_reason": "掲載に空き家表記",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "田",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 12.3,
+      "verdict": "適合",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "函南町",
+      "tab": "home"
+    },
     "https://www.homes.co.jp/kodate/b-33310640001039/|南箱根ダイヤランド": {
       "first_seen": "2026-11-10",
       "last_seen": "2026-12-16",
@@ -2031,35 +2093,6 @@
       ],
       "zokujinsei": false,
       "machi": "",
-      "tab": "home"
-    },
-    "https://www.homes.co.jp/kodate/b-1265050002777/|函南町上沢中古住宅": {
-      "first_seen": "2026-11-29",
-      "last_seen": "2026-12-16",
-      "location": "函南町上沢中古住宅",
-      "price_man": 1480,
-      "area_sqm": 397.0,
-      "url": "https://www.homes.co.jp/kodate/b-1265050002777/",
-      "text": "函南町上沢中古住宅",
-      "shubetsu": "空き家",
-      "shubetsu_reason": "掲載に空き家表記",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 12.3,
-      "verdict": "適合",
-      "interest": [],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "函南町",
       "tab": "home"
     },
     "https://www.homes.co.jp/kodate/b-1490460001849/|函南町柏谷　中古戸建": {
@@ -2362,40 +2395,6 @@
       "machi": "",
       "tab": "home"
     },
-    "https://www.homes.co.jp/kodate/b-33310640001128/|南箱根ダイヤランド": {
-      "first_seen": "2026-11-10",
-      "last_seen": "2026-12-16",
-      "location": "南箱根ダイヤランド",
-      "price_man": 350,
-      "area_sqm": 302.0,
-      "url": "https://www.homes.co.jp/kodate/b-33310640001128/",
-      "text": "南箱根ダイヤランド",
-      "shubetsu": "空き家",
-      "shubetsu_reason": "掲載に空き家表記",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 3.8,
-      "verdict": "不適合",
-      "interest": [],
-      "caution": [
-        "別荘地",
-        "温泉"
-      ],
-      "ng_areas": [
-        "南箱根ダイヤランド"
-      ],
-      "zokujinsei": false,
-      "machi": "",
-      "tab": "home"
-    },
     "https://www.homes.co.jp/kodate/b-1265050001876/|函南町平井中古住宅": {
       "first_seen": "2026-11-10",
       "last_seen": "2026-12-16",
@@ -2452,6 +2451,40 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
+      "tab": "home"
+    },
+    "https://www.homes.co.jp/kodate/b-33310640001128/|南箱根ダイヤランド": {
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-12-16",
+      "location": "南箱根ダイヤランド",
+      "price_man": 350,
+      "area_sqm": 302.0,
+      "url": "https://www.homes.co.jp/kodate/b-33310640001128/",
+      "text": "南箱根ダイヤランド",
+      "shubetsu": "空き家",
+      "shubetsu_reason": "掲載に空き家表記",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "田",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 3.8,
+      "verdict": "不適合",
+      "interest": [],
+      "caution": [
+        "別荘地",
+        "温泉"
+      ],
+      "ng_areas": [
+        "南箱根ダイヤランド"
+      ],
+      "zokujinsei": false,
+      "machi": "",
       "tab": "home"
     },
     "https://www.homes.co.jp/kodate/b-1490460001636/|函南町柏谷　中古戸建": {
@@ -2512,39 +2545,6 @@
       "machi": "函南町",
       "tab": "home"
     },
-    "https://www.homes.co.jp/kodate/b-39049880000728/|（南箱根ダイヤランド）温泉権利付き": {
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-16",
-      "location": "（南箱根ダイヤランド）温泉権利付き",
-      "price_man": 3500,
-      "area_sqm": 1401.0,
-      "url": "https://www.homes.co.jp/kodate/b-39049880000728/",
-      "text": "（南箱根ダイヤランド）温泉権利付き",
-      "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 8.3,
-      "verdict": "不適合",
-      "interest": [],
-      "caution": [
-        "温泉"
-      ],
-      "ng_areas": [
-        "南箱根ダイヤランド"
-      ],
-      "zokujinsei": false,
-      "machi": "",
-      "tab": "home"
-    },
     "https://www.homes.co.jp/kodate/b-33310650000002/|JR東海道本線 熱海駅 20km": {
       "first_seen": "2026-11-21",
       "last_seen": "2026-12-16",
@@ -2567,6 +2567,39 @@
       "setsudo": null,
       "tsubo_man": 4.2,
       "verdict": "適合",
+      "interest": [],
+      "caution": [
+        "温泉"
+      ],
+      "ng_areas": [
+        "南箱根ダイヤランド"
+      ],
+      "zokujinsei": false,
+      "machi": "",
+      "tab": "home"
+    },
+    "https://www.homes.co.jp/kodate/b-39049880000728/|（南箱根ダイヤランド）温泉権利付き": {
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
+      "location": "（南箱根ダイヤランド）温泉権利付き",
+      "price_man": 3500,
+      "area_sqm": 1401.0,
+      "url": "https://www.homes.co.jp/kodate/b-39049880000728/",
+      "text": "（南箱根ダイヤランド）温泉権利付き",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "田",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 8.3,
+      "verdict": "不適合",
       "interest": [],
       "caution": [
         "温泉"
@@ -3228,6 +3261,6 @@
       "tab": "home"
     }
   },
-  "hash": "fbfdf49b947eda75",
-  "fetched_at": "2026-12-16T02:07:29.787371"
+  "hash": "f96696569c84c7b4",
+  "fetched_at": "2026-12-16T19:55:22.072919"
 }

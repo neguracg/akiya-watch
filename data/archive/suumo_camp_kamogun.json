@@ -53,5 +53,27 @@
     "text": "稲取（伊豆稲取駅） 1億800万円",
     "removed_on": "2026-11-04",
     "site_name": "SUUMO 土地 賀茂郡（西伊豆/東伊豆/南伊豆/河津/松崎）"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22204556/|見高 980万円": {
+    "first_seen": "2026-11-18",
+    "last_seen": "2026-12-16",
+    "location": "静岡県賀茂郡河津町見高",
+    "price_man": 980,
+    "area_sqm": 667.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22204556/",
+    "text": "見高 980万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 賀茂郡（西伊豆/東伊豆/南伊豆/河津/松崎）"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22204557/|見高 3360万円": {
+    "first_seen": "2026-11-18",
+    "last_seen": "2026-12-16",
+    "location": "静岡県賀茂郡河津町見高",
+    "price_man": 3360,
+    "area_sqm": 3674.5,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22204557/",
+    "text": "見高 3360万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 賀茂郡（西伊豆/東伊豆/南伊豆/河津/松崎）"
   }
 }

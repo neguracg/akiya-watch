@@ -60,13 +60,13 @@
       "machi": "三島市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000111652564/?bc=100503760915|グリーンパレス三島": {
+    "https://suumo.jp/chintai/jnc_000111652564/?bc=100503911512|グリーンパレス三島": {
       "first_seen": "2026-12-16",
       "last_seen": "2026-12-16",
       "location": "静岡県三島市幸原町１",
       "price_man": 12.9,
       "area_sqm": 107.9,
-      "url": "https://suumo.jp/chintai/jnc_000111652564/?bc=100503760915",
+      "url": "https://suumo.jp/chintai/jnc_000111652564/?bc=100503911512",
       "text": "グリーンパレス三島",
       "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -389,13 +389,13 @@
       "machi": "三島市",
       "tab": "rent"
     },
-    "https://suumo.jp/chintai/jnc_000110812109/?bc=100524338978|ロイヤルヒルズ加茂": {
+    "https://suumo.jp/chintai/jnc_000110812109/?bc=100528472855|ロイヤルヒルズ加茂": {
       "first_seen": "2026-12-16",
       "last_seen": "2026-12-16",
       "location": "静岡県三島市加茂",
       "price_man": 9.5,
       "area_sqm": 93.0,
-      "url": "https://suumo.jp/chintai/jnc_000110812109/?bc=100524338978",
+      "url": "https://suumo.jp/chintai/jnc_000110812109/?bc=100528472855",
       "text": "ロイヤルヒルズ加茂",
       "shubetsu": "賃貸その他",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -804,6 +804,6 @@
       "tab": "rent"
     }
   },
-  "hash": "a432b72650dded7e",
-  "fetched_at": "2026-12-16T00:57:45.814260"
+  "hash": "76b7ea30ab419678",
+  "fetched_at": "2026-12-16T18:44:30.612989"
 }

@@ -234,6 +234,35 @@
       "machi": "御殿場市",
       "tab": "camp"
     },
+    "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_22427316/|◇敷地面積広々７０坪ございます♪◇小中学校まで徒歩１０分圏内！": {
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "location": "静岡県御殿場市萩原",
+      "price_man": 1280,
+      "area_sqm": 232.1,
+      "url": "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_22427316/",
+      "text": "◇敷地面積広々７０坪ございます♪◇小中学校まで徒歩１０分圏内！",
+      "shubetsu": "更地",
+      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 18.2,
+      "verdict": "不適合",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "御殿場市",
+      "tab": "camp"
+    },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_20745623/|☆広々とした第２東名高速道路の側道沿い": {
       "first_seen": "2026-07-12",
       "last_seen": "2026-12-16",
@@ -442,6 +471,6 @@
       "tab": "camp"
     }
   },
-  "hash": "5acd5796e3b361a9",
-  "fetched_at": "2026-12-16T01:08:50.092358"
+  "hash": "b401ebbe412f4129",
+  "fetched_at": "2026-12-16T18:54:28.304588"
 }

@@ -4,7 +4,7 @@
       "first_seen": "2026-11-01",
       "last_seen": "2026-12-16",
       "location": "静岡県 伊豆の国市",
-      "price_man": 530,
+      "price_man": 480,
       "area_sqm": 222.0,
       "url": "https://furusato-net.co.jp/bukken/18603a",
       "text": "静岡県 伊豆の国市",
@@ -20,7 +20,7 @@
       "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
-      "tsubo_man": 7.9,
+      "tsubo_man": 7.1,
       "verdict": "不適合",
       "interest": [],
       "caution": [],
@@ -121,6 +121,6 @@
       "tab": "camp"
     }
   },
-  "hash": "14b37da3cdf11063",
-  "fetched_at": "2026-12-16T01:06:12.637541"
+  "hash": "2d01449e6ce7e66f",
+  "fetched_at": "2026-12-16T18:52:25.688173"
 }

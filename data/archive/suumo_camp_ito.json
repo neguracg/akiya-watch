@@ -1571,5 +1571,16 @@
     "text": "桜ガ丘２（南伊東駅） 4200万円",
     "removed_on": "2026-12-11",
     "site_name": "SUUMO 土地 伊東市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_ito/nc_21531144/|宇佐美 1000万円": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-16",
+    "location": "静岡県伊東市宇佐美",
+    "price_man": 1000,
+    "area_sqm": 273.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_ito/nc_21531144/",
+    "text": "宇佐美 1000万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 伊東市"
   }
 }

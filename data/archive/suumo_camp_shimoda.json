@@ -42,5 +42,82 @@
     "text": "河内（蓮台寺駅） 880万円",
     "removed_on": "2026-11-04",
     "site_name": "SUUMO 土地 下田市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21814077/|吉佐美 280万円": {
+    "first_seen": "2026-09-29",
+    "last_seen": "2026-12-16",
+    "location": "静岡県下田市吉佐美",
+    "price_man": 280,
+    "area_sqm": 180.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21814077/",
+    "text": "吉佐美 280万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 下田市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782601/|白浜 500万円": {
+    "first_seen": "2026-09-25",
+    "last_seen": "2026-12-16",
+    "location": "静岡県下田市白浜3011-1",
+    "price_man": 500,
+    "area_sqm": 9958.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782601/",
+    "text": "白浜 500万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 下田市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782600/|横川 550万円": {
+    "first_seen": "2026-09-25",
+    "last_seen": "2026-12-16",
+    "location": "静岡県下田市横川",
+    "price_man": 550,
+    "area_sqm": 220.4,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782600/",
+    "text": "横川 550万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 下田市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782598/|横川（稲梓駅） 550万円": {
+    "first_seen": "2026-09-25",
+    "last_seen": "2026-12-16",
+    "location": "静岡県下田市横川",
+    "price_man": 550,
+    "area_sqm": 220.4,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782598/",
+    "text": "横川（稲梓駅） 550万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 下田市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782599/|東中 800万円": {
+    "first_seen": "2026-09-25",
+    "last_seen": "2026-12-16",
+    "location": "静岡県下田市東中",
+    "price_man": 800,
+    "area_sqm": 178.8,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782599/",
+    "text": "東中 800万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 下田市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782597/|箕作（稲梓駅） 850万円": {
+    "first_seen": "2026-09-26",
+    "last_seen": "2026-12-16",
+    "location": "静岡県下田市箕作",
+    "price_man": 850,
+    "area_sqm": 385.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782597/",
+    "text": "箕作（稲梓駅） 850万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 下田市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_78110858/|須崎 4330万円": {
+    "first_seen": "2026-07-12",
+    "last_seen": "2026-12-16",
+    "location": "静岡県下田市須崎",
+    "price_man": 4330,
+    "area_sqm": 8193.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_78110858/",
+    "text": "須崎 4330万円",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 下田市"
   }
 }

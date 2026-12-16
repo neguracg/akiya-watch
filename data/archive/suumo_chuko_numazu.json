@@ -2584,17 +2584,6 @@
     "removed_on": "2026-12-14",
     "site_name": "SUUMO 中古戸建 沼津市"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21122850/|沼津市根古屋に内外装リフォーム予定の再生住宅が登場です。駐車場は並列2台駐": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-14",
-    "location": "静岡県沼津市根古屋",
-    "price_man": 1650,
-    "area_sqm": 183.5,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21122850/",
-    "text": "沼津市根古屋に内外装リフォーム予定の再生住宅が登場です。駐車場は並列2台駐",
-    "removed_on": "2026-12-16",
-    "site_name": "SUUMO 中古戸建 沼津市"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_78375595/|建物面積60坪のRC住宅☆2021年に新築そっくりさんリノベーション済☆": {
     "first_seen": "2026-12-01",
     "last_seen": "2026-12-14",
@@ -2603,6 +2592,61 @@
     "area_sqm": 409.6,
     "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_78375595/",
     "text": "建物面積60坪のRC住宅☆2021年に新築そっくりさんリノベーション済☆",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21400499/|南西角地！陽当り良好！南面道路！広い庭で家庭菜園も可能！閑静な住環境！": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-16",
+    "location": "静岡県沼津市高砂町",
+    "price_man": 1850,
+    "area_sqm": 215.0,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21400499/",
+    "text": "南西角地！陽当り良好！南面道路！広い庭で家庭菜園も可能！閑静な住環境！",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21889155/|太陽光発電システム！片浜小学校まで徒歩８分で通学も安心♪駐車場3台分♪": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-16",
+    "location": "静岡県沼津市大諏訪",
+    "price_man": 2400,
+    "area_sqm": 125.7,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21889155/",
+    "text": "太陽光発電システム！片浜小学校まで徒歩８分で通学も安心♪駐車場3台分♪",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_20354275/|小学校まで徒歩3分！二世帯としてご利用可！内装は無垢材を使用！": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-16",
+    "location": "静岡県沼津市大諏訪",
+    "price_man": 2750,
+    "area_sqm": 456.2,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_20354275/",
+    "text": "小学校まで徒歩3分！二世帯としてご利用可！内装は無垢材を使用！",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_20352748/|◎築浅トヨタホーム！全館空調！カーポート完備！生活利便性も備えた住環境！": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-16",
+    "location": "静岡県沼津市松沢町",
+    "price_man": 4702,
+    "area_sqm": 177.4,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_20352748/",
+    "text": "◎築浅トヨタホーム！全館空調！カーポート完備！生活利便性も備えた住環境！",
+    "removed_on": "2026-12-16",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_78396031/|学園通り沿い角地！沼津駅徒歩11分！庭付き日当り良好！駐車場５台！": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-16",
+    "location": "静岡県沼津市杉崎町",
+    "price_man": 11500,
+    "area_sqm": 653.6,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_78396031/",
+    "text": "学園通り沿い角地！沼津駅徒歩11分！庭付き日当り良好！駐車場５台！",
     "removed_on": "2026-12-16",
     "site_name": "SUUMO 中古戸建 沼津市"
   }
