@@ -3617,5 +3617,38 @@
     "text": "沼津市高沢町 (沼津駅)",
     "removed_on": "2026-12-16",
     "site_name": "LIFULL 土地 沼津市"
+  },
+  "https://www.homes.co.jp/tochi/b-1579460000066/|沼津市平沼 (原駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-16",
+    "location": "沼津市平沼 (原駅)",
+    "price_man": 740,
+    "area_sqm": 448.7,
+    "url": "https://www.homes.co.jp/tochi/b-1579460000066/",
+    "text": "沼津市平沼 (原駅)",
+    "removed_on": "2026-12-17",
+    "site_name": "LIFULL 土地 沼津市"
+  },
+  "https://www.homes.co.jp/tochi/b-1579460000116/|沼津市岡宮 (沼津駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-16",
+    "location": "沼津市岡宮 (沼津駅)",
+    "price_man": 1960,
+    "area_sqm": 189.4,
+    "url": "https://www.homes.co.jp/tochi/b-1579460000116/",
+    "text": "沼津市岡宮 (沼津駅)",
+    "removed_on": "2026-12-17",
+    "site_name": "LIFULL 土地 沼津市"
+  },
+  "https://www.homes.co.jp/tochi/b-1556780000174/|沼津市根古屋 (原駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-16",
+    "location": "沼津市根古屋 (原駅)",
+    "price_man": 650,
+    "area_sqm": 200.3,
+    "url": "https://www.homes.co.jp/tochi/b-1556780000174/",
+    "text": "沼津市根古屋 (原駅)",
+    "removed_on": "2026-12-17",
+    "site_name": "LIFULL 土地 沼津市"
   }
 }
