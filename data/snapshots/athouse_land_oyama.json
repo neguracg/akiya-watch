@@ -2,7 +2,7 @@
   "keys": {
     "https://www.at-house.jp/uri-tochi/detail-67f1dedaec7f7003d675b7ef/|駿東郡小山町藤曲": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "location": "駿東郡小山町藤曲",
       "price_man": 1280,
       "area_sqm": 594.0,
@@ -30,6 +30,6 @@
       "tab": "camp"
     }
   },
-  "hash": "e3b97637118222ba",
-  "fetched_at": "2026-12-17T11:18:13.308355"
+  "hash": "465e5d3c934a22c6",
+  "fetched_at": "2026-12-18T10:28:49.645805"
 }

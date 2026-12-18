@@ -912,17 +912,6 @@
     "removed_on": "2026-11-10",
     "site_name": "SUUMO 土地 小田原市"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21892526/|最終1区画。富水駅徒歩5分×建築条件なし、43坪超の土地": {
-    "first_seen": "2026-10-11",
-    "last_seen": "2026-11-12",
-    "location": "神奈川県小田原市堀之内",
-    "price_man": 1380,
-    "area_sqm": 143.8,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21892526/",
-    "text": "最終1区画。富水駅徒歩5分×建築条件なし、43坪超の土地",
-    "removed_on": "2026-11-13",
-    "site_name": "SUUMO 土地 小田原市"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_22052642/|柳新田（富水駅） 2498万円": {
     "first_seen": "2026-10-30",
     "last_seen": "2026-11-13",
@@ -1449,6 +1438,17 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21913536/",
     "text": "蓮正寺（螢田駅） 2200万円",
     "removed_on": "2026-12-14",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21808949/|＜QUOカード5000円分＞店舗初来場＆アンケート回答でプレゼント": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-17",
+    "location": "神奈川県小田原市久野",
+    "price_man": 1780,
+    "area_sqm": 137.2,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21808949/",
+    "text": "＜QUOカード5000円分＞店舗初来場＆アンケート回答でプレゼント",
+    "removed_on": "2026-12-18",
     "site_name": "SUUMO 土地 小田原市"
   }
 }

@@ -736,17 +736,6 @@
     "removed_on": "2026-11-28",
     "site_name": "SUUMO 土地 富士宮市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/|アクティブな方へおすすめ！標高約189ｍで洪水のリスクを抑えやすい立地です": {
-    "first_seen": "2026-11-27",
-    "last_seen": "2026-11-27",
-    "location": "静岡県富士宮市杉田509-18",
-    "price_man": 600,
-    "area_sqm": 226.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/",
-    "text": "アクティブな方へおすすめ！標高約189ｍで洪水のリスクを抑えやすい立地です",
-    "removed_on": "2026-11-28",
-    "site_name": "SUUMO 土地 富士宮市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_22058150/|ドラッグストアやスーパーが周辺にある便利な環境！建築条件付き": {
     "first_seen": "2026-11-05",
     "last_seen": "2026-11-27",
@@ -965,6 +954,50 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/",
     "text": "南側道路で明るい暮らしを叶える敷地約６８坪！車１０分圏内のスーパーも充実！",
     "removed_on": "2026-12-16",
+    "site_name": "SUUMO 土地 富士宮市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/|敷地約68坪！ゆったりした明るい生活設計が叶えられる南側道路で楽しく過ごす": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-17",
+    "location": "静岡県富士宮市杉田509-18",
+    "price_man": 600,
+    "area_sqm": 226.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78103708/",
+    "text": "敷地約68坪！ゆったりした明るい生活設計が叶えられる南側道路で楽しく過ごす",
+    "removed_on": "2026-12-18",
+    "site_name": "SUUMO 土地 富士宮市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78597260/|90坪以上の住宅用地！国道414号まで車で４分！徒歩圏内にスーパーあります！": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-12-17",
+    "location": "静岡県富士宮市山本",
+    "price_man": 700,
+    "area_sqm": 301.6,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78597260/",
+    "text": "90坪以上の住宅用地！国道414号まで車で４分！徒歩圏内にスーパーあります！",
+    "removed_on": "2026-12-18",
+    "site_name": "SUUMO 土地 富士宮市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78520268/|南東向き日当り良好！R139号へ車で９分！徒歩圏内スーパー・コンビニあります": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-12-17",
+    "location": "静岡県富士宮市星山",
+    "price_man": 830,
+    "area_sqm": 287.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_78520268/",
+    "text": "南東向き日当り良好！R139号へ車で９分！徒歩圏内スーパー・コンビニあります",
+    "removed_on": "2026-12-18",
+    "site_name": "SUUMO 土地 富士宮市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_77940811/|上井出 450万円": {
+    "first_seen": "2026-11-06",
+    "last_seen": "2026-12-17",
+    "location": "静岡県富士宮市上井出",
+    "price_man": 450,
+    "area_sqm": 875.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_fujinomiya/nc_77940811/",
+    "text": "上井出 450万円",
+    "removed_on": "2026-12-18",
     "site_name": "SUUMO 土地 富士宮市"
   }
 }
