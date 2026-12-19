@@ -615,28 +615,6 @@
     "removed_on": "2026-11-03",
     "site_name": "SUUMO 土地 静岡市清水区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21175070/|◇建築条件なし◇現況渡し◇JR「新蒲原」駅徒歩約8分◇": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-02",
-    "location": "静岡県静岡市清水区蒲原４",
-    "price_man": 930,
-    "area_sqm": 376.5,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21175070/",
-    "text": "◇建築条件なし◇現況渡し◇JR「新蒲原」駅徒歩約8分◇",
-    "removed_on": "2026-11-03",
-    "site_name": "SUUMO 土地 静岡市清水区"
-  },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21159640/|清水区押切、約43坪、建築条件なし、間口約7.6m": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-11-02",
-    "location": "静岡県静岡市清水区押切",
-    "price_man": 998,
-    "area_sqm": 142.2,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21159640/",
-    "text": "清水区押切、約43坪、建築条件なし、間口約7.6m",
-    "removed_on": "2026-11-03",
-    "site_name": "SUUMO 土地 静岡市清水区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_20512279/|上力町 1480万円": {
     "first_seen": "2026-11-01",
     "last_seen": "2026-11-02",
@@ -1449,6 +1427,28 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_20771855/",
     "text": "■土地面積約３４．９３坪！（１１５．４９㎡）",
     "removed_on": "2026-12-17",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21175070/|蒲原４（新蒲原駅） 920万円": {
+    "first_seen": "2026-11-03",
+    "last_seen": "2026-12-18",
+    "location": "静岡県静岡市清水区蒲原４",
+    "price_man": 920,
+    "area_sqm": 376.5,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21175070/",
+    "text": "蒲原４（新蒲原駅） 920万円",
+    "removed_on": "2026-12-19",
+    "site_name": "SUUMO 土地 静岡市清水区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21159640/|押切（狐ヶ崎駅） 998万円": {
+    "first_seen": "2026-11-03",
+    "last_seen": "2026-12-18",
+    "location": "静岡県静岡市清水区押切",
+    "price_man": 998,
+    "area_sqm": 142.2,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/nc_21159640/",
+    "text": "押切（狐ヶ崎駅） 998万円",
+    "removed_on": "2026-12-19",
     "site_name": "SUUMO 土地 静岡市清水区"
   }
 }

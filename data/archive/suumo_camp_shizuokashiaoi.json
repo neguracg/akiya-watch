@@ -2133,17 +2133,6 @@
     "removed_on": "2026-12-12",
     "site_name": "SUUMO 土地 静岡市葵区"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20836297/|閑静な住宅地に105坪のゆとりある売土地": {
-    "first_seen": "2026-11-27",
-    "last_seen": "2026-12-11",
-    "location": "静岡県静岡市葵区千代１",
-    "price_man": 4000,
-    "area_sqm": 350.0,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20836297/",
-    "text": "閑静な住宅地に105坪のゆとりある売土地",
-    "removed_on": "2026-12-12",
-    "site_name": "SUUMO 土地 静岡市葵区"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21205691/|南西道路の明るい整形地。生活便利施設も徒歩で完結。": {
     "first_seen": "2026-10-25",
     "last_seen": "2026-12-12",
@@ -2208,6 +2197,39 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_22010158/",
     "text": "2区画分譲地☆近隣商業施設多数で買い物便利！敷地約54坪建築条件無し♪",
     "removed_on": "2026-12-18",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_78876310/|牧ケ谷 50万円": {
+    "first_seen": "2026-11-06",
+    "last_seen": "2026-12-18",
+    "location": "静岡県静岡市葵区牧ケ谷",
+    "price_man": 50,
+    "area_sqm": 68.5,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_78876310/",
+    "text": "牧ケ谷 50万円",
+    "removed_on": "2026-12-19",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21547111/|与一３ 1680万円": {
+    "first_seen": "2026-11-20",
+    "last_seen": "2026-12-18",
+    "location": "静岡県静岡市葵区与一３-223-1",
+    "price_man": 1680,
+    "area_sqm": 125.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_21547111/",
+    "text": "与一３ 1680万円",
+    "removed_on": "2026-12-19",
+    "site_name": "SUUMO 土地 静岡市葵区"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20836297/|千代１（新静岡駅） 4000万円": {
+    "first_seen": "2026-12-13",
+    "last_seen": "2026-12-18",
+    "location": "静岡県静岡市葵区千代１",
+    "price_man": 4000,
+    "area_sqm": 350.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/nc_20836297/",
+    "text": "千代１（新静岡駅） 4000万円",
+    "removed_on": "2026-12-19",
     "site_name": "SUUMO 土地 静岡市葵区"
   }
 }

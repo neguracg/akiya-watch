@@ -527,17 +527,6 @@
     "removed_on": "2026-10-20",
     "site_name": "SUUMO 土地 小田原市"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21951461/|全2区画の新規分譲地！建築条件無し、お好きなご希望の会社で建築可能です！": {
-    "first_seen": "2026-10-17",
-    "last_seen": "2026-10-18",
-    "location": "神奈川県小田原市酒匂４-8‐14",
-    "price_man": 1680,
-    "area_sqm": 130.4,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21951461/",
-    "text": "全2区画の新規分譲地！建築条件無し、お好きなご希望の会社で建築可能です！",
-    "removed_on": "2026-10-20",
-    "site_name": "SUUMO 土地 小田原市"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21633302/|南鴨宮２（鴨宮駅） 2080万円～2480万円": {
     "first_seen": "2026-10-03",
     "last_seen": "2026-10-18",
@@ -1449,6 +1438,17 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_21808949/",
     "text": "＜QUOカード5000円分＞店舗初来場＆アンケート回答でプレゼント",
     "removed_on": "2026-12-18",
+    "site_name": "SUUMO 土地 小田原市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_22331054/|堀之内（富水駅） 3250万円": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-18",
+    "location": "神奈川県小田原市堀之内",
+    "price_man": 3250,
+    "area_sqm": 483.7,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_odawara/nc_22331054/",
+    "text": "堀之内（富水駅） 3250万円",
+    "removed_on": "2026-12-19",
     "site_name": "SUUMO 土地 小田原市"
   }
 }
