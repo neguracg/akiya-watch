@@ -3629,92 +3629,37 @@
     "removed_on": "2026-12-18",
     "site_name": "LIFULL 土地 沼津市"
   },
-  "https://www.homes.co.jp/tochi/b-33327280000043/|沼津市庄栄町 (沼津駅)": {
+  "https://www.homes.co.jp/tochi/b-1579460000066/|沼津市平沼 (原駅)": {
+    "first_seen": "2026-12-18",
+    "last_seen": "2026-12-19",
+    "location": "沼津市平沼 (原駅)",
+    "price_man": 740,
+    "area_sqm": 448.7,
+    "url": "https://www.homes.co.jp/tochi/b-1579460000066/",
+    "text": "沼津市平沼 (原駅)",
+    "removed_on": "2026-12-20",
+    "site_name": "LIFULL 土地 沼津市"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050001890/|沼津市小諏訪 (片浜駅)": {
     "first_seen": "2026-11-10",
-    "last_seen": "2026-12-18",
-    "location": "沼津市庄栄町 (沼津駅)",
-    "price_man": 2300,
-    "area_sqm": 164.8,
-    "url": "https://www.homes.co.jp/tochi/b-33327280000043/",
-    "text": "沼津市庄栄町 (沼津駅)",
-    "removed_on": "2026-12-19",
+    "last_seen": "2026-12-19",
+    "location": "沼津市小諏訪 (片浜駅)",
+    "price_man": 279,
+    "area_sqm": 308.0,
+    "url": "https://www.homes.co.jp/tochi/b-1265050001890/",
+    "text": "沼津市小諏訪 (片浜駅)",
+    "removed_on": "2026-12-20",
     "site_name": "LIFULL 土地 沼津市"
   },
-  "https://www.homes.co.jp/tochi/b-33327280000022/|沼津市大平 (沼津駅)": {
-    "first_seen": "2026-11-09",
-    "last_seen": "2026-12-18",
-    "location": "沼津市大平 (沼津駅)",
-    "price_man": 250,
-    "area_sqm": 211.0,
-    "url": "https://www.homes.co.jp/tochi/b-33327280000022/",
-    "text": "沼津市大平 (沼津駅)",
-    "removed_on": "2026-12-19",
-    "site_name": "LIFULL 土地 沼津市"
-  },
-  "https://www.homes.co.jp/tochi/b-33329030000118/|沼津市吉田町 (沼津駅)": {
-    "first_seen": "2026-11-09",
-    "last_seen": "2026-12-18",
-    "location": "沼津市吉田町 (沼津駅)",
-    "price_man": 1550,
-    "area_sqm": 193.3,
-    "url": "https://www.homes.co.jp/tochi/b-33329030000118/",
-    "text": "沼津市吉田町 (沼津駅)",
-    "removed_on": "2026-12-19",
-    "site_name": "LIFULL 土地 沼津市"
-  },
-  "https://www.homes.co.jp/tochi/b-1490460002290/|沼津市下香貫上障子 (沼津駅)": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-18",
-    "location": "沼津市下香貫上障子 (沼津駅)",
-    "price_man": 880,
-    "area_sqm": 149.4,
-    "url": "https://www.homes.co.jp/tochi/b-1490460002290/",
-    "text": "沼津市下香貫上障子 (沼津駅)",
-    "removed_on": "2026-12-19",
-    "site_name": "LIFULL 土地 沼津市"
-  },
-  "https://www.homes.co.jp/tochi/b-1490460002585/|沼津市戸田 (修善寺駅)": {
-    "first_seen": "2026-12-04",
-    "last_seen": "2026-12-18",
-    "location": "沼津市戸田 (修善寺駅)",
-    "price_man": 280,
-    "area_sqm": 330.0,
-    "url": "https://www.homes.co.jp/tochi/b-1490460002585/",
-    "text": "沼津市戸田 (修善寺駅)",
-    "removed_on": "2026-12-19",
-    "site_name": "LIFULL 土地 沼津市"
-  },
-  "https://www.homes.co.jp/tochi/b-33312110000022/|沼津市五月町": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-18",
-    "location": "沼津市五月町",
-    "price_man": 2400,
-    "area_sqm": 132.3,
-    "url": "https://www.homes.co.jp/tochi/b-33312110000022/",
-    "text": "沼津市五月町",
-    "removed_on": "2026-12-19",
-    "site_name": "LIFULL 土地 沼津市"
-  },
-  "https://www.homes.co.jp/tochi/b-33312110000012/|沼津市下香貫塩満": {
-    "first_seen": "2026-12-05",
-    "last_seen": "2026-12-18",
-    "location": "沼津市下香貫塩満",
-    "price_man": 1850,
-    "area_sqm": 301.0,
-    "url": "https://www.homes.co.jp/tochi/b-33312110000012/",
-    "text": "沼津市下香貫塩満",
-    "removed_on": "2026-12-19",
-    "site_name": "LIFULL 土地 沼津市"
-  },
-  "https://www.homes.co.jp/tochi/b-1490460001651/|沼津市沼北町1丁目 (沼津駅)": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-18",
-    "location": "沼津市沼北町1丁目 (沼津駅)",
-    "price_man": 888,
-    "area_sqm": 99.2,
-    "url": "https://www.homes.co.jp/tochi/b-1490460001651/",
-    "text": "沼津市沼北町1丁目 (沼津駅)",
-    "removed_on": "2026-12-19",
+  "https://www.homes.co.jp/tochi/b-33330170000003/|沼津市松長 (片浜駅)": {
+    "first_seen": "2026-11-18",
+    "last_seen": "2026-12-19",
+    "location": "沼津市松長 (片浜駅)",
+    "price_man": 2000,
+    "area_sqm": 355.4,
+    "url": "https://www.homes.co.jp/tochi/b-33330170000003/",
+    "text": "沼津市松長 (片浜駅)",
+    "removed_on": "2026-12-20",
     "site_name": "LIFULL 土地 沼津市"
   }
 }

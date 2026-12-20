@@ -1,33 +1,33 @@
 # akiya-watch 監視ソース一覧（SOURCES.md）
 
-最終更新: 2026-12-19 11:18（watch.py 実行時に自動更新）
+最終更新: 2026-12-20 10:43（watch.py 実行時に自動更新）
 
 | 区分 | ソース名 | 対象市町・種別 | URL | 状態 | 最終HTTP | 件数 |
 |---|---|---|---|---|---|---|
 | ① | SUUMO 土地 伊豆の国市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_izunokuni/ | 稼働(adapter) | 200 | 35 |
 | ① | SUUMO 土地 三島市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_mishima/ | 稼働(adapter) | 200 | 58 |
-| ① | SUUMO 土地 沼津市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_numazu/ | 稼働(adapter) | 200 | 116 |
+| ① | SUUMO 土地 沼津市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_numazu/ | 稼働(adapter) | 200 | 114 |
 | ① | SUUMO 土地 裾野市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_susono/ | 稼働(adapter) | 200 | 23 |
 | ① | SUUMO 土地 駿東郡（清水/長泉） | 土地 | https://suumo.jp/tochi/shizuoka/sc_suntogun/ | 稼働(adapter) | 200 | 51 |
 | ① | SUUMO 土地 田方郡（函南） | 土地 | https://suumo.jp/tochi/shizuoka/sc_tagatagun/ | 稼働(adapter) | 200 | 27 |
-| ① | SUUMO 中古戸建 伊豆の国市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/ | 稼働(adapter) | 200 | 48 |
-| ① | SUUMO 中古戸建 三島市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/ | 稼働(adapter) | 200 | 91 |
-| ① | SUUMO 中古戸建 沼津市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/ | 稼働(adapter) | 200 | 100 |
-| ① | SUUMO 中古戸建 裾野市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_susono/ | 稼働(adapter) | 200 | 49 |
+| ① | SUUMO 中古戸建 伊豆の国市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_izunokuni/ | 稼働(adapter) | 200 | 49 |
+| ① | SUUMO 中古戸建 三島市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/ | 稼働(adapter) | 200 | 89 |
+| ① | SUUMO 中古戸建 沼津市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/ | 稼働(adapter) | 200 | 98 |
+| ① | SUUMO 中古戸建 裾野市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_susono/ | 稼働(adapter) | 200 | 47 |
 | ① | SUUMO 中古戸建 駿東郡（清水/長泉） | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_suntogun/ | 稼働(adapter) | 200 | 45 |
 | ① | SUUMO 中古戸建 田方郡（函南） | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/ | 稼働(adapter) | 200 | 72 |
 | ① | SUUMO 中古戸建 熱海市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_atami/ | 稼働(adapter) | 200 | 142 |
 | ① | SUUMO 中古戸建 伊豆市 | 中古戸建 | https://suumo.jp/chukoikkodate/shizuoka/sc_izu/ | 稼働(adapter) | 200 | 24 |
 | ① | LIFULL 土地 伊豆の国市 | 土地 | https://www.homes.co.jp/tochi/shizuoka/izunokuni-city/list/ | 稼働(adapter) | 200 | 68 |
 | ① | LIFULL 土地 三島市 | 土地 | https://www.homes.co.jp/tochi/shizuoka/mishima-city/list/ | 稼働(adapter) | 200 | 94 |
-| ① | LIFULL 土地 沼津市 | 土地 | https://www.homes.co.jp/tochi/shizuoka/numazu-city/list/ | 稼働(adapter) | 200 | 238 |
+| ① | LIFULL 土地 沼津市 | 土地 | https://www.homes.co.jp/tochi/shizuoka/numazu-city/list/ | 稼働(adapter) | 200 | 244 |
 | ① | LIFULL 土地 函南町 | 土地 | https://www.homes.co.jp/tochi/shizuoka/tagata_kannami-city/list/ | 稼働(adapter) | 200 | 57 |
 | ① | LIFULL 土地 清水町 | 土地 | https://www.homes.co.jp/tochi/shizuoka/sunto_shimizu-city/list/ | 稼働(adapter) | 200 | 30 |
 | ① | LIFULL 土地 長泉町 | 土地 | https://www.homes.co.jp/tochi/shizuoka/sunto_nagaizumi-city/list/ | 未実行 | — | — |
 | ① | LIFULL 土地 裾野市 | 土地 | https://www.homes.co.jp/tochi/shizuoka/susono-city/list/ | 未実行 | — | — |
 | ① | LIFULL 中古戸建 伊豆の国市 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/izunokuni-city/list/ | 稼働(adapter) | 200 | 47 |
 | ① | LIFULL 中古戸建 三島市 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/mishima-city/list/ | 稼働(adapter) | 200 | 85 |
-| ① | LIFULL 中古戸建 沼津市 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/numazu-city/list/ | 稼働(adapter) | 200 | 144 |
+| ① | LIFULL 中古戸建 沼津市 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/numazu-city/list/ | 稼働(adapter) | 200 | 146 |
 | ① | LIFULL 中古戸建 函南町 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/tagata_kannami-city/list/ | 稼働(adapter) | 200 | 107 |
 | ① | LIFULL 中古戸建 清水町 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/sunto_shimizu-city/list/ | 未実行 | — | — |
 | ① | LIFULL 中古戸建 長泉町 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/sunto_nagaizumi-city/list/ | 未実行 | — | — |
@@ -35,8 +35,8 @@
 | ① | LIFULL 中古戸建 熱海市 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/atami-city/list/ | 未実行 | — | — |
 | ① | LIFULL 中古戸建 伊豆市 | 中古戸建 | https://www.homes.co.jp/kodate/chuko/shizuoka/izu-city/list/ | 未実行 | — | — |
 | ② | 空き家バンクしずおか 函南町 | 空き家/売買 | https://akiya-bank.shizuoka.fudohsan.jp/一覧/買う-定住タイプ/地域/田方郡函南町/ | 要確認(HTTP 403) | 403 | — |
-| ② | 空き家バンクしずおか 伊豆の国市 | 空き家/売買 | https://akiya-bank.shizuoka.fudohsan.jp/一覧/買う-定住タイプ/地域/伊豆の国市/ | 要確認(HTTP ERROR) | ERROR | — |
-| ② | 空き家バンクしずおか 三島市 | 空き家/売買 | https://akiya-bank.shizuoka.fudohsan.jp/一覧/買う-定住タイプ/地域/三島市/ | 要確認(HTTP ERROR) | ERROR | — |
+| ② | 空き家バンクしずおか 伊豆の国市 | 空き家/売買 | https://akiya-bank.shizuoka.fudohsan.jp/一覧/買う-定住タイプ/地域/伊豆の国市/ | 要確認(HTTP 403) | 403 | — |
+| ② | 空き家バンクしずおか 三島市 | 空き家/売買 | https://akiya-bank.shizuoka.fudohsan.jp/一覧/買う-定住タイプ/地域/三島市/ | 要確認(HTTP 403) | 403 | — |
 | ② | 空き家バンクしずおか 沼津市 | 空き家/売買 | https://akiya-bank.shizuoka.fudohsan.jp/一覧/買う-定住タイプ/地域/沼津市/ | 要確認(HTTP ERROR) | ERROR | — |
 | ② | 空き家バンクしずおか 清水町 | 空き家/売買 | https://akiya-bank.shizuoka.fudohsan.jp/一覧/買う-定住タイプ/地域/駿東郡清水町/ | 要確認(HTTP ERROR) | ERROR | — |
 | ② | 空き家バンクしずおか 長泉町 | 空き家/売買 | https://akiya-bank.shizuoka.fudohsan.jp/一覧/買う-定住タイプ/地域/駿東郡長泉町/ | 要確認(HTTP ERROR) | ERROR | — |
@@ -49,8 +49,8 @@
 | ④ | 家いちば 静岡県 | 個人直/空き家 | https://www.ieichiba.com/area/shizuoka | 稼働(adapter) | 200 | 1 |
 | ③-B | 真野開発 売買物件一覧 | 地場業者/売地・中古戸建 | https://manokaihatsu.com/estate/ | 稼働(adapter) | 200 | 4 |
 | ③-B | 不動産創研 全物件一覧 | 地場業者/売地・中古戸建 | https://www.fudosansoken.jp/sp-allbukken/ | 稼働(adapter) | 200 | 18 |
-| ③-B | 家っち(新日本住建販売) 函南町 土地一覧 | 地場業者/売地 | https://www.snjhkk.com/list/1-4/0-208/ | 稼働(adapter) | 200 | 25 |
-| ③-B | 家っち(新日本住建販売) 伊豆の国市 土地一覧 | 地場業者/売地 | https://www.snjhkk.com/list/1-4/0-233/ | 稼働(adapter) | 200 | 22 |
+| ③-B | 家っち(新日本住建販売) 函南町 土地一覧 | 地場業者/売地 | https://www.snjhkk.com/list/1-4/0-208/ | 稼働(adapter) | 200 | 20 |
+| ③-B | 家っち(新日本住建販売) 伊豆の国市 土地一覧 | 地場業者/売地 | https://www.snjhkk.com/list/1-4/0-233/ | 稼働(adapter) | 200 | 20 |
 | ③-B | 家っち(新日本住建販売) 三島市 土地一覧 | 地場業者/売地 | https://www.snjhkk.com/list/1-4/0-241/ | 稼働(adapter) | 200 | 20 |
 | ③-B | 家っち(新日本住建販売) 沼津市 土地一覧 | 地場業者/売地 | https://www.snjhkk.com/list/1-4/0-230/ | 稼働(adapter) | 200 | 20 |
 | ③-B | 家っち(新日本住建販売) 清水町 土地一覧 | 地場業者/売地 | https://www.snjhkk.com/list/1-4/0-219/ | 稼働(adapter) | 200 | 12 |
@@ -72,22 +72,22 @@
 | ⑦ | 東海ヤジマ 伊豆の物件一覧（土地・戸建） | 地場業者/山林・土地 | https://tokaiyajima.com/bukken/os2 | 稼働(adapter) | 200 | 102 |
 | ⑦ | 田舎暮らし物件.com（いなかも家探し） 伊豆エリア | 田舎暮らし/別荘（複数業者アグリゲータ） | https://resort-bukken.com/izu | 稼働(adapter) | 200 | 30 |
 | ⑦ | 田舎暮らし物件.com（いなかも家探し） 富士エリア | 田舎暮らし/別荘（複数業者アグリゲータ） | https://resort-bukken.com/fuji | 稼働(adapter) | 200 | 11 |
-| ⑦ | 田舎暮らし物件.com（いなかも家探し） 河口湖エリア | 田舎暮らし/別荘（複数業者アグリゲータ） | https://resort-bukken.com/kawaguchiko | 稼働(adapter) | 200 | 24 |
+| ⑦ | 田舎暮らし物件.com（いなかも家探し） 河口湖エリア | 田舎暮らし/別荘（複数業者アグリゲータ） | https://resort-bukken.com/kawaguchiko | 稼働(adapter) | 200 | 40 |
 | ① | SUUMO 土地 伊豆市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_izu/ | 稼働(adapter) | 200 | 12 |
 | ① | SUUMO 土地 熱海市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_atami/ | 稼働(adapter) | 200 | 46 |
 | ① | SUUMO 土地 伊東市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_ito/ | 稼働(adapter) | 200 | 84 |
 | ① | SUUMO 土地 御殿場市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_gotemba/ | 稼働(adapter) | 200 | 16 |
 | ① | SUUMO 土地 下田市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_shimoda/ | 稼働(adapter) | 200 | 10 |
-| ① | SUUMO 土地 富士市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_fuji/ | 稼働(adapter) | 200 | 130 |
+| ① | SUUMO 土地 富士市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_fuji/ | 稼働(adapter) | 200 | 137 |
 | ① | SUUMO 土地 賀茂郡（西伊豆/東伊豆/南伊豆/河津/松崎） | 土地 | https://suumo.jp/tochi/shizuoka/sc_kamogun/ | 稼働(adapter) | 200 | 8 |
 | ① | SUUMO 土地 駿東郡小山町 | 土地 | https://suumo.jp/tochi/shizuoka/sc_suntogun/ | 稼働(adapter) | 200 | 4 |
-| ① | SUUMO 土地 富士宮市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_fujinomiya/ | 稼働(adapter) | 200 | 65 |
-| ① | SUUMO 土地 静岡市清水区 | 土地 | https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/ | 稼働(adapter) | 200 | 106 |
-| ① | SUUMO 土地 静岡市葵区 | 土地 | https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/ | 稼働(adapter) | 200 | 131 |
+| ① | SUUMO 土地 富士宮市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_fujinomiya/ | 稼働(adapter) | 200 | 70 |
+| ① | SUUMO 土地 静岡市清水区 | 土地 | https://suumo.jp/tochi/shizuoka/sc_shizuokashishimizu/ | 稼働(adapter) | 200 | 107 |
+| ① | SUUMO 土地 静岡市葵区 | 土地 | https://suumo.jp/tochi/shizuoka/sc_shizuokashiaoi/ | 稼働(adapter) | 200 | 134 |
 | ① | SUUMO 土地 焼津市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_yaizu/ | 稼働(adapter) | 200 | 59 |
 | ① | SUUMO 土地 藤枝市 | 土地 | https://suumo.jp/tochi/shizuoka/sc_fujieda/ | 稼働(adapter) | 200 | 56 |
-| ① | SUUMO 土地 小田原市 | 土地 | https://suumo.jp/tochi/kanagawa/sc_odawara/ | 稼働(adapter) | 200 | 163 |
-| ① | SUUMO 土地 南足柄市 | 土地 | https://suumo.jp/tochi/kanagawa/sc_minamiashigara/ | 稼働(adapter) | 200 | 32 |
+| ① | SUUMO 土地 小田原市 | 土地 | https://suumo.jp/tochi/kanagawa/sc_odawara/ | 稼働(adapter) | 200 | 162 |
+| ① | SUUMO 土地 南足柄市 | 土地 | https://suumo.jp/tochi/kanagawa/sc_minamiashigara/ | 稼働(adapter) | 200 | 31 |
 | ① | SUUMO 土地 秦野市 | 土地 | https://suumo.jp/tochi/kanagawa/sc_hadano/ | 稼働(adapter) | 200 | 117 |
 | ① | SUUMO 土地 足柄上郡（山北町ほか） | 土地 | https://suumo.jp/tochi/kanagawa/sc_ashigarakamigun/ | 稼働(adapter) | 200 | 33 |
 | ① | SUUMO 土地 足柄下郡（箱根町・湯河原町） | 土地 | https://suumo.jp/tochi/kanagawa/sc_ashigarashimogun/ | 稼働(adapter) | 200 | 54 |
@@ -104,8 +104,8 @@
 | ③-B | 熱海不動産イーズ 特徴検索「富士山眺望」 | 地場業者/土地・戸建 | https://www.e-z.co.jp/search/list-spec.php?s=203&i=1 | 稼働(adapter) | 200 | 22 |
 | ③-B | 熱海不動産イーズ 土地一覧 | 地場業者/土地 | https://www.e-z.co.jp/search/list-estate.php | 稼働(adapter) | 200 | 114 |
 | ① | スマイミー静岡 売土地 御殿場市 | 土地 | https://www.shizuoka.fudohsan.jp/一覧/買う-土地/地域/御殿場市 | 要確認(HTTP 403) | 403 | — |
-| ① | スマイミー静岡 売土地 田方郡函南町 | 土地 | https://www.shizuoka.fudohsan.jp/一覧/買う-土地/地域/田方郡函南町 | 要確認(HTTP ERROR) | ERROR | — |
-| ① | スマイミー静岡 売土地 伊豆市 | 土地 | https://www.shizuoka.fudohsan.jp/一覧/買う-土地/地域/伊豆市 | 要確認(HTTP ERROR) | ERROR | — |
+| ① | スマイミー静岡 売土地 田方郡函南町 | 土地 | https://www.shizuoka.fudohsan.jp/一覧/買う-土地/地域/田方郡函南町 | 要確認(HTTP 403) | 403 | — |
+| ① | スマイミー静岡 売土地 伊豆市 | 土地 | https://www.shizuoka.fudohsan.jp/一覧/買う-土地/地域/伊豆市 | 要確認(HTTP 403) | 403 | — |
 | ① | スマイミー静岡 売土地 富士宮市 | 土地 | https://www.shizuoka.fudohsan.jp/一覧/買う-土地/地域/富士宮市 | 要確認(HTTP ERROR) | ERROR | — |
 | ① | スマイミー静岡 売土地 裾野市 | 土地 | https://www.shizuoka.fudohsan.jp/一覧/買う-土地/地域/裾野市 | 要確認(HTTP ERROR) | ERROR | — |
 | ① | スマイミー静岡 売土地 伊豆の国市 | 土地 | https://www.shizuoka.fudohsan.jp/一覧/買う-土地/地域/伊豆の国市 | 要確認(HTTP ERROR) | ERROR | — |
@@ -118,7 +118,7 @@
 | ① | しずなび 田方郡函南町 土地 | 土地 | https://buy.s-est.co.jp/area/tagatagun/land/ | 稼働(adapter) | 200 | 9 |
 | ① | しずなび 伊豆市 土地 | 土地 | https://buy.s-est.co.jp/area/izushi/land/ | 稼働(adapter) | 200 | 4 |
 | ① | しずなび 伊豆の国市 土地 | 土地 | https://buy.s-est.co.jp/area/izunokunishi/land/ | 稼働(adapter) | 200 | 5 |
-| ① | しずなび 富士市 土地 | 土地 | https://buy.s-est.co.jp/area/fujishi/land/ | 稼働(adapter) | 200 | 31 |
+| ① | しずなび 富士市 土地 | 土地 | https://buy.s-est.co.jp/area/fujishi/land/ | 稼働(adapter) | 200 | 30 |
 | ① | しずなび 駿東郡小山町 土地 | 土地 | https://buy.s-est.co.jp/area/shuntogun-oyamacho/land/ | 稼働(adapter) | 200 | 2 |
 | ⑦ | フォレステ（山いちばグループ） 山林物件 | 山林専門 | https://foreste.yamaichiba.com/ | 稼働(adapter) | 200 | 0 |
 | ⑦ | 朝霧高原 富士山麓不動産情報 | 地場業者/別荘地 | http://www3.tokai.or.jp/tosei/betusou.html | 要確認(HTTP ERROR) | ERROR | — |
@@ -134,7 +134,7 @@
 | ③-B | アットハウス 売土地 小山町 | 土地 | https://www.at-house.jp/uri-tochi/shizuoka/result/sunto_oyama-city.html | 稼働(adapter) | 200 | 1 |
 | ⑧ | SUUMO 賃貸 田方郡（函南町） 4K以上 | 賃貸 | https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=050&bs=040&ta=22&sc=22320&cb=0.0&ct=9999999&md=11&md=12&md=13&md=14&et=9999999&mb=0&mt=9999999&cn=9999999&shkr1=03&shkr2=03&shkr3=03&shkr4=03&pc=50&po1=25&po2=99 | 稼働(adapter) | 200 | 35 |
 | ⑧ | SUUMO 賃貸 伊豆の国市 4K以上 | 賃貸 | https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=050&bs=040&ta=22&sc=22225&cb=0.0&ct=9999999&md=11&md=12&md=13&md=14&et=9999999&mb=0&mt=9999999&cn=9999999&shkr1=03&shkr2=03&shkr3=03&shkr4=03&pc=50&po1=25&po2=99 | 稼働(adapter) | 200 | 1 |
-| ⑧ | SUUMO 賃貸 三島市 4K以上 | 賃貸 | https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=050&bs=040&ta=22&sc=22206&cb=0.0&ct=9999999&md=11&md=12&md=13&md=14&et=9999999&mb=0&mt=9999999&cn=9999999&shkr1=03&shkr2=03&shkr3=03&shkr4=03&pc=50&po1=25&po2=99 | 稼働(adapter) | 200 | 27 |
+| ⑧ | SUUMO 賃貸 三島市 4K以上 | 賃貸 | https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=050&bs=040&ta=22&sc=22206&cb=0.0&ct=9999999&md=11&md=12&md=13&md=14&et=9999999&mb=0&mt=9999999&cn=9999999&shkr1=03&shkr2=03&shkr3=03&shkr4=03&pc=50&po1=25&po2=99 | 稼働(adapter) | 200 | 26 |
 | ⑧ | SUUMO 賃貸 沼津市 4K以上 | 賃貸 | https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=050&bs=040&ta=22&sc=22203&cb=0.0&ct=9999999&md=11&md=12&md=13&md=14&et=9999999&mb=0&mt=9999999&cn=9999999&shkr1=03&shkr2=03&shkr3=03&shkr4=03&pc=50&po1=25&po2=99 | 稼働(adapter) | 200 | 42 |
 | ⑧ | SUUMO 賃貸 熱海市 4K以上 | 賃貸 | https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=050&bs=040&ta=22&sc=22205&cb=0.0&ct=9999999&md=11&md=12&md=13&md=14&et=9999999&mb=0&mt=9999999&cn=9999999&shkr1=03&shkr2=03&shkr3=03&shkr4=03&pc=50&po1=25&po2=99 | 稼働(adapter) | 200 | 5 |
 | ⑧ | SUUMO 賃貸 裾野市 4K以上 | 賃貸 | https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=050&bs=040&ta=22&sc=22220&cb=0.0&ct=9999999&md=11&md=12&md=13&md=14&et=9999999&mb=0&mt=9999999&cn=9999999&shkr1=03&shkr2=03&shkr3=03&shkr4=03&pc=50&po1=25&po2=99 | 稼働(adapter) | 200 | 3 |
@@ -143,7 +143,7 @@
 | ⑧ | CHINTAI 伊豆の国市 | 賃貸 | https://www.chintai.net/sizuoka/area/22225/list/ | 稼働(adapter) | 200 | 0 |
 | ⑧ | いい部屋ネット 田方郡函南町 | 賃貸 | https://www.eheya.net/shizuoka/area/22325/search/ | 要確認(HTTP 403) | 403 | — |
 | ⑧ | いい部屋ネット 三島市 | 賃貸 | https://www.eheya.net/shizuoka/area/22206/search/ | 要確認(HTTP 403) | 403 | — |
-| ⑧ | LIFULL 賃貸 田方郡函南町 | 賃貸 | https://www.homes.co.jp/chintai/shizuoka/tagata_kannami-city/list/ | 稼働(adapter) | 200 | 199 |
+| ⑧ | LIFULL 賃貸 田方郡函南町 | 賃貸 | https://www.homes.co.jp/chintai/shizuoka/tagata_kannami-city/list/ | 稼働(adapter) | 200 | 211 |
 | ⑧ | LIFULL 賃貸 伊豆の国市 4LDK以上 | 賃貸 | https://www.homes.co.jp/chintai/theme/14175/shizuoka/izunokuni-city/list/ | 稼働(adapter) | 200 | 2 |
 | ⑧ | LIFULL 賃貸 熱海市 4LDK以上 | 賃貸 | https://www.homes.co.jp/chintai/theme/14175/shizuoka/atami-city/list/ | 稼働(adapter) | 200 | 5 |
 | ⑧ | LIFULL 賃貸 伊豆市 4LDK以上 | 賃貸 | https://www.homes.co.jp/chintai/theme/14175/shizuoka/izu-city/list/ | 稼働(adapter) | 200 | 1 |

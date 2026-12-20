@@ -2,7 +2,7 @@
   "keys": {
     "https://www.ieichiba.com/project/P202500691函南町平井A2|静岡県函南町": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "location": "静岡県函南町",
       "price_man": 99,
       "area_sqm": null,
@@ -36,6 +36,6 @@
       "tab": "home"
     }
   },
-  "hash": "059e20a0fbcb3faf",
-  "fetched_at": "2026-12-19T10:01:56.566715"
+  "hash": "ec02ad1ba916a683",
+  "fetched_at": "2026-12-20T09:26:26.432509"
 }

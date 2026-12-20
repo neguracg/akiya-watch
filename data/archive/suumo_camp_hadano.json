@@ -1264,17 +1264,6 @@
     "removed_on": "2026-12-16",
     "site_name": "SUUMO 土地 秦野市"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22386482/|秦野市羽根の閑静な住宅街！建築条件なしでお好みのプランを実現": {
-    "first_seen": "2026-12-11",
-    "last_seen": "2026-12-18",
-    "location": "神奈川県秦野市羽根",
-    "price_man": 980,
-    "area_sqm": 147.3,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22386482/",
-    "text": "秦野市羽根の閑静な住宅街！建築条件なしでお好みのプランを実現",
-    "removed_on": "2026-12-19",
-    "site_name": "SUUMO 土地 秦野市"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22345075/|渋沢駅徒歩9分。丹沢山系・渋沢丘陵が望める開放的な65坪超えの売地です": {
     "first_seen": "2026-12-06",
     "last_seen": "2026-12-18",
@@ -1284,6 +1273,28 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22345075/",
     "text": "渋沢駅徒歩9分。丹沢山系・渋沢丘陵が望める開放的な65坪超えの売地です",
     "removed_on": "2026-12-19",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_77273447/|☆ヒューベストエステートと理想のすまい探し☆建築条件無し！自然が多い環境": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-12-19",
+    "location": "神奈川県秦野市南矢名",
+    "price_man": 930,
+    "area_sqm": 141.8,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_77273447/",
+    "text": "☆ヒューベストエステートと理想のすまい探し☆建築条件無し！自然が多い環境",
+    "removed_on": "2026-12-20",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22108363/|【敷地面積約43坪】×【更地】×【建築条件無し】": {
+    "first_seen": "2026-11-06",
+    "last_seen": "2026-12-19",
+    "location": "神奈川県秦野市南矢名５",
+    "price_man": 1380,
+    "area_sqm": 144.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22108363/",
+    "text": "【敷地面積約43坪】×【更地】×【建築条件無し】",
+    "removed_on": "2026-12-20",
     "site_name": "SUUMO 土地 秦野市"
   }
 }
