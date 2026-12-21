@@ -340,17 +340,6 @@
     "removed_on": "2026-12-18",
     "site_name": "LIFULL 中古戸建 函南町"
   },
-  "https://www.homes.co.jp/kodate/b-1370150000668/|JR東海道本線 熱海駅 13.3km": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-17",
-    "location": "JR東海道本線 熱海駅 13.3km",
-    "price_man": 4600,
-    "area_sqm": 393.0,
-    "url": "https://www.homes.co.jp/kodate/b-1370150000668/",
-    "text": "JR東海道本線 熱海駅 13.3km",
-    "removed_on": "2026-12-18",
-    "site_name": "LIFULL 中古戸建 函南町"
-  },
   "https://www.homes.co.jp/kodate/b-1436870001911/|函南町畑毛　中古戸建": {
     "first_seen": "2026-12-17",
     "last_seen": "2026-12-17",
@@ -362,15 +351,26 @@
     "removed_on": "2026-12-18",
     "site_name": "LIFULL 中古戸建 函南町"
   },
-  "https://www.homes.co.jp/kodate/b-33303660000992/|JR東海道本線 熱海駅 13km": {
-    "first_seen": "2026-12-18",
-    "last_seen": "2026-12-18",
-    "location": "JR東海道本線 熱海駅 13km",
+  "https://www.homes.co.jp/kodate/b-1500050000489/|売中古戸建　田方郡函南町丹那": {
+    "first_seen": "2026-12-19",
+    "last_seen": "2026-12-20",
+    "location": "売中古戸建　田方郡函南町丹那",
     "price_man": 2650,
     "area_sqm": 370.5,
-    "url": "https://www.homes.co.jp/kodate/b-33303660000992/",
-    "text": "JR東海道本線 熱海駅 13km",
-    "removed_on": "2026-12-19",
+    "url": "https://www.homes.co.jp/kodate/b-1500050000489/",
+    "text": "売中古戸建　田方郡函南町丹那",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 中古戸建 函南町"
+  },
+  "https://www.homes.co.jp/kodate/b-33310640001039/|南箱根ダイヤランド": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-20",
+    "location": "南箱根ダイヤランド",
+    "price_man": 380,
+    "area_sqm": 290.0,
+    "url": "https://www.homes.co.jp/kodate/b-33310640001039/",
+    "text": "南箱根ダイヤランド",
+    "removed_on": "2026-12-21",
     "site_name": "LIFULL 中古戸建 函南町"
   }
 }

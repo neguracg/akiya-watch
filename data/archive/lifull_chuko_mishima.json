@@ -714,17 +714,6 @@
     "removed_on": "2026-12-16",
     "site_name": "LIFULL 中古戸建 三島市"
   },
-  "https://www.homes.co.jp/kodate/b-33334000000037/|三島市谷田戸建て": {
-    "first_seen": "2026-12-16",
-    "last_seen": "2026-12-16",
-    "location": "三島市谷田戸建て",
-    "price_man": 1480,
-    "area_sqm": 172.2,
-    "url": "https://www.homes.co.jp/kodate/b-33334000000037/",
-    "text": "三島市谷田戸建て",
-    "removed_on": "2026-12-17",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
   "https://www.homes.co.jp/kodate/b-1436870001685/|三島市東大場　中古戸建": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16",
@@ -747,15 +736,15 @@
     "removed_on": "2026-12-18",
     "site_name": "LIFULL 中古戸建 三島市"
   },
-  "https://www.homes.co.jp/kodate/b-1265050001989/|三島市千枚原中古住宅": {
-    "first_seen": "2026-06-21",
-    "last_seen": "2026-12-19",
-    "location": "三島市千枚原中古住宅",
-    "price_man": 4780,
-    "area_sqm": 208.1,
-    "url": "https://www.homes.co.jp/kodate/b-1265050001989/",
-    "text": "三島市千枚原中古住宅",
-    "removed_on": "2026-12-20",
+  "https://www.homes.co.jp/kodate/b-1490460002555/|三島市谷田　中古戸建": {
+    "first_seen": "2026-12-17",
+    "last_seen": "2026-12-20",
+    "location": "三島市谷田　中古戸建",
+    "price_man": 1480,
+    "area_sqm": 172.2,
+    "url": "https://www.homes.co.jp/kodate/b-1490460002555/",
+    "text": "三島市谷田　中古戸建",
+    "removed_on": "2026-12-21",
     "site_name": "LIFULL 中古戸建 三島市"
   }
 }

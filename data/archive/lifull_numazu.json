@@ -3640,17 +3640,6 @@
     "removed_on": "2026-12-20",
     "site_name": "LIFULL 土地 沼津市"
   },
-  "https://www.homes.co.jp/tochi/b-1265050001890/|沼津市小諏訪 (片浜駅)": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-19",
-    "location": "沼津市小諏訪 (片浜駅)",
-    "price_man": 279,
-    "area_sqm": 308.0,
-    "url": "https://www.homes.co.jp/tochi/b-1265050001890/",
-    "text": "沼津市小諏訪 (片浜駅)",
-    "removed_on": "2026-12-20",
-    "site_name": "LIFULL 土地 沼津市"
-  },
   "https://www.homes.co.jp/tochi/b-33330170000003/|沼津市松長 (片浜駅)": {
     "first_seen": "2026-11-18",
     "last_seen": "2026-12-19",
@@ -3660,6 +3649,17 @@
     "url": "https://www.homes.co.jp/tochi/b-33330170000003/",
     "text": "沼津市松長 (片浜駅)",
     "removed_on": "2026-12-20",
+    "site_name": "LIFULL 土地 沼津市"
+  },
+  "https://www.homes.co.jp/tochi/b-1590190000001/|沼津市東熊堂 (沼津駅)": {
+    "first_seen": "2026-12-19",
+    "last_seen": "2026-12-20",
+    "location": "沼津市東熊堂 (沼津駅)",
+    "price_man": 6480,
+    "area_sqm": 818.9,
+    "url": "https://www.homes.co.jp/tochi/b-1590190000001/",
+    "text": "沼津市東熊堂 (沼津駅)",
+    "removed_on": "2026-12-21",
     "site_name": "LIFULL 土地 沼津市"
   }
 }

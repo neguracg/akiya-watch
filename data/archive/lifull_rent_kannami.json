@@ -2309,17 +2309,6 @@
     "removed_on": "2026-11-27",
     "site_name": "LIFULL 賃貸 田方郡函南町"
   },
-  "https://www.homes.co.jp/chintai/room/9175db3b8a1d172dff8a73773d2f487c75852cd6/|マーメゾンII": {
-    "first_seen": "2026-11-26",
-    "last_seen": "2026-11-26",
-    "location": "静岡県田方郡函南町間宮138-1",
-    "price_man": 6.2,
-    "area_sqm": 35.2,
-    "url": "https://www.homes.co.jp/chintai/room/9175db3b8a1d172dff8a73773d2f487c75852cd6/",
-    "text": "マーメゾンII",
-    "removed_on": "2026-11-27",
-    "site_name": "LIFULL 賃貸 田方郡函南町"
-  },
   "https://www.homes.co.jp/chintai/room/2e76244dffc8613ad415aaff4a359c52d7bb61b4/|サンモールＳ": {
     "first_seen": "2026-11-10",
     "last_seen": "2026-11-27",
@@ -4322,61 +4311,6 @@
     "removed_on": "2026-12-20",
     "site_name": "LIFULL 賃貸 田方郡函南町"
   },
-  "https://www.homes.co.jp/chintai/room/9b553bdc224ad8f0bf383006ef3336008ecd548f/|ウイングビュー": {
-    "first_seen": "2026-12-16",
-    "last_seen": "2026-12-19",
-    "location": "静岡県田方郡函南町間宮",
-    "price_man": 4.1,
-    "area_sqm": 21.4,
-    "url": "https://www.homes.co.jp/chintai/room/9b553bdc224ad8f0bf383006ef3336008ecd548f/",
-    "text": "ウイングビュー",
-    "removed_on": "2026-12-20",
-    "site_name": "LIFULL 賃貸 田方郡函南町"
-  },
-  "https://www.homes.co.jp/chintai/room/653df771e450c2333822ae7bd22d06176f18e7c3/|ウイングビュー": {
-    "first_seen": "2026-12-16",
-    "last_seen": "2026-12-19",
-    "location": "静岡県田方郡函南町間宮",
-    "price_man": 4.1,
-    "area_sqm": 21.4,
-    "url": "https://www.homes.co.jp/chintai/room/653df771e450c2333822ae7bd22d06176f18e7c3/",
-    "text": "ウイングビュー",
-    "removed_on": "2026-12-20",
-    "site_name": "LIFULL 賃貸 田方郡函南町"
-  },
-  "https://www.homes.co.jp/chintai/room/002005c832037077e4814462ff989a9f51f8a1da/|ウイングビュー": {
-    "first_seen": "2026-12-16",
-    "last_seen": "2026-12-19",
-    "location": "静岡県田方郡函南町間宮",
-    "price_man": 3.9,
-    "area_sqm": 20.9,
-    "url": "https://www.homes.co.jp/chintai/room/002005c832037077e4814462ff989a9f51f8a1da/",
-    "text": "ウイングビュー",
-    "removed_on": "2026-12-20",
-    "site_name": "LIFULL 賃貸 田方郡函南町"
-  },
-  "https://www.homes.co.jp/chintai/room/9b7cc743d85eddcd88fd20ad044b65b054f37f0a/|ウイングビュー": {
-    "first_seen": "2026-12-16",
-    "last_seen": "2026-12-19",
-    "location": "静岡県田方郡函南町間宮",
-    "price_man": 5.4,
-    "area_sqm": 20.9,
-    "url": "https://www.homes.co.jp/chintai/room/9b7cc743d85eddcd88fd20ad044b65b054f37f0a/",
-    "text": "ウイングビュー",
-    "removed_on": "2026-12-20",
-    "site_name": "LIFULL 賃貸 田方郡函南町"
-  },
-  "https://www.homes.co.jp/chintai/room/0fbab39445e4e31dcc6c1016d17928ab049de16b/|伊豆箱根鉄道駿豆線 大場駅 徒歩7分": {
-    "first_seen": "2026-11-28",
-    "last_seen": "2026-12-19",
-    "location": "静岡県田方郡函南町間宮138-1",
-    "price_man": 6.2,
-    "area_sqm": 35.2,
-    "url": "https://www.homes.co.jp/chintai/room/0fbab39445e4e31dcc6c1016d17928ab049de16b/",
-    "text": "伊豆箱根鉄道駿豆線 大場駅 徒歩7分",
-    "removed_on": "2026-12-20",
-    "site_name": "LIFULL 賃貸 田方郡函南町"
-  },
   "https://www.homes.co.jp/chintai/room/8a81d7970220f1216393555b892a248f75dc91a0/|伊豆箱根鉄道駿豆線 伊豆仁田駅 徒歩9分": {
     "first_seen": "2026-11-14",
     "last_seen": "2026-12-19",
@@ -4408,6 +4342,105 @@
     "url": "https://www.homes.co.jp/chintai/room/f8451e869e75180ca0e431363e137135455b5d7f/",
     "text": "伊豆箱根鉄道駿豆線 伊豆仁田駅 徒歩8分",
     "removed_on": "2026-12-20",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/16eeba3808679e3beb159794f0bd6bee84099127/|オーポン　ヒルズ": {
+    "first_seen": "2026-12-19",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町仁田191-6",
+    "price_man": 7.4,
+    "area_sqm": 62.8,
+    "url": "https://www.homes.co.jp/chintai/room/16eeba3808679e3beb159794f0bd6bee84099127/",
+    "text": "オーポン　ヒルズ",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/589f411aa4d09c8c25824000fbe7251039477a3c/|コンフォートＳ": {
+    "first_seen": "2026-12-06",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町仁田",
+    "price_man": 8.0,
+    "area_sqm": 58.4,
+    "url": "https://www.homes.co.jp/chintai/room/589f411aa4d09c8c25824000fbe7251039477a3c/",
+    "text": "コンフォートＳ",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/4f0cc9e56daf60b470f22e8ae7e493f71de3e298/|プレミールＳ": {
+    "first_seen": "2026-12-12",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町間宮",
+    "price_man": 7.1,
+    "area_sqm": 56.0,
+    "url": "https://www.homes.co.jp/chintai/room/4f0cc9e56daf60b470f22e8ae7e493f71de3e298/",
+    "text": "プレミールＳ",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/718575f1c446abf3b4baec7d3ed4fa83939bf368/|エルディム宝蔵Ｂ": {
+    "first_seen": "2026-12-07",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町平井",
+    "price_man": 3.6,
+    "area_sqm": 39.0,
+    "url": "https://www.homes.co.jp/chintai/room/718575f1c446abf3b4baec7d3ed4fa83939bf368/",
+    "text": "エルディム宝蔵Ｂ",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/1bccc19b503ae16532e99b9c42c92f437fd95fed/|伊豆箱根鉄道駿豆線 伊豆仁田駅 徒歩11分": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町仁田95-9",
+    "price_man": 8.0,
+    "area_sqm": 58.4,
+    "url": "https://www.homes.co.jp/chintai/room/1bccc19b503ae16532e99b9c42c92f437fd95fed/",
+    "text": "伊豆箱根鉄道駿豆線 伊豆仁田駅 徒歩11分",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/f6f54c9b918492d9648a7a41ced6219e3a3ce9a3/|レオパレスパークヒルズII": {
+    "first_seen": "2026-12-20",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町柏谷681",
+    "price_man": 4.9,
+    "area_sqm": 26.5,
+    "url": "https://www.homes.co.jp/chintai/room/f6f54c9b918492d9648a7a41ced6219e3a3ce9a3/",
+    "text": "レオパレスパークヒルズII",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/1f2a449bfde598f7d33d270b7dd5ace47e5b5216/|レオパレスパークヒルズII": {
+    "first_seen": "2026-12-20",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町柏谷681",
+    "price_man": 4.8,
+    "area_sqm": 26.5,
+    "url": "https://www.homes.co.jp/chintai/room/1f2a449bfde598f7d33d270b7dd5ace47e5b5216/",
+    "text": "レオパレスパークヒルズII",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/7d75263b5ec5fd73bf359445df629d2d19b672fc/|レオパレスパークヒルズII": {
+    "first_seen": "2026-12-20",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町柏谷681",
+    "price_man": 4.6,
+    "area_sqm": 26.5,
+    "url": "https://www.homes.co.jp/chintai/room/7d75263b5ec5fd73bf359445df629d2d19b672fc/",
+    "text": "レオパレスパークヒルズII",
+    "removed_on": "2026-12-21",
+    "site_name": "LIFULL 賃貸 田方郡函南町"
+  },
+  "https://www.homes.co.jp/chintai/room/f85b93ffb72044f5a4cdaf0f0cec5bd76351a882/|レオパレスパークヒルズII": {
+    "first_seen": "2026-12-20",
+    "last_seen": "2026-12-20",
+    "location": "静岡県田方郡函南町柏谷681",
+    "price_man": 4.6,
+    "area_sqm": 26.5,
+    "url": "https://www.homes.co.jp/chintai/room/f85b93ffb72044f5a4cdaf0f0cec5bd76351a882/",
+    "text": "レオパレスパークヒルズII",
+    "removed_on": "2026-12-21",
     "site_name": "LIFULL 賃貸 田方郡函南町"
   }
 }
