@@ -1176,17 +1176,6 @@
     "removed_on": "2026-12-09",
     "site_name": "SUUMO 土地 三島市"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_78363513/|60坪以上の土地です。高台で日当たり良好。閑静な住宅街です。": {
-    "first_seen": "2026-06-17",
-    "last_seen": "2026-12-10",
-    "location": "静岡県三島市東大場１",
-    "price_man": 980,
-    "area_sqm": 208.1,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_78363513/",
-    "text": "60坪以上の土地です。高台で日当たり良好。閑静な住宅街です。",
-    "removed_on": "2026-12-11",
-    "site_name": "SUUMO 土地 三島市"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21920830/|◇建築条件なし！お好きなハウスメーカーで建築可能！！": {
     "first_seen": "2026-12-03",
     "last_seen": "2026-12-13",
@@ -1240,6 +1229,17 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21750873/",
     "text": "壱町田（三島駅） 3140万円",
     "removed_on": "2026-12-21",
+    "site_name": "SUUMO 土地 三島市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21207489/|■解体渡し": {
+    "first_seen": "2026-10-30",
+    "last_seen": "2026-12-21",
+    "location": "静岡県三島市富士ビレッジ",
+    "price_man": 1230,
+    "area_sqm": 201.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_21207489/",
+    "text": "■解体渡し",
+    "removed_on": "2026-12-22",
     "site_name": "SUUMO 土地 三島市"
   }
 }

@@ -362,17 +362,6 @@
     "removed_on": "2026-10-28",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
-  "https://www.homes.co.jp/kodate/b-39046610000060/|伊豆箱根鉄道駿豆線 伊豆長岡駅 徒歩22分": {
-    "first_seen": "2026-08-27",
-    "last_seen": "2026-10-27",
-    "location": "伊豆箱根鉄道駿豆線 伊豆長岡駅 徒歩22分",
-    "price_man": 3580,
-    "area_sqm": 330.2,
-    "url": "https://www.homes.co.jp/kodate/b-39046610000060/",
-    "text": "伊豆箱根鉄道駿豆線 伊豆長岡駅 徒歩22分",
-    "removed_on": "2026-10-28",
-    "site_name": "LIFULL 中古戸建 伊豆の国市"
-  },
   "https://www.homes.co.jp/kodate/b-1316560005060/|伊豆の国市原木　中古戸建": {
     "first_seen": "2026-09-04",
     "last_seen": "2026-10-31",
@@ -450,17 +439,6 @@
     "removed_on": "2026-12-14",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001953/|伊豆の国市奈古谷　中古戸建": {
-    "first_seen": "2026-12-09",
-    "last_seen": "2026-12-13",
-    "location": "伊豆の国市奈古谷　中古戸建",
-    "price_man": 880,
-    "area_sqm": 209.0,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001953/",
-    "text": "伊豆の国市奈古谷　中古戸建",
-    "removed_on": "2026-12-14",
-    "site_name": "LIFULL 中古戸建 伊豆の国市"
-  },
   "https://www.homes.co.jp/kodate/b-1436870001889/|伊豆の国市三福　中古戸建": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-16",
@@ -492,6 +470,17 @@
     "url": "https://www.homes.co.jp/kodate/b-1436870001803/",
     "text": "伊豆の国市原木　中古戸建",
     "removed_on": "2026-12-17",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-33310640001151/|伊豆富士見高原小松ヶ原": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-21",
+    "location": "伊豆富士見高原小松ヶ原",
+    "price_man": 880,
+    "area_sqm": 209.0,
+    "url": "https://www.homes.co.jp/kodate/b-33310640001151/",
+    "text": "伊豆富士見高原小松ヶ原",
+    "removed_on": "2026-12-22",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   }
 }

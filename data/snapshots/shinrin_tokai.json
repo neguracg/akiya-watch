@@ -2,7 +2,7 @@
   "keys": {
     "https://www.shin-rin.net/archives/711|東海　\t\t\t\t\t\t\t\t\t　物件No.037": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "location": "静岡県 富士宮市",
       "price_man": null,
       "area_sqm": 69437.0,
@@ -30,6 +30,6 @@
       "tab": "camp"
     }
   },
-  "hash": "37858dfda1db3353",
-  "fetched_at": "2026-12-21T10:05:03.109482"
+  "hash": "aa8fdbbdea8e3578",
+  "fetched_at": "2026-12-22T12:10:24.053847"
 }

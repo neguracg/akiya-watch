@@ -1220,50 +1220,6 @@
     "removed_on": "2026-12-14",
     "site_name": "SUUMO 中古戸建 田方郡（函南）"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22159060/|豊かな緑に包まれた森の癒しリゾートハウス。": {
-    "first_seen": "2026-12-09",
-    "last_seen": "2026-12-17",
-    "location": "静岡県田方郡函南町畑",
-    "price_man": 1480,
-    "area_sqm": 301.7,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22159060/",
-    "text": "豊かな緑に包まれた森の癒しリゾートハウス。",
-    "removed_on": "2026-12-18",
-    "site_name": "SUUMO 中古戸建 田方郡（函南）"
-  },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21988348/|寛ぎ溢れる平屋の住まい。こだわりの意匠、和の建築美。": {
-    "first_seen": "2026-12-09",
-    "last_seen": "2026-12-17",
-    "location": "静岡県田方郡函南町塚本",
-    "price_man": 1500,
-    "area_sqm": 283.3,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21988348/",
-    "text": "寛ぎ溢れる平屋の住まい。こだわりの意匠、和の建築美。",
-    "removed_on": "2026-12-18",
-    "site_name": "SUUMO 中古戸建 田方郡（函南）"
-  },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21230712/|ゆったり贅沢な平屋の住まい。住友林業施工、バリアフリーで快適安心。": {
-    "first_seen": "2026-12-09",
-    "last_seen": "2026-12-17",
-    "location": "静岡県田方郡函南町平井",
-    "price_man": 3550,
-    "area_sqm": 308.0,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21230712/",
-    "text": "ゆったり贅沢な平屋の住まい。住友林業施工、バリアフリーで快適安心。",
-    "removed_on": "2026-12-18",
-    "site_name": "SUUMO 中古戸建 田方郡（函南）"
-  },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21001729/|熱海から車20分、都心からのアクセス良好でありながら自然豊かな別荘地です。": {
-    "first_seen": "2026-12-11",
-    "last_seen": "2026-12-18",
-    "location": "静岡県田方郡函南町丹那",
-    "price_man": 980,
-    "area_sqm": 342.0,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21001729/",
-    "text": "熱海から車20分、都心からのアクセス良好でありながら自然豊かな別荘地です。",
-    "removed_on": "2026-12-19",
-    "site_name": "SUUMO 中古戸建 田方郡（函南）"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21814062/|平井 1300万円": {
     "first_seen": "2026-12-09",
     "last_seen": "2026-12-20",
@@ -1273,6 +1229,39 @@
     "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_21814062/",
     "text": "平井 1300万円",
     "removed_on": "2026-12-21",
+    "site_name": "SUUMO 中古戸建 田方郡（函南）"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22418454/|12月31日まで現況販売を実施します。": {
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-21",
+    "location": "静岡県田方郡函南町桑原1041-10",
+    "price_man": 899,
+    "area_sqm": 168.0,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22418454/",
+    "text": "12月31日まで現況販売を実施します。",
+    "removed_on": "2026-12-22",
+    "site_name": "SUUMO 中古戸建 田方郡（函南）"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22145019/|お部屋から駿河湾・富士山が見えます 新規温泉契約により温泉に毎日入れます※": {
+    "first_seen": "2026-12-09",
+    "last_seen": "2026-12-21",
+    "location": "静岡県田方郡函南町丹那南箱根ダイヤランド",
+    "price_man": 1880,
+    "area_sqm": 320.0,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22145019/",
+    "text": "お部屋から駿河湾・富士山が見えます 新規温泉契約により温泉に毎日入れます※",
+    "removed_on": "2026-12-22",
+    "site_name": "SUUMO 中古戸建 田方郡（函南）"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22089675/|平井南箱根ダイヤランド 2780万円": {
+    "first_seen": "2026-12-14",
+    "last_seen": "2026-12-21",
+    "location": "静岡県田方郡函南町平井南箱根ダイヤランド",
+    "price_man": 2780,
+    "area_sqm": 356.0,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_tagatagun/nc_22089675/",
+    "text": "平井南箱根ダイヤランド 2780万円",
+    "removed_on": "2026-12-22",
     "site_name": "SUUMO 中古戸建 田方郡（函南）"
   }
 }

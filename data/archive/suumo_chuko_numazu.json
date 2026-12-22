@@ -2155,17 +2155,6 @@
     "removed_on": "2026-11-20",
     "site_name": "SUUMO 中古戸建 沼津市"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_22143029/|五月町（沼津駅） 2580万円": {
-    "first_seen": "2026-11-15",
-    "last_seen": "2026-11-22",
-    "location": "静岡県沼津市五月町",
-    "price_man": 2580,
-    "area_sqm": 148.8,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_22143029/",
-    "text": "五月町（沼津駅） 2580万円",
-    "removed_on": "2026-11-23",
-    "site_name": "SUUMO 中古戸建 沼津市"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_22096162/|閑静な住宅街に3LDK住宅。2階のお部屋からは駿河湾を望むことが出来ます。": {
     "first_seen": "2026-11-20",
     "last_seen": "2026-11-23",
@@ -2694,17 +2683,6 @@
     "removed_on": "2026-12-19",
     "site_name": "SUUMO 中古戸建 沼津市"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_78435984/|【大手ハウスメーカー施工】二世帯住宅向きで閑静な住宅街に立地！": {
-    "first_seen": "2026-10-25",
-    "last_seen": "2026-12-19",
-    "location": "静岡県沼津市西椎路",
-    "price_man": 1890,
-    "area_sqm": 157.4,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_78435984/",
-    "text": "【大手ハウスメーカー施工】二世帯住宅向きで閑静な住宅街に立地！",
-    "removed_on": "2026-12-20",
-    "site_name": "SUUMO 中古戸建 沼津市"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_20352748/|築浅トヨタホーム！全館空調！カーポート完備！生活利便性も備えた住環境です！": {
     "first_seen": "2026-12-16",
     "last_seen": "2026-12-19",
@@ -2736,6 +2714,50 @@
     "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_20905151/",
     "text": "【構造はＲＣ造】東間門に佇む邸宅。沼津駅へのアクセス良好。",
     "removed_on": "2026-12-21",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_22447817/|見学会開催】水回り設備交換を中心としたセミリフォーム企画での販売開始。": {
+    "first_seen": "2026-12-19",
+    "last_seen": "2026-12-21",
+    "location": "静岡県沼津市北今沢7番11",
+    "price_man": 1299,
+    "area_sqm": 166.7,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_22447817/",
+    "text": "見学会開催】水回り設備交換を中心としたセミリフォーム企画での販売開始。",
+    "removed_on": "2026-12-22",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21717004/|【見学会開催】大幅な間取り変更を行う4SLDＫ。ガレージ付き。": {
+    "first_seen": "2026-10-25",
+    "last_seen": "2026-12-21",
+    "location": "静岡県沼津市大岡1761番4",
+    "price_man": 2549,
+    "area_sqm": 151.9,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21717004/",
+    "text": "【見学会開催】大幅な間取り変更を行う4SLDＫ。ガレージ付き。",
+    "removed_on": "2026-12-22",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_22116568/|自然あふれる閑静な住宅街となっております。 幹線道路も近い！": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-21",
+    "location": "静岡県沼津市岡一色",
+    "price_man": 2080,
+    "area_sqm": 153.9,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_22116568/",
+    "text": "自然あふれる閑静な住宅街となっております。 幹線道路も近い！",
+    "removed_on": "2026-12-22",
+    "site_name": "SUUMO 中古戸建 沼津市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21156314/|大岡（大岡駅） 3500万円": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-21",
+    "location": "静岡県沼津市大岡",
+    "price_man": 3500,
+    "area_sqm": 173.8,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_numazu/nc_21156314/",
+    "text": "大岡（大岡駅） 3500万円",
+    "removed_on": "2026-12-22",
     "site_name": "SUUMO 中古戸建 沼津市"
   }
 }

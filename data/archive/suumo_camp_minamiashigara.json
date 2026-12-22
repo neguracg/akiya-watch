@@ -240,5 +240,27 @@
     "text": "塚原（塚原駅） 880万円",
     "removed_on": "2026-12-20",
     "site_name": "SUUMO 土地 南足柄市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_78786211/|塚原（塚原駅） 1000万円": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-12-21",
+    "location": "神奈川県南足柄市塚原",
+    "price_man": 1000,
+    "area_sqm": 317.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_78786211/",
+    "text": "塚原（塚原駅） 1000万円",
+    "removed_on": "2026-12-22",
+    "site_name": "SUUMO 土地 南足柄市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22385080/|関本（大雄山駅） 1180万円": {
+    "first_seen": "2026-12-11",
+    "last_seen": "2026-12-21",
+    "location": "神奈川県南足柄市関本",
+    "price_man": 1180,
+    "area_sqm": 376.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22385080/",
+    "text": "関本（大雄山駅） 1180万円",
+    "removed_on": "2026-12-22",
+    "site_name": "SUUMO 土地 南足柄市"
   }
 }
