@@ -307,17 +307,6 @@
     "removed_on": "2026-09-01",
     "site_name": "SUUMO 土地 駿東郡（清水/長泉）"
   },
-  "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_76909210/|中土狩（三島駅） 3480万円": {
-    "first_seen": "2026-07-27",
-    "last_seen": "2026-09-08",
-    "location": "静岡県駿東郡長泉町中土狩",
-    "price_man": 3480,
-    "area_sqm": 190.0,
-    "url": "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_76909210/",
-    "text": "中土狩（三島駅） 3480万円",
-    "removed_on": "2026-09-09",
-    "site_name": "SUUMO 土地 駿東郡（清水/長泉）"
-  },
   "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_21609308/|◇◆MIRAIE売主～価格を大幅DOWN！！◆◇主要道路アクセス良好♪": {
     "first_seen": "2026-09-01",
     "last_seen": "2026-09-17",
@@ -1130,6 +1119,17 @@
     "url": "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_20103659/",
     "text": "◇東南角地！日当たり良好♪◇近隣にスーパー・コンビニ・ドラッグストアあり♪",
     "removed_on": "2026-12-22",
+    "site_name": "SUUMO 土地 駿東郡（清水/長泉）"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_76909210/|人気の長泉・ノジマ近く": {
+    "first_seen": "2026-11-06",
+    "last_seen": "2026-12-22",
+    "location": "静岡県駿東郡長泉町中土狩",
+    "price_man": 3480,
+    "area_sqm": 190.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_76909210/",
+    "text": "人気の長泉・ノジマ近く",
+    "removed_on": "2026-12-23",
     "site_name": "SUUMO 土地 駿東郡（清水/長泉）"
   }
 }

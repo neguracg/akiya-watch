@@ -2,7 +2,7 @@
   "keys": {
     "http://www.takane-re.jp/tochi_oyama/subashiri_300-15/details.html|静岡県駿東郡小山町須走 須走売土地300-15": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "location": "静岡県駿東郡小山町須走 須走売土地300-15",
       "price_man": 920,
       "area_sqm": 1120.0,
@@ -31,7 +31,7 @@
     },
     "http://www.takane-re.jp/tochi_oyama/yousawa_880/details.html|静岡県駿東郡小山町用沢 用沢売土地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "location": "静岡県駿東郡小山町用沢 用沢売土地",
       "price_man": 1450,
       "area_sqm": 403.2,
@@ -60,5 +60,5 @@
     }
   },
   "hash": "a288f3505a20af7d",
-  "fetched_at": "2026-12-22T12:18:59.763076"
+  "fetched_at": "2026-12-23T11:16:45.947567"
 }

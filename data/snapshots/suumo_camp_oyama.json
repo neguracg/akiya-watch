@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_22421466/|☆　建築条件なし！→お好きなハウスメーカーでお家が建てられます。": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "location": "静岡県駿東郡小山町中島",
       "price_man": 870,
       "area_sqm": 389.0,
@@ -33,7 +33,7 @@
     },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_77183215/|田園風景の長閑な環境！約175坪の広くて平坦な土地！古家有！菜園可能！": {
       "first_seen": "2026-11-06",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "location": "静岡県駿東郡小山町大胡田",
       "price_man": 2000,
       "area_sqm": 580.1,
@@ -62,7 +62,7 @@
     },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_22306093/|広々土地99.82坪！資材置き場に最適です☆建築条件はございません♪": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "location": "静岡県駿東郡小山町菅沼",
       "price_man": 800,
       "area_sqm": 330.0,
@@ -91,7 +91,7 @@
     },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_21705458/|藤曲（駿河小山駅） 880万円": {
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "location": "静岡県駿東郡小山町藤曲",
       "price_man": 880,
       "area_sqm": 272.4,
@@ -119,6 +119,6 @@
       "tab": "camp"
     }
   },
-  "hash": "27136d97137935ef",
-  "fetched_at": "2026-12-22T12:13:35.616088"
+  "hash": "61bcfac219f8db26",
+  "fetched_at": "2026-12-23T11:11:11.395351"
 }
