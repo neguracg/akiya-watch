@@ -87,8 +87,12 @@ def abandon(base_url: str) -> None:
 
 
 def denied(base_url: str):
-    """継続頁が robots で不可。取れた分を「上限・範囲制限」の一覧にする。"""
-    return _RESUME.pop(base_url)["tally"].result("robots")
+    """継続頁が robots で不可。取れた分を「上限・範囲制限」の一覧にする。
+    取れた分では保存できない（物件0件など）時は Incomplete を**返す**（run() の外へ投げて巡回を止めない）。"""
+    try:
+        return _RESUME.pop(base_url)["tally"].result("robots")
+    except fetchstate.Incomplete as e:
+        return e
 
 
 def next_page_url(soup, page_url: str):

@@ -28,11 +28,11 @@ class RobotsDenied(Exception):
 
 
 def fetch_or_skip(fetch, url, session):
-    """補足の頁（詳細頁など）の取得。robots で不可なら送らず (0, "") を返す。"""
+    """不可のURLを例外にせず扱いたい所の取得。robots で不可なら送らず (0, 理由) を返す。"""
     try:
         return fetch(url, session)
     except RobotsDenied:
-        return 0, ""
+        return 0, "robots制限"
 
 
 class Incomplete(Exception):

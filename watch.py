@@ -3698,7 +3698,7 @@ def run(dry_run: bool = False, only: str = "") -> int:
                 row["http"], row["note"] = "robots制限", "robots制限により除外"
                 outcome = fetchstate.Incomplete(fetchstate.FAILED, "robots制限", 1)
         else:
-            status_code, html = fetch(pacing.fetch_url(url), session)   # 一覧の途中ページがあればその続きを取る
+            status_code, html = fetchstate.fetch_or_skip(fetch, pacing.fetch_url(url), session)   # 途中ページがあればその続き
             row["http"] = status_code if status_code != 0 else "ERROR"
             if status_code == 202 and sched.rate_limited(site):   # 回数制限＝冷却して待ち行列の先頭へ戻す
                 attempted[sid] = status_code
