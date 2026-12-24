@@ -20,6 +20,7 @@ import unicodedata
 import urllib.parse
 from datetime import date, datetime
 from pathlib import Path
+sys.modules.setdefault("watch", sys.modules[__name__])   # py watch.py でも import watch が同じモジュールを指す（別コピーは _MACHI_NAMES が空）
 
 import requests
 import yaml
@@ -682,7 +683,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect; from kodate_result import parse_kodate_result  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -3439,13 +3440,11 @@ SITE_ADAPTERS = [
     (lambda sid: sid.startswith("takken_"), parse_takken),
     # sumaimy_land_ は sumaimy_ の特殊化なので必ず先に置く（後だと sumaimy_ に食われて
     # 賃貸用パーサ(parse_sumaimy_rent)が誤って呼ばれる。suumo_rent_/suumo_ と同じ理由）。
-    (lambda sid: sid.startswith("sumaimy_land_"), parse_sumaimy_land),
-    (lambda sid: sid.startswith("sumaimy_"), parse_sumaimy_rent),
-    # lifull_rent_ は lifull_ の特殊化なので必ず先に置く（後だと lifull_ に食われて
-    # 売買用パーサ(parse_lifull)が誤って呼ばれる。suumo_rent_/suumo_ と同じ理由）。
+    (lambda sid: sid.startswith("sumaimy_land_"), parse_sumaimy_land), (lambda sid: sid.startswith("sumaimy_"), parse_sumaimy_rent),
+    # lifull_rent_ は lifull_ より必ず先（後だと売買用 parse_lifull に食われる。suumo_rent_/suumo_ と同じ）。
     (lambda sid: sid.startswith("lifull_rent_"), parse_lifull_rent),
-    # athome は現在持続的に bot対策でブロック中のため adapter 対象から外し、urls.yaml で
-    # sources_extra(フェーズ2) へ退避済み（リトライストーム回避）。parse_athome は将来用に残置。
+    # athome は bot対策で継続ブロック中＝urls.yaml で sources_extra へ退避（parse_athome は将来用に残置）。
+    (lambda sid: sid.startswith("kodate_result_"), parse_kodate_result),   # 地場業者の同型一覧（urls.yaml には未登録）
     (lambda sid: sid.startswith("lifull_") and sid != "lifull_akiyabank", parse_lifull),
     (lambda sid: sid.startswith("ieichiba"), parse_ieichiba),
     (lambda sid: sid.startswith("mano_"), parse_mano),

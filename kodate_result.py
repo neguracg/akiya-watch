@@ -123,6 +123,16 @@ def _list_town(soup, filter_keywords):
     return hits[0] if len(hits) == 1 else None
 
 
+def parse_kodate_result(first_html, base_url, filter_keywords, filters, session):
+    """id が kodate_result_ で始まるサイトのアダプタ（上限10頁・1頁30件・宣言件数が必ず出る）。"""
+    import watch
+
+    if not filter_keywords:
+        raise fetchstate.Incomplete(fetchstate.FAILED, "filter_keywords が無い（対象の市町で絞れない）")
+    return watch._walk(first_html, base_url, session, lambda html, url: read(html, url, filter_keywords, filters),
+                       fetchstate.Source("kodate_result", cap=10, page_size=30, has_declared=True, wait=(2, 5)))
+
+
 def read(html, page_url, filter_keywords, filters):
     """1頁を読んで fetchstate.Page を返す。"""
     import watch
@@ -177,6 +187,9 @@ def read(html, page_url, filter_keywords, filters):
             # この一覧に地目の欄は無い。地名（田方郡・畑毛など）の字を地目にしない
             record["chimoku"] = "—"
         page.props.append(record)
+
+    if page.props and index is None:
+        watch.log.warning(f"[kodate_result] 見出し行が読めず、土地面積が全{len(page.props)}件とも不明: {page_url}")
 
     if not cards:
         page.zero_text = _ZERO_TEXT in soup.get_text()

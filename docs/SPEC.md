@@ -401,6 +401,7 @@ urls.yaml(sites)
 | `juwa_` | `parse_juwa` | 単一ページ（`span.yachin`を含む行のみカード化。面積セルの`<sup>`分断に対応。番号欄にリンクが無い行は行内の`syousai/`のリンク） | 2 |
 | `housedo_` | `parse_housedo` | ページャ（`ul.pager`の実リンク`?pageNum=N`を追従。生成しない）・最大10頁 | 1 |
 | `athouse_` | `parse_athouse` | ページャ（`ul.article-pager`の実リンクを追従。最終頁の「次へ」は今の頁とみなす）・最大10頁 | 2 |
+| `kodate_result_` | `parse_kodate_result`（`kodate_result.py`） | 地場業者の同型一覧`/kodate/…/result/<市町>.html`。`li.pager-next`の実リンク・最大10頁・30件/頁・「N件中」。種別欄が「新築」で始まる行は対象外。土地面積は見出し行の語順で決め、読めなければ不明（全件不明は警告ログ） | 0（`urls.yaml`には未登録。URLは本人の承認後） |
 | `kankocho_ksi` | `parse_kankocho_ksi` | 単一ページのみ（物件があれば上限・範囲制限。0件は根拠が未登録で「失敗」。W3で有効化。`robots_allowed()`のAllow範囲がクエリ無し・1頁目のみのためページャ追従・pageSize付与はしない）。Next.js RSCペイロードの `\"` エスケープ済みJSONを正規表現で抽出 | 1 |
 | `chintai_net_` | `parse_chintai_net` | ページャ（「次へ」`?p=N`・最大30頁）。1カード=1部屋（`article.c-cassette-list`）。建物種別の表示が無く種別は「賃貸その他」 | 1 |
 | `eheya_` | `parse_eheya` | ページャ（「次へ」リンク）・最大20頁 | 2 |
@@ -465,4 +466,4 @@ urls.yaml(sites)
 
 `tests/`（2026-09-05新設。それ以前は自動テストなし）。`python -m pytest tests/ -v`で実行（`pytest`はテスト実行時のみの開発依存。`requirements.txt`には含めない。§10）。`tests/conftest.py`がプロジェクトルートを`sys.path`へ追加し、`watch._MACHI_NAMES`を実際の`urls.yaml`から組み立てるsession-scopeのfixtureを提供する（`extract_machi()`に依存するテストを本番と同じ市町リストで判定するため）。
 
-現状は`ha→㎡`・`円→万円`・スマイミー売買価格の抽出、`<sup>`タグを含むセルのテキスト結合・全角括弧のNFKC半角化・エリア略称とmachi判定の優先順位・KSIのエスケープ済みJSON抽出（W2）、robots.txt判定のRFC 9309準拠化（W3・6ケース）、地区グループ「外輪山西麓」のmachi+大字一致判定・大字名の部分一致誤爆防止（W4・8ケース）など、実装時に見つけた個別の差異への回帰テストが中心（2026-09-05時点33ケース）。網羅的なカバレッジ方針は未策定（今後の課題）。2026-12-25に取得の状態の試験を追加: `test_robots_every_request.py`（不可のURLへ送らない）・`test_fetchstate.py`（終端の判定と全アダプタ）・`test_run_states.py`（保存・消滅・unseen・終了コード・`daily.yml`。bashが要る）。合成ページは`tests/synth_pages.py`。2026-11-10 #954で`tests/test_pacing.py`（21ケース・ネットワークと実時間を使わない）を追加: ページ送りの実リンク解釈と打ち切り・待ち行列の順序（間隔の間は他ドメインが進む／202→冷却→再試行／上限超で諦め）・robots.txtの同一sessionキャッシュ・`run()`全体の結線（偽のfetchで202→待機→再試行→全ページ連結・諦めたら「HTTP 202 要確認」でスナップショット不保存）。
+現状は`ha→㎡`・`円→万円`・スマイミー売買価格の抽出、`<sup>`タグを含むセルのテキスト結合・全角括弧のNFKC半角化・エリア略称とmachi判定の優先順位・KSIのエスケープ済みJSON抽出（W2）、robots.txt判定のRFC 9309準拠化（W3・6ケース）、地区グループ「外輪山西麓」のmachi+大字一致判定・大字名の部分一致誤爆防止（W4・8ケース）など、実装時に見つけた個別の差異への回帰テストが中心（2026-09-05時点33ケース）。網羅的なカバレッジ方針は未策定（今後の課題）。2026-12-25に取得の状態の試験を追加: `test_robots_every_request.py`（不可のURLへ送らない）・`test_fetchstate.py`（終端の判定と全アダプタ）・`test_run_states.py`（保存・消滅・unseen・終了コード・`daily.yml`。bashが要る）。合成ページは`tests/synth_pages.py`。`test_kodate_result.py`（同型一覧の読み取りと登録）・`test_kodate_registration.py`（直接起動で市町が入る事・見出し不明の警告）・`test_erv02_review_fixes.py`（差し戻しの再現）。2026-11-10 #954で`tests/test_pacing.py`（21ケース・ネットワークと実時間を使わない）を追加: ページ送りの実リンク解釈と打ち切り・待ち行列の順序（間隔の間は他ドメインが進む／202→冷却→再試行／上限超で諦め）・robots.txtの同一sessionキャッシュ・`run()`全体の結線（偽のfetchで202→待機→再試行→全ページ連結・諦めたら「HTTP 202 要確認」でスナップショット不保存）。
