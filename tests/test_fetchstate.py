@@ -510,6 +510,17 @@ def test_unregistered_sites_do_not_return_a_list(monkeypatch, key):
     assert e.value.state in (fs.FAILED, fs.PARTIAL)
 
 
+# B12・設計2-4: 全アダプタ（単一ページを含む）で、根拠の無い0件は一覧として返らない
+ALL_ADAPTERS = sorted({fn.__name__ for _, fn in watch.SITE_ADAPTERS})
+
+
+@pytest.mark.parametrize("fn", ALL_ADAPTERS)
+def test_no_adapter_returns_an_unexplained_empty_list(monkeypatch, fn):
+    monkeypatch.setattr(watch, "fetch", lambda url, session: (200, sp.BLANK_200))
+    with pytest.raises((fs.Incomplete, watch.BotBlocked)):
+        getattr(watch, fn)(sp.BLANK_200, BASE, [], sp.FILTERS, object())
+
+
 # ------------------------------------------------------------------ LIFULL（pacing.step）
 LBASE = "https://www.homes.co.jp/kodate/chuko/shizuoka/numazu-city/list/"
 
