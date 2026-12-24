@@ -52,11 +52,13 @@ def _land_index(soup):
 
 
 def _land_sqm(cell4, index):
-    """「土地面積」の枠だけを読む。枠が面積1つちょうどでなければ None。"""
+    """「土地面積」の枠だけを読む。どれかの枠に面積が2つある・土地の枠が面積だけでなければ None。"""
     import watch
 
     slots = _slots(cell4)
     if index is None or len(slots) != len(_HEADER_WORDS):
+        return None
+    if any(len(watch._AREA_RE.findall(slot)) > 1 for slot in slots):
         return None
     if not watch._AREA_RE.fullmatch(slots[index]):
         return None
