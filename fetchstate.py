@@ -72,6 +72,14 @@ class Page:
             self.unreadable += 1
         return bool(key)
 
+    def skip(self, marked, key) -> None:
+        """中身の無い枠1枚を数える。会員限定などの表示（marked）があれば対象外、無ければ「読めない」。"""
+        self.card_keys.append(key or f"?{len(self.card_keys)}")
+        if marked:
+            self.excluded += 1
+        else:
+            self.unreadable += 1
+
     def want(self, keywords, hay, location) -> bool:
         """所在地の絞り込み。外すカードは、所在地を読めていれば対象外、読めなければ「読めない」。"""
         if not keywords or any(kw in hay for kw in keywords):
@@ -84,7 +92,7 @@ class Page:
 
     def read_paging(self, soup, url, *, count=None, count_re=r"([\d,]+)\s*件", pager=None, nxt=None,
                     zero=None, join=urllib.parse.urljoin):
-        """登録した部品（CSS選択子・0件の文）から次頁の根拠を読む。無い部品は読めないまま。"""
+        """登録した部品（CSS選択子・0件の文）から次頁の根拠を読む。無い部品は読めないまま。self を返す。"""
         self.zero_text = bool(zero) and zero in soup.get_text()
         el = soup.select_one(count) if count else None
         m = re.search(count_re, el.get_text(" ", strip=True)) if el else None
@@ -97,6 +105,7 @@ class Page:
         a = soup.select_one(nxt) if nxt else None
         if a and a.get("href"):
             self.next_url = join(url, a["href"])
+        return self
 
 
 @dataclass(frozen=True)
@@ -249,18 +258,18 @@ def walk(first_html, base_url, session, read, source, *, fetch, sleep, time_left
         seen.add(nxt)
 
 
-def single(page: Page, source: Source) -> Cards:
-    """頁を追わないアダプタの判定。次頁の根拠があれば上限・範囲制限。"""
+def single(page: Page, source: Source, more: bool = False) -> Cards:
+    """頁を追わないアダプタの判定。次頁の根拠があるか、続きがあると分かっている（more）なら上限・範囲制限。"""
     tally = Tally(source)
     if tally.take(page) == "zero":
         return tally.result("zero")
-    if page.next_url or (page.last_page or 0) > 1:
+    if more or page.next_url or (page.last_page or 0) > 1:
         return tally.result("cap")
     tally.judge(page)
     return tally.result("end")
 
 
-def single_list(tag: str, page: Page, props: list) -> Cards:
-    """1頁だけの一覧（次頁の部品を登録していないサイト）。"""
+def single_list(tag: str, page: Page, props: list, *, counted: bool = False, more: bool = False) -> Cards:
+    """1頁目だけを読むアダプタ。counted＝宣言件数が必ず出る。more＝2頁目以降があるが取らないと決めたサイト。"""
     page.props = props
-    return single(page, Source(tag))
+    return single(page, Source(tag, has_declared=counted), more)

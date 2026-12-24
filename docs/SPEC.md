@@ -360,7 +360,9 @@ urls.yaml(sites)
 
 **契約**: `parse_*(first_html, base_url, filter_keywords, filters, session) -> fetchstate.Cards`（`list`の派生型。根拠を属性に持つ）。1ページ目のHTMLは呼び出し側（`run()`）が取得済みのものを渡す。素の一覧を返すと`run()`が「根拠なし」の失敗にする。アダプタが持つのは「1頁を読む関数（`fetchstate.Page`を返す。全カードを数え、捨てるカードは対象外か読めないかに分ける）」と登録（`fetchstate.Source`: 上限頁・1頁の件数・宣言件数が必ず出るか・根拠を確かめたか・頁間の待ち）だけで、頁を追う繰り返し・取り直し・終端の判定は`fetchstate.walk`／`single`（LIFULLは`pacing.step`）が持つ。`_make_record()`由来の正規化レコードを返す。bot対策ページは`BotBlocked`を送出する。
 
-**件数表示を終端の根拠に使うサイト**: SUUMO売買（20件/頁）・LIFULL売買（30）・しずなび（20）・U2（30）・いなかも家探し（24）・東海ヤジマ（10）・アットハウス（1頁目の件数）・CHINTAI（25）。
+**件数表示を終端の根拠に使うサイト**（読めなければ異常）: SUUMO売買（20件/頁）・LIFULL売買（30）・LIFULL賃貸（1頁の件数は未登録。実物の頁が無いので失敗側に倒してある）・しずなび（20）・U2（30）・いなかも家探し（24）・東海ヤジマ（10）・アットハウス・CHINTAI（25）・不動産創研・ふるさと情報館・家っち。SUUMO賃貸の件数表示は、同じ物件をまとめる前の総数で行数と合わない（沼津58件に42行）ので使わず、頁送りで見る。
+
+**1頁目だけを読むサイトの扱い**（`fetchstate.single_list`）: 次頁の根拠があるか、続きがあると分かっているサイトは「上限・範囲制限」（消滅にせず`unseen`へ）。家いちば（「次ページ」）・家っち（`ul.pager`に2以上。2頁目以降は`javascript:`の頁送りで追わない）・KSI官公庁オークション・静岡県営住宅が当たる。会員限定の表示があるカードは対象外に数える（U2・家っち。表示が無いのに中身を読めないカードは「読めない」）。0件の文を登録しているのはU2とSUUMO賃貸（「条件にあう物件がありません」）。
 
 **新サイト追加の手順**: ①`urls.yaml`へのURL追加（`CLAUDE.md`の実測(a)(b)＋承認手順を経てから）②専用`parse_*`関数の実装、または既存関数の再利用（`id`の前方一致で流用可能。例: `parse_suumo`はキャンプ場土地タブのSUUMO8サイトにも流用されている）③`SITE_ADAPTERS`への登録——**前方一致の順序が重要**で、特殊化した接頭辞（例: `suumo_rent_`）は元の接頭辞（`suumo_`）より必ず前に置く（後ろだと食われて誤ったパーサが呼ばれる）④`SOURCES.md`は次回実行で自動反映される。
 
@@ -375,11 +377,11 @@ urls.yaml(sites)
 | `sumaimy_`（`sumaimy_land_`除く） | `parse_sumaimy_rent` | 同上。賃貸のため価格は月額(`parse_rent_man`) | 0（#954でsources_extraへ移動・関数は現存するが未使用） |
 | `lifull_rent_` | `parse_lifull_rent` | 一覧の`?page=N`（`<link rel=next>`／「次へ」）を最大4ページ追従・1ページ=1取得として`pacing`の待ち行列に載せる（2026-11-10 #954） | 5 |
 | `lifull_`（`lifull_akiyabank`除く） | `parse_lifull` | 一覧の`?page=N`を最大10ページ追従（沼津中古=5ページ131件）。1ページ=1取得として`pacing`の待ち行列に載せ、202は待機して再試行（2026-11-10 #954。specsテーブルはth/td不一致時フォールバックあり） | 16 |
-| `ieichiba`（`ieichiba_shizuoka`/`ieichiba_shizuoka_camp`/`ieichiba_sanrin`） | `parse_ieichiba` | 単一ページ（一覧に面積なし） | 3 |
-| `mano_` | `parse_mano` | 単一ページ | 1 |
-| `fudosoken_` | `parse_fudosoken` | 単一ページ | 1 |
+| `ieichiba`（`ieichiba_shizuoka`/`ieichiba_shizuoka_camp`/`ieichiba_sanrin`） | `parse_ieichiba` | 1頁目だけ（「次ページ」あり＝上限・範囲制限。一覧に面積なし） | 3 |
+| `mano_` | `parse_mano` | 単一ページ。建物の表は所在地の列が無いので見出し（市町村で始まる物）を住所にし、種別ヒントは中古戸建 | 1 |
+| `fudosoken_` | `parse_fudosoken` | 単一ページ（「N件中」と`ul.article-pager`の番号） | 1 |
 | `izu_sougou_` | `parse_izu_sougou` | ページャ（`paged=`） | 0（#474でrobots除外・関数は現存するが未使用） |
-| `snjhkk_` | `parse_snjhkk` | 単一ページ（市町別URL・Shift_JIS/cp932） | 6 |
+| `snjhkk_` | `parse_snjhkk` | 1頁目だけ（市町別URL・Shift_JIS/cp932。30件超の市町は上限・範囲制限。会員限定の枠`div.list_block3`は対象外に数える） | 6 |
 | `u2_` | `parse_u2` | ページャ（`link[rel=next]`・最大8頁） | 1 |
 | `yamaichiba_` | `parse_yamaichiba` | 単一ページ＋詳細ページ補完（最大6件） | 1 |
 | `sanrinbank_` | `parse_sanrinbank` | 単一ページ（全国トップから所在地一致抽出） | 1 |
@@ -395,15 +397,15 @@ urls.yaml(sites)
 | `foreste_` | `parse_foreste` | 単一ページ（円→万円・ha→㎡換算。全国在庫件数を毎回ログ出力） | 1 |
 | `asagiri_` | `parse_asagiri` | 単一ページ（table/tr構造が破綻しておりDOMでなくページ全文をテキストパターンで再分割。詳細URLはbase_url固定） | 1 |
 | `tokyu_resort_` | `parse_tokyu_resort` | 単一ページ（エリア略称→tier表記の変換表を併用してfilter_keywords照合） | 1 |
-| `takane_` | `parse_takane` | 単一ページ（レガシーtable+font構成。列位置でなく各tdの中身=㎡/坪→面積・万円/億→価格で判定。価格が数値として取れない行=成約済/売止は落とす） | 3 |
-| `juwa_` | `parse_juwa` | 単一ページ（`span.yachin`を含む行のみカード化。面積セルの`<sup>`分断に対応） | 2 |
+| `takane_` | `parse_takane` | 単一ページ（レガシーtable+font構成。列位置でなく各tdの中身=㎡/坪→面積・万円/億→価格で判定。価格が数値として取れない行=成約済/売止は落とす。物件ごとの見出し行の写真リンクはカードに数えない） | 3 |
+| `juwa_` | `parse_juwa` | 単一ページ（`span.yachin`を含む行のみカード化。面積セルの`<sup>`分断に対応。番号欄にリンクが無い行は行内の`syousai/`のリンク） | 2 |
 | `housedo_` | `parse_housedo` | ページャ（`ul.pager`の実リンク`?pageNum=N`を追従。生成しない）・最大10頁 | 1 |
 | `athouse_` | `parse_athouse` | ページャ（`ul.article-pager`の実リンクを追従。最終頁の「次へ」は今の頁とみなす）・最大10頁 | 2 |
-| `kankocho_ksi` | `parse_kankocho_ksi` | 単一ページのみ（W3で有効化。`robots_allowed()`のAllow範囲がクエリ無し・1頁目のみのためページャ追従・pageSize付与はしない）。Next.js RSCペイロードの `\"` エスケープ済みJSONを正規表現で抽出 | 1 |
+| `kankocho_ksi` | `parse_kankocho_ksi` | 単一ページのみ（物件があれば上限・範囲制限。0件は根拠が未登録で「失敗」。W3で有効化。`robots_allowed()`のAllow範囲がクエリ無し・1頁目のみのためページャ追従・pageSize付与はしない）。Next.js RSCペイロードの `\"` エスケープ済みJSONを正規表現で抽出 | 1 |
 | `chintai_net_` | `parse_chintai_net` | ページャ（「次へ」`?p=N`・最大30頁）。1カード=1部屋（`article.c-cassette-list`）。建物種別の表示が無く種別は「賃貸その他」 | 1 |
 | `eheya_` | `parse_eheya` | ページャ（「次へ」リンク）・最大20頁 | 2 |
 | `jmty_` | `parse_jmty` | ページャ（`rel=next`）・最大3頁 | 3（#954でjmty_rent_shizuokaをsources_extraへ移動） |
-| `sjkk_` | `parse_sjkk` | 単一ページ（POST専用フォームのため追従なし） | 0（#954でsources_extraへ移動・関数は現存するが未使用） |
+| `sjkk_` | `parse_sjkk` | 単一ページ（POST専用フォームのため追従なし＝上限・範囲制限） | 0（#954でsources_extraへ移動・関数は現存するが未使用） |
 | `vhouse_` | `parse_vhouse` | リンク監視型（価格なし・JS描画のため） | 0（#954でsources_extraへ移動・関数は現存するが未使用） |
 | （該当なし） | — | ハッシュ監視のみ（`page_hash`比較、抽出なし） | 10 |
 
@@ -414,6 +416,8 @@ urls.yaml(sites)
 **外部ライブラリ方針**: `watch.py`の依存は`requests`／`beautifulsoup4`／`pyyaml`の3つのみ（`requirements.txt`）。ブラウザ自動化ライブラリは導入していない。そのためJS描画・持続的なbot対策のサイトは実装せず、`sources_extra`へ「フェーズ2」等として記録するに留める（§11）。`pytest`（`tests/`。§12参照）はテスト実行時のみの開発依存で、この3つの実行時依存には含めない（`requirements.txt`は変更していない）。
 
 **bot対策で落ちるサイトの扱い**: アダプタが`BotBlocked`を検出した場合、そのサイトは「失敗（遮断）」として今回の抽出をスキップし、前回スナップショットをそのまま保持したうえで「要確認」フラグを立てる。0件で上書きして誤って「全消滅」と判定することを防ぐ。部分・失敗・未実行の日は、そのサイトの物件は当日のレポートの表に出ない。
+
+**上限・範囲制限のサイトの制約**: 見えなくなった物件は消滅の欄に出ず、スナップショットの`unseen`に残り続ける（自動では削除しない）。1頁目だけを読むサイト（§9）は、掲載が終わった物件と2頁目へ移った物件を区別できない。
 
 **public repoである前提**: リポジトリ・GitHub Pagesとも公開（`noindex`付き）。個人情報を入れない前提（`state-api`も★/非表示/検索条件のみを保存し機微データは置かない設計。`state-api/README.md`）。
 

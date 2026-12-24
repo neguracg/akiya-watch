@@ -159,3 +159,125 @@ def test_duplicate_cards_on_a_full_page_count_as_shown():
     tally = fs.Tally(SIZED)
     keys = _ids(0, 19) + ["0"]
     assert tally.advance(_page(keys, declared=60, next_url="u2", last_page=3), "u1", {"u1"}) == "u2"
+
+
+# ---------------------------------------------------------------- A-1 次頁があるのに1頁目だけ読むサイト
+def _no_fetch(monkeypatch):
+    def refuse(url, session):
+        raise AssertionError(f"2頁目以降は追わない: {url}")
+    monkeypatch.setattr(watch, "fetch", refuse)
+
+
+def _sn_card(i):
+    return (f'<div class="list_row_border"><a href="/s_r_{i}/">物件</a><div class="list_row_right"><table>'
+            f'<tr><th>所在地</th><td>静岡県三島市{i}</td></tr><tr><th>価格</th><td>500万円</td></tr></table></div></div>')
+
+
+def _sn_member(i, link=True):
+    title = f'<a href="../../../s_r_{i}/index.html">物件{i}</a>' if link else "会員様限定で公開中！"
+    return (f'<div class="list_block3"><h3><span class="bukken_icon_only">会員限定</span> '
+            f'<span class="bukken_icon_new">NEW</span>【{title}】</h3></div>')
+
+
+def _sn_page(cards, declared, pages):
+    pager = "".join(f'<li><a href="javascript:jumppage({n})">{n}</a></li>' for n in range(2, pages + 1))
+    return sp.doc(f'<div class="kaiinbukken_count2">ご希望の条件で<span class="li-kennsuu">{declared}</span>件見つかりました</div>'
+                  f'{"".join(cards)}<ul class="pager">{"<li><strong>1</strong></li>" + pager if pages > 1 else ""}</ul>')
+
+
+def _parse(name, html, keywords=()):
+    return getattr(watch, name)(html, "https://h.example/list/a/b/", list(keywords), sp.FILTERS, object())
+
+
+def test_snjhkk_with_next_pages_is_limited(monkeypatch):
+    _no_fetch(monkeypatch)
+    out = _parse("parse_snjhkk", _sn_page([_sn_card(1), _sn_card(2), _sn_member(3)], declared=68, pages=3))
+    assert (out.state, out.ending, len(out), out.excluded, out.unreadable) == (fs.LIMITED, "cap", 2, 1, 0)
+
+
+def test_snjhkk_single_page_counts_member_only_blocks(monkeypatch):
+    _no_fetch(monkeypatch)
+    cards = [_sn_card(1), _sn_member(2), _sn_member(3, link=False), _sn_member(4, link=False)]
+    out = _parse("parse_snjhkk", _sn_page(cards, declared=4, pages=1))
+    assert (out.state, len(out), out.excluded, out.unreadable, out.raw) == (fs.DONE, 1, 3, 0, 4)
+
+
+def test_snjhkk_block_without_member_mark_is_unreadable(monkeypatch):
+    blank = '<div class="list_block3"><h3>お知らせ</h3></div>'
+    out = _parse("parse_snjhkk", _sn_page([_sn_card(1), blank], declared=2, pages=1))
+    assert (out.excluded, out.unreadable) == (0, 1)
+
+
+def test_ieichiba_with_next_link_is_limited(monkeypatch):
+    _no_fetch(monkeypatch)
+    card = ('<a class="property__list-item" href="/project/1"><div class="property__list-item-price">500万円</div>'
+            '<div class="property__list-item-address">静岡県三島市 500万円</div></a>')
+    nav = '<div class="pagination__next-prev"><a href="/area/shizuoka/page/2"><span>次ページ</span></a></div>'
+    out = _parse("parse_ieichiba", sp.doc(card + nav))
+    assert (out.state, out.ending, len(out)) == (fs.LIMITED, "cap", 1)
+    last = '<div class="pagination__next-prev"><a href="/area/shizuoka"><span>前ページ</span></a></div>'
+    assert _parse("parse_ieichiba", sp.doc(card + last)).state == fs.DONE
+
+
+# ---------------------------------------------------------------- B-2 高根不動産の物件ごとの見出し行
+def _takane(i, price):
+    head = (f'<tr><td rowspan="2"><a href="p{i}/details.html" title="物件詳細"><img src="p{i}.jpg"></a></td>'
+            '<td>詳細種別</td><td>所在地／名称</td><td>土地面積</td><td>販売価格</td></tr>')
+    data = (f'<tr><td>売土地</td><td><a href="p{i}/details.html" title="静岡県御殿場市{i} 売地">静岡県御殿場市{i}</a></td>'
+            f'<td>400.00㎡</td><td>{price}</td></tr>')
+    return head + data
+
+
+def test_takane_header_rows_are_not_cards():
+    out = _parse("parse_takane", sp.doc(f'<table>{_takane(1, "500 万円")}{_takane(2, "成約済")}</table>'))
+    assert (out.state, len(out), out.raw, out.excluded, out.unreadable) == (fs.DONE, 1, 2, 1, 0)
+
+
+def test_takane_all_sold_is_out_of_scope():
+    out = _parse("parse_takane", sp.doc(f'<table>{_takane(1, "成約済")}{_takane(2, "売止")}</table>'))
+    assert (out.state, len(out), out.unreadable) == (fs.OUT_OF_SCOPE, 0, 0)
+
+
+# ---------------------------------------------------------------- (1) 会員限定・続きがあると分かるサイト・読めないカード
+def _u2(i, address, member=False):
+    body = ('<div class="md-members-only-img"><p>会員限定</p></div>' if member else
+            f'<p class="result-list__address">{address}</p>')
+    return f'<li class="result-list__panel">{body}<a href="/bkndetail/{i}/room{i}/">詳細</a></li>'
+
+
+def test_u2_member_only_card_is_excluded_only_with_the_mark():
+    html = sp.doc('<p class="result__cnt">3件（会員物件 1件）</p>'
+                  f'{_u2(1, "三島市 青木")}{_u2(2, "", member=True)}{_u2(3, "")}')
+    out = _parse("parse_u2", html, keywords=["三島"])
+    assert (out.state, len(out), out.excluded, out.unreadable) == (fs.DONE, 1, 1, 1)
+
+
+@pytest.mark.parametrize("more", [False, True])
+def test_known_more_pages_is_limited(more):
+    out = fs.single_list("s", _page(["a"]), [{"key": "a"}], more=more)
+    assert out.state == (fs.LIMITED if more else fs.DONE)
+
+
+def test_known_more_pages_without_evidence_of_zero_still_fails():
+    with pytest.raises(fs.Incomplete) as e:
+        fs.single_list("s", fs.Page(), [], more=True)
+    assert e.value.state == fs.FAILED
+
+
+def test_juwa_card_under_negotiation_uses_the_row_link():
+    row = ('<table><tr><td>Bt1515</td><td><span class="yachin">1,720万円</span></td><td>御殿場市深沢</td>'
+           '<td>411m<sup>2</sup></td><td><a href="syousai/0/1515dat.html">詳細</a></td></tr></table>')
+    out = _parse("parse_juwa", sp.doc(row))
+    assert (len(out), out.unreadable, out[0]["url"]) == (1, 0, "https://h.example/list/a/b/syousai/0/1515dat.html")
+
+
+def _mano(i, title, table):
+    return (f'<li class="estate-item"><h3 class="item-title">{title}</h3><p class="item-price">1,000万円</p>'
+            f'<a href="/estate/post-{i}/">詳細</a><table class="item-table">{table}</table></li>')
+
+
+def test_mano_house_without_address_column_uses_the_title():
+    house = "<tr><th>土地面積</th><th>建物面積</th></tr><tr><td>205.96㎡</td><td>105.99㎡</td></tr>"
+    out = _parse("parse_mano", sp.doc(_mano(1, "沼津市宮本", house) + _mano(2, "売土地", house)), keywords=["沼津"])
+    assert [(p["location"], p["shubetsu"]) for p in out] == [("沼津市宮本", "中古戸建")]
+    assert out.unreadable == 1

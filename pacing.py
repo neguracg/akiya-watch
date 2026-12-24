@@ -124,7 +124,7 @@ def step(soup, base_url: str, cards: list, tag: str, rent: bool = False, page=No
     if page is not None:   # 本番の経路。終わり・打ち切り・異常の判定は fetchstate が持つ
         page.props, page.next_url = cards, nxt
         tally = st["tally"] or fetchstate.Tally(fetchstate.Source(
-            tag, cap=limit, page_size=None if rent else 30, has_declared=not rent))
+            tag, cap=limit, page_size=None if rent else 30, has_declared=True))   # 件数が読めなければ失敗側
         nxt = tally.advance(page, st["url"], st["seen"])
         if nxt is None:
             return tally.result()
