@@ -221,6 +221,21 @@ def test_ieichiba_with_next_link_is_limited(monkeypatch):
     assert _parse("parse_ieichiba", sp.doc(card + last)).state == fs.DONE
 
 
+@pytest.mark.parametrize("name,card,more", [
+    ("parse_sanrinbank",
+     '<ul class="advise-list"><li>物件No. 1 所在地 静岡県三島市1 地 目 山林 面 積 100坪 価 格 50万円</li></ul>',
+     '<div class="more"><a href="/information03/page/2/"><img alt="もっと山林を見る"></a></div>'),
+    ("parse_sanrin_net",
+     '<div class="floatleft"><a href="forest_detail?id=1">詳細</a><dl><dt>所在地:</dt><dd>静岡県三島市1</dd></dl></div>',
+     '<a href="buy.php">山林をもっと見る</a>'),
+], ids=["山林バンク", "山林売買.net"])
+def test_forest_top_pages_with_more_link_are_limited(monkeypatch, name, card, more):
+    _no_fetch(monkeypatch)
+    out = _parse(name, sp.doc(card + more))
+    assert (out.state, out.ending, len(out)) == (fs.LIMITED, "cap", 1)
+    assert _parse(name, sp.doc(card)).state == fs.DONE
+
+
 # ---------------------------------------------------------------- B-2 高根不動産の物件ごとの見出し行
 def _takane(i, price):
     head = (f'<tr><td rowspan="2"><a href="p{i}/details.html" title="物件詳細"><img src="p{i}.jpg"></a></td>'

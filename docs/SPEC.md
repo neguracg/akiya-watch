@@ -374,7 +374,7 @@ urls.yaml(sites)
 
 **件数表示を終端の根拠に使うサイト**（読めなければ異常）: SUUMO売買（20件/頁）・LIFULL売買（30）・LIFULL賃貸（1頁の件数は未登録。実物の頁が無いので失敗側に倒してある）・しずなび（20）・U2（30）・いなかも家探し（24）・東海ヤジマ（10）・アットハウス・CHINTAI（25）・不動産創研・ふるさと情報館・家っち。SUUMO賃貸の件数表示は、同じ物件をまとめる前の総数で行数と合わない（沼津58件に42行）ので使わず、頁送りで見る。
 
-**1頁目だけを読むサイトの扱い**（`fetchstate.single_list`）: 次頁の根拠があるか、続きがあると分かっているサイトは「上限・範囲制限」（消滅にせず`unseen`へ）。家いちば（「次ページ」）・家っち（`ul.pager`に2以上。2頁目以降は`javascript:`の頁送りで追わない）・KSI官公庁オークション・静岡県営住宅が当たる。会員限定の表示があるカードは対象外に数える（U2・家っち。表示が無いのに中身を読めないカードは「読めない」）。0件の文を登録しているのはU2とSUUMO賃貸（「条件にあう物件がありません」）。
+**1頁目だけを読むサイトの扱い**（`fetchstate.single_list`）: 次頁の根拠があるか、続きがあると分かっているサイトは「上限・範囲制限」（消滅にせず`unseen`へ）。家いちば（「次ページ」）・家っち（`ul.pager`に2以上。2頁目以降は`javascript:`の頁送りで追わない）・山林バンク（「もっと山林を見る」）・山林売買.net（「山林をもっと見る」）・KSI官公庁オークション・静岡県営住宅が当たる。会員限定の表示があるカードは対象外に数える（U2・家っち。表示が無いのに中身を読めないカードは「読めない」）。0件の文を登録しているのはU2とSUUMO賃貸（「条件にあう物件がありません」）。
 
 **新サイト追加の手順**: ①`urls.yaml`へのURL追加（`CLAUDE.md`の実測(a)(b)＋承認手順を経てから）②専用`parse_*`関数の実装、または既存関数の再利用（`id`の前方一致で流用可能。例: `parse_suumo`はキャンプ場土地タブのSUUMO8サイトにも流用されている）③`SITE_ADAPTERS`への登録——**前方一致の順序が重要**で、特殊化した接頭辞（例: `suumo_rent_`）は元の接頭辞（`suumo_`）より必ず前に置く（後ろだと食われて誤ったパーサが呼ばれる）④`SOURCES.md`は次回実行で自動反映される。
 
@@ -396,12 +396,12 @@ urls.yaml(sites)
 | `snjhkk_` | `parse_snjhkk` | 1頁目だけ（市町別URL・Shift_JIS/cp932。30件超の市町は上限・範囲制限。会員限定の枠`div.list_block3`は対象外に数える） | 6 |
 | `u2_` | `parse_u2` | ページャ（`link[rel=next]`・最大8頁） | 1 |
 | `yamaichiba_` | `parse_yamaichiba` | 単一ページ＋詳細ページ補完（最大6件） | 1 |
-| `sanrinbank_` | `parse_sanrinbank` | 単一ページ（全国トップから所在地一致抽出） | 1 |
+| `sanrinbank_` | `parse_sanrinbank` | 全国トップだけ（所在地一致抽出。続きがあるので上限・範囲制限） | 1 |
 | `resort_estate_` | `parse_resort_estate` | ページャ（`li.next`・最大12頁。2頁目以降はrobotsで不可＝上限・範囲制限） | 2 |
 | `izuhighland_` | `parse_izuhighland` | リンク監視型（価格・面積なし） | 1 |
 | `tokaiyajima_` | `parse_tokaiyajima` | ページャ（「»」のリンク・最大12頁） | 1 |
 | `resortbukken_` | `parse_resort_bukken` | ページャ（`li.next`・最大12頁） | 3 |
-| `sanrin_net` | `parse_sanrin_net` | 単一ページ | 1 |
+| `sanrin_net` | `parse_sanrin_net` | トップだけ（続き`buy.php`があるので上限・範囲制限） | 1 |
 | `furusato_` | `parse_furusato` | 単一ページ | 1 |
 | `shinrin_` | `parse_shinrin` | 単一ページ（価格なし・新着監視用） | 1 |
 | `ez_` | `parse_ez` | 単一ページ（`dl.item`のdt/dd。末尾クラスh4item/h6itemがページで異なるため共通の"item"のみで選択） | 2 |

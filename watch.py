@@ -683,7 +683,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover; from kodate_result import parse_kodate_result  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover; from kodate_result import parse_kodate_result, declared_count  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -1330,7 +1330,7 @@ def parse_fudosoken(first_html, base_url, filter_keywords, filters, session):
     soup = BeautifulSoup(first_html, "html.parser")
     if _page_blocked(first_html, soup, "div.article-object"):
         raise BotBlocked(f"不動産創研 ソフトブロック（{len(first_html)}B）: {base_url}")
-    out, page = [], fetchstate.Page.of(soup).read_paging(soup, base_url, count="body", count_re=r"([\d,]+)\s*件\s*中", pager="ul.article-pager")
+    out, page = [], fetchstate.Page.of(soup).read_paging(soup, base_url, count=declared_count, pager="ul.article-pager")
     for card in soup.select("div.article-object"):
         c3 = card.select_one(".cell3")
         price_num = card.select_one("span.price.num")
@@ -1568,7 +1568,7 @@ def parse_yamaichiba(first_html, base_url, filter_keywords, filters, session):
 # 山林バンク アダプタ（山林売買専門。sanrinbank.jp トップ＝今月の全国在庫 tab=camp）
 #   カード = ul.advise-list li（"物件No"入りのみ）。ラベル "所在地/地   目/面   積/価   格"
 #   を正規表現で抽出。全角数字・全角スペース混在のため NFKC 正規化してから解析。
-#   面積は坪表記 → ㎡換算。価格は "3万7000円"/"130万円（応相談）" 等の揺れに対応。
+#   面積は坪表記 → ㎡換算。価格は "3万7000円"/"130万円（応相談）" 等の揺れに対応。続きは読まない（上限・範囲制限）。
 # ---------------------------------------------------------------------------
 
 def _sanrinbank_price(s):
@@ -1586,7 +1586,7 @@ def parse_sanrinbank(first_html, base_url, filter_keywords, filters, session):
     soup = BeautifulSoup(first_html, "html.parser")
     if _page_blocked(first_html, soup, "ul.advise-list li"):
         raise BotBlocked(f"山林バンク ソフトブロック（{len(first_html)}B）: {base_url}")
-    out, page = [], fetchstate.Page.of(soup)
+    out, page = [], fetchstate.Page.of(soup).read_paging(soup, base_url, nxt="div.more a[href*='/page/']")  # 「もっと山林を見る」
     for li in soup.select("ul.advise-list li"):
         raw = li.get_text(" ", strip=True)
         if "物件No" not in raw:
@@ -1780,7 +1780,7 @@ def parse_izuhighland(first_html, base_url, filter_keywords, filters, session):
 #   カード = div.floatleft / div.floatright のうち forest_detail へのリンクを持つもの
 #   （トップページに約9件）。各カードは <dl><dt>所在地:</dt><dd>…</dd>…</dl> 形式で
 #   所在地/地目/面積(ha主体)/価格を保持。ラベルは全角スペース混在のため NFKC 正規化＋
-#   空白/コロン除去してキー化（"地　目:"→"地目"）。詳細URL=a[href*='forest_detail']。単一ページ。
+#   空白/コロン除去してキー化（"地　目:"→"地目"）。詳細URL=a[href*='forest_detail']。続き(buy.php)は読まない。
 # ---------------------------------------------------------------------------
 
 def _sanrin_net_card_specs(card):
@@ -1797,7 +1797,7 @@ def parse_sanrin_net(first_html, base_url, filter_keywords, filters, session):
     soup = BeautifulSoup(first_html, "html.parser")
     if _page_blocked(first_html, soup, "div.floatleft, div.floatright"):
         raise BotBlocked(f"山林売買.net ソフトブロック（{len(first_html)}B）: {base_url}")
-    out, page = [], fetchstate.Page.of(soup)
+    out, page = [], fetchstate.Page.of(soup).read_paging(soup, base_url, nxt="a:-soup-contains('山林をもっと見る')")
     for card in soup.select("div.floatleft, div.floatright"):
         a = card.find("a", href=re.compile(r"forest_detail"))
         if not a:

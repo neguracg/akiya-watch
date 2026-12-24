@@ -85,8 +85,8 @@ def _location(cell1) -> str:
     return lines[-1] if lines else ""
 
 
-def _declared(soup):
-    """「N件中」の件数。読めない・頁内で食い違う時は None。"""
+def declared_count(soup):
+    """「N件中」の件数（同じ配信基盤の一覧に共通）。読めない・頁内で食い違う時は None。"""
     nodes = soup.select("div.count-wrap p.total-count") or [soup]
     found = {int(n.replace(",", ""))
              for node in nodes
@@ -145,7 +145,7 @@ def read(html, page_url, filter_keywords, filters):
     index = _land_index(soup)
     town = _list_town(soup, filter_keywords)
     page = fetchstate.Page(
-        declared=_declared(soup),
+        declared=declared_count(soup),
         next_url=_next_url(soup, page_url),
         pager=soup.select_one("ul.article-pager") is not None,
     )

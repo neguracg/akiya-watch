@@ -92,8 +92,11 @@ class Page:
 
     def read_paging(self, soup, url, *, count=None, count_re=r"([\d,]+)\s*件", pager=None, nxt=None,
                     zero=None, join=urllib.parse.urljoin):
-        """登録した部品（CSS選択子・0件の文）から次頁の根拠を読む。無い部品は読めないまま。self を返す。"""
+        """登録した部品（CSS選択子・0件の文）から次頁の根拠を読む。無い部品は読めないまま。self を返す。
+        count は件数の欄の選択子か、soup から件数（読めなければ None）を返す関数。"""
         self.zero_text = bool(zero) and zero in soup.get_text()
+        if callable(count):
+            self.declared, count = count(soup), None
         el = soup.select_one(count) if count else None
         m = re.search(count_re, el.get_text(" ", strip=True)) if el else None
         if m:
