@@ -1230,5 +1230,16 @@
     "text": "壱町田（三島駅） 3140万円",
     "removed_on": "2026-12-21",
     "site_name": "SUUMO 土地 三島市"
+  },
+  "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_22476862/|徳倉３（三島駅） 3500万円": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-23",
+    "location": "静岡県三島市徳倉３",
+    "price_man": 3500,
+    "area_sqm": 491.0,
+    "url": "https://suumo.jp/tochi/shizuoka/sc_mishima/nc_22476862/",
+    "text": "徳倉３（三島駅） 3500万円",
+    "removed_on": "2026-12-24",
+    "site_name": "SUUMO 土地 三島市"
   }
 }
