@@ -238,3 +238,23 @@ H48〜H63：公式サイトの市町別公開検索結果および公式HTMLの�
 - 売主直接の流通：買取再販カチタス・リプライス、住宅メーカー系スムストック・Livness、個人間譲渡イエルモ。一般仲介ポータルの網羅を仮定せず別経路として評価。個人間サイトの広告のみ・譲渡済みは除く。
 - 残作業の固定台帳：未照合272ホストを公開売買一覧あり／賃貸専業／建設・管理のみ／休止／不明に分類。団体紹介134行は公式リンクや商号で追い、HPリンクなし151行も商号検索する。重複を除き、対象物件の実在、全ページ範囲、robots・規約、取得可否、純増ユニーク数を確認。所在地外の仲介、別荘地単位の販売、自治体・空き家・競売等の一次経路は別母集団で確認。非公開REINS・未公開売主物件等は一般公開検索だけでは網羅保証不能。取得制限を回避しない。
 - 芋づるMCP作業領域 topic=akiya-coverage-20261225（原典保存・リンク追跡）。この波の調査は母集団特定と20URLの実測まで。全603行の個別分類・利用条件・物件単位照合・独立した飽和判定は未完。外部有料ツールは課金承認なく起動しない。URLマスタ・本番・CC実装は変更なし。
+
+## 第7波 12/25 02:35：別荘地除外要件に伴う一般住宅優先・公式自治体経路
+
+- 対象：SPEC §13 R13-01〜04、D1/D4。別荘地販売専門を住宅探索で優先しない。既存候補や名簿は削除しない。
+- M2（空き家バンク403）: 県協会運営の公式 https://akiya-bank.shizuoka.fudohsan.jp/html/site100.html は協会の移住定住推奨物件と自治体登録物件を集約。Web公開検索では物件が存在するが、403を迂回して取得しない。県版から別の公式サイトへの移行が成立したとは確認していない。函南町公式 https://www.town.kannami.shizuoka.jp/kurashi_tetsuzuki/sumai/2303.html は県版と全国版を紹介（検索結果確認、本文取得不可）。裾野市公式 https://www.city.susono.shizuoka.jp/soshiki/6/1/5/vacant_house/16743.html は市直営バンクなし・協会2系統を紹介。熱海市公式 https://www.city.atami.lg.jp/kurashi/sumai/1005144/1004788.html と伊豆の国市公式 https://www.city.izunokuni.shizuoka.jp/tiiki/akiya.html も県版を紹介。清水町 https://www.town.shimizu.shizuoka.jp/toshi/toshi00191.html は「ふじのくに空き家バンク」の新規登録受付が2025-03-31で終了と記載（県協会版と別制度）。伊豆市・長泉町は公式直接一覧を確認した。他市の直営一覧の有無・利用条件・完全性は未確認。
+- 地場業者の調査: 室内不動産 https://www.murouchi.co.jp/ は売戸建・売土地がアットホーム外部リンク（独立した自社一覧は未確認）。アシスト伊豆は https://iqrafudosan.com/companies/9539 にat home掲載の説明あり（第三者情報、自社一覧未確認）。寺山居住は外部ポータルに売土地の実掲載を確認 https://kaitochi.chintaistyle.jp/result/detail_322000687591.html （自社一覧未確認）。南箱根ダイヤランド販売ページH72の運営はパスコ不動産販売と公式会社概要で確認 https://dialand.life/company_overview 。管理会社と販売会社を同一視しない。
+
+| ID | サイト | URL | 対象地域 | IWR | 判定根拠・注意 |
+|---|---|---|---|---|---|
+| H92 | アーキ・サポートプラン住宅 | https://archi-support.com/kodate/ | 函南・三島・伊豆の国・伊豆・長泉・清水 | 200 | 中古戸建・他住宅混在、公開導線と実カード確認 |
+| H93 | アーキ・サポートプラン土地 | https://archi-support.com/tochi/ | 東部 | 200 | 更地・古家付きの区別要 |
+| H94 | フィールズ・コーポレーション戸建 | https://www.fields-cp.jp/kodate/ | 東部 | 200 | 公式検索リンク確認、Web本文取得不可。実カード未確認 |
+| H95 | フィールズ・コーポレーション土地 | https://www.fields-cp.jp/uri-tochi/ | 東部 | 200 | 公式検索リンク確認、Web本文取得不可。実カード未確認 |
+| H96 | 長泉町公式空き家等情報バンク | https://www.town.nagaizumi.lg.jp/moving/3/10122.html | 長泉 | 200 | 自治体の物件情報ページ。最新掲載件数未確認 |
+| H97 | 伊豆市公式いずぐらし 空き家バンク | https://iju.city.izu.shizuoka.jp/akiya.html | 伊豆 | 200 | 市直営一覧・公開本文に売買表示。H47との包含関係確認 |
+| H98 | 日新ホーム 伊豆市物件 | https://nissin-home.com/amagi_menu.html | 伊豆 | 200 | 土地・住宅等混在。地域内一般住宅の独立経路候補 |
+| H99 | 日新ホーム パサディナタウン | https://nissin-home.com/pasa_menu.html | 函南・三島 | 200 | 住宅地の一覧、既存NGと整合。H98と対象別 |
+| H100 | ルーム・アシスト 伊豆の国売買 | https://www.room-assist.co.jp/sp-baibaibukken/shizuoka/result/izunokuni-city.html | 伊豆の国 | 200 | 80件中1〜30件表示の検索結果を確認。H23と部分重複、新築・土地混在 |
+
+上記9URLのローカルIWRは全200（2026-12-25 02:35:21終了）。URL完全一致がある場合は既存候補として再確認のみ。全頁・robots・利用条件・純増・Actions実行は未確認。候補追加のみ、正式URLマスタは不変。
