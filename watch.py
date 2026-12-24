@@ -1292,8 +1292,8 @@ def parse_mano(first_html, base_url, filter_keywords, filters, session):
         if not page.card(url):
             continue
         card_text = card.get_text(" ", strip=True)
-        if page.out_of_scope(not {"地目", "用途地域", "建ぺい率"} & specs.keys() and re.search(r"完成予定|工事中|建築中|新築", card_text)):
-            continue   # 土地の表でない（建物の）建築中・新築
+        if page.out_of_scope(not {"地目", "用途地域", "建ぺい率"} & specs.keys() and not re.search(r"^(?!.*予定).*\d年", specs.get("築年月", "")) and re.search(r"完成予定|工事中|建築中|新築", card_text)):
+            continue   # 土地の表でない（建物の）建築中・新築。築年月に建った年がある物は中古なので残す（契約J）
         if not page.want(filter_keywords, location, location):
             continue
         out.append(_make_record(url, location or card_text[:60], price, area, False,

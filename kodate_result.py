@@ -81,16 +81,18 @@ def _price_man(cell3):
 
 
 def _location(cell1) -> str:
-    """沿線・駅・バス停・徒歩の行を除き、市町村名を含む最後の行。cell1 から駅の行を取り除く。"""
+    """沿線・駅・バス停・徒歩の行を除き、市町村名で始まる最後の行。違う市町村の行が並べば決めずに空。
+    cell1 から駅の行を取り除く。"""
     import watch
 
     if cell1 is None:
         return ""
     for station in cell1.select("span.bold"):
         station.decompose()
-    lines = [line for line in _slots(cell1) if not line.endswith("駅") and "バス停" not in line
-             and "徒歩" not in line and municipality.contains(line, watch._MACHI_NAMES)]
-    return lines[-1] if lines else ""
+    towns = {line: municipality.leading(line, watch._MACHI_NAMES) for line in _slots(cell1)
+             if not line.endswith("駅") and "バス停" not in line and "徒歩" not in line}
+    lines = [line for line, town in towns.items() if town]
+    return lines[-1] if len({towns[line] for line in lines}) == 1 else ""
 
 
 def declared_count(soup):

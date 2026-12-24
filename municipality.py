@@ -1,8 +1,8 @@
-"""文字列が市町村名を含むか・市町村名で始まるか。
+"""文字列が、市町村名で始まる住所の形かどうか。
 
 # @owns 掲載の文字列の中の市町村名の判定（所在地の行・見出しを住所とみなしてよいか）
 
-契約の正本: docs/tasks/20261225_contract.md（I2・I4）。
+契約の正本: docs/tasks/20261225_contract.md（I2・I4・J）。
 「町」「市」の字で終わる語を拾う形にはしない（「海の見える町」のような宣伝文を住所にしないため）。
 名前は静岡県の35市町と、呼び出し側が渡す市町村（本番は urls.yaml の filters.camp.tiers から
 組み立てた watch._MACHI_NAMES）。どちらにも無い市町村は、都県名が前に付く住所の形だけを読む。
@@ -18,15 +18,21 @@ _SHIZUOKA = (
     "吉田町", "川根本町", "森町",
 )
 _PREFIX_RE = re.compile(r"^\s*(?:静岡県|神奈川県|山梨県)?(?:[一-龠]{1,4}郡)?")   # 名前の前に付く県・郡
+_ADDRESS_RE = re.compile(r"\s*(?:東京都|[一-龠]{2,3}県)(?:[一-龠]{1,4}郡)?([一-龠ァ-ヶ]{1,6}[市町村])")
+_NOT_ADDRESS_RE = re.compile(r"街|内|役所|役場|中心|まで|から|より|方面|近く|にも|も近|へ")   # 名前の直後にあれば住所でない
 
 
-_ADDRESS_RE = re.compile(r"(?:東京都|[一-龠]{2,3}県)(?:[一-龠]{1,4}郡)?[一-龠ァ-ヶ]{1,6}[市町村](?![街場内])")
-
-
-def contains(text: str, more: tuple = ()) -> bool:
-    return any(name in text for name in (*_SHIZUOKA, *more)) or bool(_ADDRESS_RE.search(text))
+def leading(text: str, more: tuple = ()) -> str:
+    """住所の先頭の市町村名（県・郡が前に付く形を含む）。住所の形でなければ空文字。"""
+    rest = _PREFIX_RE.sub("", text)
+    name = max((n for n in (*_SHIZUOKA, *more) if n and rest.startswith(n)), key=len, default="")
+    if not name:
+        address = _ADDRESS_RE.match(text)
+        if not address:
+            return ""
+        name, rest = address.group(1), text[address.start(1):]
+    return "" if _NOT_ADDRESS_RE.match(rest[len(name):]) else name
 
 
 def starts(text: str, more: tuple = ()) -> bool:
-    """市町村名（県・郡が前に付く形を含む）で始まるか。"""
-    return _PREFIX_RE.sub("", text).startswith((*_SHIZUOKA, *more)) or bool(_ADDRESS_RE.match(text.strip()))
+    return bool(leading(text, more))
