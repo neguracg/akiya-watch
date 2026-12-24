@@ -207,7 +207,7 @@ def _text(fragment):
     return re.sub(r"\s+", "", "".join(out))
 
 
-def render(tmp_path, result, tab="sarachi", clicks=(), fav=(), hidden=()):
+def render(result, tab="sarachi", clicks=(), fav=(), hidden=()):
     """生成HTMLを動かし、[読み込み直後, clicks のタブを順に押した直後…] の描画を返す。"""
     tree = _Tree()
     tree.feed(result.html)
@@ -222,9 +222,8 @@ def render(tmp_path, result, tab="sarachi", clicks=(), fav=(), hidden=()):
         "document.querySelectorAll('.tab-btn').find(b=>b.dataset.tab===t).click();OUT.push(snapshot());}",
         "process.stdout.write(JSON.stringify(OUT));",
     ])
-    path = tmp_path / "page.js"
-    path.write_text(js, encoding="utf-8")
-    out = subprocess.run([_NODE, str(path)], capture_output=True, encoding="utf-8", timeout=30)
+    # 標準入力で渡す（コマンドラインには長すぎる。ファイルに書くより速い）
+    out = subprocess.run([_NODE, "-"], input=js, capture_output=True, encoding="utf-8", timeout=30)
     assert out.returncode == 0, out.stderr[-1500:]
     return json.loads(out.stdout)
 
@@ -252,8 +251,8 @@ def _has_date(title, iso):
     return iso in title or _has_md(title, iso)
 
 
-def _only_row(tmp_path, result):
-    rows = _rows(render(tmp_path, result)[0]["main"])
+def _only_row(result):
+    rows = _rows(render(result)[0]["main"])
     assert len(rows) == 1, f"重複掲載が1行にまとまっていない: {list(rows)}"
     return next(iter(rows.items()))
 
@@ -263,68 +262,68 @@ def _has_md(text, iso, suffix=""):
 
 
 # ---------------------------------------------------------------- D6 掲載サイト欄
-def test_carried_representative_with_todays_listing(make_world, tmp_path):
+def test_carried_representative_with_todays_listing(make_world):
     """D6・受入C4: 代表が前回分で当日の掲載が群にある → 日付と「ほか○○は本日確認」。"""
     w, _ = _three(make_world)
     w.age("s_a", 2)
     r = w.run(s_a=failed())
-    _, row = _only_row(tmp_path, r)
+    _, row = _only_row(r)
     assert _has_md(row["text"], w.days_ago(2), "時点")
     assert re.search(r"ほか.+本日確認", row["text"])
     assert _has_date(row["title"], w.days_ago(2))
     assert r.data[0]["asof"] in md_forms(w.days_ago(2)) and r.data[1]["asof"] == ""
 
 
-def test_carried_representative_without_todays_listing(make_world, tmp_path):
+def test_carried_representative_without_todays_listing(make_world):
     """D6: 群に当日分が無ければ日付だけ。title に各掲載の取得日。"""
     w, _ = _three(make_world)
     w.age("s_a", 2)
     w.age("s_b", 3)
     r = w.run(s_a=failed(), s_b=failed())
-    _, row = _only_row(tmp_path, r)
+    _, row = _only_row(r)
     assert _has_md(row["text"], w.days_ago(2), "時点")        # 代表の日付
     assert "本日確認" not in row["text"]
     assert _has_date(row["title"], w.days_ago(2)) and _has_date(row["title"], w.days_ago(3))
 
 
-def test_carried_representative_with_stale_and_todays_members(make_world, tmp_path):
+def test_carried_representative_with_stale_and_todays_members(make_world):
     """D6: 前回分の代表・前回分の掲載・当日の掲載が混ざる群。"""
     w, _ = _three(make_world, 3)
     w.age("s_a", 2)
     w.age("s_b", 3)
     r = w.run(s_a=failed(), s_b=failed())
-    _, row = _only_row(tmp_path, r)
+    _, row = _only_row(r)
     assert _has_md(row["text"], w.days_ago(2), "時点")
     assert re.search(r"ほか.+本日確認", row["text"])
     assert _has_date(row["title"], w.days_ago(2)) and _has_date(row["title"], w.days_ago(3))
 
 
-def test_single_carried_listing_shows_date(make_world, tmp_path):
+def test_single_carried_listing_shows_date(make_world):
     """D6・受入C1: 1件だけの群でも前回分は日付が出る。"""
     w, _ = _three(make_world, 1)
     w.age("s_a", 4)
     r = w.run(s_a=failed())
-    _, row = _only_row(tmp_path, r)
+    _, row = _only_row(r)
     assert _has_md(row["text"], w.days_ago(4), "時点")
     assert "本日確認" not in row["text"]
 
 
-def test_todays_representative_looks_as_before(make_world, tmp_path):
+def test_todays_representative_looks_as_before(make_world):
     """D6・受入C4: 代表が当日なら、群に前回分があっても欄の表示は全部成功の日と同じ。"""
     w, good = _three(make_world)
-    before_bdk, before = _only_row(tmp_path, good)
+    before_bdk, before = _only_row(good)
     w.age("s_b", 2)
     r = w.run(s_b=failed())
     assert len(r.row("s_b")["props"]) == 1                    # 前提: 前回分が群にある
-    bdk, row = _only_row(tmp_path, r)
+    bdk, row = _only_row(r)
     assert (bdk, row["text"]) == (before_bdk, before["text"])
     assert r.data[0]["asof"] == "" and r.data[1]["asof"] in md_forms(w.days_ago(2))
 
 
-def test_all_success_day_is_unchanged(make_world, tmp_path):
+def test_all_success_day_is_unchanged(make_world):
     """D6・D7・受入C6: 全部成功の日は欄が今と同じで、日付も案内の1行も出ない。"""
     _, good = _three(make_world)
-    view = render(tmp_path, good)[0]
+    view = render(good)[0]
     row = next(iter(_rows(view["main"]).values()))
     assert row["text"] == "甲社甲社ほか1件"                    # PC用・モバイル用の名前＋他の件数
     assert "甲社" in row["title"] and "乙社" in row["title"]
@@ -333,17 +332,17 @@ def test_all_success_day_is_unchanged(make_world, tmp_path):
     assert not re.search(r"\d/\d+時点", text)
 
 
-def test_representative_key_star_and_hidden_are_unchanged(make_world, tmp_path):
+def test_representative_key_star_and_hidden_are_unchanged(make_world):
     """D6・D4・受入C3・C8: 前回分になっても代表の bdk・★・非表示は同じで、新着は増えない。"""
     sites = [site("s_a", "甲社"), site("s_b", "乙社")]
     w = make_world(sites)
     good = w.run(s_a=ok(item("a1", LOC), item("a2", LOC2)), s_b=ok(item("b1", LOC), item("b2", LOC2)))
     keys = [d["dk"] for d in good.data if d["url"].endswith(("/a1", "/a2"))]
-    assert list(_rows(render(tmp_path, good)[0]["main"])) == keys     # 前提: 甲社が代表
+    assert list(_rows(render(good)[0]["main"])) == keys     # 前提: 甲社が代表
     w.age("s_a", 2)
     w.age("s_b", 2)
     r = w.run(s_a=failed(), s_b=failed())
-    view = render(tmp_path, r, fav=[keys[0]], hidden=[keys[1]])[0]
+    view = render(r, fav=[keys[0]], hidden=[keys[1]])[0]
     main = _rows(view["main"])
     assert list(main) == [keys[0]] and main[keys[0]]["fav"]
     assert list(_rows(view["hidden"])) == [keys[1]]
@@ -375,32 +374,32 @@ def _seven_day_world(make_world):
     return w
 
 
-def test_line_counts_sites_of_current_tab(make_world, tmp_path):
+def test_line_counts_sites_of_current_tab(make_world):
     """D7: N・M・K はサイト数で、今のタブのサイトだけ。タブを切り替えると数え直す。"""
     w = _seven_day_world(make_world)
     r = w.run(h_recent=partial(), h_over=failed(), h_hold=failed(), r_recent=failed())
-    sarachi, rent, camp, ie = render(tmp_path, r, clicks=["rent", "camp", "ie"])
+    sarachi, rent, camp, ie = render(r, clicks=["rent", "camp", "ie"])
     assert _line(sarachi) == {("4", "1", "3")}
     assert _line(rent) == {("1", "1", "0")}
     assert "今日取れなかった" not in _text(camp["view"])
     assert _line(ie) == {("4", "1", "3")}
 
 
-def test_line_when_nothing_ran(make_world, tmp_path, monkeypatch):
+def test_line_when_nothing_ran(make_world, monkeypatch):
     """D7・D2: 全サイト未実行でも数える。"""
     w = _seven_day_world(make_world)
     monkeypatch.setattr(watch, "RUN_WALLCLOCK_LIMIT", -1)
     r = w.run()
-    sarachi, camp = render(tmp_path, r, clicks=["camp"])
+    sarachi, camp = render(r, clicks=["camp"])
     assert _line(sarachi) == {("5", "2", "3")}    # 前回分: h_ok・h_recent／出せない: over・never・hold
     assert _line(camp) == {("1", "1", "0")}       # c_ok は1日前の保存分
 
 
-def test_summary_shows_last_success_of_over_limit_site(make_world, tmp_path):
+def test_summary_shows_last_success_of_over_limit_site(make_world):
     """受入C2・C6: 上限を超えたサイトは、サイト別サマリに最終成功日が出る。"""
     w = _seven_day_world(make_world)
     r = w.run(h_over=failed())
-    summary = render(tmp_path, r)[0]["summary"]
+    summary = render(r)[0]["summary"]
     rows = [re.sub(r"<[^>]*>", "|", x) for x in re.findall(r"<tr\b[^>]*>.*?</tr>", summary, re.S)
             if "h_over" in x]
     assert len(rows) == 1

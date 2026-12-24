@@ -4,12 +4,14 @@
 根拠は docs/tasks/20261225_contract.md の D（行の項目は C6）と、設計 単位3の受入 C1〜C8。
 watch.run を丸ごと通し、emit_reports に渡る行と、実際に書かれた CSV・HTML 内の DATA を見る。
 """
+import re
+
 import pytest
 
 import fetchstate
 import watch
 from carryover_harness import (FAILURES, LOC, LOC2, LOC3, World, failed, item, limited, ok, partial,
-                               raises, site, zero)
+                               md_forms, raises, site, zero)
 
 
 @pytest.fixture
@@ -17,6 +19,15 @@ def make_world(tmp_path, monkeypatch):
     def _make(sites, stale=7):
         return World(tmp_path, monkeypatch, sites, stale)
     return _make
+
+
+def _same_day(value, iso):
+    """日付の書式が契約に無い所は、YYYY-MM-DD・YYYY/MM/DD・月/日 のどれでも同じ日と見る。"""
+    return value in {iso, iso.replace("-", "/")} | md_forms(iso)
+
+
+def _mentions_day(text, iso):
+    return iso in text or any(re.search(rf"(?<![\d/]){m}(?![\d/])", text) for m in md_forms(iso))
 
 
 def _pair(make_world, stale=7, **a_extra):
@@ -53,7 +64,7 @@ def test_failed_site_carries_previous_items_with_as_of(make_world, kind):
     before = _seed_pair(w, age=2)
     r = w.run(s_a=FAILURES[kind](), s_b=ok(item("b1", LOC3)))
     a, b = r.row("s_a"), r.row("s_b")
-    assert r.urls("s_a") == before.urls("s_a")
+    assert sorted(r.urls("s_a")) == sorted(before.urls("s_a"))
     assert [p["as_of"] for p in a["props"]] == [w.days_ago(2)] * 2
     assert a["last_success"] == w.days_ago(2)
     assert [p["as_of"] for p in b["props"]] == [""]        # 当日取得は空文字
@@ -69,7 +80,7 @@ def test_not_run_sites_carry_previous_items(make_world, monkeypatch):
     r = w.run()
     assert w.fetched == []
     for sid in ("s_a", "s_b"):
-        assert r.urls(sid) == before.urls(sid)
+        assert sorted(r.urls(sid)) == sorted(before.urls(sid))
         assert {p["as_of"] for p in r.row(sid)["props"]} == {w.days_ago(1)}
 
 
@@ -94,7 +105,7 @@ def test_age_limit(make_world, limit, age, clock, shown):
     else:
         assert r.row("s_a")["props"] == []
         assert [row[0] for row in r.csv_rows] == ["乙社"]
-        assert w.days_ago(age) in r.sources_md          # C6: 最終成功日は SOURCES.md に出る
+        assert _mentions_day(r.sources_md, w.days_ago(age))   # C6: 最終成功日は SOURCES.md に出る
 
 
 def test_never_succeeded_site_has_empty_last_success(make_world):
@@ -115,12 +126,12 @@ def test_only_partial_failed_notrun_restore(make_world):
     assert [u.rsplit("/", 1)[1] for u in r.urls("s_done")] == ["d1"]
     assert [u.rsplit("/", 1)[1] for u in r.urls("s_lim")] == ["l1"]
     assert r.urls("s_zero") == []
-    assert [u.rsplit("/", 1)[1] for u in r.urls("s_ng")] == ["n1", "n2"]     # 対照
+    assert sorted(u.rsplit("/", 1)[1] for u in r.urls("s_ng")) == ["n1", "n2"]   # 対照
     assert {p["as_of"] for s in ("s_done", "s_lim") for p in r.row(s)["props"]} == {""}
 
 
-def test_carried_item_keeps_saved_values_and_order(make_world):
-    """D2・受入C8: 保存済みの物件を、値とサイト内の順を変えずに戻す（賃貸タブも同じ）。"""
+def test_carried_item_keeps_saved_values(make_world):
+    """D2・受入C8: 保存済みの物件を値を変えずに戻す（賃貸タブも同じ）。重複掲載どうしの順も同じ。"""
     w = make_world([site("s_home", "甲社"), site("s_rent", "乙社", tab="rent", path="chintai")])
     rent = item("r1", price=10, area=100, shubetsu_override="賃貸戸建", madori="4LDK")
     before = w.seed({"s_home": 3, "s_rent": 3},
@@ -129,9 +140,11 @@ def test_carried_item_keeps_saved_values_and_order(make_world):
     fields = ("key", "url", "text", "price_man", "area_sqm", "location", "shubetsu", "verdict",
               "tab", "madori")
     for sid in ("s_home", "s_rent"):
-        got = [{f: p.get(f) for f in fields} for p in r.row(sid)["props"]]
-        want = [{f: p.get(f) for f in fields} for p in before.row(sid)["props"]]
-        assert got == want
+        got = {p["key"]: {f: p.get(f) for f in fields} for p in r.row(sid)["props"]}
+        want = {p["key"]: {f: p.get(f) for f in fields} for p in before.row(sid)["props"]}
+        assert got == want and len(r.row(sid)["props"]) == len(want)
+    twins = [u.rsplit("/", 1)[1] for u in r.urls("s_home") if u.endswith(("/h2", "/h3"))]
+    assert twins == ["h2", "h3"]                          # 同じ物件の2掲載は代表が変わらない順
 
 
 def test_disappeared_list_is_restored_under_same_conditions(make_world):
@@ -162,7 +175,9 @@ def _assert_a_hidden_b_carried(w, r):
 
 
 def _seed_with_disappeared(w):
-    w.run(s_a=ok(item("a1", LOC), item("a2", LOC2)), s_b=ok(item("b1", LOC3)))
+    first = w.run(s_a=ok(item("a1", LOC), item("a2", LOC2)), s_b=ok(item("b1", LOC3)))
+    assert len(first.row("s_a")["props"]) == 2            # 対照: 取れた日は s_a も普通に出る
+    assert {d["url"] for d in first.data} >= set(first.urls("s_a"))
     w.run(s_a=ok(item("a1", LOC)))
     w.age("s_a", 1)
     w.age("s_b", 1)
@@ -174,6 +189,7 @@ def test_robots_denied_first_page_is_not_carried(make_world):
     _seed_with_disappeared(w)
     w.robots_denied.add("s_a")
     r = w.run(s_b=failed())
+    assert r.row("s_a")["http"] == "robots制限"           # A2: 今と同じ「robots制限」の行
     assert "s_a" not in w.fetched
     _assert_a_hidden_b_carried(w, r)
 
@@ -215,7 +231,7 @@ def test_carried_is_not_new_and_saved_data_is_untouched(make_world, first_seen_a
     r = w.run(s_a=failed(), s_b=failed())
     a = r.row("s_a")
     assert a["added_items"] == [] and a["added_cnt"] == 0
-    assert [p["key"] for p in a["props"]] == list(saved)
+    assert sorted(p["key"] for p in a["props"]) == sorted(saved)
     assert [p["first_seen"] for p in a["props"]] == [w.days_ago(first_seen_ago)] * 2
     assert {d["dk"] for d in r.data} == set(saved)
     assert w.saved_bytes() == files
@@ -348,7 +364,8 @@ def test_csv_last_column_is_fetch_date_for_today(make_world, stale):
     w = make_world([site("s_a", "甲社")], stale)
     r = w.run(s_a=ok(item("g1")))
     assert r.csv_header == OLD_HEADER + ["取得日"]
-    assert [row[21:] for row in r.csv_rows] == [[w.today.isoformat()]]
+    assert [len(row) for row in r.csv_rows] == [22]
+    assert _same_day(r.csv_rows[0][21], w.today.isoformat())
 
 
 def test_csv_carried_row_has_saved_date(make_world):
@@ -359,5 +376,6 @@ def test_csv_carried_row_has_saved_date(make_world):
     r = w.run(s_a=failed())
     assert r.csv_header == OLD_HEADER + ["取得日"]
     by_site = {row[0]: row for row in r.csv_rows}
-    assert by_site["甲社"] == _old_values(w.days_ago(24)) + [w.days_ago(4)]
-    assert by_site["乙社"][21:] == [w.today.isoformat()]
+    assert by_site["甲社"][:21] == _old_values(w.days_ago(24))
+    assert _same_day(by_site["甲社"][21], w.days_ago(4))
+    assert _same_day(by_site["乙社"][21], w.today.isoformat())

@@ -95,18 +95,36 @@ class _Response:
 
 
 class Result:
-    def __init__(self, world, rc, rows, disappeared):
-        self.rc = rc
+    """1回の巡回の結果。書かれた報告は回ごとの別フォルダに残り、見る時だけ読む。"""
+
+    def __init__(self, reports, rc, rows, disappeared):
+        self.reports, self.rc = reports, rc
         self.order = [r["id"] for r in rows]
         self.rows = {r["id"]: r for r in rows}
         self.disappeared = disappeared
-        self.html = (world.reports / "index.html").read_text(encoding="utf-8")
-        self.sources_md = (world.base / "SOURCES.md").read_text(encoding="utf-8")
-        csvs = sorted(world.reports.glob("*.csv"))
+
+    @functools.cached_property
+    def html(self):
+        return (self.reports / "index.html").read_text(encoding="utf-8")
+
+    @functools.cached_property
+    def sources_md(self):
+        return (self.reports / "SOURCES.md").read_text(encoding="utf-8")
+
+    @functools.cached_property
+    def _csv(self):
+        csvs = sorted(self.reports.glob("*.csv"))
         assert csvs, "CSVが書かれていない"
         with csvs[-1].open(encoding="utf-8-sig", newline="") as f:
-            table = list(csv.reader(f))
-        self.csv_header, self.csv_rows = table[0], table[1:]
+            return list(csv.reader(f))
+
+    @property
+    def csv_header(self):
+        return self._csv[0]
+
+    @property
+    def csv_rows(self):
+        return self._csv[1:]
 
     def row(self, sid):
         assert sid in self.rows, f"emit_reports に {sid} の行が無い（契約 C6: 未実行にも行を作る）"
@@ -128,8 +146,8 @@ class World:
         self.base = tmp_path
         self.data = tmp_path / "data" / "snapshots"
         self.archive = tmp_path / "data" / "archive"
-        self.reports = tmp_path / "reports"
-        for d in (self.data, self.archive, self.reports):
+        self.runs = 0
+        for d in (self.data, self.archive):
             d.mkdir(parents=True, exist_ok=True)
         self.sites = sites
         self.by_url = {s["url"]: s["id"] for s in sites}
@@ -146,7 +164,9 @@ class World:
         mp.setattr(watch, "BASE_DIR", tmp_path)
         mp.setattr(watch, "DATA_DIR", self.data)
         mp.setattr(watch, "ARCHIVE_DIR", self.archive)
-        mp.setattr(watch, "REPORTS_DIR", self.reports)
+        self.monkeypatch = mp
+        if yaml.__with_libyaml__:   # 速さのためだけ。読み方は safe_load と同じ
+            mp.setattr(watch.yaml, "safe_load", lambda s: yaml.load(s, Loader=yaml.CSafeLoader))
         mp.setattr(watch, "_MACHI_NAMES", watch._MACHI_NAMES)   # run() が書き換える。後で戻す
         mp.setattr(watch, "_SITE_DEADLINE", [0.0])
         mp.setattr(watch.handler, "emit", lambda record: None)  # 実ログ logs/watch.log へ書かない
@@ -238,10 +258,15 @@ class World:
         pacing._RESUME.clear()
         self._captured = None
         self.fetched.clear()
+        self.runs += 1
+        reports = self.base / f"reports{self.runs}"
+        reports.mkdir()
+        self.monkeypatch.setattr(watch, "REPORTS_DIR", reports)
         rc = watch.run()
         assert not self.unexpected, f"未登録のURLを取りに行った: {self.unexpected}"
         assert self._captured, "emit_reports が呼ばれていない"
-        return Result(self, rc, *self._captured)
+        (self.base / "SOURCES.md").replace(reports / "SOURCES.md")
+        return Result(reports, rc, *self._captured)
 
     # ---- 前回の保存を「n日前」にする ----
     def days_ago(self, n):
