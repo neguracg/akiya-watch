@@ -94,3 +94,57 @@ H32〜H47の16候補はWeb検索の実ページで用途と掲載内容を確認
 - 静岡県宅建協会の会員検索（https://www.shizuoka-takken.or.jp/search/）は地域・地区・住所による絞り込みを公式フォームで確認。全日本不動産協会の会員検索（https://www.zennichi.or.jp/member_search/）も併用し、片方の非加盟業者を補う。静岡県内の全日検索結果には863件表示があるが、対象9市町の件数ではない。9市町全件の抽出・照合は未完。
 - 公開名簿は商号・事務所市町・公開サイト有無に限り調査し、個人名・電話・メール等の不要な情報は公開リポジトリへ収録しない。
 - 同型の地場業者サイトが複数あり、既存/新規パーサ共通化と実際の掲載集合差分の評価が有効。重複多い場合も独自掲載がないと断定しない。
+
+## 12/24 23:40以降の追加調査（第4波）
+H48〜H63：公式サイトの市町別公開検索結果および公式HTMLの近隣リンクから16の新規URLを特定。推測生成なし。全16件をローカルInvoke-WebRequestでHTTP 200実測。現行urls.yamlとH01〜H47のURL完全一致は0。掲載件数は確認時点の画面値であり取得可能数・純増ではない。H25は中古専用H50を優先評価する（両方の採用はしない）。候補累計63URL、HTTP 200=60、404=2、503=1。robots、利用条件、全ページの実抽出・追加ユニーク件数、本人明示承認は未了。
+
+| ID | 候補 | URL | 市町 | IWR | 根拠・注意 |
+|---|---|---|---|---|---|
+| H48 | センチュリー21 | https://www.century21.jp/usedkodate/shizuoka/a_22225 | 伊豆の国市 | 200 | 公開一覧・7件表示 |
+| H49 | センチュリー21 | https://www.century21.jp/usedkodate/shizuoka/a_22325 | 函南町 | 200 | 公式近隣リンク・別page=1一覧で11件 |
+| H50 | センチュリー21 | https://www.century21.jp/usedkodate/shizuoka/a_22203 | 沼津市 | 200 | H25の中古専用導線 |
+| H51 | センチュリー21 | https://www.century21.jp/usedkodate/shizuoka/a_22205 | 熱海市 | 200 | 公式近隣リンク |
+| H52 | センチュリー21 | https://www.century21.jp/usedkodate/shizuoka/a_22206 | 三島市 | 200 | 公式近隣リンク |
+| H53 | センチュリー21 | https://www.century21.jp/usedkodate/shizuoka/a_22220 | 裾野市 | 200 | 公式近隣リンク |
+| H54 | センチュリー21 | https://www.century21.jp/usedkodate/shizuoka/a_22341 | 清水町 | 200 | 公式近隣リンク |
+| H55 | Yahoo!不動産 | https://realestate.yahoo.co.jp/used/house/search/05/22/22206/ | 三島市 | 200 | 公開一覧 |
+| H56 | Yahoo!不動産 | https://realestate.yahoo.co.jp/used/house/search/05/22/22203/ | 沼津市 | 200 | 公開一覧 |
+| H57 | Yahoo!不動産 | https://realestate.yahoo.co.jp/used/house/search/05/22/22225/ | 伊豆の国市 | 200 | 公開一覧 |
+| H58 | Yahoo!不動産 | https://realestate.yahoo.co.jp/used/house/search/05/22/22220/ | 裾野市 | 200 | 公開一覧 |
+| H59 | Yahoo!不動産 | https://realestate.yahoo.co.jp/used/house/search/05/22/22205/ | 熱海市 | 200 | 公開一覧 |
+| H60 | Yahoo!不動産 | https://realestate.yahoo.co.jp/used/house/search/05/22/22222/ | 伊豆市 | 200 | 公開一覧 |
+| H61 | ニフティ不動産 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/izushi_ct/ | 伊豆市 | 200 | 107件・40件/頁・3頁、at home提供行を確認 |
+| H62 | ニフティ不動産 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/susonoshi_ct/ | 裾野市 | 200 | 公式近隣リンク |
+| H63 | ニフティ不動産 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/izunokunishi_ct/ | 伊豆の国市 | 200 | 公式近隣リンク |
+
+### 市町別展開の確認マトリクス（候補ID。自動取得成功ではない）
+| 市町 | ニフティ | Yahoo! | センチュリー21中古専用 |
+|---|---|---|---|
+| 函南 | H01 | H02 | H49 |
+| 伊豆の国 | H63 | H57 | H48 |
+| 三島 | 未特定 | H55 | H52 |
+| 沼津 | 未特定 | H56 | H50 |
+| 清水 | 未特定 | 未特定 | H54 |
+| 長泉 | 未特定 | 未特定 | H40 |
+| 裾野 | H62 | H58 | H53 |
+| 熱海 | 未特定 | H59 | H51 |
+| 伊豆 | H61 | H60 | 未特定 |
+根拠となる公式導線： https://www.century21.jp/usedkodate/shizuoka/a_22225 、 https://myhome.nifty.com/chuko-ikkodate/shizuoka/izushi_ct/ 、 https://realestate.yahoo.co.jp/used/house/05/22/city/ 。未特定は0件とは異なる。市町別の検索一覧・登録可能性を引き続き確認する。
+
+### 地場事業所の母集団：宅建協会9市町全ページ取得
+公式 https://www.shizuoka-takken.or.jp/search/ の地域検索フォーム（area_cd、MODE、page、sortの実HTML/JSに基づく正規検索）を使用。robots.txtは404で取得できなかった。14ページを2秒間隔で取得し、各ページの表示範囲・行数・市町別総件数の連続性を照合した。2026-12-24 JST。
+
+| 市町 | 名簿事業所数 | HPリンク有り |
+|---|---:|---:|
+| 函南 |20|16|
+| 伊豆の国 |21|20|
+| 三島 |117|108|
+| 沼津 |188|174|
+| 清水 |31|30|
+| 長泉 |28|26|
+| 裾野 |26|26|
+| 熱海 |35|30|
+| 伊豆 |14|11|
+| 合計 |480|441|
+
+全480行の商号・事務所市町・公開HPリンク・出典・未調査状態を [別紙CSV](20261224_takken_roster.csv) に保存。コミット cc93a9da7846b0b80f708a3faf5e855dba29d43e、SHA256 2b042410f9775e763d05f6bbfb1e2fbda868eb898a96be3e32f6f71b07967eb7、保存後バイト一致。代表者欄・電話/FAX・所在地番地などは収録せず。441リンク中429完全一致URL、283ホスト。ホストにはハトマーク等共通サイトも含むため独自業者数ではない。480事業所はこの協会の掲載範囲のみ。全日会員名簿との突合は未完。各事業所の中古戸建公開一覧の有無を調査し、建設・賃貸専業・既存登録等を分類する。候補URL台帳とは役割を分け、母集団のHPリンクを巡回マスタにそのまま投入しない。
