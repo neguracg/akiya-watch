@@ -148,3 +148,153 @@ H48〜H63：公式サイトの市町別公開検索結果および公式HTMLの�
 | 合計 |480|441|
 
 全480行の商号・事務所市町・公開HPリンク・出典・未調査状態を [別紙CSV](20261224_takken_roster.csv) に保存。コミット cc93a9da7846b0b80f708a3faf5e855dba29d43e、SHA256 2b042410f9775e763d05f6bbfb1e2fbda868eb898a96be3e32f6f71b07967eb7、保存後バイト一致。代表者欄・電話/FAX・所在地番地などは収録せず。441リンク中429完全一致URL、283ホスト。ホストにはハトマーク等共通サイトも含むため独自業者数ではない。480事業所はこの協会の掲載範囲のみ。全日会員名簿との突合は未完。各事業所の中古戸建公開一覧の有無を調査し、建設・賃貸専業・既存登録等を分類する。候補URL台帳とは役割を分け、母集団のHPリンクを巡回マスタにそのまま投入しない。
+
+## 12/25 01:08以降の追加調査（第5波）
+大手3ポータルの静岡県公式市町別検索導線から残り8件を実リンクで確認し、全件ローカルInvoke-WebRequestで200実測。H64〜H71は既存候補・urls.yamlとの完全一致なし。累計71候補URL（68件200、2件404、1件503）。これで3ポータル×9市町の27セル全ての候補URLを特定。採用・利用許諾・全ページ抽出・Actions到達・純増件数・本人承認は未完。転載・自動取得の許可を確認するまで実運用へ追加しない。
+
+| ID | サイト | 市町 | URL | IWR |
+|---|---|---|---|---|
+| H64 | ニフティ不動産 | 沼津 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/numazushi_ct/ | 200 |
+| H65 | ニフティ不動産 | 熱海 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/atamishi_ct/ | 200 |
+| H66 | ニフティ不動産 | 三島 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/mishimashi_ct/ | 200 |
+| H67 | ニフティ不動産 | 清水 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/suntogunshimizucho_ct/ | 200 |
+| H68 | ニフティ不動産 | 長泉 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/suntogunnagaizumicho_ct/ | 200 |
+| H69 | Yahoo!不動産 | 清水 | https://realestate.yahoo.co.jp/used/house/search/05/22/22341/ | 200 |
+| H70 | Yahoo!不動産 | 長泉 | https://realestate.yahoo.co.jp/used/house/search/05/22/22342/ | 200 |
+| H71 | センチュリー21 | 伊豆 | https://www.century21.jp/usedkodate/shizuoka/a_22222 | 200 |
+
+### 更新後の候補URLマトリクス（取得成功の保証ではない）
+| 市町 | ニフティ | Yahoo! | センチュリー21中古専用 |
+|---|---|---|---|
+| 函南 | H01 | H02 | H49 |
+| 伊豆の国 | H63 | H57 | H48 |
+| 三島 | H66 | H55 | H52 |
+| 沼津 | H64 | H56 | H50 |
+| 清水 | H67 | H69 | H54 |
+| 長泉 | H68 | H70 | H40 |
+| 裾野 | H62 | H58 | H53 |
+| 熱海 | H65 | H59 | H51 |
+| 伊豆 | H61 | H60 | H71 |
+根拠: https://myhome.nifty.com/chuko-ikkodate/shizuoka/ （12/19表示、9市町の物件数は合計1286件、県一覧の公称重複統合後件数。現時点の件数や他サイトからの純増とは異なる）、 https://realestate.yahoo.co.jp/used/house/05/22/city/ 、 https://www.century21.jp/usedkodate/shizuoka/sch_city 。ニフティはSUUMO・LIFULL・Yahoo!・at home等の複数の提供元を表示。掲載元の転載許可をニフティの公開ページだけで推定しない。
+
+## 12/25 01:45以降 第6波：母集団の反証・芋づる・直接販売経路
+
+調査範囲は既決9市町（函南、伊豆の国、三島、沼津、清水、長泉、裾野、熱海、伊豆）の中古戸建・古家付き・別荘。業者所在地は区域外でも対象物件があれば調査する。価格・面積はUIの選択条件、収集ハード除外ではない。現行承認関門を変更しない。
+
+### 1. 業者名簿の交差監査（12/25 JST）
+
+- 全日本不動産協会公式 https://www.zennichi.or.jp/member_search/ の実フォームから9市町を検索。合計表示123件と収集123行を照合。ページ送りの href の HTML 解釈問題・重複ページを確認して、生の正規リンクを同じ意味でURLエンコードし、全ページを完了。個人名・住所番地・電話等は収録しない。
+- [全日名簿CSV](20261225_zennichi_roster.csv) 123行、commit e959e0cd4abb97649c08e62d8ae8e90b0a8d2990、SHA256 ad1c8778804d71ddbc3106725f69dc8a8ba48de4b6d5a5bc62ff14838013ba02。
+- [2協会603名簿行の一次照合CSV](20261225_roster_coverage_audit.csv) commit 5f87112e8c651561530457469971f4e3e6b313ac、SHA256 fc544cf9d7eac27d34b9a5fc829dcf9174c53b9557863602a9d061965903f587。両ファイルとも保存後バイト一致。市町＋商号のNFKC・法人格・空白正規化による2名簿完全一致0。法人の一意数や全免許業者数と解釈しない。
+- 基準は現行urls.yaml（稼働・停止候補を含む）およびH01〜H71のURLホストからwww.のみ正規化した一致。実際の掲載・取扱・監視可否ではない。新候補H72以降追加前の基準で固定。
+
+| 市町 | 宅建協会 | 全日 | 名簿行合計 | 既知ホスト | 未照合独自HP | 団体紹介ページ | HPリンクなし・未抽出 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 函南 |20|5|25|1|11|4|9|
+| 伊豆の国 |21|4|25|1|15|5|4|
+| 三島 |117|27|144|6|66|39|33|
+| 沼津 |188|47|235|5|122|51|57|
+| 清水 |31|8|39|0|22|8|9|
+| 長泉 |28|6|34|3|14|9|8|
+| 裾野 |26|5|31|1|17|9|4|
+| 熱海 |35|18|53|5|20|7|21|
+| 伊豆 |14|3|17|2|7|2|6|
+| 合計 |480|123|603|24|294|134|151|
+
+独自HP未照合294行・272ホスト（www.正規化）。全日リンク抽出11件、未登録または未抽出112件。未照合＝未監視確定でも中古戸建取扱確定でもない。国交省の免許検索 https://etsuran2.mlit.go.jp/TAKKEN/takkenKensaku.do は別の照合原典だが、9市町全免許業者の抽出・比較は未実施。名簿の飽和ではない。
+
+### 2. 芋づる探索結果と追加URL
+
+既存71候補と現行urls.yamlへのURL完全一致なし。下表20件のWeb公開導線確認およびローカルIWR実測（12/25 01:59〜02:00）を実施。HTTP200=18（うちトップ転送1）、403=2。200を巡回可・許諾済・有効在庫・抽出成功とみなさない。H72〜H91累計91候補、HTTP200=86（転送含む）、404=2、503=1、403=2。下位一覧、トップ、準備中を独立した物件供給源として加算しない。
+
+| ID | サイト | URL | 対象地域 | IWR | 判定根拠・注意 |
+|---|---|---|---|---|---|
+| H72 | 南箱根ダイヤランド | https://dialand.life/list | 函南 | 200 | 管理地の直接販売一覧・土地含む70件表示。最優先 |
+| H73 | ナベティブライフ | https://nabetivelife.jp/property_information/ | 函南・伊豆の国 | 200（転送） | 最終URLは https://nabetivelife.jp/ 。現行一覧の再特定まで保留 |
+| H74 | 伊豆天城リゾート | https://amagi-resort.jp/used/used_vintage_selection | 伊豆 | 200 | 別荘地運営側の中古別荘一覧。最優先 |
+| H75 | アップタウン伊豆 | https://www.uptown-izu.com/listbyqsearch/qkodate | 熱海・南箱根等 | 200 | 公開戸建検索一覧。市町判定要 |
+| H76 | エンゼル不動産 熱海 | https://www.angel-f.com/atami/besso | 熱海・南箱根等 | 200 | 広域別荘戸建一覧。下位H90等と包含関係検証 |
+| H77 | ロイヤルリゾート 熱海 | https://www.royal-resort.co.jp/atami/estate_list_atami/sell/ | 熱海・南箱根等 | 200 | 全種別広域一覧。戸建・地域分離。下位H89/H91との二重取得回避 |
+| H78 | あおばリゾート 伊豆市 | https://www.aoba-resort.com/area-b2/bknarea-ao22222/ | 伊豆 | 200 | 区域外に拠点を置く仲介業者の対象市内物件。検索結果16戸は旧クロール値 |
+| H79 | アキタ | https://www.akita-fudousan.net/sp-kyojuuyou/ | 伊豆の国・三島等 | 200 | 居住用全種別。中古戸建抽出要 |
+| H80 | アースホーム | https://www.earthhome.co.jp/search.php?param%5Bproperty_type%5D=1 | 熱海・南箱根等 | 200 | 戸建系検索、成約済混在注意 |
+| H81 | カチタス 沼津店 | https://katitas.jp/buyers_search/shop/2952 | 東部広域 | 200 | 買取再販会社の自社販売。店舗範囲と市町選別 |
+| H82 | さくらパートナーズ 売買 | https://www.ito-fudosan.jp/sale_feature/result/100417 | 伊豆の国・伊豆等 | 200 | 賃貸サイトの売買リンクを追跡。区域外仲介の対象市内物件を確認 |
+| H83 | スムストック | https://sumstock.jp/search/shizuoka/ | 県全域 | 200 | 住宅メーカー系既存住宅流通。対象市町に限定 |
+| H84 | リプライス | https://reprice.co.jp/search/index.cgi?pref_cd=22 | 県全域 | 200 | 買取再販。在庫全種別・対象市町と掲載状態確認 |
+| H85 | 大和ハウス Livness | https://www.daiwahouse.co.jp/stock/kounyu/shizuoka | 県全域 | 403 | 公式Webでは伊豆の国等の住宅表示。ローカル拒否、保留・迂回不可 |
+| H86 | イエルモ 伊豆の国 | https://ierumo.com/sell-area/izunokunishi/ | 伊豆の国 | 200 | 個人間譲渡経路。募集記事・広告と現物販売を区別。実在庫件数未確定 |
+| H87 | 伊豆富士見ニュータウン 公式 | https://izu-fujimi-newtown.com/ | 伊豆の国 | 403 | 管理会社。Web原文で中古別荘欄は準備中。新着導線候補のみ。ローカル拒否・保留 |
+| H88 | リゾートライフ | https://www.resort-life.co.jp/ | 函南等 | 200 | 区域外の仲介。トップページ、対象市内物件の存在をWeb確認、全一覧再特定要 |
+| H89 | ロイヤルリゾート 多賀網代戸建 | https://www.royal-resort.co.jp/atami/estate_list_atami/sell/?area=16&kind_code=2 | 熱海 | 200 | 戸建絞込。H77の部分集合候補 |
+| H90 | エンゼル不動産 南箱根戸建 | https://www.angel-f.com/minami-hakone/besso | 函南・伊豆の国等 | 200 | 対象区域別戸建一覧。H76との重複確認 |
+| H91 | ロイヤルリゾート その他熱海戸建 | https://www.royal-resort.co.jp/atami/estate_list_atami/sell/?area=15&direction=asc&kind_code=2 | 熱海・南箱根等 | 200 | 戸建絞込。H77の部分集合候補 |
+
+### 3. 反証と次回の評価単位
+
+- 別荘地名→管理主体→売買一覧：ダイヤランド70件表示（土地を含む）、天城高原の管理主体の中古一覧。富士見ニュータウンは管理会社サイトの中古欄が準備中であり、販売会社一覧と区別。原典 https://nippon-themepark.co.jp/service/villa_business/index.html → https://izu-fujimi-newtown.com/ 。親会社・管理会社・別荘地名で芋づるする。
+- 区域外業者：あおばリゾートの伊豆市一覧、さくらパートナーズの伊豆の国市韮山多田の販売を確認。所在地が対象外という理由で業者を除外すると漏れる。
+- 同一住宅の重複反証例：エンゼル https://www.angel-f.com/atami/besso/5820.html とさくらパートナーズ https://www.ito-fudosan.jp/ の富士見周辺の790万円・土地333㎡・建物110.02㎡の掲載は同一物件の強い候補。住所・建物・写真等照合前に確定しない。サイト数・表示件数を純増としない。既存収集物件との全件突合は未実施。
+- 売主直接の流通：買取再販カチタス・リプライス、住宅メーカー系スムストック・Livness、個人間譲渡イエルモ。一般仲介ポータルの網羅を仮定せず別経路として評価。個人間サイトの広告のみ・譲渡済みは除く。
+- 残作業の固定台帳：未照合272ホストを公開売買一覧あり／賃貸専業／建設・管理のみ／休止／不明に分類。団体紹介134行は公式リンクや商号で追い、HPリンクなし151行も商号検索する。重複を除き、対象物件の実在、全ページ範囲、robots・規約、取得可否、純増ユニーク数を確認。所在地外の仲介、別荘地単位の販売、自治体・空き家・競売等の一次経路は別母集団で確認。非公開REINS・未公開売主物件等は一般公開検索だけでは網羅保証不能。取得制限を回避しない。
+- 芋づるMCP作業領域 topic=akiya-coverage-20261225（原典保存・リンク追跡）。この波の調査は母集団特定と20URLの実測まで。全603行の個別分類・利用条件・物件単位照合・独立した飽和判定は未完。外部有料ツールは課金承認なく起動しない。URLマスタ・本番・CC実装は変更なし。
+
+## 第7波 12/25 02:35：別荘地除外要件に伴う一般住宅優先・公式自治体経路
+
+- 対象：SPEC §13 R13-01〜04、D1/D4。別荘地販売専門を住宅探索で優先しない。既存候補や名簿は削除しない。
+- M2（空き家バンク403）: 県協会運営の公式 https://akiya-bank.shizuoka.fudohsan.jp/html/site100.html は協会の移住定住推奨物件と自治体登録物件を集約。Web公開検索では物件が存在するが、403を迂回して取得しない。県版から別の公式サイトへの移行が成立したとは確認していない。函南町公式 https://www.town.kannami.shizuoka.jp/kurashi_tetsuzuki/sumai/2303.html は県版と全国版を紹介（検索結果確認、本文取得不可）。裾野市公式 https://www.city.susono.shizuoka.jp/soshiki/6/1/5/vacant_house/16743.html は市直営バンクなし・協会2系統を紹介。熱海市公式 https://www.city.atami.lg.jp/kurashi/sumai/1005144/1004788.html と伊豆の国市公式 https://www.city.izunokuni.shizuoka.jp/tiiki/akiya.html も県版を紹介。清水町 https://www.town.shimizu.shizuoka.jp/toshi/toshi00191.html は「ふじのくに空き家バンク」の新規登録受付が2025-03-31で終了と記載（県協会版と別制度）。伊豆市・長泉町は公式直接一覧を確認した。他市の直営一覧の有無・利用条件・完全性は未確認。
+- 地場業者の調査: 室内不動産 https://www.murouchi.co.jp/ は売戸建・売土地がアットホーム外部リンク（独立した自社一覧は未確認）。アシスト伊豆は https://iqrafudosan.com/companies/9539 にat home掲載の説明あり（第三者情報、自社一覧未確認）。寺山居住は外部ポータルに売土地の実掲載を確認 https://kaitochi.chintaistyle.jp/result/detail_322000687591.html （自社一覧未確認）。南箱根ダイヤランド販売ページH72の運営はパスコ不動産販売と公式会社概要で確認 https://dialand.life/company_overview 。管理会社と販売会社を同一視しない。
+
+| ID | サイト | URL | 対象地域 | IWR | 判定根拠・注意 |
+|---|---|---|---|---|---|
+| H92 | アーキ・サポートプラン住宅 | https://archi-support.com/kodate/ | 函南・三島・伊豆の国・伊豆・長泉・清水 | 200 | 中古戸建・他住宅混在、公開導線と実カード確認 |
+| H93 | アーキ・サポートプラン土地 | https://archi-support.com/tochi/ | 東部 | 200 | 更地・古家付きの区別要 |
+| H94 | フィールズ・コーポレーション戸建 | https://www.fields-cp.jp/kodate/ | 東部 | 200 | 公式検索リンク確認、Web本文取得不可。実カード未確認 |
+| H95 | フィールズ・コーポレーション土地 | https://www.fields-cp.jp/uri-tochi/ | 東部 | 200 | 公式検索リンク確認、Web本文取得不可。実カード未確認 |
+| H96 | 長泉町公式空き家等情報バンク | https://www.town.nagaizumi.lg.jp/moving/3/10122.html | 長泉 | 200 | 自治体の物件情報ページ。最新掲載件数未確認 |
+| H97 | 伊豆市公式いずぐらし 空き家バンク | https://iju.city.izu.shizuoka.jp/akiya.html | 伊豆 | 200 | 市直営一覧・公開本文に売買表示。H47との包含関係確認 |
+| H98 | 日新ホーム 伊豆市物件 | https://nissin-home.com/amagi_menu.html | 伊豆 | 200 | 土地・住宅等混在。地域内一般住宅の独立経路候補 |
+| H99 | 日新ホーム パサディナタウン | https://nissin-home.com/pasa_menu.html | 函南・三島 | 200 | 住宅地の一覧、既存NGと整合。H98と対象別 |
+| H100 | ルーム・アシスト 伊豆の国売買 | https://www.room-assist.co.jp/sp-baibaibukken/shizuoka/result/izunokuni-city.html | 伊豆の国 | 200 | 80件中1〜30件表示の検索結果を確認。H23と部分重複、新築・土地混在 |
+
+上記9URLのローカルIWRは全200（2026-12-25 02:35:21終了）。URL完全一致がある場合は既存候補として再確認のみ。全頁・robots・利用条件・純増・Actions実行は未確認。候補追加のみ、正式URLマスタは不変。
+
+## 第8波 12/25 02:45：伊豆市・伊豆の国市の地場事業者
+
+| ID | サイト | URL | 対象地域 | IWR | 判定根拠・注意 |
+|---|---|---|---|---|---|
+| H101 | AMSTEC 戸建 | https://amstec.co.jp/search.php?param%5Bproperty_type%5D=1 | 伊豆・函南・伊豆の国等 | 200 | 公式一覧。対象外市町・商談中・事業用混在、物件単位分類要。Web表示総数41件（純増ではない） |
+| H102 | AMSTEC 土地 | https://amstec.co.jp/search.php?param%5Bproperty_type%5D=3 | 伊豆・伊豆の国等 | 200 | 公式一覧。一般土地、農地、別荘地外も掲載 |
+| H103 | AMSTEC 伊豆市戸建 | https://amstec.co.jp/search.php?btn_Submit=%E3%82%A8%E3%83%AA%E3%82%A2%E3%81%A7%E6%A4%9C%E7%B4%A2&param%5Bproperty_area%5D%5B1%5D=1&param%5Bproperty_type%5D=1 | 伊豆 | 200 | H101の部分集合。両方を純増として加算しない。Web表示総数16件（純増ではない） |
+| H104 | 三島伊豆不動産 | https://mishima-izu.com/ | 伊豆の国・三島等 | 200 | 公式トップの物件一覧に中古住宅と土地。契約済・賃貸混在 |
+| H105 | 伊豆ホーム | https://izuhome.com/ | 伊豆 | 200 | 公式トップに中古住宅の案内。掲載一覧・フレーム内の正規導線と鮮度を確認 |
+
+全5URLのIWR200を02:45:41 JST終了で確認。業者の独自公開一覧を優先し、対象外・商談中・売却済み・別荘地と一般物件を区別。高野コミニュティー（https://www.takano-community.jp/）は公式サイトで売買仲介を明記するが公開ナビは賃貸・テナントのみ、独自売買一覧は未確認。島崎創建（https://shimazakisouken.jp/company/）は建設・宅建、外部ポータルの新築を確認、中古の独自一覧は未確認。大角建設は公式過去物件と業界団体の土地掲載（https://www.shizuoka.fudohsan.jp/%E4%B8%8D%E5%8B%95%E7%94%A3%E4%BC%9A%E7%A4%BE/4456/%E5%85%A8%E7%89%A9%E4%BB%B6/nav_id/P58998675）を確認、現行独自一覧は未確認。コーセイ産業は設備業（https://co-seisangiyou.jimdofree.com/about/）を確認、宅建の公開一覧は未確認。候補段階、利用条件・全頁・採用・本番は未確認。
+
+## 第9波 12/25 03:11：公式免許名簿照合と地場サイトの実測
+
+- 国交省公式検索の全3,661行・74頁を検算し、対象9市町633事務所を抽出。協会603行のうち同市町・商号等の照合候補579行（免許・商号一致119、商号・市町一致候補460）、公式側54行・協会側24行を要照合として残した。詳細は [国交省名簿照合](20261225_mlit_roster_method.md)。
+- [254ホスト一次導線探索](20261225_roster_navigation_method.md) で124候補あり・59未確認・71保留、一覧候補N0001〜N0218を記録。今回のH候補はこの導線と個別Web検索を精査したもの。Nは未検証でありHへ重複加算しない。
+- 17URLを調査、16 URLのIWR200、1件TLSエラー。最初の保守的なrobots判定で保留した平成建設・アトモ・四季はうすは原文を読み、一般群の対象一覧経路を確認、四季はうすのcrawl-delay15秒を守って実測。禁止された詳細・AJAXは取得しない。利用条件・全頁・最新物件数・純増・Actions実行は未確認。
+
+| ID | サイト | URL | 対象地域 | IWR | 判定根拠・注意 |
+|---|---|---|---|---|---|
+| H106 | 朝日ハウジング建物 | https://www.asahi-hudousan.co.jp/sale-build/ | 伊豆の国・熱海等 | 200 | Web一覧はマンション掲載、戸建現行在庫未確認。土地一覧も別に存在 |
+| H107 | 朝日ハウジング土地 | https://www.asahi-hudousan.co.jp/sale-land/ | 伊豆の国 | 200 | Web一覧4詳細リンク、公開時点の参考値。現在の在庫・全頁未確認 |
+| H108 | 平成建設中古 | https://www.heiseikensetu.co.jp/realestate/existing.html | 沼津・三島・清水・函南等 | 200 | Webに中古住宅5件（対象外御殿場含む）。robots一般群では一覧禁止なし、個別詳細の禁止パスは取得しない |
+| H109 | 平成建設土地 | https://www.heiseikensetu.co.jp/realestate/landinfo/ | 静岡県東部 | 200 | 公式分譲地一覧。robots一般群に一部個別詳細の禁止あり、一覧のみ到達 |
+| H110 | アーネストおすすめ売買 | https://earnest-estate.jp/real-estate/ | 沼津・三島・裾野等 | 200 | 公式おすすめ一覧に中古住宅。全件サイトへの導線N0002は別途確認。おすすめを全件としない |
+| H111 | 青木興業土地 | https://aokikougyo.com/estate | 伊豆 | 200 | 公式に自社分譲地情報、Web記載残7区画。個別区画の識別・在庫未確認 |
+| H112 | トラスト中古 | https://www.trust-re.jp/house/ | 三島・裾野等 | 200 | Web確認時の裾野中古は売却済。同一物件のPC/SP二重表示あり。現行未売却物件は未確認、将来監視候補 |
+| H113 | トラスト土地 | https://www.trust-re.jp/tochi/ | 沼津・三島・清水・函南等 | 200 | 公式売土地一覧、PC/SP重複・売却済・別荘地・区画単位に注意 |
+| H114 | 四季はうす売買 | https://www.shiki-house.jp/sale/result | 三島・清水・伊豆等 | 200 | Web検索結果の公称4件。robots一般群crawl-delay15秒を尊重し待機後にIWR200。全頁・最新件数は未確認 |
+| H115 | 住まいる中古 | https://www.sumairu-web.jp/chuko.html | 沼津・三島・裾野等 | 200 | 公式中古一戸建一覧、事務所・倉庫混在。掲載種別を確認して除外 |
+| H116 | イーベストプランニング中古 | https://e-best-p.co.jp/property_category/used-house/ | 沼津等 | 200 | 中古物件一覧に完売御礼の掲載もあり、販売中との区別が必須 |
+| H117 | STM企画売買 | https://stmkikaku.is-mine.net/baibai.html | 沼津・三島・長泉・裾野等 | 200 | 公式一覧に中古住宅・古家付き売土地など。販売状況と古い記事の区別が必要 |
+| H118 | アトモ中古 | https://www.atomo.life/usedhouse/ | 静岡県広域 | 200 | Web公称132公開・131販売。対象外地域とマンション等混在、対象市町・種別絞り込み要。robots一般群の一覧経路可、禁止AJAXは取得しない |
+| H119 | ティーズコーポレーション中古 | https://ts-jp.com/chuko/ | 東部9市町周辺 | TLSエラー | Web検索で中古住宅一覧の存在を確認。TLS失敗、IWR未実施。証明書検証を無効化しない |
+| H120 | 荘苑土地中古 | https://www.souentochi.com/sp-chukojyutaku/shizuoka/result/ | 沼津・函南・長泉・清水等 | 200 | 市町横断中古検索結果。T1同型の可能性、正規の市町別リンク・全頁・実土地面積検証要 |
+| H121 | 鈴木工務店不動産 | https://www.szki.co.jp/estate/ | 三島等 | 200 | 公式に売買・中古仲介を明記するが物件一覧の実カード未確認。問い合わせ導線だけを収集先にしない |
+| H122 | アオノ建物管理売物件 | https://aonofudousan.com/sell.html | 三島等 | 200 | 公式売物件ページ存在、Web本文に実カード確認できず。空一覧とJS欠損は区別して検証 |
+
+既存完全一致・正規化同一候補の再確認: なし。公称件数欄はWeb表示時点の参考値、物件の純増ではない。候補・保留のみ。正式URLマスタは変更なし。
