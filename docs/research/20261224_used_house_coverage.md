@@ -66,3 +66,31 @@ H01〜H10のWeb検索再確認：H01/H02/H03/H04/H06/H07/H10は指定URLで公�
 
 ### CCへの着手状況
 本人の新規起動・並行候補調査指示に基づき、2026-12-24 23:26以降、通常のCLI背景起動をOpus Mediumで1回試行。対象cwdのWorkspace not trustedでexit 1、受領・新規セッション未成立。信頼設定を無断変更せず、本人確認待ち。CC指示の要旨は本書の次工程1・2（LIFULL漏れ解消、全ページ検証、既存アダプタ再利用・設計、外部RV、独立試験、回帰）。現行のURL承認関門を維持する。
+
+## 12/24 23:36以降の追加調査（第3波）
+本人がフォルダ信頼承認後に新規起動を再指示。CC起動成功（CLI exit0、412fbb2d-66a8-4cab-83a0-5c2955792b95、初回本文SHA256 63ccc86ebcf9b7ac49e412744f842b8eee32911a20263be698ebc042a6c338cf 一致、RC接続、Opus 5.6実ログ、Medium指定、稼働中）。本人の信頼承認用idleセッションは操作していない。CCは独立worktreeを作成し作業中。製品実装・外部RV・URL承認は未完。
+H32〜H47の16候補はWeb検索の実ページで用途と掲載内容を確認し、IWR実測15件200、1件503。掲載数は検索結果の表示値（取得時点に依存）、中古戸建のみの数とは限らない。候補累計47URL、44件200、2件404、1件503。HTTP成功のみで採用・抽出成功としない。H47は自治体の補完経路。
+
+| ID | 候補 | 公開URL（Web確認済） | 地域 | IWR | 照合 | 注意 |
+|---|---|---|---|---|---|---|
+| H32 | やつぼホーム | https://yatubohome.com/ | 東部広域 | 503・保留 | 新規ドメイン | 売買取扱をWeb確認、全件一覧・再測要 |
+| H33 | ベリー不動産 裾野 | https://www.very-e.jp/kodate/shizuoka/result/susono-city.html | 裾野 | 200 | 新規ドメイン | 新築中古混合25件、汎用テンプレート |
+| H34 | 庭彦 | https://www.niwahiko-baikyaku.jp/bknlist/ | 沼津・裾野・清水等 | 200 | 新規ドメイン | 全売買42件、2頁以上、地場独自物件を検証 |
+| H35 | オフィスクボタ | https://www.office-kubota.jp/kodate/shizuoka/result/susono-city.html | 裾野・沼津周辺 | 200 | 新規ドメイン | 新築中古43件、複数頁 |
+| H36 | 伊豆太陽ホーム 伊豆の国 | https://www.izutaiyo.co.jp/izunokuni/ | 伊豆の国 | 200 | 既出候補ドメイン | 全種別33件、中古戸建あり、H08/H21の同社 |
+| H37 | ルーム・アシスト 三島 | https://www.room-assist.co.jp/kodate/shizuoka/result/mishima-city.html | 三島 | 200 | 既出候補ドメイン | 新築中古35件、H23の市町展開 |
+| H38 | 不動産Style | https://www.fudousanstyle.jp/kodate/shizuoka/result/mishima-city.html?page=1 | 三島・函南等 | 200 | 新規ドメイン | 三島36件、新築混在 |
+| H39 | ベリー不動産 三島 | https://www.very-e.jp/sp-chuko-jutaku/shizuoka/result/mishima-city.html | 三島 | 200 | 新規ドメイン | 中古住宅・マンション5件、H33同社 |
+| H40 | センチュリー21 長泉中古専用 | https://www.century21.jp/usedkodate/shizuoka/a_22342 | 長泉 | 200 | 既出候補ドメイン | 中古専用2件、H25市町展開時は中古専用を優先 |
+| H41 | スマイティ 三島 | https://sumaity.com/house/used/shizuoka/mishima/ | 三島 | 200 | 既出候補ドメイン | 中古専用、H10市町展開 |
+| H42 | ハウスドゥ沼津原 函南中古専用 | https://numazuhara-housedo.com/type/used_ikkodate/city/%E9%9D%99%E5%B2%A1%E7%9C%8C%E7%94%B0%E6%96%B9%E9%83%A1%E5%87%BD%E5%8D%97%E7%94%BA/list/ | 函南 | 200 | 既出候補ドメイン | 中古専用、H26具体化 |
+| H43 | 伊豆太陽ホーム 函南 | https://www.izutaiyo.co.jp/kannami/ | 函南 | 200 | 既出候補ドメイン | 全種別、塚本など定住用戸建も掲載 |
+| H44 | ルーム・アシスト 清水 | https://www.room-assist.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html | 清水 | 200 | 既出候補ドメイン | 新築中古31件、H23市町展開 |
+| H45 | ホームパートナーズ | https://www.homepartners-shizuoka.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html | 清水・三島周辺 | 200 | 新規ドメイン | 新築中古38件、同型サイトの重複に注意 |
+| H46 | 伊豆恋人の里不動産 | https://izukoi2103.com/sale.html | 伊豆市等 | 200 | 新規ドメイン | 独自の中古・古家掲載、土地等混在、対象市町確認 |
+| H47 | いずぐらし（伊豆市） | https://iju.city.izu.shizuoka.jp/query1.html?c1=2 | 伊豆市 | 200 | 新規ドメイン | 自治体の移住・定住売買情報、戸建の有無・更新・種別確認 |
+
+### 地場業者の母集団形成の追加根拠
+- 静岡県宅建協会の会員検索（https://www.shizuoka-takken.or.jp/search/）は地域・地区・住所による絞り込みを公式フォームで確認。全日本不動産協会の会員検索（https://www.zennichi.or.jp/member_search/）も併用し、片方の非加盟業者を補う。静岡県内の全日検索結果には863件表示があるが、対象9市町の件数ではない。9市町全件の抽出・照合は未完。
+- 公開名簿は商号・事務所市町・公開サイト有無に限り調査し、個人名・電話・メール等の不要な情報は公開リポジトリへ収録しない。
+- 同型の地場業者サイトが複数あり、既存/新規パーサ共通化と実際の掲載集合差分の評価が有効。重複多い場合も独自掲載がないと断定しない。
