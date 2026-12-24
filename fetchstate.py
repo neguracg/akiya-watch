@@ -2,12 +2,25 @@
 
 # @owns 1サイトの取得結果の状態（完了・部分・失敗など）と、その状態で保存・消滅・再掲してよいか
 
-契約の正本: docs/tasks/20261225_contract.md（B・C）。
+契約の正本: docs/tasks/20261225_contract.md（B・C・F・G）。
+アダプタは「1頁を読む関数（Page を返す）」と登録（Source）だけを持ち、頁を追う繰り返しと
+終わりの判定はここに置く。watch.py は import しない（依存は watch → ここ の一方向）。
 """
+import logging
+import math
+import random
+import re
+import urllib.parse
 from dataclasses import dataclass, field
+
+log = logging.getLogger(__name__)
 
 DONE, OUT_OF_SCOPE, ZERO, LIMITED = "完了", "対象0件", "正常0", "上限・範囲制限"
 PARTIAL, FAILED, NOT_RUN, WATCH = "部分", "失敗", "未実行", "監視のみ"
+
+RETRY_WAIT = 10   # 途中の頁の 5xx・接続エラーを1回だけ取り直すまでの秒数
+
+_ERROR_TITLE = re.compile(r"見つかりません|Not Found", re.I)
 
 
 class RobotsDenied(Exception):
@@ -23,11 +36,12 @@ def fetch_or_skip(fetch, url, session):
 
 
 class Incomplete(Exception):
-    """一覧を最後まで取れなかった。不完全な物件は持たない。"""
+    """一覧を最後まで取れなかった。不完全な物件は持たない（raw・declared は件数だけ）。"""
 
-    def __init__(self, state, reason, page=1, http=None):
+    def __init__(self, state, reason, page=1, http=None, raw=0, declared=None):
         super().__init__(f"{state}: {reason}（{page}頁目・HTTP {http}）")
         self.state, self.reason, self.page, self.http = state, reason, page, http
+        self.raw, self.declared = raw, declared
 
 
 @dataclass
@@ -43,6 +57,45 @@ class Page:
     zero_text: bool = False
     error: str = ""
 
+    @classmethod
+    def of(cls, soup):
+        """題名がエラーページ（HTTP 200 で返る「見つかりません」等）なら error を立てた空の頁。"""
+        title = soup.title.get_text(strip=True) if soup.title else ""
+        return cls(error=f"エラーページ（題名「{title[:40]}」）" if _ERROR_TITLE.search(title) else "")
+
+    # ---- カードを数える（絞り込みで捨てる物は「対象外」か「読めない」のどちらかに必ず入れる）----
+    def card(self, key) -> bool:
+        """カード1枚を数える。識別子（詳細URL等）を読めないカードは「読めない」にして False。"""
+        self.card_keys.append(key or f"?{len(self.card_keys)}")
+        if not key:
+            self.unreadable += 1
+        return bool(key)
+
+    def want(self, keywords, hay, location) -> bool:
+        """所在地の絞り込み。外すカードは、所在地を読めていれば対象外、読めなければ「読めない」。"""
+        if not keywords or any(kw in hay for kw in keywords):
+            return True
+        if location:
+            self.excluded += 1
+        else:
+            self.unreadable += 1
+        return False
+
+    def read_paging(self, soup, url, *, count=None, count_re=r"([\d,]+)\s*件", pager=None, nxt=None,
+                    join=urllib.parse.urljoin):
+        """登録した部品（CSS選択子）から宣言件数・頁送り・次リンクを読む。無い部品は読めないまま。"""
+        el = soup.select_one(count) if count else None
+        m = re.search(count_re, el.get_text(" ", strip=True)) if el else None
+        if m:
+            self.declared = int(m.group(1).replace(",", ""))
+        box = soup.select_one(pager) if pager else None
+        if box:
+            self.pager = True
+            self.last_page = max((int(t) for t in box.stripped_strings if t.isdecimal()), default=None)
+        a = soup.select_one(nxt) if nxt else None
+        if a and a.get("href"):
+            self.next_url = join(url, a["href"])
+
 
 @dataclass(frozen=True)
 class Source:
@@ -51,6 +104,7 @@ class Source:
     page_size: int | None = None
     has_declared: bool = False
     verified: bool = True
+    wait: tuple | None = None   # 次の頁を取る前に空ける秒数の範囲
 
 
 class Cards(list):
@@ -61,20 +115,146 @@ class Cards(list):
 
 
 def saves(state: str) -> bool:
-    raise NotImplementedError
+    return state in (DONE, OUT_OF_SCOPE, ZERO, LIMITED)
 
 
 def vanishes(state: str) -> bool:
-    raise NotImplementedError
-
-
-def walk(first_html, base_url, session, read, source, *, fetch, sleep, time_left) -> Cards:
-    raise NotImplementedError
-
-
-def single(page: Page, source: Source) -> Cards:
-    raise NotImplementedError
+    return state in (DONE, OUT_OF_SCOPE, ZERO)
 
 
 def exit_code(rc: int) -> int:
-    raise NotImplementedError
+    """run() の戻り値(0・1・2)をプロセスの終了コード(0・10・20)へ。1 は想定外の停止だけに使う。"""
+    return {0: 0, 1: 10, 2: 20}[rc]
+
+
+class Tally:
+    """頁を順に取り込み、終わりと状態を決める（walk・single・pacing.step の共通の判定）。"""
+
+    def __init__(self, source: Source):
+        self.source, self.n, self.taken, self.ending = source, 0, 0, ""
+        self.props, self.keys, self.sets = {}, set(), []
+        self.declared = None
+        self.cards = self.excluded = self.unreadable = self.first_size = 0
+
+    def abort(self, reason, state=None, http=None, page=None) -> Incomplete:
+        n = page or max(self.n, 1)
+        return Incomplete(state or (FAILED if n == 1 else PARTIAL), reason, n, http,
+                          raw=len(self.keys), declared=self.declared)
+
+    def take(self, page: Page) -> str:
+        """1頁を取り込む。戻り値 "zero"（正常0）・"repeat"（取得済みと同じ中身）・""。"""
+        self.n += 1
+        if page.error:
+            raise self.abort(page.error)
+        if page.declared is not None:
+            self.declared = page.declared if self.declared is None else max(self.declared, page.declared)
+        if not page.card_keys:
+            if self.n == 1 and (page.declared == 0 or (page.declared is None and page.zero_text)):
+                return "zero"
+            raise self.abort("カード0枚（0件の根拠なし）" if self.n == 1 else "カード0枚")
+        keys = frozenset(page.card_keys)
+        if keys in self.sets:
+            return "repeat"
+        self.sets.append(keys)
+        self.taken += 1
+        self.keys |= keys
+        self.first_size = self.first_size or len(keys)
+        self.cards += len(page.card_keys)
+        self.excluded += page.excluded
+        self.unreadable += page.unreadable
+        for p in page.props:
+            self.props.setdefault(p["key"], p)
+        return ""
+
+    def judge(self, page: Page) -> None:
+        """次頁が無い時の終端判定（契約B 手順6）。根拠が足りなければ Incomplete。"""
+        src, declared, got = self.source, self.declared, len(self.keys)
+        if declared is not None and got >= declared:
+            return
+        if declared is None and src.has_declared:
+            raise self.abort("宣言件数が読めない（終端の根拠なし）")
+        if declared is not None:
+            if page.pager and math.ceil(declared / (src.page_size or self.first_size)) <= self.taken:
+                return
+            raise self.abort(f"宣言{declared}件に対し取得{got}件（終端の根拠なし）")
+        if (self.n == 1 and not page.pager) or (page.pager and page.last_page is not None and self.n >= page.last_page):
+            return
+        raise self.abort("終端の根拠なし")
+
+    def advance(self, page: Page, url: str, seen=(), time_left=lambda: True) -> str | None:
+        """1頁を取り込み、続きを取るならそのURL、ここで終わりなら None（結果は result()）。"""
+        kind = self.take(page)
+        if kind == "zero":
+            self.ending = "zero"
+            return None
+        nxt = page.next_url if page.next_url != url else None
+        if kind != "repeat" and (nxt or (page.last_page or 0) > self.n):
+            if not nxt:
+                raise self.abort(f"{page.last_page}頁まであるはずだが次のリンクが無い", PARTIAL)
+            if nxt not in seen:
+                if not time_left():
+                    raise self.abort("サイトの時間予算切れ", PARTIAL)
+                if self.n >= self.source.cap:
+                    self.ending = "cap"
+                    return None
+                return nxt
+        self.judge(page)
+        self.ending = "end"
+        return None
+
+    def result(self, ending: str = "") -> Cards:
+        ending = ending or self.ending
+        if not self.source.verified:
+            raise self.abort("根拠未登録（終端の根拠を実物で確かめていないサイト）", FAILED)
+        state = {"cap": LIMITED, "robots": LIMITED, "zero": ZERO}.get(ending, DONE)
+        if self.cards and not self.props:
+            if self.unreadable or self.excluded < self.cards:
+                raise self.abort(f"物件0件（カード{self.cards}枚が対象外と言えない。読めない{self.unreadable}枚）", FAILED)
+            if state == DONE:
+                state = OUT_OF_SCOPE
+        out = Cards(self.props.values())
+        out.declared, out.raw, out.pages = self.declared, len(self.keys), max(self.taken, 1)
+        out.excluded, out.unreadable, out.ending, out.state = self.excluded, self.unreadable, ending, state
+        log.info(f"[{self.source.tag}] {state} pages={out.pages} cards={len(out)} raw={out.raw} "
+                 f"declared={out.declared} excluded={out.excluded} unreadable={out.unreadable} ending={ending}")
+        return out
+
+
+def walk(first_html, base_url, session, read, source, *, fetch, sleep, time_left) -> Cards:
+    """1頁目のHTMLから、次頁の根拠がある間だけ追う。最後まで取れたら Cards、異常なら Incomplete。"""
+    tally, html, url, seen = Tally(source), first_html, base_url, {base_url}
+    while True:
+        nxt = tally.advance(read(html, url), url, seen, time_left)
+        if nxt is None:
+            return tally.result()
+        if source.wait:
+            sleep(random.uniform(*source.wait))
+        try:
+            status, html = fetch(nxt, session)
+            if status == 0 or 500 <= status < 600:
+                sleep(RETRY_WAIT)
+                status, html = fetch(nxt, session)
+        except RobotsDenied:
+            log.warning(f"[{source.tag}] 次頁は robots で不可のため取らない: {nxt}")
+            return tally.result("robots")
+        if status != 200:
+            raise tally.abort(f"HTTP {status}", PARTIAL, status, tally.n + 1)
+        url = nxt
+        seen.add(nxt)
+
+
+def single(page: Page, source: Source) -> Cards:
+    """頁を追わないアダプタの判定。次頁の根拠があれば上限・範囲制限。"""
+    tally = Tally(source)
+    if tally.take(page) == "zero":
+        return tally.result("zero")
+    if page.next_url or (page.last_page or 0) > 1:
+        return tally.result("cap")
+    tally.judge(page)
+    return tally.result("end")
+
+
+def single_list(tag: str, page: Page, props: list) -> Cards:
+    """1頁だけの一覧（次頁の部品を登録していないサイト）。"""
+    page.props = props
+    return single(page, Source(tag))

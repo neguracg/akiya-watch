@@ -31,6 +31,8 @@ import re
 import time
 import urllib.parse
 
+import fetchstate
+
 log = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -64,13 +66,29 @@ class Continue(Exception):
     """一覧に次ページがある。run() が待ち行列へ戻し、次の取得は最小間隔の後に行う。"""
 
 
-_RESUME = {}   # base_url -> {"url": 次に取るページURL, "page": その番号, "cards": 取得済み物件, "seen": 既出URL}
+_RESUME = {}   # base_url -> {"url": 次に取るページURL, "page": その番号, "cards": 取得済み物件, "seen": 既出URL, "tally": 判定の途中経過}
 
 
 def fetch_url(base_url: str) -> str:
     """run() が次に取るURL。途中のページがあればそのURL、無ければ一覧の1ページ目（base_url）。"""
     st = _RESUME.get(base_url)
     return st["url"] if st else base_url
+
+
+def page_no(base_url: str) -> int:
+    """次の取得が何頁目か（途中の一覧が無ければ1）。"""
+    st = _RESUME.get(base_url)
+    return st["page"] if st else 1
+
+
+def abandon(base_url: str) -> None:
+    """途中の一覧を捨てる（次の巡回は1頁目から）。"""
+    _RESUME.pop(base_url, None)
+
+
+def denied(base_url: str):
+    """継続頁が robots で不可。取れた分を「上限・範囲制限」の一覧にする。"""
+    return _RESUME.pop(base_url)["tally"].result("robots")
 
 
 def next_page_url(soup, page_url: str):
@@ -90,22 +108,31 @@ def next_page_url(soup, page_url: str):
     return nxt if (a.netloc, a.path) == (b.netloc, b.path) else None
 
 
-def step(soup, base_url: str, cards: list, tag: str, rent: bool = False) -> list:
+def step(soup, base_url: str, cards: list, tag: str, rent: bool = False, page=None) -> list:
     """アダプタが1ページ分を抽出した後に呼ぶ。次ページがあれば Continue を送出（取得済みは
-    保持）、最後のページなら全ページ分を重複除去して返す。部分結果は返さない。"""
-    st = _RESUME.pop(base_url, None) or {"url": base_url, "page": 1, "cards": [], "seen": {base_url}}
-    page, allc = st["page"], st["cards"] + cards
+    保持）、最後のページなら全ページ分を重複除去して返す。部分結果は返さない。
+    page（fetchstate.Page）を渡すと毎ページ同じ終端の判定を通し、Cards を返すか Incomplete を送出する。"""
+    st = _RESUME.pop(base_url, None) or {"url": base_url, "page": 1, "cards": [], "seen": {base_url}, "tally": None}
+    number, allc = st["page"], st["cards"] + cards
     pol = policy_for(base_url)[1] or {}
     limit = pol.get("max_pages_rent" if rent else "max_pages", 1)
     nxt = next_page_url(soup, st["url"])
-    if nxt and nxt in st["seen"]:
+    if page is not None:   # 本番の経路。終わり・打ち切り・異常の判定は fetchstate が持つ
+        page.props, page.next_url = cards, nxt
+        tally = st["tally"] or fetchstate.Tally(fetchstate.Source(
+            tag, cap=limit, page_size=None if rent else 30, has_declared=not rent))
+        nxt = tally.advance(page, st["url"], st["seen"])
+        if nxt is None:
+            return tally.result()
+        st["tally"] = tally
+    elif nxt and nxt in st["seen"]:
         log.warning(f"[{tag}] 次ページURLが既出（ループ）→打ち切り: {nxt}")
         nxt = None
-    elif nxt and page >= limit:
+    elif nxt and number >= limit:
         log.warning(f"[{tag}] ページ追従の上限 {limit} ページに達したため打ち切り: {base_url}")
         nxt = None
     if nxt:
-        st.update(url=nxt, page=page + 1, cards=allc)
+        st.update(url=nxt, page=number + 1, cards=allc)
         st["seen"].add(nxt)
         _RESUME[base_url] = st
         raise Continue(nxt)
@@ -114,7 +141,7 @@ def step(soup, base_url: str, cards: list, tag: str, rent: bool = False) -> list
         if r["key"] not in seen:
             seen.add(r["key"])
             out.append(r)
-    log.info(f"[{tag}] pages={page} cards={len(out)}")
+    log.info(f"[{tag}] pages={number} cards={len(out)}")
     return out
 
 
