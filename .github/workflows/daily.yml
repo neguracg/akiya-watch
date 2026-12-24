@@ -35,9 +35,15 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run watch.py
-        # exit 1/2 は「部分成功/全失敗」で異常終了ではないため、ジョブは止めない。
+        # 0=全部取得 / 10=一部未取得 / 20=1サイトも取れない は結果をコミットする。
+        # それ以外（想定外の停止=1・保存失敗など）はジョブを失敗させ、書きかけをコミットしない。
         run: |
-          python watch.py || echo "watch.py exit=$? (1=部分成功/2=全非200。いずれも継続)"
+          rc=0
+          python watch.py || rc=$?
+          case "$rc" in
+            0|10|20) echo "watch.py exit=$rc" ;;
+            *) echo "watch.py 異常終了 exit=$rc"; exit 1 ;;
+          esac
 
       - name: Commit & push results
         run: |
