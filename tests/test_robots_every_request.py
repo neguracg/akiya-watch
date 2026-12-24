@@ -6,6 +6,8 @@
 正本: docs/tasks/20261225_contract.md の A（設計の受入 B11）。偽sessionの get 呼び出し数＝送信本数。
 ネットワークに出ない。
 """
+import json
+
 import pytest
 
 import pacing
@@ -14,7 +16,7 @@ import watch
 import fetchstate
 
 DENY_PAGE2 = "User-agent: *\n" + "".join(
-    f"Disallow: /*{p}\n" for p in ("pg=2", "page=2", "paged=2", "/page:2", "/page/2", "/page2", "/p-2"))
+    f"Disallow: /*{p}\n" for p in ("pg=2", "page=2", "paged=2", "p=2", "/page:2", "/page/2", "/page2", "/p-2"))
 
 
 @pytest.fixture(autouse=True)
@@ -173,14 +175,23 @@ def test_run_denied_first_page_keeps_the_robots_row(monkeypatch, tmp_path):
     env = _run(monkeypatch, tmp_path, [sp.site("u2_t", "https://h.example/land/")], s)
     (row,) = env["rows"]
     assert row["http"] == "robots制限" and "robots" in row["note"]
+    assert row["state"] == fetchstate.FAILED                                      # F4
     assert s.sent == [] and list(env["snap"].iterdir()) == [] and env["rc"] == 2
 
 
-# A1・B11: LIFULLの継続頁（run が取る2頁目）も不可なら送らない。巡回は最後まで進む
+# A1・B11・F5: LIFULLの継続頁（run が取る2頁目）も不可なら送らず「上限・範囲制限」。巡回は最後まで進む
 def test_run_denied_continuation_page_is_not_sent(monkeypatch, tmp_path):
     s = sp.Session("User-agent: *\nDisallow: /*page=2\n", {1: (200, _lifull_page1())})
     sites = [sp.site("lifull_chuko_t", _LIFULL), sp.site("plain_hash", "https://h.example/list/")]
+    (tmp_path / "snapshots").mkdir()
+    old = {"first_seen": "2024-01-05", "url": "https://old.example/1", "location": "", "price_man": 1,
+           "area_sqm": 1.0, "text": "old"}
+    (tmp_path / "snapshots" / "lifull_chuko_t.json").write_text(json.dumps({"keys": {"old": old}}), encoding="utf-8")
     env = _run(monkeypatch, tmp_path, sites, s)
+    saved = json.loads((env["snap"] / "lifull_chuko_t.json").read_text(encoding="utf-8"))
+    assert {r["id"]: r["state"] for r in env["rows"]}["lifull_chuko_t"] == fetchstate.LIMITED
+    assert [r["url"] for r in saved["keys"].values()] == ["https://www.homes.co.jp/kodate/b-1/"]
+    assert set(saved["unseen"]) == {"old"} and env["gone"] == [] and env["rc"] == 0
     assert _LIFULL + "?page=2" not in s.calls
     assert sorted(r["id"] for r in env["rows"]) == ["lifull_chuko_t", "plain_hash"]
     assert "https://h.example/list/" in s.sent

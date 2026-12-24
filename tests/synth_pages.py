@@ -3,9 +3,9 @@
 
 # @owns 単位2の試験が使う合成一覧ページ・偽session・run()を一時フォルダで動かす準備
 
-カード側の選択子は変更前の watch.py から読んだもの。頁送り・件数表示の部品は、変更前コードに
-選択子が無いサイト（u2・いなかも・日本マウント・東海ヤジマ）では一般的な形（番号リンク＋「次へ」
-＋link rel=next）にしてある。CHINTAIのカード内側の項目は契約に無いので作っていない。
+日本マウント・いなかも・U2・東海ヤジマ・しずなび・アットハウス・CHINTAIの件数表示と頁送りは
+契約G（docs/tasks/20261225_contract.md。保存した実ページから写した部品）の形。実ページと同じく
+総数でない紛らわしい件数も置く。その他のカードの選択子は変更前の watch.py から読んだもの。
 """
 import re
 import time
@@ -16,7 +16,7 @@ import watch
 
 FILTERS = {"price_max_man": 5000, "area_min_sqm": 0}
 
-_PAGE_NO = re.compile(r"(?:[?&](?:pg|page|paged)=|/page:|/page/|/page|/p-)(\d+)")
+_PAGE_NO = re.compile(r"(?:[?&](?:p|pg|page|paged)=|/page:|/page/|/page|/p-)(\d+)")
 
 
 def page_no(url):
@@ -91,9 +91,19 @@ def _tokai_card(i):
             f'価格 500万円 坪単価 1万円 所在地:静岡県下田市{i} 交通:バス</article>')
 
 
+def chintai_values(i):
+    """i番のカードに載せる（家賃の万円, 間取り, 面積㎡）。"""
+    return round(4 + i / 10, 1), "3DK" if i % 2 else "4LDK", 40.5 + i
+
+
 def _chintai_card(i):
-    return (f'<article class="c-cassette-list"><h2>アパート 建物{i}</h2><p>静岡県伊豆の国市長岡{i}</p>'
-            f'<a href="/detail/bk/{i:08d}/">詳細</a></article>')
+    rent, madori, area = chintai_values(i)
+    return (f'<article class="c-cassette-list"><h2>アパート 建物{i}</h2><a href="/detail/bk/{i:08d}/">詳細</a>'
+            f'<p><span class="c-cassette-list__price-num">{rent}</span>万円'
+            f'<span class="c-cassette-list__price-sub">（1,000円）</span></p>'
+            f'<p>敷<span class="c-cassette-list__deposit-num">1ヶ月</span>'
+            f'礼<span class="c-cassette-list__deposit-num">無</span></p>'
+            f'<p><span>{madori}</span><span class="c-cassette-list__area-num">{area}</span>m²</p></article>')
 
 
 def _athouse_card(i):
@@ -132,6 +142,73 @@ def _izu_sougou_card(i):
             f'<div class="list_detail">所在地 静岡県伊豆市{i} 交通 バス</div></div>')
 
 
+# ---------------------------------------------------------------- 契約Gの件数表示と頁送り
+# どれも (url_of, page, total, declared, cards, shown) -> (head, body)。shown はその頁のカード数。
+def _numbers(url_of, page, total, tag="li"):
+    wrap = (lambda x: f"<li>{x}</li>") if tag == "li" else (lambda x: x + " ")
+    return "".join(wrap(f'<span class="current">{n}</span>' if n == page else f'<a href="{url_of(n)}">{n}</a>')
+                   for n in range(1, total + 1))
+
+
+def _next_li(url_of, page, total, text):
+    return f'<li class="next"><a href="{url_of(page + 1)}">{text}</a></li>' if page < total else ""
+
+
+def _rel_links(url_of, page, total, prev=False):
+    head = f'<link rel="next" href="{url_of(page + 1)}">' if page < total else ""
+    return head + (f'<link rel="prev" href="{url_of(page - 1)}">' if prev and page > 1 else "")
+
+
+def _resort_estate_shell(url_of, page, total, declared, cards, shown):     # 件数表示なし
+    return "", (f'<div class="bukken-items">{cards}</div><ul class="pagination">{_numbers(url_of, page, total)}'
+                f'{_next_li(url_of, page, total, "»")}</ul>')
+
+
+def _resort_bukken_shell(url_of, page, total, declared, cards, shown):
+    return _rel_links(url_of, page, total), (
+        '<ul class="touroku-value"><li>登録物件837件</li></ul>'
+        f'<div class="serch-result">検索結果{declared}件 {shown}件を表示</div><div class="bukken-items">{cards}</div>'
+        f'<nav class="pager"><ul class="pagination">{_numbers(url_of, page, total)}'
+        f'{_next_li(url_of, page, total, "»")}</ul></nav>')
+
+
+def _u2_shell(url_of, page, total, declared, cards, shown):
+    return _rel_links(url_of, page, total, prev=True), (
+        f'<p class="result__cnt">{declared}件（会員物件{shown}件）</p><ul>{cards}</ul>'
+        f'<div class="md-pager"><ol class="md-pager__list">{_numbers(url_of, page, total)}</ol></div>')
+
+
+def _tokai_shell(url_of, page, total, declared, cards, shown):
+    prev = f'<a href="{url_of(page - 1)}">«</a> ' if page > 1 else ""
+    nxt = f'<a href="{url_of(page + 1)}">»</a>' if page < total else ""
+    return "", (f'<div class="navigation"><div class="nav-next">{declared}件 {prev}'
+                f'{_numbers(url_of, page, total, tag="")}{nxt}</div></div>{cards}')
+
+
+def _sest_shell(url_of, page, total, declared, cards, shown):
+    return "", ('<p>おかげさまで取扱5,000件</p>'
+                f'<div class="buy-results__pager"><p>{declared}件</p><div class="buy-results__pager__pagination">'
+                f'<ul>{_numbers(url_of, page, total)}{_next_li(url_of, page, total, "次へ")}</ul></div></div>{cards}')
+
+
+def _athouse_shell(url_of, page, total, declared, cards, shown):
+    nxt = page + 1 if page < total else page            # 最終頁の「次へ」は今の頁（?page=N）を指す
+    base = url_of(1)
+    first = (page - 1) * shown + 1
+    return "", ('<form class="search"><p class="total-count">1,234件</p></form>'
+                f'<div class="count-wrap"><p class="total-count">{declared} 件中 {first}〜{first + shown - 1}件を表示</p></div>'
+                f'{cards}<ul class="article-pager">{_numbers(url_of, page, total)}'
+                f'<li class="pager-next"><a href="{base}?page={nxt}">次へ</a></li></ul>')
+
+
+def _chintai_shell(url_of, page, total, declared, cards, shown):
+    path = lambda n: f"/list/area/shizuoka/22225/?p={n}"
+    prev = f'<a class="c-pagination__nav" aria-label="前へ" href="{path(page - 1)}">前へ</a>' if page > 1 else ""
+    nxt = f'<a class="c-pagination__nav" aria-label="次へ" href="{path(page + 1)}">次へ</a>' if page < total else ""
+    return "", (f'<p class="p-property-list__count">{declared}件見つかりました！</p>{cards}'
+                f'<nav class="c-pagination">{prev}<ul>{_numbers(path, page, total)}</ul>{nxt}</nav>')
+
+
 SITES = {
     "suumo": dict(
         fn="parse_suumo", base="https://suumo.jp/tochi/shizuoka/sc_numazu/", card=_suumo_card,
@@ -145,34 +222,27 @@ SITES = {
         pager_wrap=lambda p: f'<div class="pagination_set-nav">{p}</div>'),
     "sest": dict(
         fn="parse_sest", base="https://buy.s-est.co.jp/area/fujishi/land/", card=_sest_card,
-        url=lambda b, n: b if n == 1 else f"{b}?page={n}",
-        count=lambda c: f"<p>{c}件掲載中</p>"),
+        url=lambda b, n: b if n == 1 else f"{b}?page={n}", shell=_sest_shell),
     "u2": dict(
         fn="parse_u2", base="https://www.u2japan-mishima-k.com/land/", card=_u2_card,
-        url=lambda b, n: b if n == 1 else f"{b}?pg={n}",
-        count=lambda c: f"<p>全{c}件</p>", wrap=lambda s: f"<ul>{s}</ul>"),
+        url=lambda b, n: b if n == 1 else f"{b}?pg={n}", shell=_u2_shell),
     "resort_estate": dict(
         fn="parse_resort_estate", base="https://resort-estate.com/select/mode:shizuoka", card=_resort_estate_card,
-        url=lambda b, n: b if n == 1 else f"{b}/page:{n}",
-        count=lambda c: f"<p>{c}件</p>", wrap=lambda s: f'<div class="bukken-items">{s}</div>'),
+        url=lambda b, n: b if n == 1 else f"{b}/page:{n}", shell=_resort_estate_shell),
     "resort_bukken": dict(
         fn="parse_resort_bukken", base="https://resort-bukken.com/izu", card=_resort_bukken_card,
-        url=lambda b, n: b if n == 1 else f"{b}/page:{n}",
-        count=lambda c: f"<p>{c}件</p>", wrap=lambda s: f'<div class="bukken-items">{s}</div>'),
+        url=lambda b, n: b if n == 1 else f"{b}/page:{n}", shell=_resort_bukken_shell),
     "tokaiyajima": dict(
         fn="parse_tokaiyajima", base="https://tokaiyajima.com/bukken/os2", card=_tokai_card,
         url=lambda b, n: b if n == 1 else f"https://tokaiyajima.com/?bukken=os2&paged={n}&so=kak&ord=&s=",
-        count=lambda c: f"<p>全{c}件</p>"),
+        shell=_tokai_shell),
     "chintai_net": dict(
         fn="parse_chintai_net", base="https://www.chintai.net/sizuoka/area/22225/list/", card=_chintai_card,
-        url=lambda b, n: b if n == 1 else f"{b}page{n}/",
-        count=lambda c: f"<h2>{c}件見つかりました</h2>",
-        pager_wrap=lambda p: f'<nav class="c-pagination">{p}</nav>'),
+        url=lambda b, n: b if n == 1 else f"https://www.chintai.net/list/area/shizuoka/22225/?p={n}",
+        shell=_chintai_shell),
     "athouse": dict(
-        fn="parse_athouse", base="https://at-house.jp/uri-tochi/result/gotemba-city.html", card=_athouse_card,
-        url=lambda b, n: b if n == 1 else f"{b}?page={n}",
-        count=lambda c: f"<p>{c}件中</p>",
-        pager_wrap=lambda p: p.replace('class="pager"', 'class="article-pager"').replace('class="next"', 'class="pager-next"')),
+        fn="parse_athouse", base="https://www.at-house.jp/uri-tochi/shizuoka/result/gotemba-city.html",
+        card=_athouse_card, url=lambda b, n: b if n == 1 else f"{b}?page={n}", shell=_athouse_shell),
     "jmty": dict(
         fn="parse_jmty", base="https://jmty.jp/shizuoka/est-land", card=_jmty_card,
         url=lambda b, n: b if n == 1 else f"{b}/p-{n}", count=lambda c: "", wrap=lambda s: f"<ul>{s}</ul>"),
@@ -201,9 +271,14 @@ def listing(key, page=1, total=2, declared=None, per_page=2, ids=None):
     """total頁ある一覧の page 頁目。ids を渡すと載せるカードを指定できる。"""
     s = SITES[key]
     url_of = lambda n: s["url"](s["base"], n)
-    ids = ids if ids is not None else range((page - 1) * per_page + 1, page * per_page + 1)
-    cards = s.get("wrap", lambda x: x)("".join(s["card"](i) for i in ids))
-    count = s["count"](declared if declared is not None else total * per_page)
+    ids = list(ids if ids is not None else range((page - 1) * per_page + 1, page * per_page + 1))
+    html_cards = "".join(s["card"](i) for i in ids)
+    declared = declared if declared is not None else total * per_page
+    if "shell" in s:
+        head, body = s["shell"](url_of, page, total, declared, html_cards, len(ids))
+        return doc(body, head=head)
+    cards = s.get("wrap", lambda x: x)(html_cards)
+    count = s["count"](declared)
     head = ""
     if s.get("ajax"):
         base_path = "/" + s["base"].split("/", 3)[3]
@@ -222,8 +297,10 @@ class Web:
 
     def __init__(self, pages):
         self.pages, self.asked = pages, []      # pages: 頁番号 -> (status, html) かその並び
+        self.urls = []
 
     def fetch(self, url, session):
+        self.urls.append(url)
         n = page_no(url)
         self.asked.append(n)
         r = self.pages.get(n, (404, "<html>not found</html>"))

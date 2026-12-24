@@ -25,7 +25,9 @@ import watch
 
 ROOT = Path(__file__).resolve().parent.parent
 OLD_SEEN, OLD_FETCHED = "2024-01-05", "2024-03-07"
-SAVEABLE = (fs.DONE, fs.OUT_OF_SCOPE, fs.ZERO, fs.LIMITED)
+LIFULL = "https://www.homes.co.jp/kodate/chuko/shizuoka/numazu-city/list/"
+LIFULL_PAGE1 = sp.doc('<div class="mod-mergeBuilding--sale"><span class="bukkenName">沼津市大岡1</span>'
+                      '<a href="/kodate/b-1/">詳細</a></div>', head=f'<link rel="next" href="{LIFULL}?page=2">')
 
 
 @pytest.fixture(autouse=True)
@@ -139,17 +141,18 @@ def test_unsuccessful_run_changes_nothing(monkeypatch, tmp_path, outcome, state,
     assert row["last_success"] == OLD_FETCHED
 
 
-# C1: 遮断・robots拒否がアダプタから出ても、前回の物件は消滅にも欠落にもならない
-@pytest.mark.parametrize("exc", [watch.BotBlocked("blocked"), fs.RobotsDenied("https://a.example/list/")],
+# C1・F4: 遮断・robots拒否がアダプタから出たら失敗。理由を書き、前回分は1バイトも変えない
+@pytest.mark.parametrize("exc,word", [(watch.BotBlocked("blocked"), "遮断"),
+                                      (fs.RobotsDenied("https://a.example/list/"), "robots制限")],
                          ids=["BotBlocked", "RobotsDenied"])
-def test_blocked_or_denied_adapter_loses_nothing(monkeypatch, tmp_path, exc):
+def test_blocked_or_denied_adapter_loses_nothing(monkeypatch, tmp_path, exc, word):
     env = setup(monkeypatch, tmp_path, {"a": returns(exc)})
     seed(env, "a", keys=["p1", "p2"])
+    before = files(env)
     run(env)
-    s = snap(env, "a")
-    assert set(s["keys"]) | set(s.get("unseen", {})) == k("p1", "p2")
     row = env["by_id"]["a"]
-    assert arch(env, "a") == {} and env["gone"] == [] and row["reason"] + row["note"]
+    assert (row["state"], files(env), env["gone"], env["rc"]) == (fs.FAILED, before, [], 2)
+    assert word in row["reason"]
 
 
 # C1: 1頁目が非200・接続エラーなら失敗。http と「要確認」等の既存の行は保つ
@@ -259,7 +262,7 @@ def test_row_fields(monkeypatch, tmp_path):
     a, b, d = (env["by_id"][s] for s in ("a", "b", "deny"))
     assert (a["declared"], a["fetched"], a["last_success"]) == (9, 7, date.today().isoformat())
     assert b["last_success"] == "" and b["http"] == 200
-    assert d["http"] == "robots制限" and "robots" in d["note"]
+    assert (d["http"], d["state"]) == ("robots制限", fs.FAILED) and "robots" in d["note"]
 
 
 # B・C6: 所在地を読めないカードがあっても完了で、件数を備考に出す
@@ -298,7 +301,7 @@ def test_sites_not_reached_get_a_not_run_row(monkeypatch, tmp_path):
     before = (env["snap"] / "b.json").read_bytes()
     run(env)
     row = env["by_id"]["b"]
-    assert (row["state"], row["last_success"], row["props"]) == (fs.NOT_RUN, OLD_FETCHED, [])
+    assert (row["state"], row["http"], row["last_success"], row["props"]) == (fs.NOT_RUN, None, OLD_FETCHED, [])
     assert ROW_KEYS <= set(row) and (env["snap"] / "b.json").read_bytes() == before
     assert env["rc"] == 1
     assert fs.NOT_RUN in next(ln for ln in (env["base"] / "SOURCES.md").read_text(encoding="utf-8").splitlines()
@@ -313,8 +316,39 @@ def test_rate_limit_give_up_at_deadline_still_has_rows(monkeypatch, tmp_path):
     monkeypatch.setattr(watch, "RUN_WALLCLOCK_LIMIT", 100)
     run(env)
     assert set(env["by_id"]) == {"lifull_chuko_a", "lifull_chuko_b"}
-    assert all(r["state"] not in SAVEABLE for r in env["rows"])
-    assert env["by_id"]["lifull_chuko_b"]["state"] == fs.NOT_RUN and env["rc"] == 2
+    a, b = (env["by_id"][f"lifull_chuko_{n}"] for n in ("a", "b"))
+    assert (a["state"], a["http"]) == (fs.FAILED, 202)
+    assert (b["state"], b["http"]) == (fs.NOT_RUN, None) and env["rc"] == 2
+
+
+# F9: LIFULLの1頁目が202のまま諦めたら失敗（http=202）
+def test_lifull_first_page_202_exhausted_is_failed(monkeypatch, tmp_path):
+    env = sp.setup_run(monkeypatch, tmp_path, [sp.site("lifull_chuko_t", LIFULL)])
+    monkeypatch.setattr(watch, "fetch", lambda url, s: (202, ""))
+    run(env)
+    row = env["by_id"]["lifull_chuko_t"]
+    assert (row["state"], row["http"], env["rc"]) == (fs.FAILED, 202, 2)
+
+
+# F9: 途中の頁が202のまま諦めた・時間切れになった時は部分。前回分は変えない
+@pytest.mark.parametrize("how", ["202を使い切る", "202で実行上限", "1頁目の後に時間切れ"])
+def test_lifull_later_page_given_up_is_partial(monkeypatch, tmp_path, how):
+    env = sp.setup_run(monkeypatch, tmp_path, [sp.site("lifull_chuko_t", LIFULL)])
+    if how == "202で実行上限":
+        monkeypatch.setattr(watch, "RUN_WALLCLOCK_LIMIT", 100)
+
+    def fetch(url, session):
+        if "page=2" in url:
+            return 202, ""
+        if how == "1頁目の後に時間切れ":
+            env["offset"][0] += watch.RUN_WALLCLOCK_LIMIT + 1
+        return 200, LIFULL_PAGE1
+
+    monkeypatch.setattr(watch, "fetch", fetch)
+    seed(env, "lifull_chuko_t", keys=["p1"])
+    before = files(env)
+    run(env)
+    assert (env["by_id"]["lifull_chuko_t"]["state"], files(env), env["gone"]) == (fs.PARTIAL, before, [])
 
 
 # ------------------------------------------------------------------ C7 戻り値と終了コード
@@ -345,6 +379,28 @@ def test_main_block_uses_exit_code():
 
 
 # ------------------------------------------------------------------ C8 保存の失敗・壊れた記録
+# C8・F8: 壊れた data/archive も握りつぶさず、上書きしない
+def test_broken_archive_escapes_run(monkeypatch, tmp_path):
+    env = setup(monkeypatch, tmp_path, {"a": returns(cards(["p1"]))})
+    seed(env, "a", keys=["p1", "p2"])
+    (env["arch"] / "a.json").write_text('{"x": ', encoding="utf-8")
+    before = files(env)
+    with pytest.raises(ValueError):
+        watch.run(dry_run=False, only="")
+    assert files(env) == before
+
+
+# C8・F11: 中身を書き出せなくても、元を壊さず一時ファイルを残さない
+@pytest.mark.parametrize("fn,folder", [("save_snapshot", "snap"), ("save_archive", "arch")])
+def test_unwritable_data_leaves_no_temporary_file(monkeypatch, tmp_path, fn, folder):
+    env = setup(monkeypatch, tmp_path, {})
+    (env[folder] / "a.json").write_text('{"old": 1}', encoding="utf-8")
+    before = files(env)
+    with pytest.raises(TypeError):
+        getattr(watch, fn)("a", {"new": object()})
+    assert files(env) == before
+
+
 # C8: 壊れたスナップショットは握りつぶさず run() の外へ出し、上書きしない
 @pytest.mark.parametrize("result", [cards(["p1"]), fs.Incomplete(fs.PARTIAL, "R", 2, 500)], ids=["完了", "部分"])
 def test_broken_snapshot_escapes_run(monkeypatch, tmp_path, result):
@@ -368,7 +424,7 @@ def _break_replace(monkeypatch, *dirs):
         monkeypatch.setattr(os, name, boom)
 
 
-# C8: 書き込みは一時ファイルから置き換え、途中で失敗しても元を壊さない
+# C8・F11: 書き込みは一時ファイルから置き換え、途中で失敗しても元を壊さず一時ファイルを残さない
 @pytest.mark.parametrize("fn,folder", [("save_snapshot", "snap"), ("save_archive", "arch")])
 def test_save_is_atomic(monkeypatch, tmp_path, fn, folder):
     env = setup(monkeypatch, tmp_path, {})
@@ -378,17 +434,18 @@ def test_save_is_atomic(monkeypatch, tmp_path, fn, folder):
     with pytest.raises(OSError):
         getattr(watch, fn)("a", {"new": 2})
     assert path.read_text(encoding="utf-8") == '{"old": 1}'
+    assert [p.name for p in env[folder].iterdir()] == ["a.json"]
 
 
 # C8: 保存の失敗は「そのサイトの例外」に丸めず run() の外へ出す
 def test_save_failure_escapes_run(monkeypatch, tmp_path):
     env = setup(monkeypatch, tmp_path, {"a": returns(cards(["p1"]))})
     seed(env, "a", keys=["p2"])
-    before = (env["snap"] / "a.json").read_bytes()
+    before = files(env)
     _break_replace(monkeypatch, env["snap"], env["arch"])
     with pytest.raises(OSError):
         watch.run(dry_run=False, only="")
-    assert (env["snap"] / "a.json").read_bytes() == before
+    assert files(env) == before
 
 
 # ------------------------------------------------------------------ 実アダプタを通す一貫試験
@@ -456,17 +513,22 @@ def test_end_to_end_limited_round_trip(monkeypatch, tmp_path):
     assert [r["first_seen"] for r in s["keys"].values()] == [OLD_SEEN] * 4
 
 
-# B6: LIFULL（pacing の継続頁）でも2頁目の失敗は部分
-def test_end_to_end_lifull_second_page_failure(monkeypatch, tmp_path):
-    base = "https://www.homes.co.jp/kodate/chuko/shizuoka/numazu-city/list/"
-    page1 = sp.doc('<div class="mod-mergeBuilding--sale"><span class="bukkenName">沼津市大岡1</span>'
-                   '<a href="/kodate/b-1/">詳細</a></div>', head=f'<link rel="next" href="{base}?page=2">')
-    env = sp.setup_run(monkeypatch, tmp_path, [sp.site("lifull_chuko_t", base)])
-    monkeypatch.setattr(watch, "fetch", lambda url, s: (404, "") if "page=2" in url else (200, page1))
+# B6・F5: LIFULL（pacing の継続頁）の200・202以外は取り直さず部分
+@pytest.mark.parametrize("status", [404, 500, 403, 0])
+def test_end_to_end_lifull_second_page_failure(monkeypatch, tmp_path, status):
+    env = sp.setup_run(monkeypatch, tmp_path, [sp.site("lifull_chuko_t", LIFULL)])
+    asked = []
+
+    def fetch(url, session):
+        asked.append(url)
+        return (status, "") if "page=2" in url else (200, LIFULL_PAGE1)
+
+    monkeypatch.setattr(watch, "fetch", fetch)
     seed(env, "lifull_chuko_t", keys=["p1"])
     before = files(env)
     run(env)
     assert (env["by_id"]["lifull_chuko_t"]["state"], files(env), env["gone"]) == (fs.PARTIAL, before, [])
+    assert asked == [LIFULL, LIFULL + "?page=2"]
 
 
 # ------------------------------------------------------------------ C9 daily.yml

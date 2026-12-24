@@ -208,6 +208,48 @@ def test_duplicate_cards_do_not_inflate_the_total():
     assert (e.state, e.page) == (fs.PARTIAL, 2)
 
 
+# F1: 手順4で中身が同じだった頁は、取得頁数に数えない（数えると2頁分を取った事になり完了してしまう）
+def test_repeated_page_is_not_counted_as_fetched_page():
+    one = pg(["a", "b"], nxt=2, declared=4, pager=True, last_page=2)
+    r = Run([one, pg(["a", "b"], declared=4, pager=True, last_page=2)], page_size=2, has_declared=True)
+    assert bad(r).state == fs.PARTIAL
+
+
+# F7: 頁ごとに宣言件数が違う時は、読めた中の最大を採る
+@pytest.mark.parametrize("first,second", [(4, 6), (6, 4)])
+def test_largest_declared_wins(first, second):
+    r = Run([pg(["a", "b"], nxt=2, declared=first, pager=True, last_page=2),
+             pg(["c", "d"], declared=second, pager=True, last_page=2)], page_size=2, has_declared=True)
+    assert bad(r).state == fs.PARTIAL
+
+
+def test_cards_declared_is_the_largest_read():
+    r = Run([pg(["a", "b"], nxt=2, declared=4), pg(["c", "d"], declared=3)], has_declared=True)
+    assert r().declared == 4
+
+
+# F2: verified が偽なら、終端・ZERO・LIMITED（上限・robots）のどれでも失敗
+def test_unverified_source_fails_for_zero_and_limited_too():
+    runs = [Run([pg(zero_text=True)], verified=False), two_pages(verified=False, cap=1),
+            two_pages(verified=False, responses={2: [fs.RobotsDenied(u(2))]})]
+    for run in runs:
+        e = bad(run)
+        assert e.state == fs.FAILED and "根拠未登録" in e.reason
+    for page in (pg(zero_text=True), pg(ids(1, 2), nxt=BASE + "?p=2")):
+        with pytest.raises(fs.Incomplete) as e:
+            fs.single(page, fs.Source(tag="s", verified=False))
+        assert e.value.state == fs.FAILED and "根拠未登録" in e.value.reason
+
+
+# F3: single も error を見る
+@pytest.mark.parametrize("page", [pg(ids(1, 2), error="エラーページ"), pg(zero_text=True, error="エラーページ")],
+                         ids=["カードあり", "0件の文あり"])
+def test_single_error_page_is_failed(page):
+    with pytest.raises(fs.Incomplete) as e:
+        fs.single(page, fs.Source(tag="s"))
+    assert e.value.state == fs.FAILED
+
+
 # 「verified が偽なら、終端でも FAILED『根拠未登録』」
 def test_unverified_source_fails_even_at_the_end():
     for run in (Run([pg(ids(1, 3))], verified=False), two_pages(verified=False)):
@@ -457,23 +499,96 @@ def test_adapter_requests_nothing_beyond_the_last_page(monkeypatch, key):
     assert web.asked == [2]
 
 
-# B5: 正常な2頁は完了。CHINTAIはカード内の項目が契約に無いので対象外
-@pytest.mark.parametrize("key", [k for k in ADAPTERS if k != "chintai_net"])
+# B5・G: 正常な2頁は完了。宣言件数は総数を読む（日本マウントは件数表示なし）
+@pytest.mark.parametrize("key", ADAPTERS)
 def test_adapter_normal_two_pages_is_done(monkeypatch, key):
     out = adapter(monkeypatch, key, sp.Web({2: (200, sp.listing(key, 2))}))
     assert isinstance(out, fs.Cards)
     assert (out.state, out.pages, len(out), out.raw) == (fs.DONE, 2, 4, 4)
+    assert out.declared == (None if key == "resort_estate" else 4)
 
 
 # B5: 最終頁の「次へ」が自分を指すアットハウスの形は、2頁で完了し取り直さない
 def test_athouse_self_link_on_last_page_is_done(monkeypatch):
-    cfg = sp.SITES["athouse"]
-    me = cfg["url"](cfg["base"], 2)
-    last = sp.listing("athouse", 2).replace(
-        "</body>", f'<ul class="article-pager"><li class="pager-next"><a href="{me}">次へ</a></li></ul></body>')
-    web = sp.Web({2: (200, last)})
+    web = sp.Web({2: (200, sp.listing("athouse", 2))})
     out = adapter(monkeypatch, "athouse", web)
-    assert (out.state, len(out), web.asked) == (fs.DONE, 4, [2])
+    assert (out.state, len(out), out.declared, web.asked) == (fs.DONE, 4, 4, [2])
+
+
+# G: 登録URLに ?page=1 が無くても、1頁だけの一覧の「次へ ?page=1」は今の頁。取り直さない
+def test_athouse_single_page_self_link_is_done(monkeypatch):
+    web = sp.Web({})
+    out = adapter(monkeypatch, "athouse", web, first=sp.listing("athouse", 1, total=1, declared=5, per_page=5))
+    assert (out.state, len(out), out.declared, web.urls) == (fs.DONE, 5, 5, [])
+
+
+# G: 紛らわしい件数（表示中の件数・会員物件数）を総数と取り違えない。総数に足りなければ失敗
+@pytest.mark.parametrize("key,shown,total", [("resort_bukken", 24, 40), ("u2", 30, 101), ("sest", 20, 29),
+                                             ("athouse", 20, 29)])
+def test_adapter_reads_the_total_not_the_shown_count(monkeypatch, key, shown, total):
+    html = sp.listing(key, 1, total=1, declared=total, per_page=shown)
+    if key == "athouse":        # 最終頁と表示されたまま総数に足りない形
+        assert f"{total} 件中 1〜{shown}件を表示" in html
+    with pytest.raises(fs.Incomplete) as e:
+        adapter(monkeypatch, key, sp.Web({}), first=html)
+    assert e.value.state == fs.FAILED
+
+
+# G: CHINTAIは宣言26件を2頁（25＋1）で取り、家賃・管理費・間取り・面積がカードごとに正しい
+def test_chintai_26_items_over_two_pages(monkeypatch):
+    second = sp.listing("chintai_net", 2, declared=26, per_page=25, ids=[26])
+    web = sp.Web({2: (200, second)})
+    out = adapter(monkeypatch, "chintai_net", web,
+                  first=sp.listing("chintai_net", 1, declared=26, per_page=25))
+    assert web.urls == ["https://www.chintai.net/list/area/shizuoka/22225/?p=2"]
+    assert (out.state, out.declared, out.raw, len(out), out.pages) == (fs.DONE, 26, 26, 26, 2)
+    got = {p["url"]: (p["price_man"], p["kanrihi"], p["madori"], p["area_sqm"]) for p in out}
+    want = {}
+    for i in range(1, 27):
+        rent, madori, area = sp.chintai_values(i)
+        want[f"https://www.chintai.net/detail/bk/{i:08d}/"] = (rent, 1000, madori, area)
+    assert got == want
+
+
+# G・B4: 東海ヤジマの「見つかりません」の200は、物件らしい部品があっても異常（累計が足りても完了にしない）
+def test_tokaiyajima_not_found_page_with_a_card_is_abnormal(monkeypatch):
+    missing = sp.doc(sp.SITES["tokaiyajima"]["card"](9), title="ページが見つかりません")
+    one = sp.listing("tokaiyajima", 1, declared=3)
+    with pytest.raises(fs.Incomplete) as e:
+        adapter(monkeypatch, "tokaiyajima", sp.Web({2: (200, missing)}), first=one)
+    assert (e.value.state, e.value.page) == (fs.PARTIAL, 2)
+    with pytest.raises(fs.Incomplete) as e:
+        adapter(monkeypatch, "tokaiyajima", sp.Web({}), first=missing)
+    assert e.value.state == fs.FAILED
+
+
+# G: U2の0件の文は「正常0」
+def test_u2_zero_text_is_zero(monkeypatch):
+    out = adapter(monkeypatch, "u2", sp.Web({}), first=sp.doc("<p>該当物件は0件でした</p>"))
+    assert (list(out), out.state) == ([], fs.ZERO)
+
+
+# F10: 山いちばの【済】は明示的な対象外。全部が対象外なら「対象0件」
+def test_yamaichiba_all_sold_is_out_of_scope(monkeypatch):
+    card = ('<article class="list-article"><h2><a href="https://yamaichiba.com/x/{0}/">'
+            '【済】山林物件{0} 静岡県周智郡森町</a></h2></article>')
+    web = sp.Web({})
+    monkeypatch.setattr(watch, "fetch", web.fetch)
+    out = watch.parse_yamaichiba(sp.doc(card.format(1) + card.format(2)), BASE, [], sp.FILTERS, object())
+    assert (list(out), out.state, out.excluded, web.urls) == ([], fs.OUT_OF_SCOPE, 2, [])
+
+
+# F2: 根拠未登録のサイトは、範囲制限で止まっても失敗
+@pytest.mark.parametrize("key", ["eheya", "housedo", "jmty", "takken", "sumaimy_rent", "sumaimy_land"])
+def test_unregistered_sites_fail_even_when_limited(monkeypatch, key):
+    web = sp.Web({})
+
+    def deny(url, session):
+        raise fs.RobotsDenied(url)
+    web.fetch = deny
+    with pytest.raises(fs.Incomplete) as e:
+        adapter(monkeypatch, key, web)
+    assert e.value.state == fs.FAILED and "根拠未登録" in e.value.reason
 
 
 # B9・手順5: 日本マウントの2頁目が robots で不可なら範囲制限
@@ -488,7 +603,7 @@ def test_resort_estate_second_page_denied_is_limited(monkeypatch):
 
 # 「CHINTAIの0件保存」: 宣言26件でカードを1枚も認識できない頁は失敗（0件として返さない）
 def test_chintai_declared_but_no_recognised_card_is_failed(monkeypatch):
-    html = sp.doc('<h2>26件見つかりました</h2><section class="renamed-card">物件</section>')
+    html = sp.doc('<p class="p-property-list__count">26件見つかりました！</p><section class="renamed-card">物件</section>')
     with pytest.raises(fs.Incomplete) as e:
         adapter(monkeypatch, "chintai_net", sp.Web({}), first=html)
     assert e.value.state == fs.FAILED
