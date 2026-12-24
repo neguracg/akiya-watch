@@ -14,7 +14,7 @@ import os
 # 「新形式スナップショットか」の目印として使う（古いスナップショットとの後方互換の分岐）。
 _KEPT = ("shubetsu", "shubetsu_reason", "madori", "chikunen", "kanrihi", "shikikin", "reikin",
          "rebuild_mark", "rebuild_reason", "chimoku", "toshikeikaku", "setsudo", "tsubo_man",
-         "verdict", "interest", "caution", "ng_areas", "zokujinsei", "machi", "tab")
+         "verdict", "interest", "caution", "ng_areas", "zokujinsei", "machi", "tab", "area_estimated")
 
 
 def read_json(path) -> dict:

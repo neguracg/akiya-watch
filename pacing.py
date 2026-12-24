@@ -92,6 +92,7 @@ def denied(base_url: str):
     try:
         return _RESUME.pop(base_url)["tally"].result("robots")
     except fetchstate.Incomplete as e:
+        e.reason = f"{fetchstate.ROBOTS}（{e.reason}）"   # robots で不可の頁があるサイトは前回分を出さない
         return e
 
 

@@ -683,7 +683,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect; from kodate_result import parse_kodate_result  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover; from kodate_result import parse_kodate_result  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -3630,13 +3630,8 @@ def _apply_outcome(row: dict, outcome, html: str, dry_run: bool, today: str) -> 
     # ⑤ derived 昇格推奨判定: 取得できた かつ 対象市町と整合
     town = municipality_hint(name)
     row["promote"] = row["yaml_status"] == "derived" and bool((town and town in html) or row["raw"] > 0)
-    # site_tab はこの物件を出していたサイトの所属タブ（archive自体には持たせず、実行時に紐付ける）
-    gone = []
-    for a in archive.values():
-        d = _days_between(today, a.get("removed_on", today))
-        if 0 <= d <= DISAPPEAR_WINDOW_DAYS:
-            gone.append((a.get("site_name", name), a, d, row["tab"]))
-    return gone
+    # タブはこの物件を出していたサイトの所属タブ（archive自体には持たせず、実行時に紐付ける）
+    return carryover.disappeared_entries(archive, name, row["tab"], today)
 
 
 def run(dry_run: bool = False, only: str = "") -> int:
@@ -3770,9 +3765,10 @@ def run(dry_run: bool = False, only: str = "") -> int:
             f"--only/--dry-run 指定のためpreview出口(reports/_preview.html)のみに書く"
             f"（only={only!r} dry_run={dry_run}）。本番成果物は変更しない。"
         )
+    results, disappeared = carryover.finish(results, disappeared, sites, today, {"home": filters, "camp": camp_filters, "rent": rent_filters})
     emit_reports(results, config, filters, disappeared, dry_run, preview=preview)
 
-    bad = sum(1 for r in results if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))
+    bad =sum(1 for r in results if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))
     good = sum(1 for r in results if fetchstate.saves(r["state"]) or r["state"] == fetchstate.WATCH)
     return 0 if not bad else 1 if good else 2
 
@@ -3819,88 +3815,6 @@ def emit_reports(results: list, config: dict, filters: dict, disappeared: list, 
     log.info(f"sources(md):   {sources_path}")
 
 
-def _rebuild_type_hint(url: str) -> str:
-    """--rebuild専用: プロパティ自身のURLから種別ヒント(更地/中古戸建)を推定する。
-
-    通常のアダプタはURL(土地/中古戸建で別URL、または個別カードのURL)から同じ判定をしている
-    （例: parse_suumo/parse_lifull/parse_athomeはbase_urlの/chukoikkodate/や/kodate/、
-    parse_fudosokenはカード自身のurlの/kodate/）。--rebuildはスナップショットに保存された
-    このurlしか使えないため、その共通部分（URLパターン）だけを再現する。
-    """
-    if "chukoikkodate" in url or "/kodate/" in url:
-        return "中古戸建"
-    return "更地"
-
-
-def _rebuild_site_props(site: dict, site_filters: dict) -> list:
-    """--rebuild専用: 1サイト分のスナップショット(data/snapshots/{id}.json)から
-    `_make_record` 相当のレコードを再構築する。HTTPは一切行わない（読むだけ）。
-
-    2026-07-26以降に保存されたスナップショットには、判定済みの確定値（種別・間取り・
-    敷金礼金・建築可否 等。run() の current_keys 構築部を参照）が入っており、それを
-    そのまま復元に使うため通常クロールと同精度で再現できる。新形式の目印は "verdict"
-    キーの有無（_make_record が必ず非None文字列で設定するため、これが無い＝旧形式）。
-
-    それより前の（このフィールド追加前の）スナップショットには無いため、その場合のみ
-    旧来の簡略フォールバック（location+text から `_make_record` で再判定）に落ちる
-    （建築可否はほぼ「不明」、賃貸は種別が一律「賃貸その他」寄りになる等、精度が下がる。
-    次回の通常クロールでそのサイトのスナップショットが新形式に更新されれば自動的に
-    高精度側に切り替わる＝後方互換のためだけの分岐で、恒久的な二重実装ではない）。
-    """
-    site_tab = site.get("tab", "home")
-    is_rent = site_tab == "rent"
-    snapshot = load_snapshot(site["id"])
-    keys = snapshot.get("keys", {}) or {}
-    props = []
-    for v in keys.values():
-        if not isinstance(v, dict):
-            continue
-        url = v.get("url", "") or ""
-        text = v.get("text", "") or ""
-        location = v.get("location", "") or ""
-        price = v.get("price_man")
-        area = v.get("area_sqm")
-
-        if "verdict" in v:
-            # 新形式: crawl時点で確定した判定値をそのまま復元する（キー構成は
-            # _make_record の戻り値と1:1で揃え、後段の共通処理を差し替えなしで使えるように）。
-            shubetsu = v.get("shubetsu") or "更地"
-            rec = {
-                "url": url, "text": text[:120], "key": url + "|" + text[:60],
-                "price_man": price, "area_sqm": area, "area_estimated": False,
-                "tsubo_man": v.get("tsubo_man"),
-                "shubetsu": shubetsu, "shubetsu_reason": v.get("shubetsu_reason") or "",
-                "ceiling_man": ceiling_for(shubetsu, site_filters),
-                "chimoku": v.get("chimoku") or "—", "toshikeikaku": v.get("toshikeikaku") or "—",
-                "setsudo": v.get("setsudo"),
-                "rebuild_mark": v.get("rebuild_mark") or "不明",
-                "rebuild_reason": v.get("rebuild_reason") or "",
-                "zokujinsei": bool(v.get("zokujinsei")),
-                "verdict": v.get("verdict") or "数値不明",
-                "interest": v.get("interest") or [], "caution": v.get("caution") or [],
-                "ng_areas": v.get("ng_areas") or [],
-                "location": location, "machi": v.get("machi") or "",
-                "madori": v.get("madori"), "chikunen": v.get("chikunen"),
-                "kanrihi": v.get("kanrihi"), "shikikin": v.get("shikikin"),
-                "reikin": v.get("reikin"),
-            }
-        else:
-            # 旧形式（判定済み値なし）: 従来どおりの簡略フォールバック。
-            flag_text = (location + " " + text).strip()
-            rec = _make_record(
-                url, text, price, area, False, flag_text, site_filters,
-                location=location,
-                default_type=_rebuild_type_hint(url),
-                shubetsu_override=("賃貸その他" if is_rent else None),
-            )
-
-        rec["first_seen"] = v.get("first_seen") or v.get("last_seen") or ""
-        rec["last_seen"] = v.get("last_seen") or ""
-        rec["tab"] = v.get("tab") or site_tab
-        props.append(rec)
-    return props
-
-
 def _rebuild_row_for_site(site: dict, filters: dict, camp_filters: dict,
                           rent_filters: dict, today: str) -> tuple[dict, list]:
     """--rebuild専用: run()内のクロールループが作る `row` dict 相当を、
@@ -3918,7 +3832,7 @@ def _rebuild_row_for_site(site: dict, filters: dict, camp_filters: dict,
     else:
         site_filters = filters
 
-    props = _rebuild_site_props(site, site_filters)
+    props = carryover.restore(load_snapshot(sid), site, site_filters)
     fits = [p for p in props if p["verdict"] == "適合"]
     ng_items = [p for p in props if p.get("ng_areas")]
 
@@ -3935,13 +3849,7 @@ def _rebuild_row_for_site(site: dict, filters: dict, camp_filters: dict,
         "added_items": [], "promote": False, "mode": "rebuild",
     }
 
-    disappeared_entries = []
-    archive = load_archive(sid)
-    for a in archive.values():
-        d = _days_between(today, a.get("removed_on", today))
-        if 0 <= d <= DISAPPEAR_WINDOW_DAYS:
-            disappeared_entries.append((a.get("site_name", name), a, d, site_tab))
-    return row, disappeared_entries
+    return row, carryover.disappeared_entries(load_archive(sid), name, site_tab, today)
 
 
 def rebuild() -> int:
@@ -4111,7 +4019,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
                 "kanrihi": p.get("kanrihi"),
                 "shikikin": p.get("shikikin"),
                 "reikin": p.get("reikin"),
-                "url": p["url"],
+                "url": p["url"], "asof": carryover.month_day(p.get("as_of", "")),  # 前回分の取得日（当日は空）
                 "dk": p["key"],  # バックエンドdedupキー（url+"|"+text[:60]）。非表示永続化に使用
                 "ng": bool(p.get("ng_areas")),
                 "ng_areas": p.get("ng_areas", []),  # NGエリア該当ログ用（クライアント側でDATAから抽出）
@@ -4135,7 +4043,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         "fitCnt": r["fit_cnt"], "addedCnt": r["added_cnt"], "ngCnt": r["ng_cnt"],
         "status": r["yaml_status"], "note": r["note"], "tab": r.get("tab", "home"),
         "state": r.get("state", ""), "reason": r.get("reason", ""), "declared": r.get("declared"),
-        "fetched": r.get("fetched", ""), "lastSuccess": r.get("last_success", ""),
+        "fetched": r.get("fetched", ""), "lastSuccess": r.get("last_success", ""), "carried": r.get("carried", 0),
     } for r in results]
     summary_json = json.dumps(summary_data, ensure_ascii=False).replace("</", "<\\/")
 
@@ -4155,7 +4063,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         })
     disappeared_json = json.dumps(disappeared_data, ensure_ascii=False).replace("</", "<\\/")
 
-    css = _REPORT_CSS
+    css = _REPORT_CSS + carryover.CSS
 
     # 日付ドロップダウン（過去14日）
     opts = []
@@ -4230,7 +4138,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     # ---- パネル（検索条件）----
     amin_tsubo = f"{amin_def / 3.305785:.1f}"
     H.append("<button id='filterToggle'>検索条件 ▾</button>"
-             " <span class='cnt' id='cntTop'>—</span>")
+             " <span class='cnt' id='cntTop'>—</span>" + carryover.LINE_HTML)
     H.append("<div class='panel' id='panel'>")
     # タイトル文字は出さず、操作ボタンのみ右上に置く
     H.append("<div class='panel-title'><span></span>"
@@ -4335,7 +4243,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     H.append("const CONFIG=" + config_js + ";")
     H.append("const SUMMARY=" + summary_json + ";")
     H.append("const DISAPPEARED=" + disappeared_json + ";")
-    H.append(ROOMS_JS + ROWMARK_JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有・constのみ)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。constを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
+    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
     H.append("</script>")
     H.append("</body></html>")
     return "\n".join(H)
@@ -5123,13 +5031,12 @@ function cellHtmlInner(k,d,g){
       return "<td class='"+rbClass(d.rb)+"' title='"+esc(rbTitle)+"'>"+esc(d.rb)+"</td>";
     }
     case 'site':{
-      const others=g.sites.length-1;
-      const otherHtml=others>0?" <span class=muted>ほか"+others+"件</span>":"";
+      const note=carryNote(g);  // title と後ろの「ほかN件」。前回分は取得日も(carryover.py)
       // PC(.sitefull)は従来どおりshortSite()の正式名。モバイル(.sitemobile)はさらに縮めた
       // mobileSite()を出し、CSSで出し分ける（既定は.sitemobileを隠す＝PCは無変更）。
       const full="<span class=sitefull>"+esc(shortSite(d.site))+"</span>";
       const mob="<span class=sitemobile>"+esc(mobileSite(d.site))+"</span>";
-      return "<td class='sitecell' title='"+esc(g.sites.join(' / '))+"'>"+full+mob+otherHtml+"</td>";
+      return "<td class='sitecell' title='"+esc(note.title)+"'>"+full+mob+note.tail+"</td>";
     }
     case 'loc':{
       const loc=esc(normLoc(d.loc).slice(0,22)||'—');
@@ -5263,7 +5170,7 @@ function render(){
   // NGエリア該当ログ・消滅・サイト別サマリもタブ別に絞ってJS描画（mainTbl等と同じ流儀）。
   renderNgLog();
   renderDisappeared();
-  renderSummary();
+  renderSummary(); renderCarryLine();
   // 件数表示（内部用語"グループ"を使わない）
   const msg='該当 '+vis.length+'件（全'+GROUPS.length+'件中）・新着 '+nv.length+'件';
   document.getElementById('cnt').textContent=msg;
@@ -5592,7 +5499,7 @@ def write_csv_report(path: Path, results: list) -> None:
         w = csv.writer(f)
         w.writerow(["サイト", "市町", "種別", "種別根拠", "所在地", "価格(万円)", "土地面積(㎡)",
                     "坪単価(万円/坪)", "種別上限(万円)", "地目", "都市計画", "接道",
-                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(p10-p90)", "富士山可視度(最大)"])
+                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(p10-p90)", "富士山可視度(最大)", "取得日"])
         for r in results:
             for p in r["props"]:
                 w.writerow([
@@ -5614,7 +5521,7 @@ def write_csv_report(path: Path, results: list) -> None:
                     p.get("first_seen") or "",
                     _flag_text(p),
                     p["url"],
-                    p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", "")),  # 富士山可視度2列(fujimap連携B)
+                    p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", "")), p.get("as_of") or p.get("last_seen") or "",  # 富士山可視度2列(fujimap連携B)と取得日
                 ])
 
 

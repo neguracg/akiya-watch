@@ -8,7 +8,9 @@ import requests
 from requests.adapters import BaseAdapter
 from requests.models import Response
 
+import carryover
 import fetchstate as fs
+import history
 import pacing
 import synth_pages as sp
 import watch
@@ -274,6 +276,23 @@ def test_juwa_card_under_negotiation_uses_the_row_link():
 def _mano(i, title, table):
     return (f'<li class="estate-item"><h3 class="item-title">{title}</h3><p class="item-price">1,000万円</p>'
             f'<a href="/estate/post-{i}/">詳細</a><table class="item-table">{table}</table></li>')
+
+
+# ---------------------------------------------------------------- 単位3: 前回分の復元で落とさない事
+def test_denied_continuation_without_props_is_marked_as_robots():
+    """継続頁が robots で不可で一覧にできない時も、理由は robots（前回分を出さない条件）。"""
+    tally = fs.Tally(fs.Source("s", cap=5))
+    tally.advance(fs.Page(card_keys=["a"], unreadable=1, next_url="u2", pager=True, last_page=2), "u1", {"u1"})
+    pacing._RESUME["u"] = {"tally": tally}
+    assert pacing.denied("u").reason.startswith(fs.ROBOTS)
+
+
+def test_estimated_area_survives_save_and_restore():
+    rec = watch._make_record("https://h.example/1", "売地 100坪", 500, 330.6, True, "売地", sp.FILTERS,
+                             location="静岡県三島市1")
+    keys, _, _ = history.merge({}, {}, [rec], "2026-01-01", "s", True)
+    (back,) = carryover.restore({"keys": keys}, {"id": "s"}, sp.FILTERS)
+    assert (back["area_estimated"], back["key"]) == (True, rec["key"])
 
 
 def test_mano_house_without_address_column_uses_the_title():
