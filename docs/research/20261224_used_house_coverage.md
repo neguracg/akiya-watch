@@ -258,3 +258,15 @@ H48〜H63：公式サイトの市町別公開検索結果および公式HTMLの�
 | H100 | ルーム・アシスト 伊豆の国売買 | https://www.room-assist.co.jp/sp-baibaibukken/shizuoka/result/izunokuni-city.html | 伊豆の国 | 200 | 80件中1〜30件表示の検索結果を確認。H23と部分重複、新築・土地混在 |
 
 上記9URLのローカルIWRは全200（2026-12-25 02:35:21終了）。URL完全一致がある場合は既存候補として再確認のみ。全頁・robots・利用条件・純増・Actions実行は未確認。候補追加のみ、正式URLマスタは不変。
+
+## 第8波 12/25 02:45：伊豆市・伊豆の国市の地場事業者
+
+| ID | サイト | URL | 対象地域 | IWR | 判定根拠・注意 |
+|---|---|---|---|---|---|
+| H101 | AMSTEC 戸建 | https://amstec.co.jp/search.php?param%5Bproperty_type%5D=1 | 伊豆・函南・伊豆の国等 | 200 | 公式一覧。対象外市町・商談中・事業用混在、物件単位分類要。Web表示総数41件（純増ではない） |
+| H102 | AMSTEC 土地 | https://amstec.co.jp/search.php?param%5Bproperty_type%5D=3 | 伊豆・伊豆の国等 | 200 | 公式一覧。一般土地、農地、別荘地外も掲載 |
+| H103 | AMSTEC 伊豆市戸建 | https://amstec.co.jp/search.php?btn_Submit=%E3%82%A8%E3%83%AA%E3%82%A2%E3%81%A7%E6%A4%9C%E7%B4%A2&param%5Bproperty_area%5D%5B1%5D=1&param%5Bproperty_type%5D=1 | 伊豆 | 200 | H101の部分集合。両方を純増として加算しない。Web表示総数16件（純増ではない） |
+| H104 | 三島伊豆不動産 | https://mishima-izu.com/ | 伊豆の国・三島等 | 200 | 公式トップの物件一覧に中古住宅と土地。契約済・賃貸混在 |
+| H105 | 伊豆ホーム | https://izuhome.com/ | 伊豆 | 200 | 公式トップに中古住宅の案内。掲載一覧・フレーム内の正規導線と鮮度を確認 |
+
+全5URLのIWR200を02:45:41 JST終了で確認。業者の独自公開一覧を優先し、対象外・商談中・売却済み・別荘地と一般物件を区別。高野コミニュティー（https://www.takano-community.jp/）は公式サイトで売買仲介を明記するが公開ナビは賃貸・テナントのみ、独自売買一覧は未確認。島崎創建（https://shimazakisouken.jp/company/）は建設・宅建、外部ポータルの新築を確認、中古の独自一覧は未確認。大角建設は公式過去物件と業界団体の土地掲載（https://www.shizuoka.fudohsan.jp/%E4%B8%8D%E5%8B%95%E7%94%A3%E4%BC%9A%E7%A4%BE/4456/%E5%85%A8%E7%89%A9%E4%BB%B6/nav_id/P58998675）を確認、現行独自一覧は未確認。コーセイ産業は設備業（https://co-seisangiyou.jimdofree.com/about/）を確認、宅建の公開一覧は未確認。候補段階、利用条件・全頁・採用・本番は未確認。
