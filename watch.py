@@ -331,9 +331,9 @@ def fetch(url: str, session: requests.Session) -> tuple[int, str]:
     4時間ハング）。そこで取得を使い捨てデーモンスレッドで行い、メインは join(timeout) で必ず
     制限時間内に戻る。締切超過時はそのスレッドを放置（daemon＝プロセス終了時に消える）し、
     本流は status 0 で先へ進む。fetch ごとに新スレッドなので、プール枯渇による再ハングは無い。
-    （注: stream＋iter_content 方式は http.client の read(amt) が amt バイト揃うまでブロック
-      するため slow-drip でメインが固まり不可。本方式で回避。）
+    （注: stream＋iter_content 方式は read(amt) が揃うまでブロックし slow-drip で固まるため不可。）
     """
+    if not robots_allowed(url, session): raise fetchstate.RobotsDenied(url)  # 契約A: 全リクエスト共通の関所
     box = {}
 
     def _do():
@@ -683,7 +683,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import pacing  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, pacing  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -1628,7 +1628,7 @@ def parse_yamaichiba(first_html, base_url, filter_keywords, filters, session):
         # 販売中×対象エリアのみ詳細ページで価格・面積を補完（レア新着想定・最大6件）
         if detail_fetched < 6 and _site_time_left():
             time.sleep(random.uniform(3, 6))
-            code, dhtml = fetch(url, session)
+            code, dhtml = fetchstate.fetch_or_skip(fetch, url, session)
             detail_fetched += 1
             if code == 200:
                 dsoup = BeautifulSoup(dhtml, "html.parser")
@@ -4201,7 +4201,7 @@ def run(dry_run: bool = False, only: str = "") -> int:
             "promote": False, "mode": "",
         }
 
-        if not robots_allowed(url, session):
+        if not robots_allowed(pacing.fetch_url(url), session):
             log.warning(f"[{sid}] robots制限")
             row["http"] = "robots制限"
             row["note"] = "robots制限により除外"
@@ -4236,10 +4236,10 @@ def run(dry_run: bool = False, only: str = "") -> int:
                 except pacing.Continue:   # 一覧に次ページあり＝続きを待ち行列の先頭へ（取得済みは pacing が保持）
                     sched.again(site)
                     continue
-                except BotBlocked as e:
+                except (BotBlocked, fetchstate.RobotsDenied) as e:
                     # bot対策ページ＝0件で上書きしない。前回スナップショットを保持し
                     # 「要確認」扱い（差分・消滅判定もスキップ＝誤った全消滅を防ぐ）。
-                    log.warning(f"[{sid}] BotBlocked: {e}")
+                    log.warning(f"[{sid}] {type(e).__name__}: {e}")
                     row["mode"] = "blocked"
                     row["note"] = "bot対策ページ検出 — 前回データ保持・要確認（フェーズ2候補）"
                     row["phase2"] = True

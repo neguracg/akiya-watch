@@ -14,6 +14,14 @@ class RobotsDenied(Exception):
     """robots.txt で不可のURL。送信していない。"""
 
 
+def fetch_or_skip(fetch, url, session):
+    """補足の頁（詳細頁など）の取得。robots で不可なら送らず (0, "") を返す。"""
+    try:
+        return fetch(url, session)
+    except RobotsDenied:
+        return 0, ""
+
+
 class Incomplete(Exception):
     """一覧を最後まで取れなかった。不完全な物件は持たない。"""
 
