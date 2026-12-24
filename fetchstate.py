@@ -149,6 +149,7 @@ class Tally:
         self.props, self.keys, self.sets = {}, set(), []
         self.declared = None
         self.cards = self.excluded = self.unreadable = self.first_size = 0
+        self.short = ""   # 次の頁があるのに1頁分に満たなかった頁（終端で宣言件数に足りない時だけ効く）
 
     def abort(self, reason, state=None, http=None, page=None) -> Incomplete:
         n = page or max(self.n, 1)
@@ -188,6 +189,8 @@ class Tally:
         if declared is None and src.has_declared:
             raise self.abort("宣言件数が読めない（終端の根拠なし）")
         if declared is not None:
+            if self.short:   # 件数に足りず、途中の頁が欠けて返っている
+                raise self.abort(f"宣言{declared}件に対し取得{got}件（{self.short}）", PARTIAL)
             if page.pager and math.ceil(declared / (src.page_size or self.first_size)) <= self.taken:
                 return
             raise self.abort(f"宣言{declared}件に対し取得{got}件（終端の根拠なし）")
@@ -208,8 +211,8 @@ class Tally:
                 raise self.abort(f"{page.last_page}頁まであるはずだが次のリンクが無い", PARTIAL)
             if nxt not in seen:
                 size, shown = self.source.page_size, len(page.card_keys)
-                if size and shown < size:   # 続きがあるのに1頁分に満たない＝欠けて返っている
-                    raise self.abort(f"次の頁があるのにカード{shown}枚（1頁{size}枚）", PARTIAL)
+                if size and shown < size:
+                    self.short = self.short or f"{self.n}頁目は次の頁があるのにカード{shown}枚（1頁{size}枚）"
                 if not time_left():
                     raise self.abort("サイトの時間予算切れ", PARTIAL)
                 if self.n >= self.source.cap:

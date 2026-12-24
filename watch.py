@@ -2073,7 +2073,7 @@ def parse_suumo_rent(first_html, base_url, filter_keywords, filters, session) ->
 
     read = _reader(_extract_suumo_rent_cards, filter_keywords, filters, zero="条件にあう物件がありません",
                    pager="div.pagination_set-nav", nxt="div.pagination_set-nav a:-soup-contains('次へ')")
-    return _walk(html, base_url, session, read,   # 件数表示はまとめる前の総数で行数と合わない（沼津58件に42行）＝終端は頁送りで見る
+    return _walk(html, base_url, session, read,   # 件数はまとめる前の総数。沼津58件表示・42行（2026-12-25実測）＝数えず頁送りで終端を見る
                  fetchstate.Source("suumo_rent", cap=SUUMO_MAX_PAGES, wait=(2, 5)))
 
 
@@ -3282,7 +3282,7 @@ def parse_lifull_rent(first_html, base_url, filter_keywords, filters, session):
         raise BotBlocked(f"HOME'S賃貸 ソフトブロック（{len(first_html)}B）: {base_url}")
     page = fetchstate.Page.of(soup)
     cards = _extract_lifull_rent_cards(soup, base_url, filter_keywords, filters, page)
-    page.read_paging(soup, base_url, count="p.resultNum", pager="ul:has(> li.selected):has(a[data-page])")
+    page.read_paging(soup, base_url, pager="ul:has(> li.selected):has(a[data-page])")  # 賃貸の実ページは未確認（J0の決定まで取得しない）
     return pacing.step(soup, base_url, cards, "lifull_rent", rent=True, page=page)
 
 

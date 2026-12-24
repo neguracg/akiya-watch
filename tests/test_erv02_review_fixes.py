@@ -130,7 +130,8 @@ def test_repeated_page_does_not_count_toward_last_page():
     assert e.value.state == fs.PARTIAL
 
 
-# ---------------------------------------------------------------- B-3 最後以外の頁の枚数
+# ---------------------------------------------------------------- B-3 件数に足りず、途中の頁が欠けている
+# 裁定（2026-12-25 03:15）: 終端で累計が宣言件数に足りず、かつ最後以外の頁に1頁分未満があれば部分
 SIZED = fs.Source("s", cap=5, page_size=20, has_declared=True)
 
 
@@ -138,29 +139,80 @@ def _ids(a, b):
     return [str(i) for i in range(a, b)]
 
 
-@pytest.mark.parametrize("first", [True, False], ids=["1頁目", "途中の頁"])
-def test_short_page_before_the_last_is_partial(first):
-    tally = fs.Tally(SIZED)
-    if not first:
-        assert tally.advance(_page(_ids(0, 20), declared=60, next_url="u2", last_page=3), "u1", {"u1"}) == "u2"
+def _walk_pages(source, *pages, **common):
+    """頁の中身（識別子の並び）を順に取り込み、終端まで進めた一覧を返す。"""
+    tally = fs.Tally(source)
+    seen = {"u1"}
+    for n, keys in enumerate(pages, 1):
+        more = n < len(pages)
+        page = _page(keys, pager=True, last_page=len(pages), next_url=f"u{n + 1}" if more else None, **common)
+        assert tally.advance(page, f"u{n}", seen) == (f"u{n + 1}" if more else None)
+        seen.add(f"u{n + 1}")
+    return tally.result()
+
+
+@pytest.mark.parametrize("pages", [
+    [_ids(0, 20), _ids(20, 23), _ids(40, 60)],
+    [_ids(0, 3), _ids(20, 40), _ids(40, 60)],
+], ids=["途中の頁が短い", "1頁目が短い"])
+def test_shortfall_with_a_short_page_before_the_last_is_partial(pages):
     with pytest.raises(fs.Incomplete) as e:
-        tally.advance(_page(_ids(20, 23), declared=60, next_url="u3", last_page=3), "u2", {"u1", "u2"})
+        _walk_pages(SIZED, *pages, declared=60)
     assert e.value.state == fs.PARTIAL
 
 
-def test_full_pages_with_a_short_last_page_are_done():
-    tally = fs.Tally(SIZED)
-    pager = dict(declared=25, pager=True)
-    assert tally.advance(_page(_ids(0, 20), next_url="u2", last_page=2, **pager), "u1", {"u1"}) == "u2"
-    assert tally.advance(_page(_ids(20, 24), last_page=2, **pager), "u2", {"u1", "u2"}) is None
-    out = tally.result()
+def test_short_page_is_done_when_the_declared_count_is_reached():
+    out = _walk_pages(SIZED, _ids(0, 20), _ids(20, 23), _ids(23, 43), declared=43)
+    assert (out.state, out.raw, out.declared) == (fs.DONE, 43, 43)
+
+
+def test_shortfall_from_a_short_last_page_only_is_done():
+    out = _walk_pages(SIZED, _ids(0, 20), _ids(20, 24), declared=25)
     assert (out.state, out.raw, out.declared) == (fs.DONE, 24, 25)
 
 
 def test_duplicate_cards_on_a_full_page_count_as_shown():
-    tally = fs.Tally(SIZED)
-    keys = _ids(0, 19) + ["0"]
-    assert tally.advance(_page(keys, declared=60, next_url="u2", last_page=3), "u1", {"u1"}) == "u2"
+    out = _walk_pages(SIZED, _ids(0, 19) + ["0"], _ids(20, 40), declared=40)
+    assert (out.state, out.raw) == (fs.DONE, 39)
+
+
+def test_without_a_declared_count_short_pages_do_not_matter():
+    out = _walk_pages(fs.Source("s", cap=5, page_size=20), _ids(0, 3), _ids(3, 6))
+    assert (out.state, out.raw) == (fs.DONE, 6)
+
+
+# ---------------------------------------------------------------- LIFULL賃貸は頁送りで終端を見る
+_RENT = "https://www.homes.co.jp/chintai/x/list/"
+
+
+def _lifull_rent(ids, page, total=2):
+    rooms = "".join(
+        f'<div class="mod-mergeBuilding--rent"><div class="moduleInner prg-building"><span class="bukkenName">b{i}</span>'
+        f'<table><tr><th>所在地</th><td>静岡県函南町{i}</td></tr></table></div><table><tr class="prg-room" '
+        f'data-href="/chintai/room/{i}/"><td class="price">5万円/-<br>無/無/-/-</td><td class="layout">3DK<br>60m²</td>'
+        f'</tr></table></div>' for i in ids)
+    nav = "".join(f'<li class="selected"><span>{n}</span></li>' if n == page else
+                  f'<li><a data-page="{n}" href="?page={n}">{n}</a></li>' for n in range(1, total + 1))
+    head = f'<link rel="next" href="{_RENT}?page={page + 1}">' if page < total else ""
+    return sp.doc(f"{rooms}<ul>{nav}</ul>", head=head)
+
+
+def _lifull_rent_two_pages(second):
+    parse = lambda html: watch.parse_lifull_rent(html, _RENT, [], sp.FILTERS, object())
+    with pytest.raises(pacing.Continue):
+        parse(_lifull_rent([1, 2], 1))
+    return parse(second)
+
+
+def test_lifull_rent_repeated_second_page_is_partial():
+    with pytest.raises(fs.Incomplete) as e:
+        _lifull_rent_two_pages(_lifull_rent([1, 2], 2))
+    assert e.value.state == fs.PARTIAL
+
+
+def test_lifull_rent_two_different_pages_is_done():
+    out = _lifull_rent_two_pages(_lifull_rent([3], 2))
+    assert (out.state, len(out), out.declared) == (fs.DONE, 3, None)
 
 
 # ---------------------------------------------------------------- A-1 次頁があるのに1頁目だけ読むサイト
