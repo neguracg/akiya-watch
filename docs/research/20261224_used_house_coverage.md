@@ -33,7 +33,7 @@
 6. URL追加・修正・削除はプロジェクトCLAUDE.mdの(a)IWR実測・(b)Web確認・本人明示承認を経る。今回の候補は未承認。新標準に従いCC設計→外部RV→実装・独立試験・回帰。既存の土地・camp・賃貸・本番承認境界を維持。
 
 ## 12/24 23:26以降の追加調査（第2波）
-H01〜H10のWeb検索再確認：H01/H02/H03/H04/H06/H07/H10は指定URLで公開物件一覧または新着一覧を確認。H05/H08/H09は指定URLのWeb取得不能、IWR 200のみであり未確認。H08はH21の別導線を確認。H03の会員限定行は取得対象外、H06にも会員限定あり。掲載件数はWeb取得時点の画面値であり現在のユニーク中古戸建件数ではない。H11〜H31は実際のWeb検索結果の公開URL、H11〜H24はIWR 200確認済み。H25以降のIWR結果は未確認のまま記録。サイトの利用条件・robots・ページング・収集品質・追加ユニーク件数・明示承認は未了。
+H01〜H10のWeb検索再確認：H01/H02/H03/H04/H06/H07/H10は指定URLで公開物件一覧または新着一覧を確認。H05/H08/H09は指定URLのWeb取得不能、IWR 200のみであり未確認。H08はH21の別導線を確認。H03の会員限定行は取得対象外、H06にも会員限定あり。掲載件数はWeb取得時点の画面値であり現在のユニーク中古戸建件数ではない。H11〜H31は実際のWeb検索結果の公開URL、H11〜H24はIWR 200確認済み。H25〜H29はIWR 200、H30〜H31はIWR 404（Web検索表示と実測不一致のため保留）。サイトの利用条件・robots・ページング・収集品質・追加ユニーク件数・明示承認は未了。
 
 | ID | 候補 | 公開URL（Web確認済） | 地域 | IWR | 現行マスタとの照合 | 注意 |
 |---|---|---|---|---|---|---|
@@ -51,16 +51,16 @@ H01〜H10のWeb検索再確認：H01/H02/H03/H04/H06/H07/H10は指定URLで公�
 | H22 | サンクス不動産 | https://www.thanks-estate.com/baibai/list/?city_cd=22205&kensu=20&page=1&sort_mode=3 | 熱海 | 200 | 新規ドメイン | 642件表示は全売買種別、戸建専用条件特定要 |
 | H23 | ルーム・アシスト | https://www.room-assist.co.jp/kodate/shizuoka/result/izunokuni-city.html | 伊豆の国（三島の業者） | 200 | 新規ドメイン | 39件表示、新築混在、同一配信基盤の重複確認 |
 | H24 | 韮山不動産取引所 | https://www.nirafu.co.jp/kodate/shizuoka/result/izunokuni-city.html | 伊豆の国 | 200 | 新規ドメイン | 7件表示、地場業者 |
-| H25 | センチュリー21 沼津 | https://www.century21.jp/kodate/shizuoka/a_22203 | 沼津 | 未確認 | 新規ドメイン | 公開一覧、新築混在・市町展開候補 |
-| H26 | ハウスドゥ 沼津原 | https://numazuhara-housedo.com/ | 沼津 | 未確認 | 新規ドメイン | トップ、全件中古戸建導線確認要 |
-| H27 | ハウスドゥ 沼津香貫 三島 | https://numazukanuki-housedo.com/city/%E9%9D%99%E5%B2%A1%E7%9C%8C%E4%B8%89%E5%B3%B6%E5%B8%82/list/ | 三島 | 未確認 | 新規ドメイン | 全種別の一覧、戸建分離要 |
-| H28 | ハウスドゥ.com 沼津 | https://www.housedo.com/used_ikkodate/%E6%B2%BC%E6%B4%A5%E5%B8%82/list | 沼津 | 未確認 | 既存/保留ドメイン | 既存camp用別URLが403だった。正規の取得可否を再確認、迂回不可 |
-| H29 | ココネスト・スルガ | https://www.suruga-coconest.jp/kodate/shizuoka/result/susono-city.html?page=1 | 裾野 | 未確認 | 新規ドメイン | 41件表示、新築混在 |
-| H30 | 東名地産 おすすめ売買 | https://www.tomeichisan.co.jp/osusume_b/ | 裾野 | 未確認 | 既存/保留ドメイン | 旧保留先の新しい公開導線、全件ではない |
-| H31 | 東名地産 新着売買 | https://www.tomeichisan.co.jp/new_b/ | 裾野 | 未確認 | 既存/保留ドメイン | H30と同一業者、新着のみ補完 |
+| H25 | センチュリー21 沼津 | https://www.century21.jp/kodate/shizuoka/a_22203 | 沼津 | 200 | 新規ドメイン | 公開一覧、新築混在・市町展開候補 |
+| H26 | ハウスドゥ 沼津原 | https://numazuhara-housedo.com/ | 沼津 | 200 | 新規ドメイン | トップ、全件中古戸建導線確認要 |
+| H27 | ハウスドゥ 沼津香貫 三島 | https://numazukanuki-housedo.com/city/%E9%9D%99%E5%B2%A1%E7%9C%8C%E4%B8%89%E5%B3%B6%E5%B8%82/list/ | 三島 | 200 | 新規ドメイン | 全種別の一覧、戸建分離要 |
+| H28 | ハウスドゥ.com 沼津 | https://www.housedo.com/used_ikkodate/%E6%B2%BC%E6%B4%A5%E5%B8%82/list | 沼津 | 200 | 既存/保留ドメイン | 既存camp用別URLが403だった。正規の取得可否を再確認、迂回不可 |
+| H29 | ココネスト・スルガ | https://www.suruga-coconest.jp/kodate/shizuoka/result/susono-city.html?page=1 | 裾野 | 200 | 新規ドメイン | 41件表示、新築混在 |
+| H30 | 東名地産 おすすめ売買 | https://www.tomeichisan.co.jp/osusume_b/ | 裾野 | 404（保留） | 既存/保留ドメイン | 旧保留先の新しい公開導線、全件ではない |
+| H31 | 東名地産 新着売買 | https://www.tomeichisan.co.jp/new_b/ | 裾野 | 404（保留） | 既存/保留ドメイン | H30と同一業者、新着のみ補完 |
 
 ### 網羅性調査の次の入口
-- 静岡県宅地建物取引業協会会員検索 https://www.shizuoka-takken.or.jp/search/ （Webで地域検索の存在確認）を9市町で利用し、地場業者の母集団を作る。事務所所在地と取扱地域を区別。公開物件ページの有無、売買種別、重複、取得可能性を追跡。全日会員名簿・自治体空き家情報・ポータルの掲載会社一覧で補完。
+- 静岡県宅地建物取引業協会会員検索 https://www.shizuoka-takken.or.jp/search/ （Webで地域検索の存在確認、IWR 200）を9市町で利用し、地場業者の母集団を作る。事務所所在地と取扱地域を区別。公開物件ページの有無、売買種別、重複、取得可能性を追跡。全日会員名簿・自治体空き家情報・ポータルの掲載会社一覧で補完。
 - 横断ポータルはニフティ、Yahoo!、スマイティ、センチュリー21、ハウスドゥ等の市町別公開一覧を展開。正規の公開リンクで特定し、Web・IWR実測と利用条件を記録する。会員限定やブロックを回避しない。
 - 旧見送りの尾崎ランド、東名地産は今回の中古戸建用途と旧camp用途を分けて評価。既存の対象地域や取得制限は維持。
 
