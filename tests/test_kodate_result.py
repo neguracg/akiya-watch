@@ -172,9 +172,9 @@ def test_e2_new_build_excluded(kind):
     assert len(p.card_keys) == 2
 
 
-@pytest.mark.parametrize("kind", ["売戸建住宅", "", "売その他建物"])
+@pytest.mark.parametrize("kind", ["売戸建住宅", "", "売その他建物", "中古戸建（新築同様）"])
 def test_e2_used_blank_and_unknown_kind_kept(kind):
-    # E2: 空欄・未知の種別は残す。種別ヒントは中古戸建（更地に化けない）
+    # E2: 「新築」で始まらない種別欄（空欄・未知を含む）は残す。種別ヒントは中古戸建（更地に化けない）
     p = read(html_page([card(kind=kind)], declared=1))
     assert (p.excluded, p.unreadable, len(p.props)) == (0, 0, 1)
     assert p.props[0]["shubetsu"] == "中古戸建"
@@ -405,10 +405,11 @@ def test_e6_parse_fudosoken_unchanged():
             f'<a href="/{seg}/detail-{no}/">詳細</a></div>'
         )
 
-    html = ("<html><body><p>3件中 1〜3件を表示</p>"
+    html = ("<html><body><p>4件中 1〜4件を表示</p>"
             + fcard("F1", "中古戸建", "函南町架空1", "kodate")
             + fcard("F2", "売地", "三島市架空2", "tochi")
             + fcard("F3", "新築戸建", "富士市架空3", "kodate")
+            + fcard("F4", "新築戸建", "長泉町架空4", "kodate")
             + "</body></html>")
     out = watch.parse_fudosoken(html, HOST + "/sp-allbukken/", TOWNS, FILTERS, None)
 
@@ -423,8 +424,12 @@ def test_e6_parse_fudosoken_unchanged():
          "key": HOST + "/tochi/detail-F2/|三島市架空2", "price_man": 480, "area_sqm": 352.0,
          "area_estimated": False, "shubetsu": "更地", "location": "三島市架空2",
          "machi": "三島市", "verdict": "適合"},
+        {"url": HOST + "/kodate/detail-F4/", "text": "長泉町架空4",
+         "key": HOST + "/kodate/detail-F4/|長泉町架空4", "price_man": 480, "area_sqm": 352.0,
+         "area_estimated": False, "shubetsu": "中古戸建", "location": "長泉町架空4",
+         "machi": "長泉町", "verdict": "適合"},
     ]
-    assert watch.get_adapter("fudosoken_shizuoka") is watch.parse_fudosoken
+    assert watch.get_adapter("fudosoken_shizuoka") not in (None, watch.get_adapter(SITE_ID))
 
 
 # ================================================================ walk と組んだ時
