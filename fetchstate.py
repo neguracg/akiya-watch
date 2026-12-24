@@ -19,6 +19,7 @@ DONE, OUT_OF_SCOPE, ZERO, LIMITED = "完了", "対象0件", "正常0", "上限�
 PARTIAL, FAILED, NOT_RUN, WATCH = "部分", "失敗", "未実行", "監視のみ"
 
 RETRY_WAIT = 10   # 途中の頁の 5xx・接続エラーを1回だけ取り直すまでの秒数
+ROBOTS = "robots制限"   # robots で不可の時の理由と行の http の値（画面・試験が見る固定の文字）
 
 _ERROR_TITLE = re.compile(r"見つかりません|Not Found", re.I)
 
@@ -32,7 +33,7 @@ def fetch_or_skip(fetch, url, session):
     try:
         return fetch(url, session)
     except RobotsDenied:
-        return 0, "robots制限"
+        return 0, ROBOTS
 
 
 class Incomplete(Exception):
@@ -178,7 +179,8 @@ class Tally:
             if page.pager and math.ceil(declared / (src.page_size or self.first_size)) <= self.taken:
                 return
             raise self.abort(f"宣言{declared}件に対し取得{got}件（終端の根拠なし）")
-        if (self.n == 1 and not page.pager) or (page.pager and page.last_page is not None and self.n >= page.last_page):
+        # 同じ中身だった頁は数えない（taken＝中身の違う頁の数）。2頁目が1頁目の中身なら届かない
+        if (self.n == 1 and not page.pager) or (page.pager and page.last_page is not None and self.taken >= page.last_page):
             return
         raise self.abort("終端の根拠なし")
 
@@ -193,6 +195,9 @@ class Tally:
             if not nxt:
                 raise self.abort(f"{page.last_page}頁まであるはずだが次のリンクが無い", PARTIAL)
             if nxt not in seen:
+                size, shown = self.source.page_size, len(page.card_keys)
+                if size and shown < size:   # 続きがあるのに1頁分に満たない＝欠けて返っている
+                    raise self.abort(f"次の頁があるのにカード{shown}枚（1頁{size}枚）", PARTIAL)
                 if not time_left():
                     raise self.abort("サイトの時間予算切れ", PARTIAL)
                 if self.n >= self.source.cap:

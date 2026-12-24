@@ -326,31 +326,28 @@ def _site_time_left() -> bool:
 def fetch(url: str, session: requests.Session) -> tuple[int, str]:
     """HTTP GET。総経過時間を FETCH_TOTAL_TIMEOUT 秒で必ず打ち切る（使い捨てスレッド＋join方式）。
 
-    requests の timeout=(接続,読取) は「1回のソケット読み取り」単位にしか効かず、データを
-    細切れに送り続ける相手(slow-drip)だと1リクエストの総時間が無限に延びる（過去に54分〜
-    4時間ハング）。そこで取得を使い捨てデーモンスレッドで行い、メインは join(timeout) で必ず
-    制限時間内に戻る。締切超過時はそのスレッドを放置（daemon＝プロセス終了時に消える）し、
-    本流は status 0 で先へ進む。fetch ごとに新スレッドなので、プール枯渇による再ハングは無い。
-    （注: stream＋iter_content 方式は read(amt) が揃うまでブロックし slow-drip で固まるため不可。）
+    requests の timeout=(接続,読取) は「1回のソケット読み取り」単位にしか効かず、細切れに送る
+    相手(slow-drip)だと総時間が無限に延びる（過去に54分〜4時間ハング。stream＋iter_content も
+    read(amt) で固まる）。使い捨てデーモンスレッドで取得し join(timeout) で必ず戻る。締切超過の
+    スレッドは放置して status 0 で先へ進む（fetch ごとに新スレッド＝プール枯渇は無い）。
+    転送は自動で追わず、転送先も robots を確かめてから送る（redirect.py）。
     """
     if not robots_allowed(url, session): raise fetchstate.RobotsDenied(url)  # 契約A: 全リクエスト共通の関所
     box = {}
 
     def _do():
         try:
-            r = session.get(url, headers=HEADERS, timeout=(10, 15))  # 接続10s / 各読取15s
-            # charset 未指定で requests が ISO-8859-1 を既定にした場合、UTF-8等へ補正
-            # （空き家バンクしずおか等は実体UTF-8だが ISO-8859-1 と誤申告）。
+            r = redirect.get(session, url, lambda u: robots_allowed(u, session), headers=HEADERS, timeout=(10, 15))  # 接続10s / 各読取15s
+            # charset 未指定で requests が ISO-8859-1 を既定にした場合は補正（空き家バンクしずおか等は実体UTF-8）。
             enc = (r.encoding or "").lower()
             if enc == "iso-8859-1":
                 r.encoding = r.apparent_encoding or "utf-8"
             elif enc in ("shift_jis", "shift-jis", "sjis", "x-sjis"):
-                # ㎡・①・髙 等は CP932(Windows拡張)。strict shift_jis だと化けるため
-                # 上位互換の cp932 で復号する（家っち snjhkk 等）。
+                # ㎡・①・髙 等は strict shift_jis だと化けるので上位互換の cp932 で復号（家っち snjhkk 等）。
                 r.encoding = "cp932"
             box["v"] = (r.status_code, r.text)
         except Exception as e:
-            box["v"] = (0, str(e))
+            box["v"] = (0, e if isinstance(e, fetchstate.RobotsDenied) else str(e))
 
     th = threading.Thread(target=_do, daemon=True)
     th.start()
@@ -358,7 +355,9 @@ def fetch(url: str, session: requests.Session) -> tuple[int, str]:
     if th.is_alive():
         log.warning(f"fetch 総時間切れ {FETCH_TOTAL_TIMEOUT}s で打ち切り（放置スレッドは無害）: {url}")
         return 0, "total-timeout"
-    return box.get("v", (0, "no-result"))
+    status, body = box.get("v", (0, "no-result"))
+    if isinstance(body, fetchstate.RobotsDenied): raise body   # 転送先が不可（スレッドの外で送出し直す）
+    return status, body
 
 
 def block_text_for(a) -> str:
@@ -683,7 +682,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -3690,7 +3689,9 @@ def run(dry_run: bool = False, only: str = "") -> int:
         number = pacing.page_no(url)   # 2以上は一覧の継続頁
         outcome, html, adapter = None, "", get_adapter(sid)
 
-        if not robots_allowed(pacing.fetch_url(url), session):
+        target = pacing.fetch_url(url)   # 途中ページがあればその続き
+        status_code, html = fetchstate.fetch_or_skip(fetch, target, session) if robots_allowed(target, session) else (0, fetchstate.ROBOTS)
+        if (status_code, html) == (0, fetchstate.ROBOTS):   # 1頁目・継続頁・転送先のどれが不可でも同じ扱い
             log.warning(f"[{sid}] robots制限")
             if number > 1:   # 継続頁が不可＝取れた分で止める（上限・範囲制限）
                 row["http"], row["mode"], outcome = 200, "adapter", pacing.denied(url)
@@ -3698,7 +3699,6 @@ def run(dry_run: bool = False, only: str = "") -> int:
                 row["http"], row["note"] = "robots制限", "robots制限により除外"
                 outcome = fetchstate.Incomplete(fetchstate.FAILED, "robots制限", 1)
         else:
-            status_code, html = fetchstate.fetch_or_skip(fetch, pacing.fetch_url(url), session)   # 途中ページがあればその続き
             row["http"] = status_code if status_code != 0 else "ERROR"
             if status_code == 202 and sched.rate_limited(site):   # 回数制限＝冷却して待ち行列の先頭へ戻す
                 attempted[sid] = status_code
