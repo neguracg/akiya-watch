@@ -148,3 +148,31 @@ H48〜H63：公式サイトの市町別公開検索結果および公式HTMLの�
 | 合計 |480|441|
 
 全480行の商号・事務所市町・公開HPリンク・出典・未調査状態を [別紙CSV](20261224_takken_roster.csv) に保存。コミット cc93a9da7846b0b80f708a3faf5e855dba29d43e、SHA256 2b042410f9775e763d05f6bbfb1e2fbda868eb898a96be3e32f6f71b07967eb7、保存後バイト一致。代表者欄・電話/FAX・所在地番地などは収録せず。441リンク中429完全一致URL、283ホスト。ホストにはハトマーク等共通サイトも含むため独自業者数ではない。480事業所はこの協会の掲載範囲のみ。全日会員名簿との突合は未完。各事業所の中古戸建公開一覧の有無を調査し、建設・賃貸専業・既存登録等を分類する。候補URL台帳とは役割を分け、母集団のHPリンクを巡回マスタにそのまま投入しない。
+
+## 12/25 01:08以降の追加調査（第5波）
+大手3ポータルの静岡県公式市町別検索導線から残り8件を実リンクで確認し、全件ローカルInvoke-WebRequestで200実測。H64〜H71は既存候補・urls.yamlとの完全一致なし。累計71候補URL（68件200、2件404、1件503）。これで3ポータル×9市町の27セル全ての候補URLを特定。採用・利用許諾・全ページ抽出・Actions到達・純増件数・本人承認は未完。転載・自動取得の許可を確認するまで実運用へ追加しない。
+
+| ID | サイト | 市町 | URL | IWR |
+|---|---|---|---|---|
+| H64 | ニフティ不動産 | 沼津 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/numazushi_ct/ | 200 |
+| H65 | ニフティ不動産 | 熱海 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/atamishi_ct/ | 200 |
+| H66 | ニフティ不動産 | 三島 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/mishimashi_ct/ | 200 |
+| H67 | ニフティ不動産 | 清水 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/suntogunshimizucho_ct/ | 200 |
+| H68 | ニフティ不動産 | 長泉 | https://myhome.nifty.com/chuko-ikkodate/shizuoka/suntogunnagaizumicho_ct/ | 200 |
+| H69 | Yahoo!不動産 | 清水 | https://realestate.yahoo.co.jp/used/house/search/05/22/22341/ | 200 |
+| H70 | Yahoo!不動産 | 長泉 | https://realestate.yahoo.co.jp/used/house/search/05/22/22342/ | 200 |
+| H71 | センチュリー21 | 伊豆 | https://www.century21.jp/usedkodate/shizuoka/a_22222 | 200 |
+
+### 更新後の候補URLマトリクス（取得成功の保証ではない）
+| 市町 | ニフティ | Yahoo! | センチュリー21中古専用 |
+|---|---|---|---|
+| 函南 | H01 | H02 | H49 |
+| 伊豆の国 | H63 | H57 | H48 |
+| 三島 | H66 | H55 | H52 |
+| 沼津 | H64 | H56 | H50 |
+| 清水 | H67 | H69 | H54 |
+| 長泉 | H68 | H70 | H40 |
+| 裾野 | H62 | H58 | H53 |
+| 熱海 | H65 | H59 | H51 |
+| 伊豆 | H61 | H60 | H71 |
+根拠: https://myhome.nifty.com/chuko-ikkodate/shizuoka/ （12/19表示、9市町の物件数は合計1286件、県一覧の公称重複統合後件数。現時点の件数や他サイトからの純増とは異なる）、 https://realestate.yahoo.co.jp/used/house/05/22/city/ 、 https://www.century21.jp/usedkodate/shizuoka/sch_city 。ニフティはSUUMO・LIFULL・Yahoo!・at home等の複数の提供元を表示。掲載元の転載許可をニフティの公開ページだけで推定しない。
