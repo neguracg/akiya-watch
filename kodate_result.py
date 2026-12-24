@@ -13,7 +13,10 @@ from bs4 import BeautifulSoup
 from bs4.element import Comment, NavigableString
 
 import fetchstate
+import municipality
 
+_WIDE = str.maketrans("０１２３４５６７８９．，（）", "0123456789.,()")
+_AREA_NOTE_RE = re.compile(r"(?:公簿|実測|登記簿|登記|台帳)(?:面積)?|[\s()【】\[\]・:：]")   # 面積に添える但し書き
 _CARD = "div.article-object"
 _HEADER_WORDS = ("間取り", "建物面積", "土地面積")
 _USED_KIND = "売戸建住宅"
@@ -52,17 +55,19 @@ def _land_index(soup):
 
 
 def _land_sqm(cell4, index):
-    """「土地面積」の枠だけを読む。どれかの枠に面積が2つある・土地の枠が面積だけでなければ None。"""
+    """「土地面積」の枠だけを読む（全角の数字も読む）。
+    どれかの枠に面積が2つある・土地の枠が「面積1つと但し書き」だけでなければ None。"""
     import watch
 
-    slots = _slots(cell4)
+    slots = [slot.translate(_WIDE) for slot in _slots(cell4)]
     if index is None or len(slots) != len(_HEADER_WORDS):
         return None
     if any(len(watch._AREA_RE.findall(slot)) > 1 for slot in slots):
         return None
-    if not watch._AREA_RE.fullmatch(slots[index]):
+    area = watch._AREA_RE.search(slots[index])
+    if not area or _AREA_NOTE_RE.sub("", slots[index].replace(area.group(0), " ", 1)):
         return None
-    return watch._first_sqm(slots[index]) or None
+    return watch._first_sqm(area.group(0)) or None
 
 
 def _price_man(cell3):
@@ -76,12 +81,15 @@ def _price_man(cell3):
 
 
 def _location(cell1) -> str:
-    """沿線・駅の行を除いた最後の行。cell1 から駅の行を取り除く。"""
+    """沿線・駅・バス停・徒歩の行を除き、市町村名を含む最後の行。cell1 から駅の行を取り除く。"""
+    import watch
+
     if cell1 is None:
         return ""
     for station in cell1.select("span.bold"):
         station.decompose()
-    lines = [line for line in _slots(cell1) if line and not line.endswith("駅")]
+    lines = [line for line in _slots(cell1) if not line.endswith("駅") and "バス停" not in line
+             and "徒歩" not in line and municipality.contains(line, watch._MACHI_NAMES)]
     return lines[-1] if lines else ""
 
 

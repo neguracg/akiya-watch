@@ -90,6 +90,11 @@ class Page:
             self.unreadable += 1
         return False
 
+    def out_of_scope(self, cond) -> bool:
+        """数え終えたカードが対象外の条件に当たれば excluded に数えて True。"""
+        self.excluded += bool(cond)
+        return bool(cond)
+
     def read_paging(self, soup, url, *, count=None, count_re=r"([\d,]+)\s*件", pager=None, nxt=None,
                     zero=None, join=urllib.parse.urljoin):
         """登録した部品（CSS選択子・0件の文）から次頁の根拠を読む。無い部品は読めないまま。self を返す。
@@ -148,7 +153,8 @@ class Tally:
         self.source, self.n, self.taken, self.ending = source, 0, 0, ""
         self.props, self.keys, self.sets = {}, set(), []
         self.declared = None
-        self.cards = self.excluded = self.unreadable = self.first_size = 0
+        self.cards = self.excluded = self.unreadable = 0
+        self.first_size = self.first_cards = 0   # 1頁目の枚数（重複を除く／込み）
         self.short = ""   # 次の頁があるのに1頁分に満たなかった頁（終端で宣言件数に足りない時だけ効く）
 
     def abort(self, reason, state=None, http=None, page=None) -> Incomplete:
@@ -174,6 +180,7 @@ class Tally:
         self.taken += 1
         self.keys |= keys
         self.first_size = self.first_size or len(keys)
+        self.first_cards = self.first_cards or len(page.card_keys)
         self.cards += len(page.card_keys)
         self.excluded += page.excluded
         self.unreadable += page.unreadable
@@ -210,8 +217,8 @@ class Tally:
             if not nxt:
                 raise self.abort(f"{page.last_page}頁まであるはずだが次のリンクが無い", PARTIAL)
             if nxt not in seen:
-                size, shown = self.source.page_size, len(page.card_keys)
-                if size and shown < size:
+                size, shown = self.source.page_size or self.first_cards, len(page.card_keys)
+                if self.source.has_declared and shown < size:
                     self.short = self.short or f"{self.n}頁目は次の頁があるのにカード{shown}枚（1頁{size}枚）"
                 if not time_left():
                     raise self.abort("サイトの時間予算切れ", PARTIAL)
@@ -225,12 +232,16 @@ class Tally:
 
     def result(self, ending: str = "") -> Cards:
         ending = ending or self.ending
+
+        def fail(reason):   # robots で不可の頁があるサイトは、失敗でも理由を「robots制限」で始める（前回分を出さない）
+            return self.abort(f"{ROBOTS}（{reason}）" if ending == "robots" else reason, FAILED)
+
         if not self.source.verified:
-            raise self.abort("根拠未登録（終端の根拠を実物で確かめていないサイト）", FAILED)
+            raise fail("根拠未登録（終端の根拠を実物で確かめていないサイト）")
         state = {"cap": LIMITED, "robots": LIMITED, "zero": ZERO}.get(ending, DONE)
         if self.cards and not self.props:
             if self.unreadable or self.excluded < self.cards:
-                raise self.abort(f"物件0件（カード{self.cards}枚が対象外と言えない。読めない{self.unreadable}枚）", FAILED)
+                raise fail(f"物件0件（カード{self.cards}枚が対象外と言えない。読めない{self.unreadable}枚）")
             if state == DONE:
                 state = OUT_OF_SCOPE
         out = Cards(self.props.values())

@@ -683,7 +683,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover; from kodate_result import parse_kodate_result, declared_count  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -1254,24 +1254,23 @@ def parse_ieichiba(first_html, base_url, filter_keywords, filters, session):
     soup = BeautifulSoup(first_html, "html.parser")
     if _page_blocked(first_html, soup, "a.property__list-item"):
         raise BotBlocked(f"家いちば ソフトブロック（{len(first_html)}B）: {base_url}")
-    page = fetchstate.Page.of(soup).read_paging(soup, base_url, nxt=".pagination__next-prev a:-soup-contains('次ページ')")
+    page = fetchstate.Page.of(soup).read_paging(soup, base_url, nxt="a:not(.property__list-item):-soup-contains('次ページ')")
     return fetchstate.single_list("ieichiba", page, _extract_ieichiba_cards(soup, base_url, filter_keywords, filters, page=page))
 
 
 # ---------------------------------------------------------------------------
 # 真野開発 アダプタ（地場業者自社HP。manokaihatsu.com）
-#   カード = li.estate-item（.item-price を持つもの＝物件カード、ナビ項目を排除）。
-#   価格 = .item-price（テキスト "500 万円"）。
-#   面積/所在地 = table.item-table の th↔td zip（"土地面積"/"所在地"）。建物の表は所在地の列が無く、
-#   見出し h3.item-title が住所。詳細URL = a[href*='estate/post'] 。単一ページ。
+#   カード = li.estate-item（.item-price を持つもの＝物件カード、ナビ項目を排除）。価格 = .item-price（"500 万円"）。
+#   面積/所在地 = table.item-table の th↔td zip（"土地面積"/"所在地"）。所在地の列が無ければ、市町村名で始まる
+#   見出し h3.item-title が住所。詳細URL = a[href*='estate/post'] 。単一ページ。建築中・新築の建物は対象外。
 # ---------------------------------------------------------------------------
 
 def _mano_card_specs(card):
     tbl, title = card.select_one("table.item-table"), card.select_one(".item-title")
     ths = [th.get_text(strip=True) for th in tbl.find_all("th")] if tbl else []
     specs = dict(zip(ths, [td.get_text(" ", strip=True) for td in tbl.find_all("td")] if tbl else []))
-    if not specs.get("所在地") and title and re.match(r"[^\s（(｜|！!。、]{1,8}[市町村]", title.get_text(strip=True)):
-        specs["所在地"] = title.get_text(strip=True)   # 市町村で始まる見出しだけを住所とみなす
+    if not specs.get("所在地") and title and municipality.starts(title.get_text(strip=True), _MACHI_NAMES):
+        specs["所在地"] = title.get_text(strip=True)   # 市町村名で始まる見出しだけを住所とみなす
     return specs
 
 
@@ -1293,6 +1292,8 @@ def parse_mano(first_html, base_url, filter_keywords, filters, session):
         if not page.card(url):
             continue
         card_text = card.get_text(" ", strip=True)
+        if page.out_of_scope(not {"地目", "用途地域", "建ぺい率"} & specs.keys() and re.search(r"完成予定|工事中|建築中|新築", card_text)):
+            continue   # 土地の表でない（建物の）建築中・新築
         if not page.want(filter_keywords, location, location):
             continue
         out.append(_make_record(url, location or card_text[:60], price, area, False,
@@ -1427,11 +1428,12 @@ def parse_snjhkk(first_html, base_url, filter_keywords, filters, session):
     soup = BeautifulSoup(first_html, "html.parser")
     if _page_blocked(first_html, soup, "div.list_row_border"):
         raise BotBlocked(f"家っち ソフトブロック（{len(first_html)}B）: {base_url}")
-    out, page = [], fetchstate.Page.of(soup).read_paging(soup, base_url, count="div.kaiinbukken_count2", pager="ul.pager")
+    count = "div.kaiinbukken_count2" if soup.select_one("div.kaiinbukken_count2") else declared_count   # 無ければ「N件中」
+    out, page = [], fetchstate.Page.of(soup).read_paging(soup, base_url, count=count, pager="ul.pager")
     for card in soup.select("div.list_row_border, div.list_block3"):
-        rt = card.select_one("div.list_row_right")
-        if not rt:   # 会員限定の表示がある枠だけ対象外。表示が無ければ「読めない」
-            page.skip(card.select_one("span.bukken_icon_only"), (card.select_one("h3 a[href]") or {}).get("href"))
+        rt, a = card.select_one("div.list_row_right"), card.find("a", href=re.compile(r"/s_r_\d"))
+        if not rt or not a:   # 中身か物件リンクの無い枠。会員限定の表示がある物だけ対象外、無ければ「読めない」
+            page.skip("会員限定" in card.get_text(), a and a["href"])
             continue
         ths = [th.get_text(strip=True) for th in rt.find_all("th")]
         tds = [td.get_text(" ", strip=True) for td in rt.find_all("td")]
@@ -1440,13 +1442,11 @@ def parse_snjhkk(first_html, base_url, filter_keywords, filters, session):
         price = parse_price_man(pe.get_text(" ", strip=True)) if pe else parse_price_man(specs.get("価格", ""))
         location = specs.get("所在地", "").strip()
         area = _first_sqm(specs.get("土地面積", ""))
-        a = card.find("a", href=re.compile(r"/s_r_\d"))
-        url = normalize_url(a["href"], base_url) if a else ""
+        url = normalize_url(a["href"], base_url)
         if not page.card(url):
             continue
         card_text = card.get_text(" ", strip=True)
-        # 所在地(住所)で7市町判定。各URLは市町別だが念のため住所一致で絞る。
-        if not page.want(filter_keywords, location, location):
+        if not page.want(filter_keywords, location, location):   # 各URLは市町別だが念のため住所一致で絞る
             continue
         out.append(_make_record(url, location or card_text[:60], price, area, False,
                                 card_text, filters, location=location, default_type="更地"))

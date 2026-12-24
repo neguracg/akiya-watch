@@ -132,8 +132,13 @@ def finish(rows: list, disappeared: list, sites: list, today: str, tab_filters: 
     行の順は取得の順と切り離す（画面は先に並んだ掲載の key で★・非表示を引くため、順が変わると
     代表が替わる）。件数（raw・fit_cnt 等）は今日取れた分のまま。前回分の件数は carried。
     """
+    import watch
+
     by_id = {s["id"]: s for s in sites}
     limit = tab_filters["home"].get(STALE_KEY)
+    if limit is not None and not (type(limit) is int and limit >= 0):   # 真偽値も不可。巡回は止めない
+        watch.log.warning(f"filters.{STALE_KEY} が0以上の整数でないため、前回分は表示しない: {limit!r}")
+        limit = None
     for row in rows:
         row["carried"] = 0
         if limit is not None and row["state"] in _NOT_TODAY:
@@ -156,6 +161,7 @@ def month_day(iso: str) -> str:
 # 掲載サイト欄は幅を超えると省略記号で切れるので、日付は欄の中の別の行に出す
 CSS = (
     ".listtbl td.sitecell .carrynote{display:block;white-space:normal;font-size:11px;line-height:1.3;color:#8a4b00;}"
+    ".listtbl td.sitecell .carrynote b{white-space:nowrap;}"   # 「12/24時点」は途中で折り返さない
     ".carryline{display:block;color:#8a4b00;font-size:12px;}"
 )
 LINE_HTML = "<span class='carryline' id='carryLine'></span>"   # 検索条件を閉じていても見える所に置く
