@@ -98,12 +98,21 @@ def test_run_accepts_chosen_and_publish(make):
 
 
 # ---------------------------------------------------------------- T5 対象外
-def test_rows_of_unchosen_sites(make):
+def test_rows_of_unchosen_sites(make, monkeypatch):
     """T5: 対象外の行は未実行・今回の対象外・skipped。選んだ行と通常実行の行に skipped は無い。"""
+    built, real = [], watch.build_html_report
+
+    def capture(results, *args, **kwargs):     # ページに渡る行（skipped は書かれた物からは読めない）
+        built.append([dict(r) for r in results])
+        return real(results, *args, **kwargs)
+
+    monkeypatch.setattr(watch, "build_html_report", capture)
     w = make_world(make)
-    assert all("skipped" not in r for r in w._captured[0])      # 種まきは通常実行
+    assert built and all("skipped" not in r for r in built[-1])      # 種まきは通常実行
+    built.clear()
     assert w.refresh("s_a", publish=True) == 0
-    rows = {r["id"]: r for r in w._captured[0]}
+    assert built, "ページを作る build_html_report を通っていない"
+    rows = {r["id"]: r for r in built[-1]}
     assert sorted(rows) == ["s_a", "s_b", "s_c", "s_d"]
     for sid in ("s_b", "s_c", "s_d"):
         assert (rows[sid]["state"], rows[sid]["reason"], rows[sid]["skipped"]) == ("未実行", "今回の対象外", True)

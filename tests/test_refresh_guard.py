@@ -168,6 +168,14 @@ def _add_record(w, sid):
     return url
 
 
+def _saved_days_ago(w, sid, n):
+    """すでに日付をずらした保存の、最終成功日を n 日前にする。"""
+    path = w.data / f"{sid}.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["fetched_at"] = f"{w.days_ago(n)}T07:00:00"
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def _edit_public(w, change):
     path = w.reports / "index.html"
     html = path.read_text(encoding="utf-8")
@@ -228,7 +236,7 @@ def test_guard4_only_concerns_undecided_listings_that_would_be_shown(make, case)
     else:
         _add_record(w, "s_u")
         if case == "判断待ちが8日前":
-            w.age("s_u", 8)
+            _saved_days_ago(w, "s_u", 8)
         elif case == "判断待ちが前回robots不可":
             w.write_sources({"s_u": {"最終HTTP": "robots制限"}})
     before, rc = _publish(w)
