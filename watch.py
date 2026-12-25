@@ -653,7 +653,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -4007,7 +4007,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
                 "kanrihi": p.get("kanrihi"),
                 "shikikin": p.get("shikikin"),
                 "reikin": p.get("reikin"),
-                "url": p["url"], "asof": carryover.month_day(p.get("as_of", "")),  # 前回分の取得日（当日は空）
+                "url": p["url"], "asof": carryover.month_day(p.get("as_of", "")), **listrows.embed(p),  # 前回分の取得日（当日は空）・旧いkey
                 "dk": p["key"],  # バックエンドdedupキー（url+"|"+text[:60]）。非表示永続化に使用
                 "ng": bool(p.get("ng_areas")),
                 "ng_areas": p.get("ng_areas", []),  # NGエリア該当ログ用（クライアント側でDATAから抽出）
@@ -4231,7 +4231,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     H.append("const CONFIG=" + config_js + ";")
     H.append("const SUMMARY=" + summary_json + ";")
     H.append("const DISAPPEARED=" + disappeared_json + ";")
-    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
+    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + listrows.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
     H.append("</script>")
     H.append("</body></html>")
     return "\n".join(H)
@@ -4870,18 +4870,7 @@ let EXAREAS=loadExareas();
 // 現在のタブの除外エリア配列（無ければ空配列を用意して返す）。
 function curExareas(){return EXAREAS[S.tab]||(EXAREAS[S.tab]=[]);}
 
-// 非表示／お気に入りは Map<bdk, snapshot>。物件が今日のデータから消えても
-// snapshot で表示し続け、物件自体が消滅するまでリストに残す。
-// 旧形式(bdk文字列の配列)は snapshot=null として移行読込する。
-function loadKV(key){
-  const raw=lsGet(key,[]); const m=new Map();
-  (raw||[]).forEach(e=>{
-    if(typeof e==='string')m.set(e,null);
-    else if(e&&e.bdk)m.set(e.bdk,e.snap||null);
-  });
-  return m;
-}
-function saveKV(key,map){lsSave(key,[...map.entries()].map(([bdk,snap])=>({bdk,snap})));}
+// 非表示／お気に入りは Map<bdk, snapshot>。物件が消えても snapshot で出し続ける（照合と操作は listrows.py）
 let HIDDEN=loadKV(LS_HIDDEN);
 let FAVOR=loadKV(LS_FAV);
 
@@ -4890,29 +4879,7 @@ function saveState(){
   lsSave(LS_PRICE,{min:S.priceMin,maxSarachi:S.priceMaxSarachi,maxIe:S.priceMaxIe,maxCamp:S.priceMaxCamp,maxRent:S.priceMaxRent});
   lsSave(LS_AREA_FILTER,{min:S.amin,max:S.amax,minCamp:S.aminCamp,maxCamp:S.amaxCamp,minRent:S.aminRent,maxRent:S.amaxRent});
 }
-function saveHidden(){saveKV(LS_HIDDEN,HIDDEN);}
-function saveFav(){saveKV(LS_FAV,FAVOR);}
 function saveAreas(){lsSave(LS_EXAREAS,EXAREAS);}
-
-// bdk から表示用スナップショットを作る（レコードを浅くコピー）
-function snapOf(rep){
-  const keys=['url','dk','loc','price','area','tsubo','shubetsu','shubetsu_reason',
-    'rb','rbreason','setsudo','machi','chimoku','first_seen','site','interests','cautions','zokujin','tab',
-    'madori','chikunen','kanrihi','shikikin','reikin','fuji','fuji_lo','fuji_med','fuji_max','fuji_n','fuji_oaza'];
-  const o={}; keys.forEach(k=>o[k]=rep[k]); return o;
-}
-function bdkOf(g){return g.rep.dk||g.dk;}
-// Map(bdk->snap) を描画用グループ配列に。現存グループがあれば最新を使い、無ければ snapshot を使う。
-function groupsFromMap(map){
-  const out=[];
-  map.forEach((snap,bdk)=>{
-    const live=GROUPS.find(g=>bdkOf(g)===bdk);
-    if(live)out.push(live);
-    // snapshotのdays_agoは保存時点の値のまま古びるため持たず、新着扱いにはしない(daysAgo:null)。
-    else if(snap)out.push({dk:bdk,rep:snap,sites:[snap.site||'—'],daysAgo:null,gone:true});
-  });
-  return out;
-}
 
 function restoreState(){
   const tab=lsGet(LS_TAB,null);
@@ -4925,15 +4892,7 @@ function restoreState(){
     if(area.minRent!==undefined)S.aminRent=area.minRent;if(area.maxRent!==undefined)S.amaxRent=area.maxRent;}
 }
 
-// ---- グループ化（JS側dedup: normLoc+面積+価格）----
-// daysAgo = グループ内での最小のfirst_seen経過日数（重複掲載のどれかが直近ならグループごと新着扱い）。
-const GROUPS=[],KIDX={};
-DATA.forEach((d,i)=>{
-  d._dk = d.loc ? (normLoc(d.loc)+'|'+d.area+'|'+d.price) : ('u'+i);
-  if(KIDX[d._dk]===undefined){KIDX[d._dk]=GROUPS.length;GROUPS.push({dk:d._dk,rep:d,sites:[d.site],daysAgo:(d.days_ago==null?null:d.days_ago)});}
-  else{const g=GROUPS[KIDX[d._dk]];if(!g.sites.includes(d.site))g.sites.push(d.site);
-    if(d.days_ago!=null&&(g.daysAgo==null||d.days_ago<g.daysAgo))g.daysAgo=d.days_ago;}
-});
+buildGroups();  // 行のまとめ方（所在地+面積+価格）と表示する掲載の選び方は listrows.py
 
 // ---- フィルタ ----
 // タブ(sarachi/ie/camp/rent)への所属判定。キャンプ場土地(camp)・賃貸(rent)は独立タブ:
@@ -5080,11 +5039,9 @@ function cellHtml(k,d,g){
 }
 function rowHtml(g,inHidden,cols){
   const d=g.rep;
-  const bdk=d.dk||g.dk;
-  const op=inHidden?("<button class=restorebtn data-bdk='"+esc(bdk)+"'>戻す</button>")
-                   :("<button class=hidebtn data-bdk='"+esc(bdk)+"'>非表示</button>");
-  const isFav=FAVOR.has(bdk);
-  const fav="<td class=favcell><button class='favbtn"+(isFav?' on':'')+"' data-bdk='"+esc(bdk)+"' title='お気に入り'>"+(isFav?'★':'☆')+"</button></td>";
+  const bdk=g.mark||g.key, at=" data-bdk='"+esc(g.key)+"'"+(d._i!=null?" data-i='"+d._i+"'":'');
+  const op=inHidden?("<button class=restorebtn"+at+">戻す</button>"):("<button class=hidebtn"+at+">非表示</button>");
+  const fav="<td class=favcell><button class='favbtn"+(g.lit?' on':'')+"'"+at+" title='お気に入り'>"+(g.lit?'★':'☆')+"</button></td>";
   let cells='';
   cols.forEach(c=>{cells+=cellHtml(c.k,d,g);});
   return "<tr"+markAttr(bdk)+">"  // 行の赤枠マーク(rowmark.py)
@@ -5136,23 +5093,24 @@ function renderColChips(cols){
 function render(){
   const tab=S.tab, cols=colsFor(tab), ncol=cols.length+3;  // +3 = お気に入り★/詳細/非表示
   renderColChips(cols);
-  let vis=GROUPS.filter(g=>{const bdk=bdkOf(g);return !HIDDEN.has(bdk)&&passFilters(g.rep);});
+  const states=GROUPS.map(rowState).filter(Boolean);  // 出せる掲載がある行（非表示を含む）
+  const vis=states.filter(s=>!s.hidden).map(s=>Object.assign(rowView(s.g,s.shown,s.lit),{state:s}));
   sortGroups(vis);
   // 物件ブラウザ（凡例つき）
   document.getElementById('mainTbl').innerHTML=tbl(vis,false,true,cols,ncol,tab);
   // 新着（凡例なし＝上と重複のため）。直近CONFIG.newWindowDays日以内のみ、新しい順固定
   // （同日内は価格の安い順）。メイン表(vis)の並べ替え状態とは独立させる。
-  const nv=vis.filter(g=>g.daysAgo!=null&&g.daysAgo<=CONFIG.newWindowDays);
+  const nv=vis.filter(g=>g.daysAgo!=null&&g.daysAgo<=CONFIG.newWindowDays).map(g=>rowView(g.state.g,g.state.recent,g.lit));
   nv.sort((A,B)=>{if(A.daysAgo!==B.daysAgo)return A.daysAgo-B.daysAgo;
     const pa=(A.rep.price==null)?1e12:A.rep.price,pb=(B.rep.price==null)?1e12:B.rep.price;return pa-pb;});
   document.getElementById('newTbl').innerHTML=tbl(nv,false,false,cols,ncol,tab);
   // お気に入り（消滅まで残す。除外エリア等の絞り込みは無視して常に表示。ただしタブは絞る＝
   // 賃貸タブを見ているのに更地の★が出ないように。tab無し(旧形式)は互換維持で全タブ表示）
-  const fav=sortGroups(groupsFromMap(FAVOR).filter(g=>inTabBucketOrUntagged(g.rep,tab)));
+  const fav=sortGroups(markedViews(FAVOR));
   document.getElementById('favTbl').innerHTML=tbl(fav,false,false,cols,ncol,tab);
   const favC=document.getElementById('favCnt');if(favC)favC.textContent='('+fav.length+'件)';
   // 非表示（消滅まで残す。同様にタブで絞る）
-  const hid=sortGroups(groupsFromMap(HIDDEN).filter(g=>inTabBucketOrUntagged(g.rep,tab)));
+  const hid=sortGroups(markedViews(HIDDEN).concat(otherTabHiders(states)));
   document.getElementById('hiddenTbl').innerHTML=tbl(hid,true,false,cols,ncol,tab);
   document.getElementById('hiddenCnt').textContent='('+hid.length+'件)';
   // NGエリア該当ログ・消滅・サイト別サマリもタブ別に絞ってJS描画（mainTbl等と同じ流儀）。
@@ -5343,13 +5301,6 @@ document.getElementById('popup').addEventListener('click',e=>{
   render();
 });
 
-// ---- bdk から代表レコードを引く（現存→お気に入り→非表示の順）----
-function repByBdk(bdk){
-  const g=GROUPS.find(g=>bdkOf(g)===bdk);
-  if(g)return g.rep;
-  return FAVOR.get(bdk)||HIDDEN.get(bdk)||{dk:bdk,loc:'',price:null,area:null};
-}
-
 // ---- モバイル: 見出し行sticky(B-3)用に.topbarの実高さを測って--topbarHへ反映する。
 // タイトル文字列の長さや同期バッジ(#syncStatus)の表示有無で高さが変わるため、固定px値
 // ではなく実測する（CSS側の.listtbl thead th{top:var(--topbarH,88px)}が参照する。
@@ -5417,14 +5368,9 @@ if(window.ResizeObserver){
     const chk=e.target.closest('.areachk'); if(chk){const a=curExareas().find(a=>a.name===chk.dataset.name);if(a){a.on=chk.checked;saveAreas();render();}}});
 
   document.addEventListener('click',e=>{
-    const fb=e.target.closest('.favbtn'); if(fb){e.stopPropagation();const bdk=fb.dataset.bdk;
-      if(FAVOR.has(bdk))FAVOR.delete(bdk); else FAVOR.set(bdk,snapOf(repByBdk(bdk)));
-      saveFav();render();return;}
+    if(markClick(e))return;  // ★・非表示・戻す(listrows.py)
     const th=e.target.closest('th.col'); if(th){e.stopPropagation();openPopup(th.dataset.k,th);return;}
     const chip=e.target.closest('.colchip'); if(chip){e.stopPropagation();openPopup(chip.dataset.k,chip);return;}
-    const hb=e.target.closest('.hidebtn'); if(hb){e.stopPropagation();const bdk=hb.dataset.bdk;
-      HIDDEN.set(bdk,snapOf(repByBdk(bdk)));saveHidden();render();return;}
-    const rb=e.target.closest('.restorebtn'); if(rb){HIDDEN.delete(rb.dataset.bdk);saveHidden();render();return;}
     const sec=e.target.closest('h2.sec'); if(sec){const t=document.getElementById(sec.dataset.target);sec.classList.toggle('open');t.classList.toggle('open');return;}
     rowMarkClick(e);const pop=document.getElementById('popup'); if(pop.style.display==='block'&&!pop.contains(e.target))closePopup();
     const ap=document.getElementById('areaPop'); if(ap.style.display==='block'&&!ap.contains(e.target)&&e.target.id!=='areaBtn')ap.style.display='none';
