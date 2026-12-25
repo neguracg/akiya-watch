@@ -109,7 +109,7 @@ _CLOSED = re.compile(
 _HEADLINE_NAI = re.compile(r"内$")   # 見出しが「名前＋内」で終わる（L10-4。説明文はこの形を肯定にしない）
 # 述語と名詞の間に短い修飾を置く形
 _TO_NOUN = tuple(map(re.compile, (
-    r"内(?:の|に|、|,)", "内?" + _VERB, r"(?:(?<=期)|(?<=丁目)|(?<=区画)|(?<=一角))の")))
+    r"内(?:の|、|,)", "内?" + _VERB, r"(?:(?<=期)|(?<=丁目)|(?<=区画)|(?<=一角))の")))
 # 名詞の後ろは、文の終わり・記号・「です」・価格・間取り。「、」「で」は種別のはっきりした名詞だけ（L11-1）。
 # 「では」「でない」は否定なので「で」に数えない
 _END = (r"$|" + _MARK_SET + r"|[()\[\]~〜…]|\.\.|です(?!か)|[0-9][0-9,.]*(?:万|億|円)|[0-9]+S?L?D?K|ワンルーム")
@@ -119,7 +119,10 @@ _NOUN = re.compile(
     r"|(?:物件|土地|住宅|別荘|平坦地|区画|家)(?=" + _END + r")"
 )
 _MODIFIER_MAX = 20
-# 名詞の前の短い修飾に入ってはいけない物。後ろの3行は、名詞が「名前の中のこの物件」でなくなる語
+# 修飾の中の物件の名詞に助詞が付けば、後ろの名詞はその物件との比較・眺め・持ち主の話（L9-1「を・も・より・と」）
+_OTHER_PROPERTY = (r"(?:戸建て|戸建|住宅|別荘|売地|土地|更地|古家|平屋|ログハウス|物件|平坦地|区画|家)地?"
+                   r"(?:を|と|も|が|や|の|々|群)")
+# 名詞の前の短い修飾に入ってはいけない物。3行目から後は、名詞が「名前の中のこの物件」でなくなる形
 _BAD_MODIFIER = re.compile(
     r"[、,.?「」]|" + _MARK_SET + r"|まで|から|へ|は|より"   # L9-1
     r"|^(?:も|な[いく]|無)|でな[いく]|じゃな"               # 述語に掛かる否定と「内にも…」（L10-5）
@@ -127,6 +130,7 @@ _BAD_MODIFIER = re.compile(
     r"|向か|向こう|裏|手前|正面|並び|先|奥|外れ|入口|横|そば|傍|至近"   # 位置をずらす（L11-3）
     r"|隣|近く|近隣|近接|近所|対面|周辺|付近|外の|以外"
     r"|他の|別の|会社|業者|扱|仲介|売却|紹介"
+    r"|" + _OTHER_PROPERTY
 )
 # 同じ文のどこにあっても確定にしない物: 疑い（L10-5）と、会社の宣伝の語（L11-2）
 _DOUBT = re.compile(r"と思われ|かは|区域外|買取|取り?揃え|取り?扱|多数|お探し|お悩み|募集|ご紹介|弊社|当社")
@@ -339,7 +343,7 @@ def _state(dic, record):
     if dic.error:
         return OFF, []
     machi = _norm(record.get("machi"))
-    stale = record.get("villa_dict") != dic.version
+    stale = record.get("villa_dict") != dic.version or "villa" not in record
     saved = record if not stale else judge(
         dic, machi=machi, location=record.get("location"), headline=record.get("text"))
     items = [v for v in saved.get("villa") or [] if dic.areas.get(v["id"], {}).get("status") == _USED]
