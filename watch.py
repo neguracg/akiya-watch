@@ -584,9 +584,6 @@ def detect_zokujinsei(text: str) -> bool:
     return any(t in text for t in _ZOKUJIN_TOKENS)
 
 
-_HOUSE_SHUBETSU = ("空き家", "古家付き土地", "中古戸建")
-
-
 def building_assessment(text: str, toshikeikaku: str, zokujin: bool, shubetsu: str):
     """建築可否ヒューリスティック（参考値）。戻り値 (mark, reason)。理由は必須。
 
@@ -656,7 +653,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline; from detail_id import detail_id  #取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -1109,7 +1106,7 @@ def parse_athome(first_html, base_url, filter_keywords, filters, session):
 # ---------------------------------------------------------------------------
 # LIFULL HOME'S アダプタ（土地 /tochi/・中古戸建 /kodate/chuko/）
 #   カード = div.mod-mergeBuilding--sale。価格/土地面積は spec テーブルの th↔td 対応
-#   （中古戸建は「土地面積」ラベルで土地優先）。所在地 = .bukkenName。
+#   （中古戸建は「土地面積」ラベルで土地優先）。所在地 = 「交通所在地」の静岡県以降（読めなければ .bukkenName）。
 #   詳細URL = /tochi|kodate/b-{id}/。ページ追従（?page=N）と202対策（間隔・待機・再試行）は pacing.py。
 # ---------------------------------------------------------------------------
 
@@ -1192,7 +1189,7 @@ def _extract_lifull_cards(soup, base_url, filter_keywords, filters, page=None):
         address = _lifull_address(card, specs)
         unread += not address
         out.append(_make_record(url, name or card_text[:60], price, area, False, card_text, filters,
-                                location=address or name, default_type=dtype, chimoku=specs.get("地目")))
+                                location=address or name, default_type=dtype))
     if unread:
         log.warning(f"[lifull] 住所が読めず掲載名を所在地にした物件{unread}件: {base_url}")
     return out
