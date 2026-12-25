@@ -536,7 +536,14 @@ def test_second_merge_keeps_later_changes_of_the_other_device(device, marks, ter
     b.star(PRICE["A"])
     b.input("priceMaxInput", 900)
     _merged_but_unsent(b)
-    server.states["ken"] = _other_device(server.states["ken"], marks)
+    if terminal == "古い内容":          # 準備で1回変えているので、同じ印を2度足さない次の変更にする
+        state = server.states["ken"]
+        state["fav"] = [e for e in state["fav"] if e["bdk"] != marks["E"]["bdk"]] \
+            + [copy.deepcopy(marks["G"])]
+        state["hidden"] = [e for e in state["hidden"] if e["bdk"] != marks["F"]["bdk"]]
+        state["price"]["maxIe"] = 2100
+    else:
+        server.states["ken"] = _other_device(server.states["ken"], marks)
     expected = _server(server)
     OPS["星を足す"][1](expected, marks)
     OPS["価格の上限"][1](expected, marks)
