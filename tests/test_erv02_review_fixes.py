@@ -318,7 +318,7 @@ def test_u2_member_only_card_is_excluded_only_with_the_mark():
     html = sp.doc('<p class="result__cnt">3件（会員物件 1件）</p>'
                   f'{_u2(1, "三島市 青木")}{_u2(2, "", member=True)}{_u2(3, "")}')
     out = _parse("parse_u2", html, keywords=["三島"])
-    assert (out.state, len(out), out.excluded, out.unreadable) == (fs.DONE, 1, 1, 1)
+    assert (out.state, len(out), out.excluded, out.unreadable) == (fs.LIMITED, 1, 1, 1)
 
 
 @pytest.mark.parametrize("more", [False, True])

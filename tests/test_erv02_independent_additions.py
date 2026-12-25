@@ -434,7 +434,7 @@ def test_mano_location_from_heading_starting_with_municipality(monkeypatch, titl
 # I2: 宣伝文の見出しは所在地とみなさず unreadable
 def test_mano_advertising_heading_is_unreadable(monkeypatch):
     out = mano(monkeypatch, mano_card(1), mano_card(2, title="海の見える町の中古住宅", location=None))
-    assert (out.state, len(out), out.unreadable, out.excluded) == (fs.DONE, 1, 1, 0)
+    assert (out.state, len(out), out.unreadable, out.excluded) == (fs.LIMITED, 1, 1, 0)
 
 
 TAKANE = "http://www.takane-re.jp/tochi/gotenba.html"

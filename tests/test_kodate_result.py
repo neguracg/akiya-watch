@@ -659,11 +659,11 @@ def test_walk_unreadable_without_props_is_failed(run):
 
 
 def test_walk_counts_across_pages(run):
-    # E2/E4・B: 除外数と読めない数を頁をまたいで残し、物件があれば完了
+    # E2/E4・B・K1: 除外数と読めない数を頁をまたいで残し、読めないカードがあれば上限・範囲制限
     first = html_page(cards(1, 28) + [card(29, kind="新築売戸建住宅"), card(30, cell1="")],
                       declared=33, pager_html=pager(1, 2))
     second = html_page(cards(31, 32) + [card(33, address="富士市架空1")],
                        declared=33, pager_html=pager(2, 2))
     out = run(first, {url_of(2): ok(second)})
     assert (out.state, len(out), out.excluded, out.unreadable, out.raw) == (
-        fetchstate.DONE, 30, 2, 1, 33)
+        fetchstate.LIMITED, 30, 2, 1, 33)
