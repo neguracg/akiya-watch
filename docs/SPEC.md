@@ -376,31 +376,33 @@ urls.yaml(sites)
 
 **1頁目だけを読むサイトの扱い**（`fetchstate.single_list`）: 次頁の根拠があるか、続きがあると分かっているサイトは「上限・範囲制限」（消滅にせず`unseen`へ）。家いちば（「次ページ」）・家っち（`ul.pager`に2以上。2頁目以降は`javascript:`の頁送りで追わない）・山林バンク（「もっと山林を見る」）・山林売買.net（「山林をもっと見る」）・KSI官公庁オークション・静岡県営住宅が当たる。会員限定の表示があるカードは対象外に数える（U2・家っち。家っちは中身か物件リンクの無い枠。表示が無いのに中身を読めないカードは「読めない」）。0件の文を登録しているのはU2（「該当物件は0件でした」）・SUUMO賃貸（「条件にあう物件がありません」）・`kodate_result_`（「現在のところ登録がありません」）。
 
+**数えてから捨てる**: 物件の印（詳細リンク・価格欄・物件番号）が1つでもある枠は数えてから、対象外か読めないかに分ける。印が1つも無い枠（ナビ・案内）は数えない。対象外にするのは、対象外の根拠を欄で読めた時だけ。
+
 **新サイト追加の手順**: ①`urls.yaml`へのURL追加（`CLAUDE.md`の実測(a)(b)＋承認手順を経てから）②専用`parse_*`関数の実装、または既存関数の再利用（`id`の前方一致で流用可能。例: `parse_suumo`はキャンプ場土地タブのSUUMO8サイトにも流用されている）③`SITE_ADAPTERS`への登録——**前方一致の順序が重要**で、特殊化した接頭辞（例: `suumo_rent_`）は元の接頭辞（`suumo_`）より必ず前に置く（後ろだと食われて誤ったパーサが呼ばれる）④`SOURCES.md`は次回実行で自動反映される。
 
 **既存アダプタ一覧**（38関数を定義・稼働中33関数が134サイトを処理。残り10サイトはアダプタなし＝ハッシュ監視のみ（140サイト中）。2026-11-09時点（#954で`parse_sumaimy_rent`・`parse_sjkk`・`parse_vhouse`・`parse_akiya_athome_rent`が処理するサイトが0になり、関数定義は現存するが未使用。それ以前は2026-09-28時点で37関数が142サイト）。件数はurls.yamlから機械集計・本表もそれで検算済み。W4（箱根外輪山西麓・消込表#479）で`parse_takane`/`parse_juwa`/`parse_housedo`/`parse_athouse`の4関数を新設し、既存`takken_`（+3）・`jmty_`（+1）の件数も更新した。消込表#474で`parse_izu_sougou`が処理するサイトが1→0になり関数定義は現存するが未使用）:
 
 | idの前方一致 | 関数 | 方式 | サイト数 |
 |---|---|---|---|
-| `suumo_rent_` | `parse_suumo_rent` | ページャ「次へ」・最大20頁、bot対策検出+リトライ（#954で条件付き一覧URL＋`pc=50`へ変更。9市郡とも1頁に収まる） | 8 |
+| `suumo_rent_` | `parse_suumo_rent` | ページャ「次へ」・最大20頁、bot対策検出+リトライ（#954で条件付き一覧URL＋`pc=50`へ変更。9市郡とも1頁に収まる。詳細リンクの無い部屋の行は「読めない」） | 8 |
 | `suumo_` | `parse_suumo` | 同上（土地/中古戸建/キャンプ場土地圏のSUUMO。#954で中古戸建の熱海市・伊豆市を追加） | 35 |
 | `takken_` | `parse_takken` | ページャ（AJAX load）・最大20頁 | 9 |
 | `sumaimy_land_` | `parse_sumaimy_land` | ページャ（AJAX load、takkenと同基盤）・最大3頁。売買のため価格は総額(`parse_price_man`) | 9 |
 | `sumaimy_`（`sumaimy_land_`除く） | `parse_sumaimy_rent` | 同上。賃貸のため価格は月額(`parse_rent_man`) | 0（#954でsources_extraへ移動・関数は現存するが未使用） |
-| `lifull_rent_` | `parse_lifull_rent` | 一覧の`?page=N`（`<link rel=next>`／「次へ」）を最大4ページ追従・1ページ=1取得として`pacing`の待ち行列に載せる（2026-11-10 #954） | 5 |
+| `lifull_rent_` | `parse_lifull_rent` | 一覧の`?page=N`（`<link rel=next>`／「次へ」）を最大4ページ追従・1ページ=1取得として`pacing`の待ち行列に載せる（2026-11-10 #954）。建物の見出し部が無い建物は部屋の行の数だけ「読めない」（行が無ければ、リンクか価格があれば1枚） | 5 |
 | `lifull_`（`lifull_akiyabank`除く） | `parse_lifull` | 一覧の`?page=N`を最大10ページ追従（沼津中古=5ページ131件）。1ページ=1取得として`pacing`の待ち行列に載せ、202は待機して再試行（2026-11-10 #954。specsテーブルはth/td不一致時フォールバックあり） | 16 |
 | `ieichiba`（`ieichiba_shizuoka`/`ieichiba_shizuoka_camp`/`ieichiba_sanrin`） | `parse_ieichiba` | 1頁目だけ（「次ページ」あり＝上限・範囲制限。一覧に面積なし） | 3 |
-| `mano_` | `parse_mano` | 単一ページ。表に所在地の列が無い物件は、市町村名（郡・県が前に付く形を含む）で始まる見出しだけを住所にする（宣伝文の見出しは「読めない」）。土地の表（地目・用途地域・建ぺい率の列）でない物件で「完成予定」「工事中」「建築中」「新築」とある物は、建築中の新築なので対象外。建物面積があれば種別ヒントは中古戸建。市町村名の判定は`municipality.py`（静岡県の35市町＋`filters.camp.tiers`＋都県名が前に付く住所の形。`kodate_result_`と共通） | 1 |
+| `mano_` | `parse_mano` | 単一ページ。価格欄か`/estate/post`のリンクがある枠がカード（価格欄が無ければ価格不明で残し、所在地が読めなければ「読めない」）。表に所在地の列が無い物件は、市町村名（郡・県が前に付く形を含む）で始まる見出しだけを住所にする（宣伝文の見出しは「読めない」）。土地の表（地目・用途地域・建ぺい率の列）でない物件で「完成予定」「工事中」「建築中」「新築」とある物は、建築中の新築なので対象外。建物面積があれば種別ヒントは中古戸建。市町村名の判定は`municipality.py`（静岡県の35市町＋`filters.camp.tiers`＋都県名が前に付く住所の形。`kodate_result_`と共通） | 1 |
 | `fudosoken_` | `parse_fudosoken` | 単一ページ（「N件中」と`ul.article-pager`の番号） | 1 |
 | `izu_sougou_` | `parse_izu_sougou` | ページャ（`paged=`） | 0（#474でrobots除外・関数は現存するが未使用） |
 | `snjhkk_` | `parse_snjhkk` | 1頁目だけ（市町別URL・Shift_JIS/cp932。30件超の市町は上限・範囲制限。会員限定の枠`div.list_block3`は対象外に数える） | 6 |
 | `u2_` | `parse_u2` | ページャ（`link[rel=next]`・最大8頁） | 1 |
-| `yamaichiba_` | `parse_yamaichiba` | 単一ページ＋詳細ページ補完（最大6件） | 1 |
-| `sanrinbank_` | `parse_sanrinbank` | 全国トップだけ（所在地一致抽出。続きがあるので上限・範囲制限） | 1 |
-| `resort_estate_` | `parse_resort_estate` | ページャ（`li.next`・最大12頁。2頁目以降はrobotsで不可＝上限・範囲制限） | 2 |
+| `yamaichiba_` | `parse_yamaichiba` | 単一ページ＋詳細ページ補完（最大6件）。見出しを読めない記事は、リンク・価格・物件番号のどれかがあれば「読めない」 | 1 |
+| `sanrinbank_` | `parse_sanrinbank` | 全国トップだけ（所在地一致抽出。続きがあるので上限・範囲制限）。「物件No」が無くても所在地の欄がある行（リンクか価格の欄あり）は「読めない」 | 1 |
+| `resort_estate_` | `parse_resort_estate` | ページャ（`li.next`・最大12頁。2頁目以降はrobotsで不可＝上限・範囲制限）。一覧の直下の`/detail/`でないリンクは、物件番号か価格があれば「読めない」（`resortbukken_`と共通） | 2 |
 | `izuhighland_` | `parse_izuhighland` | リンク監視型（価格・面積なし） | 1 |
 | `tokaiyajima_` | `parse_tokaiyajima` | ページャ（「»」のリンク・最大12頁） | 1 |
-| `resortbukken_` | `parse_resort_bukken` | ページャ（`li.next`・最大12頁） | 3 |
+| `resortbukken_` | `parse_resort_bukken` | ページャ（`li.next`・最大12頁）。所在地は本文の先頭から見て最初の市町村名（`municipality.py`）で始まる語とその次の語（無ければ「読めない」） | 3 |
 | `sanrin_net` | `parse_sanrin_net` | トップだけ（続き`buy.php`があるので上限・範囲制限） | 1 |
 | `furusato_` | `parse_furusato` | 単一ページ | 1 |
 | `shinrin_` | `parse_shinrin` | 単一ページ（価格なし・新着監視用） | 1 |
@@ -409,8 +411,8 @@ urls.yaml(sites)
 | `foreste_` | `parse_foreste` | 単一ページ（円→万円・ha→㎡換算。全国在庫件数を毎回ログ出力） | 1 |
 | `asagiri_` | `parse_asagiri` | 単一ページ（table/tr構造が破綻しておりDOMでなくページ全文をテキストパターンで再分割。詳細URLはbase_url固定） | 1 |
 | `tokyu_resort_` | `parse_tokyu_resort` | 単一ページ（エリア略称→tier表記の変換表を併用してfilter_keywords照合） | 1 |
-| `takane_` | `parse_takane` | 単一ページ（レガシーtable+font構成。列位置でなく各tdの中身=㎡/坪→面積・万円/億→価格で判定。価格が数値として取れない行=成約済/売止は落とす。物件ごとの見出し行の写真リンクはカードに数えない） | 3 |
-| `juwa_` | `parse_juwa` | 単一ページ（`span.yachin`を含む行のみカード化。面積セルの`<sup>`分断に対応。番号欄にリンクが無い行は行内の`syousai/`のリンク） | 2 |
+| `takane_` | `parse_takane` | 単一ページ（レガシーtable+font構成。列位置でなく各tdの中身=㎡/坪→面積・万円/億→価格で判定。価格が数値として取れない行は、欄全体が「成約」「成約済」「成約済み」「売止」「申込」「申込あり」「申込有」「申込中」「申込済」「申込済み」の時だけ対象外、他は「読めない」。物件ごとの見出し行の写真リンクはカードに数えない） | 3 |
+| `juwa_` | `parse_juwa` | 単一ページ（`span.yachin`か`syousai/`のリンクがある行がカード。価格の`span`が無い行は、所在地の欄が市町村名で始まる時だけ価格不明で残し、他は「読めない」。面積セルの`<sup>`分断に対応。番号欄にリンクが無い行は行内の`syousai/`のリンク） | 2 |
 | `housedo_` | `parse_housedo` | ページャ（`ul.pager`の実リンク`?pageNum=N`を追従。生成しない）・最大10頁 | 1 |
 | `athouse_` | `parse_athouse` | ページャ（`ul.article-pager`の実リンクを追従。最終頁の「次へ」は今の頁とみなす）・最大10頁 | 2 |
 | `kodate_result_` | `parse_kodate_result`（`kodate_result.py`） | 地場業者の同型一覧`/kodate/…/result/<市町>.html`。`li.pager-next`の実リンク・最大10頁・30件/頁・「N件中」。種別欄が「新築」で始まる行は対象外。所在地は`td.cell1`の行のうち沿線・駅・バス停・徒歩の行を除き、市町村名（`municipality.py`）を含む最後の行（無ければ「読めない」）。土地面積は見出し行の語順で決めた枠が「面積1つと但し書き（公簿・実測・登記・登記簿・台帳）」だけの時に読み（全角の数字も読む）、読めなければ不明（全件不明は警告ログ）。1枠に面積が2つあれば不明 | 0（`urls.yaml`には未登録。URLは本人の承認後） |

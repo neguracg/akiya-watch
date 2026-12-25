@@ -1073,6 +1073,14 @@ def _page_blocked(html: str, soup, card_selector: str) -> bool:
     return len(html) < 12000
 
 
+def _open_list(html: str, base_url: str, name: str, card_selector: str):
+    """1頁目を開く。bot対策・ソフトブロックなら BotBlocked。"""
+    soup = BeautifulSoup(html, "html.parser")
+    if _page_blocked(html, soup, card_selector):
+        raise BotBlocked(f"{name} ソフトブロック（{len(html)}B）: {base_url}")
+    return soup
+
+
 # ---------------------------------------------------------------------------
 # athome アダプタ（土地 /tochi/・中古戸建 /kodate/chuko/。SSRで静的取得可）
 #   カード = div.card-box。属性 = .property-detail-table__block(<strong>ラベル</strong>
@@ -1251,16 +1259,14 @@ def _extract_ieichiba_cards(soup, base_url, filter_keywords, filters, page=None)
 
 
 def parse_ieichiba(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "a.property__list-item"):
-        raise BotBlocked(f"家いちば ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "家いちば", "a.property__list-item")
     page = fetchstate.Page.of(soup).read_paging(soup, base_url, nxt="a:not(.property__list-item):-soup-contains('次ページ')")
     return fetchstate.single_list("ieichiba", page, _extract_ieichiba_cards(soup, base_url, filter_keywords, filters, page=page))
 
 
 # ---------------------------------------------------------------------------
 # 真野開発 アダプタ（地場業者自社HP。manokaihatsu.com）
-#   カード = li.estate-item（.item-price を持つもの＝物件カード、ナビ項目を排除）。価格 = .item-price（"500 万円"）。
+#   カード = li.estate-item のうち .item-price か /estate/post のリンクがある物。価格 = .item-price（"500 万円"。無ければ不明）。
 #   面積/所在地 = table.item-table の th↔td zip（"土地面積"/"所在地"）。所在地の列が無ければ、市町村名で始まる
 #   見出し h3.item-title が住所。詳細URL = a[href*='estate/post'] 。単一ページ。建築中・新築の建物は対象外。
 # ---------------------------------------------------------------------------
@@ -1275,19 +1281,16 @@ def _mano_card_specs(card):
 
 
 def parse_mano(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "li.estate-item"):
-        raise BotBlocked(f"真野開発 ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "真野開発", "li.estate-item")
     out, page = [], fetchstate.Page.of(soup)
     for card in soup.select("li.estate-item"):
-        pe = card.select_one(".item-price")
-        if not pe:
-            continue  # ナビ項目（物件でない li.estate-item）をスキップ
-        price = parse_price_man(pe.get_text(" ", strip=True))
+        pe, a = card.select_one(".item-price"), card.find("a", href=re.compile(r"/estate/post"))
+        if not (pe or a):
+            continue  # 価格欄も詳細リンクも無いのはナビ項目
+        price = parse_price_man(pe.get_text(" ", strip=True)) if pe else None
         specs = _mano_card_specs(card)
         location = specs.get("所在地", "").strip()
         area = _first_sqm(specs.get("土地面積", ""))
-        a = card.find("a", href=re.compile(r"/estate/post"))
         url = normalize_url(a["href"], base_url) if a else ""
         if not page.card(url):
             continue
@@ -1487,9 +1490,7 @@ def _u2_cards(soup, base_url, filter_keywords, filters, page=None):
 
 
 def parse_u2(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "li.result-list__panel"):
-        raise BotBlocked(f"U2JAPAN ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "U2JAPAN", "li.result-list__panel")
     read = _reader(_u2_cards, filter_keywords, filters, count="p.result__cnt",
                    pager="div.md-pager", nxt="link[rel=next]", zero="該当物件は0件でした")
     return _walk(first_html, base_url, session, read, fetchstate.Source(
@@ -1517,17 +1518,17 @@ def _yamaichiba_sqm(text):
 
 
 def parse_yamaichiba(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "article.list-article"):
-        raise BotBlocked(f"山いちば ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "山いちば", "article.list-article")
     out, page = [], fetchstate.Page.of(soup)
     detail_fetched = 0
     for card in soup.select("article.list-article"):
         h = card.find(["h2", "h3"])
         title = h.get_text(" ", strip=True) if h else ""
-        if "物件" not in title:
-            continue
         a = card.find("a", href=True)
+        if "物件" not in title:
+            if not title and (a or re.search(r"万円|物件\s*(?:No|番号|\d)", card.get_text())):
+                page.card("")   # 見出しを読めないのに物件の印がある
+            continue
         url = normalize_url(a["href"], base_url) if a else ""
         if not page.card(url):
             continue
@@ -1583,13 +1584,13 @@ def _sanrinbank_price(s):
 
 
 def parse_sanrinbank(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "ul.advise-list li"):
-        raise BotBlocked(f"山林バンク ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "山林バンク", "ul.advise-list li")
     out, page = [], fetchstate.Page.of(soup).read_paging(soup, base_url, nxt="div.more a[href*='/page/']")  # 「もっと山林を見る」
     for li in soup.select("ul.advise-list li"):
         raw = li.get_text(" ", strip=True)
         if "物件No" not in raw:
+            if "所在地" in raw and (li.find("a", href=True) or re.search(r"価\s*格", raw)):
+                page.card("")   # 物件Noが無くても所在地の欄がある行は「読めない」
             continue
         text = unicodedata.normalize("NFKC", raw)
         mloc = re.search(r"所在地\s*(.+?)\s*地\s*目", text)
@@ -1616,14 +1617,20 @@ def parse_sanrinbank(first_html, base_url, filter_keywords, filters, session):
 #   ページャ = ul.pagination の li.next a（"/page:N"）。2頁目以降は robots で不可＝上限・範囲制限。
 # ---------------------------------------------------------------------------
 
+def _bukken_items(soup, base_url, page):
+    """日本マウント・いなかも共通: 一覧の直下のリンクを数え、詳細の (URL, カード) を返す。"""
+    for card in soup.select("div.bukken-items > a[href]"):
+        if "/detail/" in card["href"]:
+            url = normalize_url(card["href"], base_url)
+            page.card(url)
+            yield url, card
+        elif card.select_one(".price") or re.search(r"物件No|万円", card.get_text()):
+            page.card("")   # 詳細でないリンクでも物件番号か価格があれば「読めない」
+
+
 def _resort_estate_cards(soup, base_url, filter_keywords, filters, page=None):
     out, page = [], page or fetchstate.Page()
-    for card in soup.select("div.bukken-items > a[href]"):
-        href = card.get("href", "")
-        if "/detail/" not in href:
-            continue
-        url = normalize_url(href, base_url)
-        page.card(url)
+    for url, card in _bukken_items(soup, base_url, page):
         card_text = card.get_text(" ", strip=True)
         mloc = re.search(r"静岡県\S*(?:「[^」]*」)?", card_text)
         location = mloc.group(0) if mloc else ""
@@ -1641,9 +1648,7 @@ def _resort_estate_cards(soup, base_url, filter_keywords, filters, page=None):
 
 
 def parse_resort_estate(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "div.bukken-items"):
-        raise BotBlocked(f"日本マウント ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "日本マウント", "div.bukken-items")
     read = _reader(_resort_estate_cards, filter_keywords, filters, pager="ul.pagination", nxt="li.next a[href]")
     return _walk(first_html, base_url, session, read, fetchstate.Source(
         "resort_estate", cap=12, wait=(4, 8)))
@@ -1699,9 +1704,7 @@ def _tokaiyajima_cards(soup, base_url, filter_keywords, filters, page=None):
 
 
 def parse_tokaiyajima(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "article.hentry"):
-        raise BotBlocked(f"東海ヤジマ ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "東海ヤジマ", "article.hentry")
     read = _reader(_tokaiyajima_cards, filter_keywords, filters, count="div.nav-next",
                    pager="div.nav-next", nxt="div.nav-next a:-soup-contains('»')")
     return _walk(first_html, base_url, session, read, fetchstate.Source(
@@ -1717,15 +1720,12 @@ def parse_tokaiyajima(first_html, base_url, filter_keywords, filters, session):
 
 def _resort_bukken_cards(soup, base_url, filter_keywords, filters, page=None):
     out, page = [], page or fetchstate.Page()
-    for card in soup.select("div.bukken-items > a[href]"):
-        href = card.get("href", "")
-        if "/detail/" not in href:
-            continue
-        url = normalize_url(href, base_url)
-        page.card(url)
+    for url, card in _bukken_items(soup, base_url, page):
         card_text = card.get_text(" ", strip=True).lstrip("☆").strip()
-        tokens = card_text.split(" ")
-        location = " ".join(tokens[:2]) if len(tokens) >= 2 else card_text[:20]
+        # 所在地は最初の市町村名で始まる語とその次の語（前に「新着」等が付いても同じ）。無ければ「読めない」
+        at = next((m.start() for m in re.finditer(r"(?<!\S)\S", card_text)
+                   if municipality.starts(card_text[m.start():], _MACHI_NAMES)), None)
+        location = "" if at is None else " ".join(card_text[at:].split(" ")[:2])
         if not page.want(filter_keywords, location, location):
             continue
         price = parse_price_man(card_text)
@@ -1736,9 +1736,7 @@ def _resort_bukken_cards(soup, base_url, filter_keywords, filters, page=None):
 
 
 def parse_resort_bukken(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "div.bukken-items"):
-        raise BotBlocked(f"いなかも家探し ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "いなかも家探し", "div.bukken-items")
     read = _reader(_resort_bukken_cards, filter_keywords, filters, count=".serch-result",
                    pager="nav.pager", nxt="li.next a[href]")
     return _walk(first_html, base_url, session, read, fetchstate.Source(
@@ -1794,9 +1792,7 @@ def _sanrin_net_card_specs(card):
 
 
 def parse_sanrin_net(first_html, base_url, filter_keywords, filters, session):
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "div.floatleft, div.floatright"):
-        raise BotBlocked(f"山林売買.net ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "山林売買.net", "div.floatleft, div.floatright")
     out, page = [], fetchstate.Page.of(soup).read_paging(soup, base_url, nxt="a:-soup-contains('山林をもっと見る')")
     for card in soup.select("div.floatleft, div.floatright"):
         a = card.find("a", href=re.compile(r"forest_detail"))
@@ -2024,6 +2020,8 @@ def _extract_suumo_rent_cards(soup, base_url, filter_keywords, filters, page=Non
         for row in card.select("table.cassetteitem_other tbody tr"):
             link = row.select_one("a.cassetteitem_other-linktext[href]")
             if not link:
+                if row.find("td"):
+                    page.card("")   # 詳細リンクの無い部屋の行は「読めない」（th だけの行は数えない）
                 continue
             url = normalize_url(link["href"], base_url)
             if not (page.card(url) and page.want(filter_keywords, location, location)):
@@ -2889,6 +2887,9 @@ def parse_tokyu_resort(first_html, base_url, filter_keywords, filters, session):
 #   単一ページ（実測3URLともページャなし。UT/OT合わせても100件未満）。
 # ---------------------------------------------------------------------------
 
+_TAKANE_CLOSED_RE = re.compile(r"成約(?:済み?)?|売止|申込(?:あり|有|中|済み?)?")   # 欄全体がこの表示
+
+
 def _extract_takane_cards(soup, base_url, filter_keywords, filters, page=None) -> list:
     out, page = [], page or fetchstate.Page()
     links = soup.select('a[title][href*="details.html"]')
@@ -2906,10 +2907,8 @@ def _extract_takane_cards(soup, base_url, filter_keywords, filters, page=None) -
             if "万円" in t or "億" in t:
                 price = parse_price_man(t)
                 break
-        if price is None:   # 価格欄が数値でない行は落とす。成約済/売止と読めれば対象外、他は「読めない」
-            if re.search(r"成約|売止|申込", tr.get_text()):
-                page.excluded += 1
-            else:
+        if price is None:   # 欄全体が成約・売止・申込の表示の行だけ対象外（備考の文の中の語では決めない）。他は「読めない」
+            if not page.out_of_scope(any(_TAKANE_CLOSED_RE.fullmatch("".join(td.get_text().split())) for td in tds)):
                 page.unreadable += 1
             continue
         area = None
@@ -2930,9 +2929,7 @@ def _extract_takane_cards(soup, base_url, filter_keywords, filters, page=None) -
 
 def parse_takane(first_html, base_url, filter_keywords, filters, session):
     """高根不動産アダプタ。単一ページ（実測でページャなし）。"""
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, 'a[title][href*="details.html"]'):
-        raise BotBlocked(f"高根不動産 ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "高根不動産", 'a[title][href*="details.html"]')
     page = fetchstate.Page.of(soup)
     return fetchstate.single_list("takane", page, _extract_takane_cards(soup, base_url, filter_keywords, filters, page=page))
 
@@ -2942,8 +2939,8 @@ def parse_takane(first_html, base_url, filter_keywords, filters, session):
 #   （TEL 0550-83-2222＝御殿場市局番。静岡県知事免許（６）第11512号。2026-09-05
 #   Invoke-WebRequestでフッタの会員票を直接確認。WebFetchが返した
 #   「株式会社十和／富士市」は誤読＝現物と食い違うため採用しない）。
-#   カード = table.station-table 内、価格 span.yachin を含む<tr>（直後に続く
-#   <tr><td colspan=6>説明文</td></tr> はspan.yachinを持たないため自然に除外される）。
+#   カード = 価格 span.yachin か詳細リンク(syousai/)を含む<tr>（直後に続く
+#   <tr><td colspan=6>説明文</td></tr> はどちらも持たないため自然に除外される）。
 #   td順序: [0]物件番号(詳細リンク) [1]価格 [2]住所1 [3]土地面積/私道面積 [4]地目/用途地域1
 #   [5]現況/引渡時期 [6]詳細。面積セルは "253m<sup>2</sup>...&nbsp;" のように<sup>で
 #   分断されるため _numeric_cell_text 必須。単一ページ（実測でページャなし）。
@@ -2951,14 +2948,17 @@ def parse_takane(first_html, base_url, filter_keywords, filters, session):
 
 def _extract_juwa_cards(soup, base_url, filter_keywords, filters, page=None) -> list:
     out, page = [], page or fetchstate.Page()
-    for price_span in soup.select("span.yachin"):
-        tr = price_span.find_parent("tr")
+    marks = soup.select('span.yachin, tr a[href*="syousai/"]')
+    for tr in {id(r or m): r for m in marks for r in [m.find_parent("tr")]}.values():   # 1行は1回
         tds = tr.find_all("td") if tr else []
         a = (tds[0].find("a", href=True) or tr.select_one('a[href*="syousai/"]')) if len(tds) >= 4 else None   # 商談中は番号欄にリンクが無い
+        price_span = tr.select_one("span.yachin") if tr else None
+        location = _numeric_cell_text(tds[2]) if a else ""
+        if not price_span and not municipality.starts(location, _MACHI_NAMES):
+            a = None   # 価格の欄が無い行は、所在地の欄が市町村名で始まる時だけ価格不明で残す
         if not page.card(normalize_url(a["href"], base_url) if a else ""):
             continue
         price = parse_price_man(_numeric_cell_text(price_span))
-        location = _numeric_cell_text(tds[2])
         area = _first_sqm(_numeric_cell_text(tds[3]))
         url = normalize_url(a["href"], base_url)
         row_text = tr.get_text(" ", strip=True)
@@ -2971,9 +2971,7 @@ def _extract_juwa_cards(soup, base_url, filter_keywords, filters, page=None) -> 
 
 def parse_juwa(first_html, base_url, filter_keywords, filters, session):
     """住和アダプタ。単一ページ（実測でページャなし）。"""
-    soup = BeautifulSoup(first_html, "html.parser")
-    if _page_blocked(first_html, soup, "span.yachin"):
-        raise BotBlocked(f"住和 ソフトブロック（{len(first_html)}B）: {base_url}")
+    soup = _open_list(first_html, base_url, "住和", 'span.yachin, a[href*="syousai/"]')
     page = fetchstate.Page.of(soup)
     return fetchstate.single_list("juwa", page, _extract_juwa_cards(soup, base_url, filter_keywords, filters, page=page))
 
@@ -3242,7 +3240,9 @@ def _extract_lifull_rent_cards(soup, base_url, filter_keywords, filters, page=No
     out, page = [], page or fetchstate.Page()
     for card in soup.select("div[class*=mergeBuilding]"):
         header = card.select_one(".moduleInner.prg-building")
-        if not header:
+        if not header:   # 見出し部の無い建物は部屋の行の数だけ「読めない」（行が無ければリンクか価格があれば1枚）
+            for _ in card.select("tr.prg-room") or card.select("a[href], .price")[:1]:
+                page.card("")
             continue
         label_el = header.select_one(".icon-bukkenType .bType")
         dtype = _rent_type_from_label(label_el.get_text(strip=True) if label_el else "")
