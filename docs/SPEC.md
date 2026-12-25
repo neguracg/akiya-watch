@@ -384,12 +384,12 @@ urls.yaml(sites)
 
 | idの前方一致 | 関数 | 方式 | サイト数 |
 |---|---|---|---|
-| `suumo_rent_` | `parse_suumo_rent` | ページャ「次へ」・最大20頁、bot対策検出+リトライ（#954で条件付き一覧URL＋`pc=50`へ変更。9市郡とも1頁に収まる。詳細リンクの無い部屋の行は「読めない」） | 8 |
+| `suumo_rent_` | `parse_suumo_rent` | ページャ「次へ」・最大20頁、bot対策検出+リトライ（#954で条件付き一覧URL＋`pc=50`へ変更。9市郡とも1頁に収まる。詳細リンクの無い部屋の行は「読めない」。部屋の行が0の建物は、建物名か所在地があれば「読めない」1枚） | 8 |
 | `suumo_` | `parse_suumo` | 同上（土地/中古戸建/キャンプ場土地圏のSUUMO。#954で中古戸建の熱海市・伊豆市を追加） | 35 |
 | `takken_` | `parse_takken` | ページャ（AJAX load）・最大20頁 | 9 |
 | `sumaimy_land_` | `parse_sumaimy_land` | ページャ（AJAX load、takkenと同基盤）・最大3頁。売買のため価格は総額(`parse_price_man`) | 9 |
 | `sumaimy_`（`sumaimy_land_`除く） | `parse_sumaimy_rent` | 同上。賃貸のため価格は月額(`parse_rent_man`) | 0（#954でsources_extraへ移動・関数は現存するが未使用） |
-| `lifull_rent_` | `parse_lifull_rent` | 一覧の`?page=N`（`<link rel=next>`／「次へ」）を最大4ページ追従・1ページ=1取得として`pacing`の待ち行列に載せる（2026-11-10 #954）。建物の見出し部が無い建物は部屋の行の数だけ「読めない」（行が無ければ、リンクか価格があれば1枚） | 5 |
+| `lifull_rent_` | `parse_lifull_rent` | 一覧の`?page=N`（`<link rel=next>`／「次へ」）を最大4ページ追従・1ページ=1取得として`pacing`の待ち行列に載せる（2026-11-10 #954）。建物の見出し部が無い建物は部屋の行の数だけ「読めない」（行が無ければ、リンクか価格があれば1枚）。`data-href`の無い部屋の行は「読めない」。見出し部があって部屋の行が0の建物は、建物名か所在地があれば「読めない」1枚。1つの建物は、見出し部と部屋の行の両方を含む一番内側の`mergeBuilding`の枠（他の見出し部まで含む枠は包むだけで建物ではない）。建物として数えた枠の内側の枠は数えない | 5 |
 | `lifull_`（`lifull_akiyabank`除く） | `parse_lifull` | 一覧の`?page=N`を最大10ページ追従（沼津中古=5ページ131件）。1ページ=1取得として`pacing`の待ち行列に載せ、202は待機して再試行（2026-11-10 #954。specsテーブルはth/td不一致時フォールバックあり） | 16 |
 | `ieichiba`（`ieichiba_shizuoka`/`ieichiba_shizuoka_camp`/`ieichiba_sanrin`） | `parse_ieichiba` | 1頁目だけ（「次ページ」あり＝上限・範囲制限。一覧に面積なし） | 3 |
 | `mano_` | `parse_mano` | 単一ページ。価格欄か`/estate/post`のリンクがある枠がカード（価格欄が無ければ価格不明で残し、所在地が読めなければ「読めない」）。表に所在地の列が無い物件は、市町村名（郡・県が前に付く形を含む）で始まる見出しだけを住所にする（宣伝文の見出しは「読めない」）。土地の表（地目・用途地域・建ぺい率の列）でない物件で「完成予定」「工事中」「建築中」「新築」とある物は、建築中の新築なので対象外。建物面積があれば種別ヒントは中古戸建。市町村名の判定は`municipality.py`（静岡県の35市町＋`filters.camp.tiers`＋都県名が前に付く住所の形。`kodate_result_`と共通） | 1 |
@@ -398,12 +398,12 @@ urls.yaml(sites)
 | `snjhkk_` | `parse_snjhkk` | 1頁目だけ（市町別URL・Shift_JIS/cp932。30件超の市町は上限・範囲制限。会員限定の枠`div.list_block3`は対象外に数える） | 6 |
 | `u2_` | `parse_u2` | ページャ（`link[rel=next]`・最大8頁） | 1 |
 | `yamaichiba_` | `parse_yamaichiba` | 単一ページ＋詳細ページ補完（最大6件）。見出しを読めない記事は、リンク・価格・物件番号のどれかがあれば「読めない」 | 1 |
-| `sanrinbank_` | `parse_sanrinbank` | 全国トップだけ（所在地一致抽出。続きがあるので上限・範囲制限）。「物件No」が無くても所在地の欄がある行（リンクか価格の欄あり）は「読めない」 | 1 |
-| `resort_estate_` | `parse_resort_estate` | ページャ（`li.next`・最大12頁。2頁目以降はrobotsで不可＝上限・範囲制限）。一覧の直下の`/detail/`でないリンクは、物件番号か価格があれば「読めない」（`resortbukken_`と共通） | 2 |
+| `sanrinbank_` | `parse_sanrinbank` | 全国トップだけ（所在地一致抽出。続きがあるので上限・範囲制限）。「物件No」が無くても所在地の欄がある行（リンクか価格の欄あり）は「読めない」。リンクの無い行も「読めない」（一覧のURLを物件のURLにしない） | 1 |
+| `resort_estate_` | `parse_resort_estate` | ページャ（`li.next`・最大12頁。2頁目以降はrobotsで不可＝上限・範囲制限）。一覧の直下の`/detail/`でないリンクは、物件番号か価格があれば「読めない」（`resortbukken_`と共通）。静岡県・山梨県などの県名の所在地は「」の外だけで判定し、市町村名（`municipality.py`）が無ければ「読めない」（別荘地名から市町は補わない）。県名の無いカードは本文で判定 | 2 |
 | `izuhighland_` | `parse_izuhighland` | リンク監視型（価格・面積なし） | 1 |
 | `tokaiyajima_` | `parse_tokaiyajima` | ページャ（「»」のリンク・最大12頁） | 1 |
 | `resortbukken_` | `parse_resort_bukken` | ページャ（`li.next`・最大12頁）。所在地は本文の先頭から見て最初の市町村名（`municipality.py`）で始まる語とその次の語（無ければ「読めない」） | 3 |
-| `sanrin_net` | `parse_sanrin_net` | トップだけ（続き`buy.php`があるので上限・範囲制限） | 1 |
+| `sanrin_net` | `parse_sanrin_net` | トップだけ（続き`buy.php`があるので上限・範囲制限）。詳細リンクが無くても価格か所在地がある枠は「読めない」 | 1 |
 | `furusato_` | `parse_furusato` | 単一ページ | 1 |
 | `shinrin_` | `parse_shinrin` | 単一ページ（価格なし・新着監視用） | 1 |
 | `ez_` | `parse_ez` | 単一ページ（`dl.item`のdt/dd。末尾クラスh4item/h6itemがページで異なるため共通の"item"のみで選択） | 2 |
@@ -418,7 +418,7 @@ urls.yaml(sites)
 | `kodate_result_` | `parse_kodate_result`（`kodate_result.py`） | 地場業者の同型一覧`/kodate/…/result/<市町>.html`。`li.pager-next`の実リンク・最大10頁・30件/頁・「N件中」。種別欄が「新築」で始まる行は対象外。所在地は`td.cell1`の行のうち沿線・駅・バス停・徒歩の行を除き、市町村名（`municipality.py`）を含む最後の行（無ければ「読めない」）。土地面積は見出し行の語順で決めた枠が「面積1つと但し書き（公簿・実測・登記・登記簿・台帳）」だけの時に読み（全角の数字も読む）、読めなければ不明（全件不明は警告ログ）。1枠に面積が2つあれば不明 | 0（`urls.yaml`には未登録。URLは本人の承認後） |
 | `kankocho_ksi` | `parse_kankocho_ksi` | 単一ページのみ（物件があれば上限・範囲制限。0件は根拠が未登録で「失敗」。W3で有効化。`robots_allowed()`のAllow範囲がクエリ無し・1頁目のみのためページャ追従・pageSize付与はしない）。Next.js RSCペイロードの `\"` エスケープ済みJSONを正規表現で抽出 | 1 |
 | `chintai_net_` | `parse_chintai_net` | ページャ（「次へ」`?p=N`・最大30頁）。1カード=1部屋（`article.c-cassette-list`）。建物種別の表示が無く種別は「賃貸その他」 | 1 |
-| `eheya_` | `parse_eheya` | ページャ（「次へ」リンク）・最大20頁 | 2 |
+| `eheya_` | `parse_eheya` | ページャ（「次へ」リンク）・最大20頁。部屋が0の建物は、建物名か所在地があれば「読めない」1枚 | 2 |
 | `jmty_` | `parse_jmty` | ページャ（`rel=next`）・最大3頁 | 3（#954でjmty_rent_shizuokaをsources_extraへ移動） |
 | `sjkk_` | `parse_sjkk` | 単一ページ（POST専用フォームのため追従なし＝上限・範囲制限） | 0（#954でsources_extraへ移動・関数は現存するが未使用） |
 | `vhouse_` | `parse_vhouse` | リンク監視型（価格なし・JS描画のため） | 0（#954でsources_extraへ移動・関数は現存するが未使用） |
