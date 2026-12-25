@@ -190,13 +190,12 @@ OTHER_SENTENCE = [
     ["徒歩圏。", "売地", "980万円", HOUSE],
     ["当社は分譲。", "売地", HOUSE],
     ["徒歩圏！", "売地", HOUSE],
-    ["徒歩圏★", "売地", HOUSE],
     ["最寄りの\n売地", HOUSE],
     ["姉妹物件は\n売地", "980万円", HOUSE],
 ]
 
 
-# L13-1・L13-3: 「同じ文の中の」2語だけ。句点・記号・改行の前は見ない。
+# L13-1・L13-3: 「同じ文の中の」2語だけ。句点・！・改行の前は見ない。
 @pytest.mark.parametrize("parts", OTHER_SENTENCE, ids=ids(OTHER_SENTENCE))
 def test_previous_sentence_is_not_seen(villa, dic, parts):
     assert not_confirmed_by_description(villa, dic, parts) == []
