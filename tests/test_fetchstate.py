@@ -161,7 +161,7 @@ def test_shortfall_below_one_page_with_pager(declared, ok):
              pg(ids(21, 39), declared=declared, pager=True, last_page=2)], page_size=20, has_declared=True)
     if ok:
         out = r()
-        assert (out.state, out.declared, out.raw) == (fs.DONE, 40, 39)
+        assert (out.state, out.declared, out.raw) == (fs.LIMITED, 40, 39)   # 契約M1
     else:
         assert bad(r).state == fs.PARTIAL
 
