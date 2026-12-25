@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""契約P6（統括の裁定）の1・2・4・5・6の追補。AW-20261225-HO02
+"""契約P6（統括の裁定）の1・2・4・5・6と、P7の7（壊れた上限）の追補。AW-20261225-HO02
 
 固定済みの test_screen_rep_marks.py・test_screen_tab_filters.py・test_screen_house_towns.py は変えない。
 裁定6の「NGログ・消滅・サマリのタブ判定」は test_screen_house_towns の
@@ -84,7 +84,7 @@ def test_restore_removes_pressed_mark_and_marks_hiding_the_row(make_world, press
     assert back.urls() == [urls[0]] and back.urls("new") == [urls[2]]
 
 
-# ---------------------------------------------------------------- 裁定2（代表の印は今のタブの掲載だけ）
+# ---------------------------------------------------------------- 裁定2（差し替え後。代表の印はどのタブの物でも使う）
 def _first_in_other_tab(make_world, kind):
     """先頭の甲社は別のタブ（キャンプ用の収集先、または住宅の更地）、乙社は中古戸建。同じ行。"""
     tab, other = ("camp", CAMP) if kind == "キャンプ用" else ("home", SARACHI)
@@ -95,32 +95,62 @@ def _first_in_other_tab(make_world, kind):
 
 
 @pytest.mark.parametrize("kind", ["キャンプ用", "更地"])
-def test_mark_of_first_listing_in_another_tab_is_not_used(make_world, kind):
-    """裁定2・4: 別のタブの掲載の印は、このタブの行を消さず★も点けない。その掲載のタブでは効く。"""
+def test_other_tab_mark_hides_the_row_and_can_be_restored_here(make_world, kind):
+    """裁定2: 別のタブの代表の非表示でも行は隠れ、このタブの非表示の欄に出て、そこから戻せる。"""
     result, ((ua, ka), (ub, _)), other = _first_in_other_tab(make_world, kind)
-    ie, there = browse(result, ("tab", other), tab=IE,
-                       storage=stored(**{FAV: plain_marks(ka), HIDDEN: plain_marks(ka)}))
-    assert ie.urls() == [ub] and ie.row(ub)["star"] == "☆"
-    assert ie.urls("fav") == [] and ie.urls("hidden") == []
-    assert there.urls() == [] and there.urls("fav") == [ua] and there.urls("hidden") == [ua]
+    start, back, there = browse(result, ("press", "hidden", ua, "戻す"), ("tab", other), tab=IE,
+                                storage=stored(**{HIDDEN: plain_marks(ka)}))
+    assert start.urls() == [] and start.urls("new") == [] and start.urls("hidden") == [ua]
+    assert back.marks(HIDDEN) == [] and back.urls() == [ub] and back.urls("hidden") == []
+    assert there.urls() == [ua]
 
 
 @pytest.mark.parametrize("kind", ["キャンプ用", "更地"])
-def test_unstar_and_restore_keep_the_other_tab_mark(make_world, kind):
-    """裁定2・4: このタブの★消し・「戻す」は、別のタブの掲載の印を残す。"""
+def test_other_tab_star_lights_the_row_and_is_cleared_here(make_world, kind):
+    """裁定2・4: 別のタブの代表の★はこのタブの行も点け、★を消すと点けている印が全部消える。"""
     result, ((_, ka), (ub, kb)), other = _first_in_other_tab(make_world, kind)
-    _, off = browse(result, ("press", "main", ub, "★"), tab=IE,
-                    storage=stored(**{FAV: plain_marks(ka, kb)}))
-    assert off.marks(FAV) == [ka] and off.row(ub)["star"] == "☆"
+    for marks in ([ka], [ka, kb]):
+        start, off, there = browse(result, ("press", "main", ub, "★"), ("tab", other), tab=IE,
+                                   storage=stored(**{FAV: plain_marks(*marks)}))
+        assert start.row(ub)["star"] == "★", marks
+        assert off.marks(FAV) == [] and off.row(ub)["star"] == "☆" and off.urls("fav") == [], marks
+        assert there.urls("fav") == [], marks
+
+
+@pytest.mark.parametrize("kind", ["キャンプ用", "更地"])
+def test_restore_here_also_clears_the_other_tab_mark(make_world, kind):
+    """裁定2・4: 表示中の掲載の欄の「戻す」は、行を隠している別のタブの代表の印も消す。"""
+    result, ((ua, ka), (ub, kb)), other = _first_in_other_tab(make_world, kind)
     start, back, there = browse(result, ("press", "hidden", ub, "戻す"), ("tab", other), tab=IE,
                                 storage=stored(**{HIDDEN: plain_marks(ka, kb)}))
-    assert start.urls() == [] and start.urls("hidden") == [ub]
-    assert back.marks(HIDDEN) == [ka] and back.urls() == [ub]
-    assert there.urls() == []
+    assert start.urls() == [] and ub in start.urls("hidden")
+    assert back.marks(HIDDEN) == [] and back.urls() == [ub]
+    assert there.urls() == [ua]
+
+
+@pytest.mark.parametrize("kind", ["キャンプ用", "更地"])
+def test_other_tab_mark_is_not_listed_when_no_row_would_appear(make_world, kind):
+    """裁定2: 今の条件で出ない行を隠している別のタブの印は、このタブの非表示の欄に出さない。"""
+    result, ((ua, ka), _), _ = _first_in_other_tab(make_world, kind)
+    start, high, again = browse(result, ("type", "priceMinInput", "9000"), ("type", "priceMinInput", ""),
+                                tab=IE, storage=stored(**{HIDDEN: plain_marks(ka)}))
+    assert start.urls("hidden") == [ua]
+    assert high.urls() == [] and high.urls("hidden") == []
+    assert again.urls("hidden") == [ua]
+
+
+def test_other_tab_mark_that_hides_nothing_is_not_listed(make_world):
+    """裁定2: 代表でも表示中でもない別のタブの掲載の印は、行を隠さず非表示の欄にも出ない。"""
+    w = make_world([site("h_b", "乙社"), site("c_a", "甲社", tab="camp")])
+    result = w.run(h_b=ok(house("b1")), c_a=ok(land("a1")))
+    assert result.order == ["h_b", "c_a"]
+    (ub, _), (_, ka) = _at(w, result, ("h_b", "b1"), ("c_a", "a1"))
+    ie, = browse(result, tab=IE, storage=stored(**{HIDDEN: plain_marks(ka)}))
+    assert ie.urls() == [ub] and ie.urls("hidden") == []
 
 
 def test_first_listing_of_this_tab_counts_even_when_filtered_out(make_world):
-    """裁定2・4: 今のタブに属する代表は、絞り込みで表示されなくても印が効き、「戻す」で消せる。"""
+    """裁定2・4: 代表の掲載は、絞り込みで表示されなくても印が効き、「戻す」で消せる。"""
     w = make_world([site("h_a", "甲社"), site("h_b", "乙社")])
     result = w.run(h_a=ok(house("a1")), h_b=ok(house("b1")))
     (ua, ka), (ub, _) = _at(w, result, ("h_a", "a1"), ("h_b", "b1"))
@@ -173,6 +203,22 @@ def test_one_broken_item_does_not_inherit_min(world):
     _, inputs = _floors(world.result, {"min": 500, "minSarachi": 500, "minIe": "abc",
                                        "minCamp": 600, "minRent": 15})
     assert inputs == {SARACHI: "500", IE: "", CAMP: "600", RENT: "15"}
+
+
+# ---------------------------------------------------------------- P7の7（壊れた価格の上限）
+@pytest.mark.parametrize("bad", ["abc", "300", True, {}, [1]], ids=["文字", "数字の文字列", "真偽値", "辞書", "配列"])
+def test_broken_ceilings_are_absent(make_world, bad):
+    """P7の7: 数でも null でもない上限は項目が無い扱い（更地1500・家付き3000・他は無し）。書き戻さない。"""
+    w = make_world([site("h_a", "甲社"), site("c_a", "乙社", tab="camp"),
+                    site("r_a", "丙社", tab="rent", path="chintai")])
+    result = w.run(h_a=ok(land("L1500", price=1500), land("L1501", LOC2, price=1501),
+                          house("H3000", price=3000), house("H3001", LOC2, price=3001)),
+                   c_a=ok(land("C9000", price=9000, area=1500)), r_a=ok(rent("R90", price=90)))
+    broken = {"min": 0, **{k: bad for k in CEILINGS}}
+    got = _walk(result, storage=stored(**{PRICE: broken}))
+    assert {t: _names(got[t]) for t in TABS} == {SARACHI: ["L1500"], IE: ["H3000"], CAMP: ["C9000"], RENT: ["R90"]}
+    assert {t: got[t]["priceMax"] for t in TABS} == {SARACHI: "1500", IE: "3000", CAMP: "", RENT: ""}
+    assert {k: got[RENT].price()[k] for k in CEILINGS} == CEILINGS
 
 
 # ---------------------------------------------------------------- 裁定6（表示中の掲載の値を使う）
