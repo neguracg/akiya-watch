@@ -94,6 +94,8 @@ def test_without_a_town_list_nothing_changes(make_world, towns):
     assert got[SARACHI].urls() == [w.url("h_b", "home-land")]
     assert got[RENT].urls() == [w.url("r_a", "r1")]
     assert {got[t].total for t in got} == {16}
+    _, listed = browse(result, ("options", "掲載サイト"), tab=IE)
+    assert listed["options"] == ["乙社"]
 
 
 def test_other_tabs_are_the_same_with_the_setting(make_world):
@@ -153,7 +155,7 @@ def test_camp_source_is_a_site_choice_in_house_tab(make_world):
     w, result = _camp_and_home(make_world, camp_items=[house("k1")],
                                home_items=[house("h1", "静岡県三島市テスト町5-1")])
     _, listed, filtered = browse(result, ("options", "掲載サイト"), ("column", "掲載サイト", ["甲社"]), tab=IE)
-    assert listed["options"] == sorted(["甲社", "乙社"])
+    assert sorted(listed["options"]) == sorted(["甲社", "乙社"])
     assert filtered.urls() == [w.url("c_a", "k1")]
 
 

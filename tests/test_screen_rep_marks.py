@@ -105,6 +105,17 @@ def test_unmatched_mark_keeps_saved_content(make_world):
     assert off.marks(FAV) == [] and off.urls("fav") == []
 
 
+def test_old_string_array_marks_still_work(make_world):
+    """P1: 旧形式（key の文字列の配列）で保存した★・非表示も、そのまま効く。"""
+    w = make_world([site("h_a", "甲社")])
+    result = w.run(h_a=ok(house("a1"), house("a2", LOC2)))
+    u1, u2 = w.url("h_a", "a1"), w.url("h_a", "a2")
+    k1, k2 = prop(result, "h_a", "a1")["key"], prop(result, "h_a", "a2")["key"]
+    ie, = browse(result, tab=IE, storage=stored(**{FAV: [k1], HIDDEN: [k2]}))
+    assert ie.urls() == [u1] and ie.row(u1)["star"] == "★"
+    assert ie.urls("fav") == [u1] and ie.urls("hidden") == [u2]
+
+
 # ---------------------------------------------------------------- 是正: 表示する掲載
 def test_house_is_shown_when_first_listing_belongs_to_another_tab(make_world):
     """P1・受入QA3: 先頭がキャンプ用・土地でも、同じ行の中古戸建が家付き土地に出る。他のタブは変えない。"""
