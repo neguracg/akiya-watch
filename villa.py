@@ -3,8 +3,8 @@
 # @owns 物件が別荘地の中にあるかの判定
 
 契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L13 が先の項より優先。L13-8 まで）。設計: 20261225_villa_filter_design.md。
-説明欄（カードの説明の要素）は docs/tasks/20261226_ho06_contract.md の Q・V。
-確定は「許す形」（A=_address_head＋_A_TAIL、B=_affirms、C=_C_TAIL）に当てはまる時だけ。打ち消し語の一覧（N の節）は、
+説明欄（カードの説明の要素）と、題名の先頭の名前＋所在地の大字（T）は docs/tasks/20261226_ho06_contract.md の Q・R・V。
+確定は「許す形」（A=_address_head＋_A_TAIL、B=_affirms、C=_C_TAIL、T=_title_ids）に当てはまる時だけ。打ち消し語の一覧（N の節）は、
 確定でない名前を N と「名前だけ」に分けるためにあり、そこに無い言い回しが確定になる事は無い。
 保存するのは id・根拠の種類・欄・辞書の版だけで、原文の引用は持たない。
 このモジュールは watch を読まない（標準ライブラリと、大字の表を持つ fujiview だけ）。
@@ -24,7 +24,7 @@ CONFIRMED, UNKNOWN, NONE, STALE, OFF = "確定", "不明", "", "未再判定", "
 _COLUMNS = ("id", "name", "aliases", "towns", "status", "evidence", "note")
 _USED = "確認済"
 _STATUSES = (_USED, "未確認", "別荘地でない")
-_STRENGTH = {"A": 4, "B": 3, "C": 2, "名前だけ": 1, "N": 0}
+_STRENGTH = {"A": 5, "B": 4, "C": 3, "T": 2, "名前だけ": 1, "N": 0}
 
 # ---- 照合の正規化（L6）。以下の正規表現はすべて正規化した後の文字に当てる（全角の括弧・数字は半角になる）
 _DASHES = str.maketrans({c: "ー" for c in "ｰ−－‐‑–—-"})
@@ -269,9 +269,10 @@ _OPEN = r"[「『【(\[]*"
 _CLOSE = r"[」』】)\]]*"
 _KIND = r"(?:別荘地|分譲地)?"
 _PARTICLE = r"(?:の|を|が|に|へ|は)?"
+_NOT = r"(?:で(?:は)?(?:ない|なく|無い|ありません|ございません)|じゃ(?:ない|ありません))"   # 「ではない」の類
 _PHASE = r"(?:第?[0-9]+(?:期|丁目|区画)|の一角)*"
 _NEG_WORDS = (
-    r"(?:外(?![観壁構装灯])|以外|区域外|エリア外|で(?:は)?(?:ない|なく|無い|ありません|ございません)|じゃ(?:ない|ありません)"
+    r"(?:外(?![観壁構装灯])|以外|区域外|エリア外|" + _NOT +
     r"|近く|近隣|近接|隣|まで|から|より|方面|入口|入り口|手前|望[むめみま]|見え|見下ろ|見渡|にも|他の|別の"
     r"|管理事務所|管理センター|管理棟|事務所|センター|バス停|停留所|そば|傍|周辺|付近|向かい|麓|行き|経由)"
 )
@@ -307,6 +308,72 @@ def _has_unnamed(text: str) -> bool:
         not (_NEG_BEFORE.search(text[:m.start()]) or _NEG_AFTER.match(text, m.end()) or _denied_after(text, m.end()))
         for m in _UNNAMED.finditer(text)
     )
+
+
+# ---- T 題名の先頭の名前＋所在地の大字（契約ho06 R・V1・V2・V6・V9）。迷う形は T にしない
+_OPENER = re.compile(r"[【\[「『(〔《]?")
+_TITLE_SUFFIX = re.compile(r"(?:[」』】)\]〕》]|別荘分譲地|別荘地|分譲地|第?[0-9]+(?:期|丁目|区画)|区画)*")
+_TITLE_NEXT = re.compile(   # 名前（と付け足し）の直後にあれば T にしない
+    r"[ぁ-ゖ内外]"
+    r"|" + _NEG_WORDS + r"|" + _POSITION +
+    r"|徒歩|車|バス|タクシー|約?[0-9][0-9.,]*(?:分|km|m(?!2)|キロ|メートル)"   # 交通・距離（m2 は面積）
+    r"|風|並み|月極|駐車|大浴場|管理会社|温泉(?:大?浴場|施設|会館)|" + _FACILITY.pattern
+)
+_TITLE_WORDS = re.compile(   # 題名のどこかにあれば T にしない
+    _DOUBT.pattern +
+    r"|近く|近隣|近接|隣接|付近|至近|以外|エリア外|別荘地外|分譲地外|姉妹|成約|売約|(?:他|別)の物件"
+)
+# 名前の後ろの「ではない」。今の判定が N にしない形（内・の中・区域を挟む）もある
+_NOT_INSIDE = re.compile(r"(?:[」』】)\]〕》]|別荘分譲地|別荘地|分譲地|内|の中|区域)*" + _NOT)
+
+
+def _full_name(area, name: str) -> bool:
+    """短縮名（正式名より短い一部。ヶ/ケ・が/ガは同じ）でも地区名でもないか。正式名は使える。"""
+    def fold(value):
+        return value.replace("ケ", "ヶ").replace("ガ", "が")
+    formal = _norm(area["name"])
+    short = len(name) < len(formal) and fold(name) in fold(formal)
+    return name == formal or not (short or name.endswith("地区"))
+
+
+def _oaza_matches(dic, area, machi: str, location) -> bool:
+    """所在地欄が、掲載の市町＋辞書のその id の大字で始まるか。より長い実在の大字に当たる時は長い方で見る。"""
+    rest = re.sub("^" + _PREFECTURE, "", _norm(location))
+    if not rest.startswith(machi):
+        return False
+    rest = re.sub(r"^(?:大字|字)", "", rest[len(machi):])
+    oaza = max((o for o in dic.oaza.get(machi, ()) if rest.startswith(o)), key=len, default="")
+    return (machi, oaza) in area["places"] and bool(oaza) and not re.match(r"付近|周辺|近く|他|外", rest[len(oaza):])
+
+
+def _title_ids(dic, machi: str, location, headline) -> set:
+    """題名の先頭の名前と所在地の大字がそろう id（契約R1の4を除く条件）。打ち消しは呼び出し側で引く。"""
+    text = _lines(headline)
+    found = _occurrences(dic, text)
+    if not found or _TITLE_WORDS.search(text):
+        return set()
+    start, end, ids = found[0]
+    if (not _OPENER.fullmatch(text, 0, start) or end - start <= 2
+            or _TITLE_NEXT.match(text, _TITLE_SUFFIX.match(text, end).end())):
+        return set()
+    return {i for i in ids
+            if dic.areas[i]["status"] == _USED
+            and all(i in others for _, _, others in found)   # 別の名前が題名に無い
+            and _full_name(dic.areas[i], text[start:end])
+            and _oaza_matches(dic, dic.areas[i], machi, location)}
+
+
+def _denied_ids(dic, fields, machi: str, towns) -> set:
+    """どれかの欄で名前が打ち消されている id。T を止めるためだけに使い、記録には足さない。"""
+    denied = set()
+    for where, raw in fields:
+        text = _lines(raw)
+        gaps = _gaps(raw) if where in ("説明", _COMMENT) else frozenset()
+        for start, end, ids in _occurrences(dic, text):
+            if (_NOT_INSIDE.match(text, end)
+                    or _basis(where, text, start, end, dic, machi, towns, gaps) == "N"):
+                denied.update(ids)
+    return denied
 
 
 # ---------------------------------------------------------------- 辞書（L1）
@@ -439,7 +506,8 @@ def judge(dic, *, machi, location, headline, description="", comment="") -> dict
     machi = _norm(machi)
     towns = _town_names(dic, machi)
     best, unnamed = {}, False
-    for where, raw in (("所在地", location), ("見出し", headline), ("説明", description)):
+    fields = (("所在地", location), ("見出し", headline), ("説明", description))
+    for where, raw in fields:
         text = _lines(raw)
         gaps = _gaps(raw) if where == "説明" else frozenset()   # 所在地・見出しの判定は変えない（L13-1）
         unnamed = unnamed or _has_unnamed(text)
@@ -457,6 +525,12 @@ def judge(dic, *, machi, location, headline, description="", comment="") -> dict
     for area_id in _comment_confirmed(dic, comment, machi, towns):
         if best.get(area_id, {}).get("basis") not in ("A", "B", "C"):
             best[area_id] = {"id": area_id, "basis": "B", "where": "説明"}
+    titled = _title_ids(dic, machi, location, headline)
+    if titled:   # 説明欄は、使わなかった時（契約Q4）でも打ち消しは見る
+        titled -= _denied_ids(dic, (*fields, (_COMMENT, comment)), machi, towns)
+    for area_id in titled:   # 題名の先頭の名前は、上の見出しの判定で必ず best にある
+        if _STRENGTH[best[area_id]["basis"]] < _STRENGTH["T"]:
+            best[area_id] = {"id": area_id, "basis": "T", "where": "見出し"}
     return {
         "villa": [best[i] for i in sorted(best)],
         "villa_dict": dic.version,
@@ -475,8 +549,9 @@ def _state(dic, record):
     saved = record if not stale else judge(
         dic, machi=machi, location=record.get("location"), headline=record.get("text"))
     items = [v for v in saved.get("villa") or [] if dic.areas.get(v["id"], {}).get("status") == _USED]
+    usable = ("A", "B", "C") if stale else ("A", "B", "C", "T")   # 判定し直しは説明を見られないので T を使わない
     confirmed = sorted(v["id"] for v in items
-                       if v["basis"] in ("A", "B", "C") and machi in dic.areas[v["id"]]["towns"])
+                       if v["basis"] in usable and machi in dic.areas[v["id"]]["towns"])
     if confirmed:
         return CONFIRMED, confirmed
     if stale:

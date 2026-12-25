@@ -2,7 +2,7 @@
 
 # @owns 画面の「別荘地を除く」切替（状態・件数・目印）と、判定の結果を記録・画面・CSVへ渡す形
 
-契約の正本: docs/tasks/20261225_r13_contract.md の P4・P7（説明欄は 20261226_ho06_contract.md の Q・V）。判定そのものは villa.py だけが持ち、ここは呼ぶだけ。
+契約の正本: docs/tasks/20261225_r13_contract.md の P4・P7（説明欄と題名の先頭の名前は 20261226_ho06_contract.md の Q・R・V）。判定そのものは villa.py だけが持ち、ここは呼ぶだけ。
 辞書は run()・rebuild() の初めに1回読み、filters に載せて _make_record と報告へ渡す（attach）。
 辞書を載せていない filters では、何も足さない。説明文の引用は、記録にもページにも入れない。
 """
@@ -72,6 +72,8 @@ def _why(item: dict) -> str:
         return f"{where}に「内」などの記載"
     if basis == "C":
         return "見出しが名前と種類だけ"
+    if basis == "T":
+        return "題名の先頭に名前（所在地の大字も一致）"
     return f"{where}に名前（近く・外などの書き方）" if basis == "N" else f"{where}に名前"
 
 
