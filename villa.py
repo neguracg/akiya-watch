@@ -3,7 +3,7 @@
 # @owns 物件が別荘地の中にあるかの判定
 
 契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L13 が先の項より優先。L13-8 まで）。設計: 20261225_villa_filter_design.md。
-説明欄（カードの説明の要素）と、題名の先頭の名前＋所在地の大字（T）は docs/tasks/20261226_ho06_contract.md の Q・R・V・X。
+説明欄（カードの説明の要素）と、題名の先頭の名前＋所在地の大字（T）は docs/tasks/20261226_ho06_contract.md の Q・R・V・X・Y。
 確定は「許す形」（A=_address_head＋_A_TAIL、B=_affirms、C=_C_TAIL、T=_title_ids）に当てはまる時だけ。打ち消し語の一覧（N の節）は、
 確定でない名前を N と「名前だけ」に分けるためにあり、そこに無い言い回しが確定になる事は無い。
 保存するのは id・根拠の種類・欄・辞書の版だけで、原文の引用は持たない。
@@ -316,8 +316,8 @@ _TITLE_SUFFIX = re.compile(r"(?:[」』】)\]〕》]|別荘分譲地|別荘地|�
 _TITLE_NEXT = re.compile(   # 名前（と付け足し）の直後にあれば T にしない
     r"[ぁ-ゖ内外]|風|並み|月極|駐車|大浴場|管理会社|温泉(?:大?浴場|施設|会館)|" + _FACILITY.pattern
 )
-_TITLE_NEXT_WORD = re.compile(   # 同じ位置から空白・記号を飛ばした最初の語にあれば T にしない（X1〜X3）
-    r"(?:[^\w]|[_ー〇])*(?:" + _NEG_WORDS + r"|" + _POSITION +
+_TITLE_NEXT_WORD = re.compile(   # 同じ位置から空白・記号を飛ばした最初の語にあれば T にしない（X1〜X3・Y3）
+    r"(?:[^\w]|[_ー〇])*(?:" + _NEG_WORDS + r"|" + _POSITION + r"|前の|下の|対面"
     r"|徒歩|車|バス|タクシー|約?[0-9][0-9.,]*(?:分|km|m(?!2)|キロ|メートル)"   # 交通・距離（m2 は面積）
     r"|[東西南北]{1,3}(?:隣|側の))"   # 「東隣の家」「南側の一般住宅」。「南側道路の土地」は落とさない
 )
@@ -325,8 +325,13 @@ _TITLE_WORDS = re.compile(   # 題名のどこかにあれば T にしない
     _DOUBT.pattern +
     r"|近く|近隣|近接|隣接|付近|至近|以外|エリア外|別荘地外|分譲地外|姉妹|成約|売約|(?:他|別)の物件"
 )
-# 名前の後ろの「ではない」。今の判定が N にしない形（内・の中・区域を挟む）もある
-_NOT_INSIDE = re.compile(r"(?:[」』】)\]〕》]|別荘分譲地|別荘地|分譲地|内|の中|区域)*" + _NOT)
+# 名前の後ろの否定。今の判定が N にしない形（敷地・区域などの語を挟む）もある（V2・Y2）。「外観」「外壁」の外は否定でない
+_NOT_INSIDE = re.compile(
+    r"(?:[」』】)\]〕》]|の?(?:別荘分譲地|別荘地|分譲地|管理区域|区域|敷地|エリア)|内|の中)*"
+    r"(?:" + _NOT + r"|外(?![観壁構装灯])|に?は含まれ(?:ない|ません))"
+)
+# どの欄にあっても T にしない。名前と離れていてよい（Y1）。「区域外」は都市計画区域外などがあるので本文では見ない
+_OUTSIDE = re.compile(r"(?:別荘地|分譲地)(?:外(?![観壁構装灯])|" + _NOT + r")")
 
 
 def _full_name(area, name: str) -> bool:
@@ -529,8 +534,10 @@ def judge(dic, *, machi, location, headline, description="", comment="") -> dict
         if best.get(area_id, {}).get("basis") not in ("A", "B", "C"):
             best[area_id] = {"id": area_id, "basis": "B", "where": "説明"}
     titled = _title_ids(dic, machi, location, headline)
-    if titled:   # 説明欄は、使わなかった時（契約Q4）でも打ち消しは見る
-        titled -= _denied_ids(dic, (*fields, (_COMMENT, comment)), machi, towns)
+    if titled:   # 打ち消しは、説明欄を使わなかった時（契約Q4）でも見る
+        every = (*fields, (_COMMENT, comment))
+        outside = any(_OUTSIDE.search(_lines(raw)) for _, raw in every)
+        titled = set() if outside else titled - _denied_ids(dic, every, machi, towns)
     for area_id in titled:   # 題名の先頭の名前は、上の見出しの判定で必ず best にある
         if _STRENGTH[best[area_id]["basis"]] < _STRENGTH["T"]:
             best[area_id] = {"id": area_id, "basis": "T", "where": "見出し"}
