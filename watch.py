@@ -307,6 +307,7 @@ def robots_allowed(url: str, session: requests.Session) -> bool:
             resp = session.get(robots_url, timeout=10, headers=HEADERS)
             cache[robots_url] = [] if resp.status_code >= 400 else _parse_robots_groups(resp.text)
         groups = cache[robots_url]
+    except refresh.OffSite: raise   # --refresh で止めた送信は「可」にしない（契約Z2）
     except Exception:
         return True
     rules = _robots_group_for(groups, HEADERS["User-Agent"])
@@ -348,7 +349,7 @@ def fetch(url: str, session: requests.Session) -> tuple[int, str]:
                 r.encoding = "cp932"
             box["v"] = (r.status_code, r.text)
         except Exception as e:
-            box["v"] = (0, e if isinstance(e, fetchstate.RobotsDenied) else str(e))
+            box["v"] = (0, e if isinstance(e, (fetchstate.RobotsDenied, refresh.OffSite)) else str(e))
 
     th = threading.Thread(target=_do, daemon=True)
     th.start()
@@ -357,7 +358,7 @@ def fetch(url: str, session: requests.Session) -> tuple[int, str]:
         log.warning(f"fetch 総時間切れ {FETCH_TOTAL_TIMEOUT}s で打ち切り（放置スレッドは無害）: {url}")
         return 0, "total-timeout"
     status, body = box.get("v", (0, "no-result"))
-    if isinstance(body, fetchstate.RobotsDenied): raise body   # 転送先が不可（スレッドの外で送出し直す）
+    if isinstance(body, (fetchstate.RobotsDenied, refresh.OffSite)): raise body   # 転送先が不可（スレッドの外で送出し直す）
     return status, body
 
 
@@ -653,7 +654,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate, syncstate, villaview  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate, syncstate, villaview, refresh  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -3621,7 +3622,7 @@ def _apply_outcome(row: dict, outcome, html: str, dry_run: bool, today: str) -> 
     return carryover.disappeared_entries(archive, name, row["tab"], today)
 
 
-def run(dry_run: bool = False, only: str = "") -> int:
+def run(dry_run: bool = False, only: str = "", chosen: str | None = None, publish: bool = False) -> int:
     config = yaml.safe_load((BASE_DIR / "urls.yaml").read_text(encoding="utf-8"))
     sites = config["sites"]
     filters = config["filters"]
@@ -3645,11 +3646,14 @@ def run(dry_run: bool = False, only: str = "") -> int:
     results = []
     disappeared = []   # (site_name, archived_item, days_since_removed, site_tab) 消滅(7日以内)
     today = date.today().isoformat()
+    by_tab = {"home": filters, "camp": camp_filters, "rent": rent_filters}
+    plan = refresh.plan(sys.modules[__name__], chosen, publish, bool(only) or dry_run, config, sites, by_tab, today, session)
+    dry_run = not publish if plan else dry_run   # --refresh は --publish の時だけ保存する
     attempted = {}     # 回数制限で待ち直しているサイトid -> 最後のHTTP値
     run_start = time.time()
-    sched = pacing.Scheduler(sites, deadline=run_start + RUN_WALLCLOCK_LIMIT)  # 取得の順序・間隔・202待機(pacing.py)
+    sched = pacing.Scheduler(plan.sites if plan else sites, deadline=run_start + RUN_WALLCLOCK_LIMIT)  # 取得の順序・間隔・202待機(pacing.py)
 
-    for site in sched:
+    for site in plan.follow(sched) if plan else sched:
         sid = site["id"]
         url = site["url"]
         site_tab = site.get("tab", "home")
@@ -3671,8 +3675,11 @@ def run(dry_run: bool = False, only: str = "") -> int:
         outcome, html, adapter = None, "", get_adapter(sid)
 
         target = pacing.fetch_url(url)   # 途中ページがあればその続き
-        status_code, html = fetchstate.fetch_or_skip(fetch, target, session) if robots_allowed(target, session) else (0, fetchstate.ROBOTS)
-        if (status_code, html) == (0, fetchstate.ROBOTS):   # 1頁目・継続頁・転送先のどれが不可でも同じ扱い
+        try:
+            status_code, html = fetchstate.fetch_or_skip(fetch, target, session) if robots_allowed(target, session) else (0, fetchstate.ROBOTS)
+        except refresh.OffSite as e: outcome = e.at(number)   # 送ってよくない相手への移動（--refresh だけ）
+        if outcome: row["http"] = "—"
+        elif (status_code, html) == (0, fetchstate.ROBOTS):   # 1頁目・継続頁・転送先のどれが不可でも同じ扱い
             log.warning(f"[{sid}] robots制限")
             if number > 1:   # 継続頁が不可＝取れた分で止める（上限・範囲制限）
                 row["http"], row["mode"], outcome = 200, "adapter", pacing.denied(url)
@@ -3732,6 +3739,8 @@ def run(dry_run: bool = False, only: str = "") -> int:
     for site in sites:
         if any(r["id"] == site["id"] for r in results):
             continue
+        if plan and site["id"] not in plan.ids:
+            results.append(plan.skipped(site)); continue
         row, number = _new_row(site), pacing.page_no(site["url"])
         if number > 1:
             row["http"], state, reason = 200, fetchstate.PARTIAL, "時間上限までに続きの頁を取れなかった"
@@ -3744,29 +3753,31 @@ def run(dry_run: bool = False, only: str = "") -> int:
         results.append(row)
 
     # 本番成果物(reports/index.html・日付別html/csv・SOURCES.md)を書くのは「引数なしの
-    # 通常実行」だけにする（F・2026-09-05）。--only は対象サイトだけの部分データで
+    # 通常実行」と --refresh の --publish（SOURCES.md は除く）だけにする（F・2026-09-05）。--only は対象サイトだけの部分データで
     # index.html/SOURCES.mdを上書きし他サイトの分を消してしまう実害があり、--dry-run も
     # 「本番成果物は書かない」側に統一する（docs/SPEC.md §8・docs/BUGLOG.md）。
     preview = bool(only) or dry_run
-    if preview:
+    if preview and not plan:
         log.info(
             f"--only/--dry-run 指定のためpreview出口(reports/_preview.html)のみに書く"
             f"（only={only!r} dry_run={dry_run}）。本番成果物は変更しない。"
         )
-    results, disappeared = carryover.finish(results, disappeared, sites, today, {"home": filters, "camp": camp_filters, "rent": rent_filters})
+    results, disappeared = carryover.finish(plan.keep_denied(results) if plan else results, disappeared, sites, today, by_tab)
     tabstate.log_unknown_towns(results, filters, log)
-    emit_reports(results, config, filters, disappeared, dry_run, preview=preview)
-
-    bad =sum(1 for r in results if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))
-    good = sum(1 for r in results if fetchstate.saves(r["state"]) or r["state"] == fetchstate.WATCH)
-    return 0 if not bad else 1 if good else 2
+    own = plan.check(results) if plan else results   # 本番を書く直前の守り（refresh.py）。終了値は取りに行った物だけで数える
+    bad = sum(1 for r in own if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))
+    good = sum(1 for r in own if fetchstate.saves(r["state"]) or r["state"] == fetchstate.WATCH)
+    rc = 0 if not bad else 1 if good else 2
+    if publish and rc == 2: log.warning("選んだサイトが全部失敗のため、本番のページは書かない")
+    else: emit_reports(results, config, filters, disappeared, dry_run, preview=preview, sources=plan is None)
+    return rc
 
 
 def emit_reports(results: list, config: dict, filters: dict, disappeared: list, dry_run: bool,
-                 preview: bool = False) -> None:
+                 preview: bool = False, sources: bool = True) -> None:
     """レポート出力（html/index/csv/SOURCES.md）を書き出す共通処理。
 
-    引数なしの通常実行（run(dry_run=False, only="")）だけが preview=False で本番成果物を書く。
+    本番成果物を書くのは、引数なしの通常実行と run(publish=True)（sources=False＝SOURCES.md は書かない）だけ。
 
     preview=True のときは reports/_preview.html だけを書き、本番成果物
     （reports/index.html・日付別html・csv・SOURCES.md）は一切書き換えない・削除もしない
@@ -3774,7 +3785,7 @@ def emit_reports(results: list, config: dict, filters: dict, disappeared: list, 
     を飛ばした簡易データで作るため本番を上書きしてはならない）②`run()`が`--only`または
     `--dry-run`を検知したとき（F・2026-09-05。`--only`は対象サイトだけの部分データで
     index.html/SOURCES.mdを上書きし他サイトの分を消してしまう実害が実際に起きたため、
-    本番成果物を書くのは「引数なしの通常実行」だけに一本化した。docs/SPEC.md §8・
+    本番成果物を書く経路を上の2つに限る。docs/SPEC.md §8・
     docs/BUGLOG.md）。preview_note付きのHTMLを本番同名パスへ絶対に書かないことが
     この分岐の目的（過去に確認用の再生成が本番を劣化させて上書きした事故がある）。
     """
@@ -3797,11 +3808,11 @@ def emit_reports(results: list, config: dict, filters: dict, disappeared: list, 
     index_path.write_text(html_doc, encoding="utf-8")  # 最新の複製＝既定表示
     write_csv_report(csv_path, results, filters.get(villaview.KEY))
     sources_path = BASE_DIR / "SOURCES.md"
-    write_sources_md(sources_path, config, results)
+    if sources: write_sources_md(sources_path, config, results)   # --refresh は前回の通常実行の記録を残す
     log.info(f"report(html):  {html_path}")
     log.info(f"report(index): {index_path}")
     log.info(f"report(csv):   {csv_path}")
-    log.info(f"sources(md):   {sources_path}")
+    log.info(f"sources(md):   {sources_path if sources else '書かない'}")
 
 
 def _rebuild_row_for_site(site: dict, filters: dict, camp_filters: dict,
@@ -4034,7 +4045,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         "fitCnt": r["fit_cnt"], "addedCnt": r["added_cnt"], "ngCnt": r["ng_cnt"],
         "status": r["yaml_status"], "note": r["note"], "tab": r.get("tab", "home"),
         "state": r.get("state", ""), "reason": r.get("reason", ""), "declared": r.get("declared"),
-        "fetched": r.get("fetched", ""), "lastSuccess": r.get("last_success", ""), "carried": r.get("carried", 0),
+        "fetched": r.get("fetched", ""), "lastSuccess": r.get("last_success", ""), "carried": r.get("carried", 0), **({"skipped": True} if r.get("skipped") else {}),
     } for r in results]
     summary_json = json.dumps(summary_data, ensure_ascii=False).replace("</", "<\\/")
 
@@ -5221,31 +5232,20 @@ def write_csv_report(path: Path, results: list, villa_dic=None) -> None:
                 ])
 
 
-if __name__ == "__main__":
+def main(argv=None) -> int:
+    """コマンドの入口。終了値 0=全部取得 10=一部が部分・失敗・未実行 20=1サイトも取れない 2=--refresh の拒否（1は想定外の停止だけ）。"""
     parser = argparse.ArgumentParser(description="akiya-watch")
-    parser.add_argument(
-        "--dry-run", action="store_true",
-        help="スナップショットを保存しない。本番成果物(index.html/日付別html/csv/"
-             "SOURCES.md)も書かず reports/_preview.html だけに書く（F・2026-09-05）。",
-    )
-    parser.add_argument(
-        "--only", default="",
-        help="site id に部分一致するサイトだけ巡回（例: suumo_）。対象サイトだけの"
-             "部分データで本番成果物を上書きしないよう、--dry-runと同じく"
-             "reports/_preview.html だけに書く（F・2026-09-05）。",
-    )
-    parser.add_argument(
-        "--rebuild", action="store_true",
-        help="クロールせず、保存済みスナップショット(data/snapshots)から確認用ページ"
-             "reports/_preview.html だけを数十秒で再生成する（HTTP通信なし）。"
-             "本番レポート(index.html/日付別html/csv/SOURCES.md)は一切書き換えない。"
-             "物件データは前回クロール時点のもの（本修正以降にクロール済みのサイトは"
-             "種別/間取り/敷金礼金/建築可否も通常実行と同精度で復元。未クロールのサイトの"
-             "みフォールバックの簡易表示）"
-             "（--only/--dry-runを同時に指定しても無視される。単独で使うこと）。",
-    )
-    args = parser.parse_args()
-    if args.rebuild:
-        sys.exit(rebuild())
-    # 終了コード: 0=全部取得 10=一部が部分・失敗・未実行 20=1サイトも取れない（1は想定外の停止だけ）
-    sys.exit(fetchstate.exit_code(run(dry_run=args.dry_run, only=args.only)))
+    parser.add_argument("--dry-run", action="store_true", help="スナップショットを保存しない。本番成果物(index.html/日付別html/csv/SOURCES.md)も書かず reports/_preview.html だけに書く（F・2026-09-05）。")
+    parser.add_argument("--only", default="", help="site id に部分一致するサイトだけ巡回（例: suumo_）。対象サイトだけの部分データで本番成果物を上書きしないよう、--dry-runと同じくreports/_preview.html だけに書く（F・2026-09-05）。")
+    parser.add_argument("--rebuild", action="store_true", help="クロールせず、保存済みスナップショット(data/snapshots)から確認用ページreports/_preview.html だけを数十秒で再生成する（HTTP通信なし）。本番レポート(index.html/日付別html/csv/SOURCES.md)は一切書き換えない。物件データは前回クロール時点のもの（本修正以降にクロール済みのサイトは種別/間取り/敷金礼金/建築可否も通常実行と同精度で復元。未クロールのサイトのみフォールバックの簡易表示）（--only/--dry-runを同時に指定しても無視される。単独で使うこと）。")
+    args = refresh.add_arguments(parser).parse_args(argv)
+    try:
+        if args.rebuild: return refresh.check_rebuild(args) or rebuild()
+        return fetchstate.exit_code(run(dry_run=args.dry_run, only=args.only, chosen=args.refresh, publish=args.publish))
+    except refresh.Refused as e:
+        log.error(f"対象を選んだ更新を中止: {e}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
