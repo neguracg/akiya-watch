@@ -108,10 +108,8 @@ _A_TAIL = re.compile(
 )
 
 # ---- C 見出し全体が 名前（＋別荘地）（＋丁目・期・区画）＋種別（L8-3・L8-8）
-_C_TAIL = re.compile(
-    r"(?:別荘地)?(?:第?[0-9]+(?:丁目|期|区画)|区画)*"
-    r"(?:中古戸建|売戸建|戸建|中古住宅|中古別荘|別荘|土地|売地|売土地|更地|古家付き土地|空き家)"
-)
+_C_KINDS = r"(?:中古戸建|売戸建|戸建|中古住宅|中古別荘|別荘|土地|売地|売土地|更地|古家付き土地|空き家)"
+_C_TAIL = re.compile(r"(?:別荘地)?(?:第?[0-9]+(?:丁目|期|区画)|区画)*" + _C_KINDS)
 
 # ---- B 許す形（L9-1・L9-6・L10〜L12）。前は住所の頭（その前は「、」で終わる飾りの句まで）。後ろは 名前の付け足し＋述語＋(物件の名詞 | 文の終わり)
 _SUFFIX = re.compile(r"(?:別荘分譲地|別荘地|分譲地|第?[0-9]+(?:期|丁目|区画)|の一角)*")
@@ -129,9 +127,10 @@ _END = (r"$|" + _MARK_SET + r"|[()\[\]~〜…]|\.\.|です(?!か)|[0-9][0-9,.]*(
 # 種別のはっきりした名詞。「別荘」は建物の形が直前に付く時だけ（L11-1・L12-3）
 _KIND_NOUN = (r"(?:中古戸建て|中古戸建|売戸建|中古住宅|中古別荘|一戸建て|一戸建|戸建て|戸建|平屋|ログハウス|売地|更地|古家"
               r"|(?:(?:平[家屋]|[0-9一二三]階|戸)建て?の)別荘)")
+_PLAIN_NOUN = r"(?:物件|土地|住宅|別荘|平坦地|区画|家)"
 _NOUN = re.compile(
     _KIND_NOUN + r"(?=" + _END + r"|[、,]|で(?![はもなす]))"
-    r"|(?:物件|土地|住宅|別荘|平坦地|区画|家)(?=" + _END + r")"
+    r"|" + _PLAIN_NOUN + r"(?=" + _END + r")"
 )
 # 修飾に「、」がある時は、種別のはっきりした名詞で文が終わる形だけ（L12-1）
 _CLOSING_NOUN = re.compile(_KIND_NOUN + r"(?=(?:です)?(?:$|" + _MARK_SET + r"))")
@@ -181,11 +180,13 @@ def _lead_is_address(before: str, dic, machi: str, towns) -> bool:
 _LONE_KANJI = re.compile(r"(?<![一-龠々ヶァ-ヺーんA-Za-z0-9])[一-龠]$")   # 「東 〇〇」の「東」
 _CONTINUES = re.compile(r"[ぁ-ん、,・:(「]$")   # 文が次へ続く終わり方（です・ます・ましたは除く）
 _WORD_CHAR = re.compile(r"[ぁ-んァ-ヺ一-龠々A-Za-z0-9]")   # 記号だけの語は、前の2語に数えない
+_OTHER_NAME = re.compile(r"[一-龠々ヶァ-ヺー]{1,4}")   # 「熱川 〇〇」は別の名前でありうる（種別の語は除く。L13-7）
+_KIND_WORD = re.compile("|".join((_C_KINDS, _KIND_NOUN, _PLAIN_NOUN)))
 
 
 def _words(text: str, pos: int, gaps) -> list:
-    """pos より前の、同じ文の中の語（元の空白で区切る）。"""
-    begin = max((m.end() for m in _SENTENCE_END.finditer(text, 0, pos)), default=0)
+    """pos より前の、同じ文の中の語（元の空白で区切る）。文は「前」の条件と同じ切れ目で切る（L13-7）。"""
+    begin = max((m.end() for m in _LEAD_SPLIT.finditer(text, 0, pos)), default=0)
     cuts = [begin, *sorted(g for g in gaps if begin < g < pos), pos]
     return [text[a:b] for a, b in zip(cuts, cuts[1:]) if a < b]
 
@@ -196,20 +197,28 @@ def _spaced(text: str, start: int, gaps) -> bool:
 
 
 def _opens(text: str, gap: int, gaps, dic, machi: str, towns) -> bool:
-    """元の空白 gap を文の頭とみなせるか。前の2語（市町・大字だけの語は飛ばす）が続きの形なら否（L13-3）。"""
+    """元の空白 gap を文の頭とみなせるか。前の2語（市町・大字だけの語は飛ばす）が続きの形なら否（L13-3・L13-7）。"""
     seen = 0
     for word in reversed(_words(text, gap, gaps)):
+        bare = word.rstrip("、,")
+        if bare.endswith("は"):   # 同じ文なら、3語より前でも
+            return False
+        if seen == 2:
+            continue
         if machi and any(town in word for town in towns if town != machi):
             return False
         if _address_head(word, dic, machi, towns):
             continue
-        if not seen and _CONTINUES.search(word) and not word.endswith(("です", "ます", "ました")):
+        worded = bool(_WORD_CHAR.search(word))
+        if not seen:   # 直前の語
+            if _CONTINUES.search(word) and not word.endswith(("です", "ます", "ました")):
+                return False
+            core = re.sub(r"^\W+|\W+$", "", word)
+            if worded and _OTHER_NAME.fullmatch(core) and not _KIND_WORD.fullmatch(core):
+                return False
+        if bare.endswith("の") or _BAD_PHRASE.search(word) or _FACILITY.search(word):
             return False
-        if _BAD_PHRASE.search(word) or _FACILITY.search(word):
-            return False
-        seen += bool(_WORD_CHAR.search(word))
-        if seen == 2:
-            break
+        seen += worded
     return True
 
 
