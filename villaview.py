@@ -213,6 +213,6 @@ function mergeVilla(server){
   const theirs=villaValues(server), merged=Object.assign(villaValues(lsGet(LS_VILLA,null)),theirs);
   if(!Object.keys(merged).length)return;
   lsSaveRaw(LS_VILLA,merged);
-  if(Object.keys(merged).some(t=>merged[t]!==theirs[t]))markPending('villa',merged);
+  if(Object.keys(merged).some(t=>merged[t]!==theirs[t]))markPending('villa',merged,theirs);
 }
 """

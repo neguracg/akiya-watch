@@ -36,15 +36,17 @@ function buildGroups(){
 }
 
 // 旧形式(bdk文字列の配列)は snapshot=null として読む。保存は {bdk, snap} の配列。
-function loadKV(key){
-  const raw=lsGet(key,[]); const m=new Map();
-  (raw||[]).forEach(e=>{
+function kvMap(raw){
+  const m=new Map();
+  (Array.isArray(raw)?raw:[]).forEach(e=>{
     if(typeof e==='string')m.set(e,null);
     else if(e&&e.bdk)m.set(e.bdk,e.snap||null);
   });
   return m;
 }
-function saveKV(key,map){lsSave(key,[...map.entries()].map(([bdk,snap])=>({bdk,snap})));}
+function kvList(map){return [...map.entries()].map(([bdk,snap])=>({bdk,snap}));}
+function loadKV(key){return kvMap(lsGet(key,[]));}
+function saveKV(key,map){lsSave(key,kvList(map));}
 function saveHidden(){saveKV(LS_HIDDEN,HIDDEN);}
 function saveFav(){saveKV(LS_FAV,FAVOR);}
 

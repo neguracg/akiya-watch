@@ -84,16 +84,21 @@ function defState(){return{tab:'sarachi',floors:{sarachi:0,ie:0,camp:0,rent:0},c
   get cf(){return this.cfs[this.tab];},
   priceMaxSarachi:1500,priceMaxIe:3000,priceMaxCamp:null,priceMaxRent:null,amin:CONFIG.amin,amax:null,aminCamp:null,amaxCamp:null,aminRent:null,amaxRent:null,sort:{k:null,d:1}};}
 
+// 状態 s の価格・面積を保存の形にする
+function priceValue(s){
+  // min は旧いページが読む項目。更地の下限を書き続ける
+  const price={min:s.floors.sarachi,maxSarachi:s.priceMaxSarachi,maxIe:s.priceMaxIe,maxCamp:s.priceMaxCamp,maxRent:s.priceMaxRent};
+  for(const t in FLOOR_NAMES)price[FLOOR_NAMES[t]]=s.floors[t];
+  return price;
+}
+function areaValue(s){return {min:s.amin,max:s.amax,minCamp:s.aminCamp,maxCamp:s.amaxCamp,minRent:s.aminRent,maxRent:s.amaxRent};}
 function saveState(){
   lsSave(LS_TAB,S.tab);
-  // min は旧いページが読む項目。更地の下限を書き続ける
-  const price={min:S.floors.sarachi,maxSarachi:S.priceMaxSarachi,maxIe:S.priceMaxIe,maxCamp:S.priceMaxCamp,maxRent:S.priceMaxRent};
-  for(const t in FLOOR_NAMES)price[FLOOR_NAMES[t]]=S.floors[t];
-  lsSave(LS_PRICE,price);
-  lsSave(LS_AREA_FILTER,{min:S.amin,max:S.amax,minCamp:S.aminCamp,maxCamp:S.amaxCamp,minRent:S.aminRent,maxRent:S.amaxRent});
+  lsSave(LS_PRICE,priceValue(S));
+  lsSave(LS_AREA_FILTER,areaValue(S));
 }
 // 保存された価格の条件を S へ。数でも null でもない値は、その項目が無いとみなす
-function restorePrice(price){
+function restorePrice(price,S){
   if(!price||typeof price!=='object')return;
   const num=v=>typeof v==='number'&&Number.isFinite(v), known=v=>v===null||num(v);
   const perTab=Object.entries(FLOOR_NAMES).filter(([t,n])=>known(price[n]));
@@ -104,13 +109,16 @@ function restorePrice(price){
   if(known(price.maxCamp))S.priceMaxCamp=price.maxCamp;
   if(known(price.maxRent))S.priceMaxRent=price.maxRent;
 }
-function restoreState(){
-  const tab=lsGet(LS_TAB,null);
-  if(tab==='sarachi'||tab==='ie'||tab==='camp'||tab==='rent')S.tab=tab;
-  restorePrice(lsGet(LS_PRICE,null));
-  const area=lsGet(LS_AREA_FILTER,null);
+function isTab(t){return t==='sarachi'||t==='ie'||t==='camp'||t==='rent';}
+function restoreArea(area,S){
   if(area){S.amin=(area.min!=null?area.min:S.amin);S.amax=(area.max!=null?area.max:S.amax);
     if(area.minCamp!==undefined)S.aminCamp=area.minCamp;if(area.maxCamp!==undefined)S.amaxCamp=area.maxCamp;
     if(area.minRent!==undefined)S.aminRent=area.minRent;if(area.maxRent!==undefined)S.amaxRent=area.maxRent;}
+}
+function restoreState(){
+  const tab=lsGet(LS_TAB,null);
+  if(isTab(tab))S.tab=tab;
+  restorePrice(lsGet(LS_PRICE,null),S);
+  restoreArea(lsGet(LS_AREA_FILTER,null),S);
 }
 """
