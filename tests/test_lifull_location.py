@@ -100,8 +100,9 @@ def test_keyword_filter_keeps_the_same_cards():
                  card(3, name="眺めの良い家2", cell="静岡県沼津市大岡"),            # どこにも当たらない
                  card(4, name="", cell="静岡県沼津市大岡"),                        # 掲載名が空・対象外の住所
                  card(5, name="裾野の家", cell=None),                              # 掲載名だけ当たる
+                 card(6, name="裾野駅前の家", cell="静岡県沼津市大岡"),             # 掲載名は当たるが住所は別の町
                  keywords=["裾野"])
-    assert [p["url"] for p in kept] == [url_of(1), url_of(2), url_of(5)]
+    assert [p["url"] for p in kept] == [url_of(1), url_of(2), url_of(5), url_of(6)]
 
 
 # N6・QA5: run() の入口。住所と市町が保存に入り、key が同じなので検出日は保たれ新着にならない
