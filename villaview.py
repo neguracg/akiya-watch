@@ -24,7 +24,12 @@ def attach(filters: dict, base_dir: Path) -> None:
     filters[KEY] = dic
 
 
-def judged(filters: dict, machi, location, headline, description) -> dict:
+def comment_of(card, selector: str) -> str:
+    """カードの説明の要素の文字（契約Q1）。"""
+    raise NotImplementedError
+
+
+def judged(filters: dict, machi, location, headline, description, comment="") -> dict:
     """巡回した掲載に付ける3項目（所在地・見出し・カードの全文で判定する）。"""
     dic = filters.get(KEY)
     if dic is None:

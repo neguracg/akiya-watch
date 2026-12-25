@@ -392,7 +392,7 @@ def _town_names(dic, machi: str) -> tuple:
     return tuple(sorted(dic.towns | ({machi} - {""}), key=len, reverse=True))
 
 
-def judge(dic, *, machi, location, headline, description="") -> dict:
+def judge(dic, *, machi, location, headline, description="", comment="") -> dict:
     """保存する3項目（villa・villa_dict・villa_unnamed）を返す。"""
     if dic.error:
         return {"villa": [], "villa_dict": "", "villa_unnamed": False}
