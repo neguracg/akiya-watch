@@ -124,7 +124,7 @@ globalThis.__page={
   },
   mark(table,token,word){
     let found=null;
-    const walk=e=>e.children.forEach(c=>{if(c.textContent.replace(/\s/g,'').includes(word)){found=c;walk(c);}});
+    const walk=e=>e.children.forEach(c=>{if(c.textContent.replace(/\s/g,'').replace(/：/g,':').includes(word)){found=c;walk(c);}});
     walk(rowBy(table,token));
     if(!found)throw new Error('目印が無い: '+token+' '+word);
     press(found);
@@ -462,7 +462,8 @@ def short(loc):
 class VillaWorld(World):
     """World に、説明文（カード全文）・見出し・除外エリア・別荘地の辞書を足す。
 
-    item(..., head="見出し", body="説明文") を渡せる。辞書は BASE_DIR/data/villa/villa_areas.csv。
+    item(..., head="見出し", body="説明文") を渡せる。見出し（保存に残る）とカード全文（head＋body。
+    判定にだけ使い保存しない）は、実際のアダプタと同じく分けて渡す。辞書は BASE_DIR/data/villa/villa_areas.csv。
     """
 
     def __init__(self, tmp_path, monkeypatch, sites, dictionary=None, exclude=()):
@@ -494,7 +495,7 @@ class VillaWorld(World):
         body = extra.pop("body", "")
         full = f"{head} {body}".strip()
         url = base_url + it["slug"]
-        return watch._make_record(url, full, it["price"], it["area"], False, full, filters,
+        return watch._make_record(url, head, it["price"], it["area"], False, full, filters,
                                   location=it["loc"], **extra)
 
 

@@ -292,6 +292,19 @@ def test_confirmed_names_in_exclude_list_follow_the_switch(local):
 
 
 @_needs_node
+def test_switch_does_not_hide_on_camp_tab(device):
+    """V6・§4: 更地で隠れる大きい別荘地の土地も、キャンプ場土地では切替で隠さない。"""
+    areas = _areas()
+    areas["camp"] = []                               # キャンプ場土地の除外エリアは空
+    b = device()
+    b.set_storage("akiyawatch_exareas", areas)
+    b.load("")
+    assert 900 not in _prices(b)
+    b.tab("camp")
+    assert {900, 2000} <= _prices(b)
+
+
+@_needs_node
 def test_area_editor_explains_delegated_names(local):
     """P4: 編集画面で「別荘地の切替に含まれます」。キャンプ場土地では出さない。"""
     local.press("除外エリアを編集")
@@ -521,12 +534,12 @@ def browse(tmp_path):
         b.close()
 
 
-def test_saved_records_keep_three_fields_without_quote(tmp_path, monkeypatch):
-    """V13・P4: 更地・家付き（キャンプ含む収集先）の保存に3項目。賃貸には付けない。引用は残さない。"""
+def test_saved_records_keep_three_fields(tmp_path, monkeypatch):
+    """V13・P4: 更地・家付き（キャンプ用の収集先を含む）の保存に3項目。賃貸には付けない。"""
     w = VillaWorld(tmp_path, monkeypatch, _sites(), dictionary=DICT, exclude=EXCLUDE)
     w.run(_behaviors())
     records = {sid: {v["url"].rsplit("/", 1)[1]: v for v in w.saved_keys(sid).values()}
-               for sid in ("s_a", "s_r")}
+               for sid in ("s_a", "s_c", "s_r")}
     home = records["s_a"]
     for slug, rec in home.items():
         assert set(NEW_FIELDS) <= set(rec), f"{slug} の保存に別荘地の3項目が無い"
@@ -535,9 +548,20 @@ def test_saved_records_keep_three_fields_without_quote(tmp_path, monkeypatch):
     assert home["n"]["villa"] == [] and home["n"]["villa_unnamed"] is False
     assert len(home["a"]["villa_dict"]) == 12
     assert all(set(v) == {"id", "basis", "where"} for r in home.values() for v in r["villa"])
+    camp = records["s_c"]["c1"]
+    assert set(NEW_FIELDS) <= set(camp), "キャンプ用の収集先の保存に3項目が無い"
+    assert [v["id"] for v in camp["villa"]] == ["v1"]
     assert not set(NEW_FIELDS) & set(records["s_r"]["r1"]), "賃貸に付けた"
-    for path in w.base.glob("data/**/*.json"):
-        assert QUOTE not in path.read_text(encoding="utf-8")
+
+
+def test_description_quote_is_never_stored_or_published(tmp_path, monkeypatch):
+    """V13・R13-V2: 説明文の引用は、保存記録・CSV・生成HTMLのどこにも残らない。"""
+    w = VillaWorld(tmp_path, monkeypatch, _sites(), dictionary=DICT, exclude=EXCLUDE)
+    r = w.run(_behaviors())
+    saved = list(w.base.glob("data/**/*.json"))
+    assert saved and len(r.csv_rows) > 10            # 前提: 説明文つきの掲載が保存・出力されている
+    for path in saved + list(r.reports.glob("*.csv")) + list(r.reports.glob("*.html")):
+        assert QUOTE not in path.read_text(encoding="utf-8-sig"), f"引用が残った: {path.name}"
 
 
 def test_dictionary_changes_no_existing_field(small):
