@@ -190,8 +190,8 @@ _ALLOWED_WORD = re.compile("|".join((
 
 
 def _words(text: str, pos: int, gaps) -> list:
-    """pos より前の、同じ文の中の語（元の空白で区切る）。文は「前」の条件と同じ切れ目で切る（L13-7）。"""
-    begin = max((m.end() for m in _LEAD_SPLIT.finditer(text, 0, pos)), default=0)
+    """pos より前の、同じ文の中の語（元の空白で区切る）。文は句点・！・？・改行だけで切る（L13-9）。"""
+    begin = max((m.end() for m in _SENTENCE_END.finditer(text, 0, pos)), default=0)
     cuts = [begin, *sorted(g for g in gaps if begin < g < pos), pos]
     return [text[a:b] for a, b in zip(cuts, cuts[1:]) if a < b]
 
