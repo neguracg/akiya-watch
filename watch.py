@@ -307,6 +307,7 @@ def robots_allowed(url: str, session: requests.Session) -> bool:
             resp = session.get(robots_url, timeout=10, headers=HEADERS)
             cache[robots_url] = [] if resp.status_code >= 400 else _parse_robots_groups(resp.text)
         groups = cache[robots_url]
+    except refresh.OffSite: raise   # --refresh で止めた送信は「可」にしない（契約Z2）
     except Exception:
         return True
     rules = _robots_group_for(groups, HEADERS["User-Agent"])
@@ -348,7 +349,7 @@ def fetch(url: str, session: requests.Session) -> tuple[int, str]:
                 r.encoding = "cp932"
             box["v"] = (r.status_code, r.text)
         except Exception as e:
-            box["v"] = (0, e if isinstance(e, fetchstate.RobotsDenied) else str(e))
+            box["v"] = (0, e if isinstance(e, (fetchstate.RobotsDenied, refresh.OffSite)) else str(e))
 
     th = threading.Thread(target=_do, daemon=True)
     th.start()
@@ -357,7 +358,7 @@ def fetch(url: str, session: requests.Session) -> tuple[int, str]:
         log.warning(f"fetch 総時間切れ {FETCH_TOTAL_TIMEOUT}s で打ち切り（放置スレッドは無害）: {url}")
         return 0, "total-timeout"
     status, body = box.get("v", (0, "no-result"))
-    if isinstance(body, fetchstate.RobotsDenied): raise body   # 転送先が不可（スレッドの外で送出し直す）
+    if isinstance(body, (fetchstate.RobotsDenied, refresh.OffSite)): raise body   # 転送先が不可（スレッドの外で送出し直す）
     return status, body
 
 
@@ -3646,13 +3647,13 @@ def run(dry_run: bool = False, only: str = "", chosen: str | None = None, publis
     disappeared = []   # (site_name, archived_item, days_since_removed, site_tab) 消滅(7日以内)
     today = date.today().isoformat()
     by_tab = {"home": filters, "camp": camp_filters, "rent": rent_filters}
-    plan = refresh.plan(sys.modules[__name__], chosen, publish, bool(only) or dry_run, config, sites, by_tab, today)
+    plan = refresh.plan(sys.modules[__name__], chosen, publish, bool(only) or dry_run, config, sites, by_tab, today, session)
     dry_run = not publish if plan else dry_run   # --refresh は --publish の時だけ保存する
     attempted = {}     # 回数制限で待ち直しているサイトid -> 最後のHTTP値
     run_start = time.time()
     sched = pacing.Scheduler(plan.sites if plan else sites, deadline=run_start + RUN_WALLCLOCK_LIMIT)  # 取得の順序・間隔・202待機(pacing.py)
 
-    for site in sched:
+    for site in plan.follow(sched) if plan else sched:
         sid = site["id"]
         url = site["url"]
         site_tab = site.get("tab", "home")
@@ -3674,8 +3675,11 @@ def run(dry_run: bool = False, only: str = "", chosen: str | None = None, publis
         outcome, html, adapter = None, "", get_adapter(sid)
 
         target = pacing.fetch_url(url)   # 途中ページがあればその続き
-        status_code, html = fetchstate.fetch_or_skip(fetch, target, session) if robots_allowed(target, session) else (0, fetchstate.ROBOTS)
-        if (status_code, html) == (0, fetchstate.ROBOTS):   # 1頁目・継続頁・転送先のどれが不可でも同じ扱い
+        try:
+            status_code, html = fetchstate.fetch_or_skip(fetch, target, session) if robots_allowed(target, session) else (0, fetchstate.ROBOTS)
+        except refresh.OffSite as e: outcome = e.at(number)   # 送ってよくない相手への移動（--refresh だけ）
+        if outcome: row["http"] = "—"
+        elif (status_code, html) == (0, fetchstate.ROBOTS):   # 1頁目・継続頁・転送先のどれが不可でも同じ扱い
             log.warning(f"[{sid}] robots制限")
             if number > 1:   # 継続頁が不可＝取れた分で止める（上限・範囲制限）
                 row["http"], row["mode"], outcome = 200, "adapter", pacing.denied(url)
@@ -3760,15 +3764,12 @@ def run(dry_run: bool = False, only: str = "", chosen: str | None = None, publis
         )
     results, disappeared = carryover.finish(results, disappeared, sites, today, by_tab)
     tabstate.log_unknown_towns(results, filters, log)
-    if plan: plan.check(results)   # 本番を書く直前の守り（refresh.py）
-    own = [r for r in results if not r.get("skipped")]   # 終了値は取りに行った物だけで数える
+    own = plan.check(results) if plan else results   # 本番を書く直前の守り（refresh.py）。終了値は取りに行った物だけで数える
     bad = sum(1 for r in own if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))
     good = sum(1 for r in own if fetchstate.saves(r["state"]) or r["state"] == fetchstate.WATCH)
     rc = 0 if not bad else 1 if good else 2
-    if publish and rc == 2:
-        log.warning("選んだサイトが全部失敗のため、本番のページは書かない")
-    else:
-        emit_reports(results, config, filters, disappeared, dry_run, preview=preview, sources=plan is None)
+    if publish and rc == 2: log.warning("選んだサイトが全部失敗のため、本番のページは書かない")
+    else: emit_reports(results, config, filters, disappeared, dry_run, preview=preview, sources=plan is None)
     return rc
 
 
@@ -5239,8 +5240,7 @@ def main(argv=None) -> int:
     parser.add_argument("--rebuild", action="store_true", help="クロールせず、保存済みスナップショット(data/snapshots)から確認用ページreports/_preview.html だけを数十秒で再生成する（HTTP通信なし）。本番レポート(index.html/日付別html/csv/SOURCES.md)は一切書き換えない。物件データは前回クロール時点のもの（本修正以降にクロール済みのサイトは種別/間取り/敷金礼金/建築可否も通常実行と同精度で復元。未クロールのサイトのみフォールバックの簡易表示）（--only/--dry-runを同時に指定しても無視される。単独で使うこと）。")
     args = refresh.add_arguments(parser).parse_args(argv)
     try:
-        if args.rebuild:
-            return refresh.check_rebuild(args) or rebuild()
+        if args.rebuild: return refresh.check_rebuild(args) or rebuild()
         return fetchstate.exit_code(run(dry_run=args.dry_run, only=args.only, chosen=args.refresh, publish=args.publish))
     except refresh.Refused as e:
         log.error(f"対象を選んだ更新を中止: {e}")

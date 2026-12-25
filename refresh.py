@@ -2,13 +2,16 @@
 
 # @owns 対象を選んだ更新の、対象の選択と、公開物を書く前の守り
 
-契約の正本: docs/tasks/20261226_ho06_contract.md の T・W。
+契約の正本: docs/tasks/20261226_ho06_contract.md の T・W・Z（Z が優先）。
 対象外のサイトは通信せず、前回分の表示（carryover.py）にそのまま通す。
 watch は import しない（スクリプト実行では別の写しになるため、呼ぶ側がモジュールを渡す）。
 """
 import json
 import re
+import threading
 import urllib.parse
+
+import requests
 
 import carryover
 import fetchstate
@@ -21,6 +24,24 @@ _NOT_GOT = (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN)
 
 class Refused(Exception):
     """始める前の条件、または公開物を書く直前の守りに反した。"""
+
+
+class OffSite(fetchstate.Incomplete):
+    """送ってよくない相手への移動（転送・次頁）。送る直前に止めた。そのサイトは取れなかった物になる。"""
+
+    def __init__(self, host: str):
+        super().__init__(fetchstate.PARTIAL, f"対象外のドメインへの移動: {host}")
+
+    def at(self, page: int):
+        """一覧の何頁目を取る所で止まったか。1頁目なら「失敗」。"""
+        self.page, self.state = page, fetchstate.FAILED if page == 1 else fetchstate.PARTIAL
+        return self
+
+
+def _key(url: str) -> tuple:
+    """同じ相手・同じURLとみなす形（scheme・ポート・先頭の www.・大文字小文字の違いを除く）。"""
+    parts = urllib.parse.urlsplit(requests.utils.requote_uri(url))
+    return (parts.hostname or "").rstrip(".").removeprefix("www."), parts.path or "/", parts.query
 
 
 def _undecided(url: str) -> str:
@@ -69,7 +90,7 @@ def check_rebuild(args) -> None:
         raise Refused("--refresh・--publish は --rebuild と併用できない")
 
 
-def plan(w, spec, publish: bool, other_mode: bool, config: dict, sites: list, tab_filters: dict, today: str):
+def plan(w, spec, publish: bool, other_mode: bool, config: dict, sites: list, tab_filters: dict, today: str, session):
     """通常実行なら None。w は watch のモジュール。条件に反すれば、送信も書き込みもする前に Refused。"""
     if spec is None:
         if publish:
@@ -77,7 +98,7 @@ def plan(w, spec, publish: bool, other_mode: bool, config: dict, sites: list, ta
         return None
     if other_mode:
         raise Refused("--refresh は --only・--dry-run と併用できない")
-    return Plan(w, choose(spec, config["sites"]), publish, sites, tab_filters, today)
+    return Plan(w, choose(spec, config["sites"]), publish, sites, tab_filters, today, session)
 
 
 def _previous_robots(path) -> set:
@@ -100,33 +121,37 @@ def _previous_robots(path) -> set:
     return denied
 
 
-def _public_urls(path) -> set:
-    """今の公開ページの物件と消滅の欄にある url。読めなければ例外（OSError・ValueError）。"""
+def _public_page(path, *names) -> list:
+    """今の公開ページに埋め込まれた一覧（DATA 等）を names の順に。読めなければ OSError・ValueError。"""
     html = path.read_text(encoding="utf-8")
-    urls = set()
-    for name in ("DATA", "DISAPPEARED"):
+    lists = []
+    for name in names:
         found = re.search(rf"const {name}=(.*?);\n", html)
         if not found:
             raise ValueError(f"公開ページに {name} が無い")
         rows = json.loads(found.group(1))
         if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
             raise ValueError(f"公開ページの {name} の形が違う")
-        urls |= {r.get("url") for r in rows}
-    return urls
+        lists.append(rows)
+    return lists
 
 
 class Plan:
     """1回の「対象を選んだ更新」。作る時に、始める前の条件を全部確かめる。"""
 
-    def __init__(self, w, chosen: list, publish: bool, sites: list, tab_filters: dict, today: str):
+    def __init__(self, w, chosen: list, publish: bool, sites: list, tab_filters: dict, today: str, session):
         self.w, self.publish, self.all = w, publish, sites
         self.tab_filters, self.today = tab_filters, today
         self.limit = tab_filters["home"].get(carryover.STALE_KEY)
         if not (type(self.limit) is int and self.limit >= 0):
             raise Refused(f"filters.{carryover.STALE_KEY} が0以上の整数でない（対象外が全部消える）")
-        self.denied = _previous_robots(w.BASE_DIR / "SOURCES.md")
+        urls = _previous_robots(w.BASE_DIR / "SOURCES.md")
+        self.denied = {s["id"] for s in sites if s["url"] in urls} | self._public_denied()
         self.ids = set(chosen)
         self.sites = [s for s in sites if s["id"] in self.ids]   # 取りに行く物（順は通常実行のまま）
+        self.others = {_key(s["url"]) for s in sites if s["id"] not in self.ids}
+        self.now, self._bound = None, threading.local()   # 今取っているサイト
+        self._guard(session)
         self.before = self._records()
         unpublished = self._unpublished()
         if unpublished:
@@ -140,10 +165,50 @@ class Plan:
             raise Refused(text)
         self.w.log.warning(f"本番（--publish）なら止まる: {text}")
 
+    def _public_denied(self) -> set:
+        """今の公開ページのサイト別サマリで robots 不可だったサイトの id（契約Z4・Z7）。"""
+        index = self.w.REPORTS_DIR / "index.html"
+        if not index.exists():
+            return set()
+        try:
+            rows = _public_page(index, "SUMMARY")[0]
+        except (OSError, ValueError) as e:
+            self._stop(f"今の公開ページのサイト別サマリが読めず、前回の robots 不可を確かめられない（{type(e).__name__}）")
+            return set()
+        return {r.get("id") for r in rows if r.get("http") == fetchstate.ROBOTS or (
+            r.get("state") in _NOT_GOT and str(r.get("reason", "")).startswith(fetchstate.ROBOTS))}
+
+    def _guard(self, session) -> None:
+        """送る直前の1か所（契約Z1・Z2）。requests は robots.txt と、転送の1回ごとも send を通る。"""
+        name = "send" if hasattr(session, "send") else "get"   # get しか無いのは試験の代役
+        real = getattr(session, name)
+
+        def checked(request, *args, **kwargs):
+            self._allow(getattr(request, "url", request))
+            return real(request, *args, **kwargs)
+
+        setattr(session, name, checked)
+
+    def _allow(self, url: str) -> None:
+        if threading.current_thread() is threading.main_thread():
+            site = self.now
+        else:   # 時間切れで放置した通信スレッドは、始めた時のサイトのまま判定する
+            site = self._bound.__dict__.setdefault("site", self.now)
+        target = _key(url)
+        own = _key(site["url"]) if site else None
+        if own is None or target[0] != own[0] or (target != own and target in self.others):
+            raise OffSite(urllib.parse.urlsplit(url).hostname or "")
+
+    def follow(self, scheduler):
+        """待ち行列をそのまま回しながら、今取っているサイトを覚える（送ってよい相手が変わる）。"""
+        for site in scheduler:
+            self.now = site
+            yield site
+
     def skipped(self, site: dict) -> dict:
         """対象外のサイトの行。前回分を載せるかは carryover.finish が決める。"""
         row = self.w._new_row(site)
-        reason = SKIPPED_ROBOTS if site["url"] in self.denied else SKIPPED
+        reason = SKIPPED_ROBOTS if site["id"] in self.denied else SKIPPED
         row.update(state=fetchstate.NOT_RUN, reason=reason, http="—", skipped=True,
                    note=f"{reason}（前回データ保持）",
                    last_success=str(self.w.load_snapshot(site["id"]).get("fetched_at", ""))[:10])
@@ -173,15 +238,16 @@ class Plan:
             return "・".join(f"{d}（{UNDECIDED[d]}）{len(u)}件" for d, u in by_domain.items())
 
         try:
-            public = _public_urls(self.w.REPORTS_DIR / "index.html")
+            lists = _public_page(self.w.REPORTS_DIR / "index.html", "DATA", "DISAPPEARED")
+            public = {r.get("url") for rows in lists for r in rows}
         except (OSError, ValueError) as e:
             return (f"今の公開ページが読めず、判断待ちのドメインの掲載が公開済みか確かめられない"
                     f"（{type(e).__name__}。載せる掲載: {counts(shown)}）")
         missing = {d: urls - public for d, urls in shown.items() if urls - public}
         return f"判断待ちのドメインに、今の公開ページに無い掲載がある: {counts(missing)}" if missing else ""
 
-    def check(self, rows: list) -> None:
-        """守り1〜3。公開物を書く直前に呼ぶ。"""
+    def check(self, rows: list) -> list:
+        """守り1〜3。公開物を書く直前に呼ぶ。戻り値は取りに行った行。"""
         problems = []
         if sorted(r["id"] for r in rows) != sorted(s["id"] for s in self.all):
             problems.append("行が urls.yaml の全サイト分、1つずつになっていない")
@@ -190,7 +256,7 @@ class Plan:
         shown = {r["id"]: len(r["props"]) for r in rows}
         short = []
         for site in self.all:
-            if site["id"] in self.ids or site.get("republish") == "hold" or site["url"] in self.denied:
+            if site["id"] in self.ids or site.get("republish") == "hold" or site["id"] in self.denied:
                 continue
             snapshot = self.w.load_snapshot(site["id"])
             age = carryover._age(snapshot, self.today)[1]
@@ -203,3 +269,4 @@ class Plan:
         if problems:
             self._stop(f"公開物を書く前の守り: {'。'.join(problems)}。起きないはずの異常のため、本番のページは書かない。"
                        "選んだサイトの保存記録は巻き戻さないので、この作業フォルダごと捨ててやり直す")
+        return [r for r in rows if not r.get("skipped")]
