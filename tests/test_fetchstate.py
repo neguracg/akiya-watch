@@ -404,12 +404,12 @@ def test_zero_props_without_full_exclusion_is_failed(excluded, unreadable):
     assert bad(r).state == fs.FAILED
 
 
-# Cards: 物件があれば unreadable があっても完了。件数は頁をまたいで合算する
-def test_unreadable_with_props_is_done_and_counted():
+# Cards・K1: 物件があっても unreadable があれば上限・範囲制限。件数は頁をまたいで合算する
+def test_unreadable_with_props_is_limited_and_counted():
     r = Run([pg(ids(1, 3), nxt=2, props=["c1"], excluded=1, unreadable=1, declared=6),
              pg(ids(4, 6), props=["c4"], excluded=1, unreadable=1, declared=6)])
     out = r()
-    assert (out.state, out.excluded, out.unreadable, out.raw) == (fs.DONE, 2, 2, 6)
+    assert (out.state, out.excluded, out.unreadable, out.raw) == (fs.LIMITED, 2, 2, 6)
 
 
 # ------------------------------------------------------------------ single
