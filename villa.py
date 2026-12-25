@@ -2,7 +2,7 @@
 
 # @owns 物件が別荘地の中にあるかの判定
 
-契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L11 が先の項より優先）。設計: 20261225_villa_filter_design.md。
+契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L12 が先の項より優先）。設計: 20261225_villa_filter_design.md。
 確定は「許す形」（A=_address_head＋_A_TAIL、B=_affirms、C=_C_TAIL）に当てはまる時だけ。打ち消し語の一覧（N の節）は、
 確定でない名前を N と「名前だけ」に分けるためにあり、そこに無い言い回しが確定になる事は無い。
 保存するのは id・根拠の種類・欄・辞書の版だけで、原文の引用は持たない。
@@ -100,7 +100,7 @@ _C_TAIL = re.compile(
     r"(?:中古戸建|売戸建|戸建|中古住宅|中古別荘|別荘|土地|売地|売土地|更地|古家付き土地|空き家)"
 )
 
-# ---- B 許す形（L9-1・L9-6・L10・L11）。前は住所の頭だけ。後ろは 名前の付け足し＋述語＋(物件の名詞 | 文の終わり)
+# ---- B 許す形（L9-1・L9-6・L10〜L12）。前は住所の頭（その前は「、」で終わる飾りの句まで）。後ろは 名前の付け足し＋述語＋(物件の名詞 | 文の終わり)
 _SUFFIX = re.compile(r"(?:別荘分譲地|別荘地|分譲地|第?[0-9]+(?:期|丁目|区画)|の一角)*")
 _VERB = r"(?:に建つ|に建ちます|に佇む|に佇みます|にある|にあります|に位置する|に位置します)"
 # 述語で文が終わる形。「内☆」だけで終わる形は肯定にしない（飾りの後ろに言葉が続けばよい。L11-4）
@@ -113,46 +113,77 @@ _TO_NOUN = tuple(map(re.compile, (
 # 名詞の後ろは、文の終わり・記号・「です」・価格・間取り。「、」「で」は種別のはっきりした名詞だけ（L11-1）。
 # 「では」「でない」は否定なので「で」に数えない
 _END = (r"$|" + _MARK_SET + r"|[()\[\]~〜…]|\.\.|です(?!か)|[0-9][0-9,.]*(?:万|億|円)|[0-9]+S?L?D?K|ワンルーム")
+# 種別のはっきりした名詞。「別荘」は建物の形が直前に付く時だけ（L11-1・L12-3）
+_KIND_NOUN = (r"(?:中古戸建て|中古戸建|売戸建|中古住宅|中古別荘|一戸建て|一戸建|戸建て|戸建|平屋|ログハウス|売地|更地|古家"
+              r"|(?:(?:平[家屋]|[0-9一二三]階|戸)建て?の)別荘)")
 _NOUN = re.compile(
-    r"(?:中古戸建て|中古戸建|売戸建|中古住宅|中古別荘|一戸建て|一戸建|戸建て|戸建|平屋|ログハウス|売地|更地|古家)"
-    r"(?=" + _END + r"|[、,]|で(?![はもなす]))"
+    _KIND_NOUN + r"(?=" + _END + r"|[、,]|で(?![はもなす]))"
     r"|(?:物件|土地|住宅|別荘|平坦地|区画|家)(?=" + _END + r")"
 )
+# 修飾に「、」がある時は、種別のはっきりした名詞で文が終わる形だけ（L12-1）
+_CLOSING_NOUN = re.compile(_KIND_NOUN + r"(?=(?:です)?(?:$|" + _MARK_SET + r"))")
 _MODIFIER_MAX = 20
+# 修飾の「、」の前の句は、続きの形（ひらがな・付・可・済・好で終わる）だけ。名詞で切れる句は施設などの列挙でありうる（L9-2）
+_NOUN_CLAUSE = re.compile(r"[^ぁ-ん付可済好、,][、,]")
+# 「、」のある修飾では、施設の語も受けない（L12-6）
+_FACILITY = re.compile(r"事務所|センター|管理棟|管理所|施設|バス停|停留所|ゴルフ|レストラン|カフェ|ホテル|旅館|クラブハウス"
+                       r"|売店|スーパー|コンビニ|テニス|プール|公園|浴場|会館|ドッグラン")
 # 修飾の中の物件の名詞に助詞が付けば、後ろの名詞はその物件との比較・眺め・持ち主の話（L9-1「を・も・より・と」）
 _OTHER_PROPERTY = (r"(?:戸建て|戸建|住宅|別荘|売地|土地|更地|古家|平屋|ログハウス|物件|平坦地|区画|家)地?"
                    r"(?:を|と|も|が|や|の|々|群)")
 # 名詞の前の短い修飾に入ってはいけない物。3行目から後は、名詞が「名前の中のこの物件」でなくなる形
 _BAD_MODIFIER = re.compile(
-    r"[、,.?「」]|" + _MARK_SET + r"|まで|から|へ|は|より"   # L9-1
+    r"[.?「」]|" + _MARK_SET + r"|まで|から|へ|は|より"     # L9-1（「、」は _affirms で見る）
     r"|^(?:も|な[いく]|無)|でな[いく]|じゃな"               # 述語に掛かる否定と「内にも…」（L10-5）
-    r"|ような|ように|みたい|並み|同様|似た|似の"            # 「〇〇にあるような」は例え
+    r"|ような|ように|みたい|並み|同様|似た|似の|比べ|匹敵"  # 「〇〇にあるような」は例え（L12-6）
     r"|向か|向こう|裏|手前|正面|並び|先|奥|外れ|入口|横|そば|傍|至近"   # 位置をずらす（L11-3）
     r"|隣|近く|近隣|近接|近所|対面|周辺|付近|外の|以外"
     r"|他の|別の|会社|業者|扱|仲介|売却|紹介"
+    r"|友人|知人|親戚|管理人|住人|住民|居住者|大家(?!族)|家主|地主|売主|買主|貸主|施主|所有者|持ち?主|オーナー(?!チェンジ)"   # 人（L12-4）
+    r"|家族の|両親|[父母兄弟姉妹親]の|息子|娘|祖父|祖母|(?<![一-龠])方の|(?<!たく)さん"
     r"|" + _OTHER_PROPERTY
 )
 # 同じ文のどこにあっても確定にしない物: 疑い（L10-5）と、会社の宣伝の語（L11-2）
+# 名前の前の飾りの句（「〜、」）に入ってはいけない語（L12-3。後ろの行は、名前の中の物件でなくなる語）
+_BAD_PHRASE = re.compile(
+    r"は|が|も|から|まで|へ|分|徒歩|車|近|隣|弊社|当社"
+    r"|向か|向こう|対面|以外|でな|物件|参考|目の前|姉妹|比べ|匹敵|ような"   # L12-6
+)
+# 「〇〇に佇む本物件は」（L12-2）
+_THIS_PROPERTY = re.compile("内?" + _VERB + r"(?:本|当)物件は")
 _DOUBT = re.compile(r"と思われ|かは|区域外|買取|取り?揃え|取り?扱|多数|お探し|お悩み|募集|ご紹介|弊社|当社")
+
+
+def _lead_is_address(before: str, dic, machi: str, towns) -> bool:
+    """名前より前が、許す形（住所の頭・決まった言い方・「、」で終わる飾りの句）だけか。"""
+    lead = _LEAD_SPLIT.split(before)[-1]
+    cut = max(lead.rfind("、"), lead.rfind(","))
+    if cut >= 0 and _BAD_PHRASE.search(lead[:cut]):
+        return False
+    return _address_head(_LEAD_WORDS.sub("", lead[cut + 1:]), dic, machi, towns)
 
 
 def _affirms(where: str, text: str, start: int, end: int, dic, machi: str, towns) -> bool:
     """見出し・説明の名前の出現が、B の許す形に当てはまるか。"""
-    lead = _LEAD_WORDS.sub("", _LEAD_SPLIT.split(text[:start])[-1])
     sentence = _SENTENCE_END.split(text[:start])[-1] + _SENTENCE_END.split(text[start:])[0]
-    if _DOUBT.search(sentence) or not _address_head(lead, dic, machi, towns):
+    if _DOUBT.search(sentence) or not _lead_is_address(text[:start], dic, machi, towns):
         return False
     pos = _SUFFIX.match(text, end).end()
-    if _CLOSED.match(text, pos) or (where == "見出し" and _HEADLINE_NAI.match(text, pos)):
+    if (_CLOSED.match(text, pos) or _THIS_PROPERTY.match(text, pos)
+            or (where == "見出し" and _HEADLINE_NAI.match(text, pos))):
         return True
     for predicate in _TO_NOUN:
         found = predicate.match(text, pos)
         if not found:
             continue
         head = found.end()
-        if any(_NOUN.match(text, i) and not _BAD_MODIFIER.search(text[head:i])
-               for i in range(head, min(len(text), head + _MODIFIER_MAX + 1))):
-            return True
+        for i in range(head, min(len(text), head + _MODIFIER_MAX + 1)):
+            modifier = text[head:i]
+            listed = "、" in modifier or "," in modifier
+            if listed and (_NOUN_CLAUSE.search(modifier) or _FACILITY.search(modifier)):
+                continue
+            if (_CLOSING_NOUN if listed else _NOUN).match(text, i) and not _BAD_MODIFIER.search(modifier):
+                return True
     return False
 
 
