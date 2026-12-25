@@ -165,8 +165,10 @@ def test_from_snapshot_excludes_rent_and_parking(oaza_table):
     kept = [dict(shubetsu="中古戸建"), dict(shubetsu="更地", tab="camp"),
             dict(shubetsu="古家付き土地"), dict(shubetsu="空き家"),
             dict(shubetsu=None, tab=None)]
-    records = [record(price_man=10 + i, **over) for i, over in enumerate(dropped)]
-    records += [record(price_man=100 + i, **over) for i, over in enumerate(kept)]
+    records = [record(price_man=10 + i, url=url(f"drop{i}"), **over)
+               for i, over in enumerate(dropped)]
+    records += [record(price_man=100 + i, url=url(f"keep{i}"), **over)
+                for i, over in enumerate(kept)]
     got = ng().from_snapshot(snap(*records), "S1", "2026-12-24")
     assert sorted(x["price_man"] for x in got) == [100, 101, 102, 103, 104]
     assert ng().from_snapshot(snap(*records[:len(dropped)]), "S1", "2026-12-24") == []
