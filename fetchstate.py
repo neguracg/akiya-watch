@@ -90,6 +90,11 @@ class Page:
             self.unreadable += 1
         return False
 
+    def hollow(self, body, *marks) -> None:
+        """中身（部屋の行・詳細リンク）が無い枠は、印（建物名・所在地・価格）があれば「読めない」1枚。"""
+        if not body and any(marks):
+            self.card("")
+
     def out_of_scope(self, cond) -> bool:
         """数え終えたカードが対象外の条件に当たれば excluded に数えて True。"""
         self.excluded += bool(cond)

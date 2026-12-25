@@ -275,7 +275,7 @@ def test_ieichiba_with_next_link_is_limited(monkeypatch):
 
 @pytest.mark.parametrize("name,card,more", [
     ("parse_sanrinbank",
-     '<ul class="advise-list"><li>物件No. 1 所在地 静岡県三島市1 地 目 山林 面 積 100坪 価 格 50万円</li></ul>',
+     '<ul class="advise-list"><li><a href="/sanrin/1.html">詳細</a> 物件No. 1 所在地 静岡県三島市1 地 目 山林 面 積 100坪 価 格 50万円</li></ul>',
      '<div class="more"><a href="/information03/page/2/"><img alt="もっと山林を見る"></a></div>'),
     ("parse_sanrin_net",
      '<div class="floatleft"><a href="forest_detail?id=1">詳細</a><dl><dt>所在地:</dt><dd>静岡県三島市1</dd></dl></div>',
