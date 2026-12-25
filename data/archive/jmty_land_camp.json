@@ -186,17 +186,6 @@
     "removed_on": "2026-11-21",
     "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
   },
-  "https://jmty.jp/shizuoka/est-land/article-103vcq|【賃貸】静岡西伊豆町　山林お貸します！月2000円～": {
-    "first_seen": "2026-10-12",
-    "last_seen": "2026-10-22",
-    "location": "静岡 伊豆市 修善寺駅 土地販売/土地売買",
-    "price_man": 0,
-    "area_sqm": null,
-    "url": "https://jmty.jp/shizuoka/est-land/article-103vcq",
-    "text": "【賃貸】静岡西伊豆町　山林お貸します！月2000円～",
-    "removed_on": "2026-11-21",
-    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
-  },
   "https://jmty.jp/shizuoka/est-land/article-1idnhv|大特価 静岡県三島市大場 240㎡  仲介料無し！": {
     "first_seen": "2026-10-08",
     "last_seen": "2026-10-22",
@@ -921,6 +910,215 @@
     "url": "https://jmty.jp/shizuoka/est-land/article-1sr7nv",
     "text": "伊豆の土地を無償でお譲りします",
     "removed_on": "2026-11-22",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1idnhv|大特価 静岡県三島市大場 240㎡  仲介料無し 値下げ！": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-04",
+    "location": "静岡 三島市 三島田町駅 土地販売/土地売買",
+    "price_man": 60,
+    "area_sqm": 240.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1idnhv",
+    "text": "大特価 静岡県三島市大場 240㎡  仲介料無し 値下げ！",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1o1qnu|値下げ↓　貸土地　富士市川成島　 国1バイパス沿い　88㎡(26...": {
+    "first_seen": "2026-12-04",
+    "last_seen": "2026-12-04",
+    "location": "静岡 富士市 土地販売/土地売買",
+    "price_man": 2,
+    "area_sqm": 88.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1o1qnu",
+    "text": "値下げ↓　貸土地　富士市川成島　 国1バイパス沿い　88㎡(26...",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1mbxm9|分譲宅地　伊豆の国市大仁Ａ　139㎡（42坪）": {
+    "first_seen": "2026-11-22",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊豆の国市 土地販売/土地売買",
+    "price_man": 650,
+    "area_sqm": 139.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1mbxm9",
+    "text": "分譲宅地　伊豆の国市大仁Ａ　139㎡（42坪）",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1mbxm5|480→350万円　分譲宅地　伊豆の国市大仁Ｂ　132㎡（40坪）": {
+    "first_seen": "2026-11-22",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊豆の国市 土地販売/土地売買",
+    "price_man": 350,
+    "area_sqm": 132.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1mbxm5",
+    "text": "480→350万円　分譲宅地　伊豆の国市大仁Ｂ　132㎡（40坪）",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1qol9q|貸土地５４坪　富士市三ッ沢A(左)　約179㎡": {
+    "first_seen": "2026-09-20",
+    "last_seen": "2026-12-04",
+    "location": "静岡 富士市 土地販売/土地売買",
+    "price_man": 1,
+    "area_sqm": 179.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1qol9q",
+    "text": "貸土地５４坪　富士市三ッ沢A(左)　約179㎡",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1qol9m|貸土地５４坪　富士市三ッ沢B(右)　約179㎡": {
+    "first_seen": "2026-09-20",
+    "last_seen": "2026-12-04",
+    "location": "静岡 富士市 土地販売/土地売買",
+    "price_man": 1,
+    "area_sqm": 179.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1qol9m",
+    "text": "貸土地５４坪　富士市三ッ沢B(右)　約179㎡",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-10sxdy|静岡県伊東市　山林土地　約30万坪 調整区域　（地域事情により太...": {
+    "first_seen": "2026-09-20",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊東市 土地販売/土地売買",
+    "price_man": 30000,
+    "area_sqm": 1000.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-10sxdy",
+    "text": "静岡県伊東市　山林土地　約30万坪 調整区域　（地域事情により太...",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1ryip6|＜価格応談＞　国1バイパス沿い　売土地　88㎡(26坪) 　富士...": {
+    "first_seen": "2026-11-21",
+    "last_seen": "2026-12-04",
+    "location": "静岡 富士市 土地販売/土地売買",
+    "price_man": null,
+    "area_sqm": 88.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1ryip6",
+    "text": "＜価格応談＞　国1バイパス沿い　売土地　88㎡(26坪) 　富士...",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-19fibm|＜価格応談＞　分譲宅地２区画まとめて　静岡県伊豆の国市　投資・建...": {
+    "first_seen": "2026-11-21",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊豆の国市 土地販売/土地売買",
+    "price_man": null,
+    "area_sqm": null,
+    "url": "https://jmty.jp/shizuoka/est-land/article-19fibm",
+    "text": "＜価格応談＞　分譲宅地２区画まとめて　静岡県伊豆の国市　投資・建...",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1t95kf|キャンプ用地に最適　富士宮市猪之頭の別荘地内の土地": {
+    "first_seen": "2026-11-21",
+    "last_seen": "2026-12-04",
+    "location": "静岡 富士宮市 函南駅 土地販売/土地売買",
+    "price_man": 120,
+    "area_sqm": null,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1t95kf",
+    "text": "キャンプ用地に最適　富士宮市猪之頭の別荘地内の土地",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1fjkmg|伊豆の国市古奈土地": {
+    "first_seen": "2026-10-22",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊豆の国市 伊豆長岡駅 土地販売/土地売買",
+    "price_man": 280,
+    "area_sqm": null,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1fjkmg",
+    "text": "伊豆の国市古奈土地",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1t6609|熱海自然郷に位置する275㎡の土地をお譲りします。※物件価格は0...": {
+    "first_seen": "2026-11-21",
+    "last_seen": "2026-12-04",
+    "location": "静岡 熱海市 伊豆多賀駅 土地販売/土地売買",
+    "price_man": null,
+    "area_sqm": 275.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1t6609",
+    "text": "熱海自然郷に位置する275㎡の土地をお譲りします。※物件価格は0...",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1t5phv|№E0312【静岡県伊東市八幡野】土地（購入した別荘地内の山林そ...": {
+    "first_seen": "2026-11-21",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊東市 土地販売/土地売買",
+    "price_man": null,
+    "area_sqm": 557.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1t5phv",
+    "text": "№E0312【静岡県伊東市八幡野】土地（購入した別荘地内の山林そ...",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1fvz1c|№E526【静岡県伊豆の国市奈古谷】別荘地（山林）1筆あげます！...": {
+    "first_seen": "2026-09-25",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊豆の国市 原木駅 土地販売/土地売買",
+    "price_man": null,
+    "area_sqm": 272.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1fvz1c",
+    "text": "№E526【静岡県伊豆の国市奈古谷】別荘地（山林）1筆あげます！...",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1igub2|バイクガレージ、家庭菜園用地等に！！静岡県袋井市　123㎡": {
+    "first_seen": "2026-11-21",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊豆市 土地販売/土地売買",
+    "price_man": 0,
+    "area_sqm": 123.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1igub2",
+    "text": "バイクガレージ、家庭菜園用地等に！！静岡県袋井市　123㎡",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1t0hz0|【販売価格10円】伊豆急行線「川奈」駅から徒歩13分！伊東市川奈土地": {
+    "first_seen": "2026-11-21",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊東市 伊豆多賀駅 土地販売/土地売買",
+    "price_man": 0,
+    "area_sqm": 166.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1t0hz0",
+    "text": "【販売価格10円】伊豆急行線「川奈」駅から徒歩13分！伊東市川奈土地",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1rar1l|【国道136号近く】下田市六丁目": {
+    "first_seen": "2026-10-22",
+    "last_seen": "2026-12-04",
+    "location": "静岡 下田市 土地販売/土地売買",
+    "price_man": 90,
+    "area_sqm": 140.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1rar1l",
+    "text": "【国道136号近く】下田市六丁目",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1rayxp|【約292坪】伊豆の国市中｜キャンプ・資材置き場・事業用地におすすめ": {
+    "first_seen": "2026-10-22",
+    "last_seen": "2026-12-04",
+    "location": "静岡 伊豆の国市 土地販売/土地売買",
+    "price_man": null,
+    "area_sqm": 965.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1rayxp",
+    "text": "【約292坪】伊豆の国市中｜キャンプ・資材置き場・事業用地におすすめ",
+    "removed_on": "2026-12-25",
+    "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
+  },
+  "https://jmty.jp/shizuoka/est-land/article-1razbm|【蓄電向き】富士宮市｜約467坪・原野": {
+    "first_seen": "2026-10-22",
+    "last_seen": "2026-12-04",
+    "location": "静岡 富士宮市 土地販売/土地売買",
+    "price_man": 1200,
+    "area_sqm": 1542.0,
+    "url": "https://jmty.jp/shizuoka/est-land/article-1razbm",
+    "text": "【蓄電向き】富士宮市｜約467坪・原野",
+    "removed_on": "2026-12-25",
     "site_name": "ジモティー 静岡県 土地（キャンプ場用）"
   }
 }
