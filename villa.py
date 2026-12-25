@@ -2,7 +2,7 @@
 
 # @owns 物件が別荘地の中にあるかの判定
 
-契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L13 が先の項より優先）。設計: 20261225_villa_filter_design.md。
+契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L13 が先の項より優先。L13-8 まで）。設計: 20261225_villa_filter_design.md。
 確定は「許す形」（A=_address_head＋_A_TAIL、B=_affirms、C=_C_TAIL）に当てはまる時だけ。打ち消し語の一覧（N の節）は、
 確定でない名前を N と「名前だけ」に分けるためにあり、そこに無い言い回しが確定になる事は無い。
 保存するのは id・根拠の種類・欄・辞書の版だけで、原文の引用は持たない。
@@ -127,7 +127,8 @@ _END = (r"$|" + _MARK_SET + r"|[()\[\]~〜…]|\.\.|です(?!か)|[0-9][0-9,.]*(
 # 種別のはっきりした名詞。「別荘」は建物の形が直前に付く時だけ（L11-1・L12-3）
 _KIND_NOUN = (r"(?:中古戸建て|中古戸建|売戸建|中古住宅|中古別荘|一戸建て|一戸建|戸建て|戸建|平屋|ログハウス|売地|更地|古家"
               r"|(?:(?:平[家屋]|[0-9一二三]階|戸)建て?の)別荘)")
-_PLAIN_NOUN = r"(?:物件|土地|住宅|別荘|平坦地|区画|家)"
+_LAND_NOUN = r"土地|住宅|別荘|平坦地|区画"
+_PLAIN_NOUN = r"(?:物件|家|" + _LAND_NOUN + ")"
 _NOUN = re.compile(
     _KIND_NOUN + r"(?=" + _END + r"|[、,]|で(?![はもなす]))"
     r"|" + _PLAIN_NOUN + r"(?=" + _END + r")"
@@ -179,15 +180,18 @@ def _lead_is_address(before: str, dic, machi: str, towns) -> bool:
 # ---- 説明文の元の空白（L13）
 _EDGES = re.compile(r"^\W+|\W+$")   # 語の端の記号
 _LONE_KANJI = re.compile(r"[一-龠]")   # 「東 〇〇」の「東」
-_CONTINUES = re.compile(r"[ぁ-ん、,・:(「]$")   # 文が次へ続く終わり方（です・ます・ましたは除く）
-_WORD_CHAR = re.compile(r"[ぁ-んァ-ヺ一-龠々A-Za-z0-9]")   # 記号だけの語は、前の2語に数えない
-_OTHER_NAME = re.compile(r"[一-龠々ヶァ-ヺー]{1,4}")   # 「熱川 〇〇」は別の名前でありうる（種別の語は除く。L13-7）
-_KIND_WORD = re.compile("|".join((_C_KINDS, _KIND_NOUN, _PLAIN_NOUN)))
+# 空白を文の頭とみなす時、その前にあってよい語（市町・大字だけの語のほか。L13-8）
+_ALLOWED_WORD = re.compile("|".join((
+    _C_KINDS, _KIND_NOUN, _LAND_NOUN,                        # 種別の語（「物件」「家」は除く）
+    r"[0-9][0-9,.]*(?:万円|億(?:[0-9][0-9,.]*万)?円|坪)",   # 価格・面積
+    r"価格|土地面積|建物面積|間取り|所在地",                 # ラベル
+    r"(?:[A-Za-z0-9_ー]|\W)+",                              # 英数字と記号だけ（㎡・4LDK はここ）
+)))
 
 
 def _words(text: str, pos: int, gaps) -> list:
-    """pos より前の、同じ文の中の語（元の空白で区切る）。文は「前」の条件と同じ切れ目で切る（L13-7）。"""
-    begin = max((m.end() for m in _LEAD_SPLIT.finditer(text, 0, pos)), default=0)
+    """pos より前の、同じ文の中の語（元の空白で区切る）。文は句点・！・？・改行だけで切る（L13-9）。"""
+    begin = max((m.end() for m in _SENTENCE_END.finditer(text, 0, pos)), default=0)
     cuts = [begin, *sorted(g for g in gaps if begin < g < pos), pos]
     return [text[a:b] for a, b in zip(cuts, cuts[1:]) if a < b]
 
@@ -198,29 +202,10 @@ def _spaced(text: str, start: int, gaps) -> bool:
 
 
 def _opens(text: str, gap: int, gaps, dic, machi: str, towns) -> bool:
-    """元の空白 gap を文の頭とみなせるか。前の2語（市町・大字だけの語は飛ばす）が続きの形なら否（L13-3・L13-7）。"""
-    seen = 0
-    for word in reversed(_words(text, gap, gaps)):
-        bare = word.rstrip("、,")
-        if bare.endswith("は"):   # 同じ文なら、3語より前でも
-            return False
-        if seen == 2:
-            continue
-        if machi and any(town in word for town in towns if town != machi):
-            return False
-        if _address_head(word, dic, machi, towns):
-            continue
-        worded = bool(_WORD_CHAR.search(word))
-        if not seen:   # 直前の語
-            if _CONTINUES.search(word) and not word.endswith(("です", "ます", "ました")):
-                return False
-            core = _EDGES.sub("", word)
-            if worded and _OTHER_NAME.fullmatch(core) and not _KIND_WORD.fullmatch(core):
-                return False
-        if bare.endswith("の") or _BAD_PHRASE.search(word) or _FACILITY.search(word):
-            return False
-        seen += worded
-    return True
+    """元の空白 gap を文の頭とみなせるか。前の同じ文の語が1つ残らず許す語の時だけ（L13-8）。"""
+    return all(
+        _ALLOWED_WORD.fullmatch(word) or _address_head(word, dic, machi, towns)
+        for word in _words(text, gap, gaps))
 
 
 def _front(text: str, start: int, gaps, dic, machi: str, towns) -> bool:

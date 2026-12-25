@@ -1,5 +1,6 @@
 # @owns 別荘地の判定の、カードの説明文の空白の扱い（契約L13）の独立試験
-"""docs/tasks/20261225_r13_contract.md の L13（根拠の略号 L13-1〜4・L13-7。ほかは L6・L9〜L12）。
+"""docs/tasks/20261225_r13_contract.md の L13（根拠の略号 L13-1〜4・L13-7・L13-8。ほかは L6・L9〜L12）。
+L13-3 の続きの形と L13-7 の2・3項目は、L13-8（空白の前の語が1つ残らず許す語）に置き換わった。
 
 カード全文は見出し・価格・所在地・説明を空白でつないだ文字で、judge の description に渡る。
 辞書は一時ファイルで、名称は架空。
@@ -75,7 +76,7 @@ def test_contract_examples_unknown(villa, dic, parts):
     assert not_unknown(villa, dic, parts, "T100", "三島市") == []
 
 
-# ---------------------------------------------------------------- L13-3 空白が文の頭になる（カードの形）
+# ---------------------------------------------------------------- L13-3・L13-8 空白が文の頭になる（カードの形）
 
 CARDS = [
     ["売地", "980万円", "函南町平井", HOUSE],
@@ -98,22 +99,105 @@ def test_card_is_confirmed(villa, dic, parts):
     assert not_confirmed_by_description(villa, dic, parts) == []
 
 
-# L13-3: 直前の語がひらがなで終わっても、「です」「ます」「ました」は続きの形にしない。
-@pytest.mark.parametrize("word", ["陽当たり良好です", "眺望を楽しめます", "改装しました"])
-def test_polite_sentence_end_before_space(villa, dic, word):
+# L13-8: 種別の語（L8-3 と L9-1・L10-3 の名詞。「物件」「家」を除く）は許す語。
+@pytest.mark.parametrize("word", [
+    "中古戸建", "売戸建", "戸建", "一戸建て", "中古住宅", "住宅", "中古別荘", "別荘", "土地", "売地",
+    "売土地", "更地", "古家", "平屋", "ログハウス", "区画", "平坦地", "空き家", "古家付き土地",
+])
+def test_type_word_before_space(villa, dic, word):
     assert not_confirmed_by_description(villa, dic, [word, HOUSE]) == []
 
 
-# L13-3: 直前の語がひらがな・「・」「:」「（」「「」で終われば続きの形（不明）。
-@pytest.mark.parametrize("word", [
-    "あの", "人気の", "おすすめ", "話題の", "弟と",
-    "売地・", "所在地：", "所在地:", "詳細（", "詳細(", "通称「",
-])
-def test_continuing_word_before_space(villa, dic, word):
-    assert not_unknown(villa, dic, [word, HOUSE]) == []
+ALLOWED = [
+    # 価格
+    ["売地", "980万円", HOUSE],
+    ["売地", "1,200万円", HOUSE],
+    ["売地", "1億2,000万円", HOUSE],
+    ["売地", "９８０万円", HOUSE],
+    # 面積・間取り
+    ["売地", "330㎡", HOUSE],
+    ["売地", "100坪", HOUSE],
+    ["中古戸建", "4LDK", HOUSE],
+    # ラベル
+    ["価格", "980万円", HOUSE],
+    ["土地面積", "330㎡", "建物面積", "88.09㎡", HOUSE],
+    ["間取り", "4LDK", HOUSE],
+    ["所在地", "函南町平井", HOUSE],
+    # 県・郡・掲載と同じ市町・大字だけの語
+    ["売地", "静岡県", "田方郡", "函南町", "丹那", HOUSE],
+    # 英数字と記号だけの語
+    ["売地", "b", "NEW", "No.12", "55-361", "(12)", "|", "/", "-", HOUSE],
+    # 語の数は問わない
+    ["中古戸建", "価格", "1,200万円", "土地面積", "330㎡", "建物面積", "88.09㎡", "間取り", "4LDK",
+     "所在地", "静岡県", "田方郡", "函南町", "平井", HOUSE],
+]
 
 
-# L13-3: 飾りの句に入ってはいけない語（L12-3・L12-6・位置をずらす語 L11-3）。どれも漢字で終わる形にする。
+# L13-8: 空白の前の語が全部許す語なら確定。
+@pytest.mark.parametrize("parts", ALLOWED, ids=ids(ALLOWED))
+def test_only_allowed_words(villa, dic, parts):
+    assert not_confirmed_by_description(villa, dic, parts) == []
+
+
+CHANGED_TO_UNKNOWN = [
+    ["陽当たり良好です", HOUSE],                  # L13-8: 「です」で終わる語は許す語にない
+    ["眺望を楽しめます", HOUSE],                  # L13-8: 「ます」で終わる語は許す語にない
+    ["改装しました", HOUSE],                      # L13-8: 「ました」で終わる語も許す語にない
+    ["眺望絶佳地", HOUSE],                        # L13-8: 5字以上でも許す語でない
+    ["エアコン付", HOUSE],                        # L13-8: 漢字・カナ混じりの語も許す語でない
+    ["ウッドテラス", HOUSE],                      # L13-8: 6字のカナ語も許す語でない
+    ["高台", "売地", HOUSE],                      # L13-8: 2語目の「高台」も見る
+    ["徒歩圏", "中古戸建", "980万円", HOUSE],     # L13-8: 語の数は問わず、3語前の「徒歩圏」も見る
+    ["近郊", "売地", "980万円", HOUSE],           # L13-8: 3語前の「近郊」も見る
+    ["車10分圏", "中古戸建", "980万円", HOUSE],   # L13-8: 3語前の「車10分圏」は許す語でない
+    ["徒歩圏", "中古戸建", "980万円", "静岡県", "函南町", HOUSE],   # L13-8: 地名を挟んでも見る
+    ["人気の", "中古戸建", "980万円", HOUSE],     # L13-8: 「の」で終わる語は3語前でも許す語でない
+]
+
+
+# L13-8: 以前の条件（直前の1〜2語だけ）では確定だった形。
+@pytest.mark.parametrize("parts", CHANGED_TO_UNKNOWN, ids=ids(CHANGED_TO_UNKNOWN))
+def test_no_longer_confirmed(villa, dic, parts):
+    assert not_unknown(villa, dic, parts) == []
+
+
+VERDICT = [
+    ["徒歩圏の", "中古戸建", "1,200万円", N + "内に位置します"],
+    ["近隣物件", "売地", "980万円", N + "内に位置する物件です"],
+    ["姉妹物件はこちら", "中古戸建", "980万円", HOUSE],
+    ["現地案内所", N + "内にあります"],
+    ["成約済み事例", HOUSE],
+]
+
+
+# L13-8: 独立判定（d857062c の B-1）の反例は全部、不明。
+@pytest.mark.parametrize("parts", VERDICT, ids=ids(VERDICT))
+def test_verdict_counterexamples(villa, dic, parts):
+    assert not_unknown(villa, dic, parts) == []
+
+
+BASE = ["売地", "980万円", "330㎡", "4LDK"]          # ALLOWED と同じ、許す語だけの並び
+ONE_WORD_OFF = [BASE[:i] + ["高台"] + BASE[i + 1:] + [HOUSE] for i in range(len(BASE))] + [
+    ["チェック"] + BASE + [HOUSE],                   # 何語も前の1語
+    ["物件"] + BASE + [HOUSE],                       # 種別の語から除く「物件」
+    ["家", "980万円", HOUSE],                        # 種別の語から除く「家」
+    ["築年数", "30年", HOUSE],                       # 挙げていないラベル
+    ["販売価格", "980万円", HOUSE],                  # 挙げていないラベル
+    ["三島市"] + BASE + [HOUSE],                     # 掲載（函南町）と違う市町
+]
+
+
+# L13-8: 許す語でない語が1つでも混じれば不明。
+def test_base_of_one_word_off_is_confirmed(villa, dic):
+    assert not_confirmed_by_description(villa, dic, BASE + [HOUSE]) == []
+
+
+@pytest.mark.parametrize("parts", ONE_WORD_OFF, ids=ids(ONE_WORD_OFF))
+def test_one_word_off(villa, dic, parts):
+    assert not_unknown(villa, dic, parts) == []
+
+
+# L13-8 で許す語にない語。L13-3・L12-6・L11-3 で挙げた語、ほかの漢字・カナの語、ひらがな・記号で終わる語。
 BANNED = [
     "眺望は良好", "静けさが自慢", "別棟も完備", "南口から平坦", "南口まで平坦", "南東へ開放",
     "所要5分", "徒歩圏", "車移動圏", "近郊", "隣地", "弊社管理", "当社管理", "物件番号",
@@ -121,20 +205,25 @@ BANNED = [
     "向かい側", "裏手", "裏側", "手前側", "正面側", "並び区画", "先端部", "奥地", "外れ地",
     "入口側", "横側", "そば処", "至近立地",
 ]
-# L13-3: 施設の語（L12-6）。
 FACILITIES = ["管理事務所", "管理センター", "温泉施設", "バス停", "ホテル"]
+OTHER_WORDS = [
+    "高台", "チェック", "物件", "熱川", "第二", "グランド", "眺望良好", "成約済み", "事例",
+    "好評分譲中", "車庫付", "先着順", "あの", "人気の", "おすすめ", "話題の", "弟と",
+    "詳細（", "詳細(", "通称「",
+]
+NOT_ALLOWED = BANNED + FACILITIES + OTHER_WORDS
 
 
-# L13-3: 空白の直前の語（1語目）にあれば不明。
-@pytest.mark.parametrize("word", BANNED + FACILITIES)
-def test_banned_word_right_before_space(villa, dic, word):
+# L13-8: 空白のすぐ前にあれば不明。
+@pytest.mark.parametrize("word", NOT_ALLOWED)
+def test_word_right_before_space(villa, dic, word):
     assert not_unknown(villa, dic, [word, HOUSE]) == []
 
 
-# L13-3: 2語目にあっても不明（直前の語は無害な「売地」）。
-@pytest.mark.parametrize("word", BANNED + FACILITIES)
-def test_banned_second_word(villa, dic, word):
-    assert not_unknown(villa, dic, [word, "売地", HOUSE]) == []
+# L13-8: 許す語を何語か挟んだ前にあっても不明。
+@pytest.mark.parametrize("word", NOT_ALLOWED)
+def test_word_far_before_space(villa, dic, word):
+    assert not_unknown(villa, dic, [word, "中古戸建", "980万円", "4LDK", HOUSE]) == []
 
 
 SKIPPED = [
@@ -145,9 +234,9 @@ SKIPPED = [
 ]
 
 
-# L13-3: 県・郡・市町・大字だけの語は飛ばして、その前の語を見る。
+# L13-8: 県・郡・市町・大字の語は許すが、その前の許さない語は残る。
 @pytest.mark.parametrize("parts", SKIPPED, ids=ids(SKIPPED))
-def test_place_words_are_skipped(villa, dic, parts):
+def test_place_words_do_not_hide_earlier_word(villa, dic, parts):
     assert not_unknown(villa, dic, parts) == []
 
 
@@ -160,29 +249,10 @@ OTHER_TOWN = [
 ]
 
 
-# L13-3: 飛ばした語を含めて、掲載の市町（函南町）と違う市町名があれば不明。
+# L13-8: 掲載の市町（函南町）と違う市町の語は許す語でない。
 @pytest.mark.parametrize("parts", OTHER_TOWN, ids=ids(OTHER_TOWN))
 def test_other_town_before_space(villa, dic, parts):
     assert not_unknown(villa, dic, parts) == []
-
-
-BEYOND_WINDOW = [
-    ["徒歩圏", "中古戸建", "980万円", HOUSE],
-    ["近郊", "売地", "980万円", HOUSE],
-    ["車10分圏", "中古戸建", "980万円", HOUSE],
-    ["徒歩圏", "中古戸建", "980万円", "静岡県", "函南町", HOUSE],
-]
-
-
-# L13-3: 見るのは直前の2語だけ。3語目より前の語では落とさない（飛ばした語は数えない）。
-@pytest.mark.parametrize("parts", BEYOND_WINDOW, ids=ids(BEYOND_WINDOW))
-def test_third_word_back_is_not_seen(villa, dic, parts):
-    assert not_confirmed_by_description(villa, dic, parts) == []
-
-
-# L13-3（対）: 同じ語が2語目に来れば不明。
-def test_same_word_as_second_is_seen(villa, dic):
-    assert not_unknown(villa, dic, ["中古戸建", "徒歩圏", "980万円", HOUSE]) == []
 
 
 OTHER_SENTENCE = [
@@ -191,24 +261,44 @@ OTHER_SENTENCE = [
     ["徒歩圏！", "売地", HOUSE],
     ["最寄りの\n売地", HOUSE],
     ["姉妹物件は\n売地", "980万円", HOUSE],
-    ["徒歩圏？", "売地", HOUSE],           # L13-7: 「同じ文」は句点・！・？・改行・記号で切る
-    ["徒歩圏★", "売地", HOUSE],
-    ["徒歩圏☆", "売地", HOUSE],
-    ["姉妹物件は★", "売地", "980万円", HOUSE],
+    ["徒歩圏？", "売地", HOUSE],           # L13-9: 「同じ文」は句点・！・？・改行だけで切る
     ["弟は？", "中古戸建", "980万円", HOUSE],
+    ["チェック", "高台。", "売地", "980万円", HOUSE],
+    ["陽当たり良好です。", "中古戸建", HOUSE],
 ]
 
 
-# L13-3・L13-7: 「同じ文の中の」語だけを見る。句点・！・？・改行・記号の前は、「の」「は」で終わる語も見ない。
+# L13-8・L13-9: 見るのは同じ文の中の語だけ。
 @pytest.mark.parametrize("parts", OTHER_SENTENCE, ids=ids(OTHER_SENTENCE))
 def test_previous_sentence_is_not_seen(villa, dic, parts):
     assert not_confirmed_by_description(villa, dic, parts) == []
 
 
+SYMBOL_DOES_NOT_CUT = [
+    ["徒歩圏★", "売地", HOUSE],                  # L13-9: ★では切らないので「徒歩圏」を見る
+    ["徒歩圏☆", "売地", HOUSE],                  # L13-9: ☆も同じ
+    ["姉妹物件は★", "売地", "980万円", HOUSE],   # L13-9: ★の前の「姉妹物件は」を見る
+    ["成約済み事例★", "中古戸建", HOUSE],        # L13-9: 契約の例
+    ["【近隣物件】", "売地", HOUSE],             # L13-9: 契約の例（【】でも切らない）
+    ["近隣物件", "【価格】", "980万円", HOUSE],  # L13-9: 【】の前の「近隣物件」を見る
+]
+
+
+# L13-9: 空白の道で語を調べる範囲は、☆★【】などの記号では切らない。
+@pytest.mark.parametrize("parts", SYMBOL_DOES_NOT_CUT, ids=ids(SYMBOL_DOES_NOT_CUT))
+def test_symbol_does_not_cut_sentence(villa, dic, parts):
+    assert not_unknown(villa, dic, parts) == []
+
+
+# L13-8（対）: 切れ目の後ろの同じ文にある許さない語は見る。
+def test_word_after_sentence_end_is_seen(villa, dic):
+    assert not_unknown(villa, dic, ["売地。", "高台", "980万円", HOUSE]) == []
+
+
 # ---------------------------------------------------------------- L13-1 空白で文の範囲は切れない
 
 SAME_SENTENCE = [
-    # L11-2・L9-1: 名前より前の遠い語（L13-3 の2語の外）でも、同じ文なら効く。
+    # L11-2・L9-1: 名前より前の遠い語でも、同じ文なら効く。
     ["当社", "売地", "980万円", HOUSE],
     ["弊社管理", "売地", "980万円", HOUSE],
     ["区域外", "売地", "980万円", HOUSE],
@@ -251,37 +341,6 @@ def test_single_kanji_before_space(villa, dic, parts):
     assert bad == []
 
 
-SHORT_WORDS = ["熱川", "第二", "グランド", "高台", "眺望良好"]
-
-
-# L13-2・L13-7: 直前の語が漢字・カタカナだけの4字以下で種別の語でなければ、名前は当たるが不明。
-@pytest.mark.parametrize("parts", [[w, HOUSE] for w in SHORT_WORDS]
-                         + [["売地", "熱川", HOUSE], ["熱川", "函南町", HOUSE]],
-                         ids=lambda c: "/".join(c))
-def test_short_word_before_space_is_unknown(villa, dic, parts):
-    assert not_unknown(villa, dic, parts) == []
-
-
-# L13-7: 5字以上の語は、この条件に掛からない。
-@pytest.mark.parametrize("word", ["眺望絶佳地", "エアコン付", "ウッドテラス"])
-def test_long_word_before_space(villa, dic, word):
-    assert not_confirmed_by_description(villa, dic, [word, HOUSE]) == []
-
-
-# L13-7: 種別の語（L8-3 の C の語と L9-1・L10-3 の名詞）は、短くても不明にしない。
-@pytest.mark.parametrize("word", [
-    "中古戸建", "売戸建", "戸建", "中古住宅", "住宅", "中古別荘", "別荘", "土地", "売地", "売土地",
-    "更地", "古家", "平屋", "ログハウス", "区画", "平坦地", "空き家", "古家付き土地",
-])
-def test_type_word_before_space(villa, dic, word):
-    assert not_confirmed_by_description(villa, dic, [word, HOUSE]) == []
-
-
-# L13-7: 4字以下の条件は直前の語（飛ばした後）だけ。2語目には掛けない。
-def test_short_word_as_second_is_not_seen(villa, dic):
-    assert not_confirmed_by_description(villa, dic, ["高台", "売地", HOUSE]) == []
-
-
 # L13-2・L9-1: 空白の後の名前が述語を持たなければ不明。
 def test_name_alone_after_space(villa, dic):
     assert not_unknown(villa, dic, ["売地", "980万円", "函南町平井", N]) == []
@@ -289,7 +348,7 @@ def test_name_alone_after_space(villa, dic):
 
 # ---------------------------------------------------------------- L13-7 裁定
 
-# 空白を詰めた文で今の条件を満たす物。続きの形は掛からない。
+# 空白を詰めた文で今の条件を満たす物。空白の道の条件（L13-8）は掛からない。
 KEPT = [
     ["眺望、", HOUSE],
     ["売地,", HOUSE],
@@ -326,21 +385,10 @@ NO_OR_WA = [
 ]
 
 
-# L13-7: 「の」「は」で終わる語は直前の2語のどちらでも不明。「は」は同じ文なら3語より前でも不明。
+# L13-8: 「の」「は」で終わる語は許す語でない（名前から離れた「本物件は」も同じ。詰めた文では今も満たさない）。
 @pytest.mark.parametrize("parts", NO_OR_WA, ids=ids(NO_OR_WA))
 def test_no_and_wa_endings(villa, dic, parts):
     assert not_unknown(villa, dic, parts) == []
-
-
-# L13-3・L13-7（対）: 「の」で終わる語は、3語目より前なら見ない。
-def test_no_ending_third_word_back(villa, dic):
-    assert not_confirmed_by_description(villa, dic, ["人気の", "中古戸建", "980万円", HOUSE]) == []
-
-
-# L13-7: 「分譲中」「車庫付」「先着順」の直後は不明のままでよい。
-@pytest.mark.parametrize("word", ["好評分譲中", "車庫付", "先着順"])
-def test_substring_of_banned_word(villa, dic, word):
-    assert not_unknown(villa, dic, [word, HOUSE]) == []
 
 
 # ---------------------------------------------------------------- L6 名前の中の空白の違い
