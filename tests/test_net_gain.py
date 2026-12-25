@@ -180,7 +180,7 @@ def test_compare_each_category_with_match_and_counts():
                    "nocmp": (NOCMP, "", 0)}
     assert [count(rep, c) for c in CATEGORIES] == [1, 1, 1, 1, 1, 0]
     assert count(rep, "候補の総数") == 5
-    assert rep.warnings == []
+    assert not rep.warnings
 
 
 # 守る: 設計§8 G3 ±1㎡（compare を通しても同じ境界）。
@@ -226,7 +226,7 @@ def test_incomplete_existing_side(coverage, expected):
     if expected == NEW_PART:
         assert any("函南町" in w for w in rep.warnings)
     else:
-        assert rep.warnings == []
+        assert not rep.warnings
 
 
 # 守る: 設計§4「市町ごとに」／§8 G3 既存側が不完全な市町。見つかった相手の区分は変わらない。
@@ -310,7 +310,7 @@ def test_chain_is_one_bundle_in_any_order():
         assert bundled_others(rep.rows[0]) == ["c2", "c3"]
 
 
-# 守る: 一致しない物は束ねない（大字違い・市町違い・土地が1㎡超）。
+# 守る: 契約「区分2〜4に当たる物を束ねて」。当たらない物（大字違い・市町違い・土地が1㎡超）は束ねない。
 def test_distinct_candidates_stay_apart():
     cands = [item("c1"), item("c2", oaza="丹那"), item("c3", town="三島市"),
              item("c4", land=201.5)]

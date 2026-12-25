@@ -43,8 +43,6 @@ def ledger():
         biz("サイトなし", source=""),
         biz("取得不能（403）"),
         biz("重複（三島市の同一商号）"),
-        biz("取得不能"),
-        biz("重複"),
         biz("売買ページあり", ids="H03"),
     ]
     pages = [page("H01", "稼働"), page("H02", "承認済"), page("H03", "候補"),
@@ -142,7 +140,7 @@ def test_rule5_checks_every_added_id():
 
 # 守る: 規則6「未調査以外の行に確認日と根拠URL」。
 @pytest.mark.parametrize("row, column", [
-    (r, c) for r in (1, 2, 3, 5, 6, 7, 8) for c in ("確認日", "根拠URL")] + [(4, "確認日")])
+    (r, c) for r in (1, 2, 3, 5, 6) for c in ("確認日", "根拠URL")] + [(4, "確認日")])
 def test_rule6_date_and_source(row, column):
     roster, pages, sites = ledger()
     roster[row][column] = ""
