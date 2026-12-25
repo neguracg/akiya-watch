@@ -177,7 +177,8 @@ def _lead_is_address(before: str, dic, machi: str, towns) -> bool:
 
 
 # ---- 説明文の元の空白（L13）
-_LONE_KANJI = re.compile(r"(?<![一-龠々ヶァ-ヺーんA-Za-z0-9])[一-龠]$")   # 「東 〇〇」の「東」
+_EDGES = re.compile(r"^\W+|\W+$")   # 語の端の記号
+_LONE_KANJI = re.compile(r"[一-龠]")   # 「東 〇〇」の「東」
 _CONTINUES = re.compile(r"[ぁ-ん、,・:(「]$")   # 文が次へ続く終わり方（です・ます・ましたは除く）
 _WORD_CHAR = re.compile(r"[ぁ-んァ-ヺ一-龠々A-Za-z0-9]")   # 記号だけの語は、前の2語に数えない
 _OTHER_NAME = re.compile(r"[一-龠々ヶァ-ヺー]{1,4}")   # 「熱川 〇〇」は別の名前でありうる（種別の語は除く。L13-7）
@@ -193,7 +194,7 @@ def _words(text: str, pos: int, gaps) -> list:
 
 def _spaced(text: str, start: int, gaps) -> bool:
     """名前の直前が元の空白で、その前が漢字1字の語でない（L13-2）。"""
-    return start in gaps and not _LONE_KANJI.search("".join(_words(text, start, gaps)[-1:]))
+    return start in gaps and not _LONE_KANJI.fullmatch(_EDGES.sub("", "".join(_words(text, start, gaps)[-1:])))
 
 
 def _opens(text: str, gap: int, gaps, dic, machi: str, towns) -> bool:
@@ -213,7 +214,7 @@ def _opens(text: str, gap: int, gaps, dic, machi: str, towns) -> bool:
         if not seen:   # 直前の語
             if _CONTINUES.search(word) and not word.endswith(("です", "ます", "ました")):
                 return False
-            core = re.sub(r"^\W+|\W+$", "", word)
+            core = _EDGES.sub("", word)
             if worded and _OTHER_NAME.fullmatch(core) and not _KIND_WORD.fullmatch(core):
                 return False
         if bare.endswith("の") or _BAD_PHRASE.search(word) or _FACILITY.search(word):
