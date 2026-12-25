@@ -84,7 +84,7 @@ def test_level_constants(villa):
         "確定", "不明", "", "未再判定", "判定なし")
 
 
-# L 冒頭: @owns を持ち、watch.py を import せず、標準ライブラリだけ。
+# L 冒頭・L10-1: @owns を持ち、watch.py を import せず、標準ライブラリと fujiview（大字の表）だけ。
 def test_module_is_standalone():
     source = (ROOT / "villa.py").read_text(encoding="utf-8")
     assert "# @owns 物件が別荘地の中にあるかの判定" in source
@@ -96,7 +96,7 @@ def test_module_is_standalone():
             assert node.level == 0
             imported.add(node.module.split(".")[0])
     assert "watch" not in imported
-    assert imported <= set(sys.stdlib_module_names)
+    assert imported <= set(sys.stdlib_module_names) | {"fujiview"}
 
 
 # ---------------------------------------------------------------- L1 辞書の読み込み
