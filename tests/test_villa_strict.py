@@ -1,10 +1,13 @@
-"""villa.py の「許す形だけが確定になる」試験（docs/tasks/20261225_r13_contract.md の L9-1〜6）。
+"""villa.py の「許す形だけが確定になる」試験（docs/tasks/20261225_r13_contract.md の L9-1〜6・L10-1〜5）。
 
 見る性質: 許す形（前・後ろ・名詞・終わり方）を1つでも外れた文は、打ち消し語の一覧に
 無い言い回しでも確定にならない。表は「1か所だけを外す」形で、ほかの軸は許す値を回す。
 誤り例の型は独立判定の repro.py・attack1〜3.py（このリポジトリの外）から写した。
 L9 が決めていない形は、どちらの向きにも固定しない。
 """
+import importlib
+import sys
+
 import pytest
 
 from test_villa import (  # noqa: F401  (villa・syn・seed は fixture)
@@ -16,16 +19,18 @@ NAME = "星見台高原"
 N = "南箱根ダイヤランド"
 
 # L9-1 前: 文の先頭（記号の直後を含む）か、市町・大字・決まった4つの言い方だけ。
-BEFORE_OK = ["", "本物件は", "当物件は", "物件は", "こちらは", "函南町", "函南町平井", "平井",
+BEFORE_OK = ["", "本物件は", "当物件は", "物件は", "こちらは", "函南町", "函南町平井", "平井", "函南町丹那",
              "駅近。", "好評分譲中\n", "☆", "★", "◆", "■", "●", "【新着】"]
 # L9-1 後ろ: 名前に付けてよい部分＋述語。
 PRED_OK = ["内の", "内に建つ", "に建つ", "にある", "に佇む", "に位置する", "の一角の", "内、",
            "別荘地内の", "分譲地内の", "別荘分譲地内の", "別荘地第3期内の", "第3期分譲地内の",
-           "別荘地2丁目内の", "別荘地内に建つ"]
+           "別荘地2丁目内の", "別荘地内に建つ",
+           "第2期の", "3区画の", "2丁目の", "別荘地第3期の"]  # L10-2
 NOUNS = ["中古戸建", "戸建", "一戸建て", "中古住宅", "住宅", "中古別荘", "別荘", "土地", "売地",
-         "更地", "古家", "平屋", "ログハウス", "物件"]
+         "更地", "古家", "平屋", "ログハウス", "物件", "家", "区画", "平坦地"]  # 末尾3つは L10-3
 END_OK = ["", "。", "！南向き", "☆南向き", "です", "です。温泉付き", "で、南向き", "480万円",
-          "　3LDK", "3LDK 480万円"]
+          "　3LDK", "3LDK 480万円",
+          "、南向き", "で南向き", "、函南駅まで車10分"]  # L10-3
 # (イ) 述語で文が終わる形。
 CLOSING_OK = ["に建つ", "にある", "にあります", "に位置する", "に位置します", "に佇む",
               "内に建つ", "内にあります", "別荘地内にある"]
@@ -135,9 +140,9 @@ def test_words_before_the_name(villa, syn, before):
 
 # L9-1 後ろ(ア): 物件の名詞でない語で受ける文は確定にしない。
 @pytest.mark.parametrize("word", [
-    "家", "区画", "道路", "温泉", "露天風呂", "カフェ", "内科医院", "管理事務所", "総合管理事務所",
+    "道路", "温泉", "露天風呂", "カフェ", "内科医院", "管理事務所", "総合管理事務所",
     "不動産会社", "循環バス", "住民", "売却相談", "仲介", "現地案内所", "ゴルフ場", "ホテル",
-    "桜並木", "眺望", "商店", "暮らし", "平坦地", "人気のカフェ",
+    "桜並木", "眺望", "商店", "暮らし", "人気のカフェ",
 ])
 def test_other_nouns(villa, syn, word):
     texts = sentences(nouns=[word])
@@ -179,10 +184,10 @@ def test_predicate_with_trailing_words(villa, syn, rest):
     assert confirmed_among(villa, syn, [NAME + rest]) == []
 
 
-# L9-1: 同じ文に「と思われ」「かは」「要確認」「ではない」「ありません」「区域外」があれば不明。
+# L9-1・L10-5: 同じ文の「区域外」「かは要確認」「と思われがち」と、名詞の直後の否定は不明。
 @pytest.mark.parametrize("tail", [
-    "で、区域外です", "です（区域外）", "です、詳細は要確認", "で、対象ではない",
-    "で、雨漏りはありません", "です、敷地の一部は対象外と思われ", "です、区画内かは未確認",
+    "で、区域外です", "です（区域外）", "です、敷地の一部は区域外", "です、区画内かは要確認",
+    "です、区画内と思われがち", "ではありません", "ではない", "でない",
 ])
 def test_doubt_in_same_sentence(villa, syn, tail):
     texts = [NAME + p + n + tail for p in SOME_PRED for n in SOME_NOUN]
@@ -193,7 +198,6 @@ def test_doubt_in_same_sentence(villa, syn, tail):
 @pytest.mark.parametrize("text", [
     "当社は" + NAME + "内の中古戸建",
     NAME + "内の土地を高価買取中",
-    NAME + "内の家",
     NAME + "内にある内科医院",
 ])
 def test_disallowed_shape_is_unknown(villa, syn, text):
@@ -340,7 +344,7 @@ def test_verifier_location_not_a_dwelling(villa, seed, tail):
     assert villa.level(seed, record) != "確定"
 
 
-# L9-3 の「辞書に無い大字は当てない」は、実データの「丹那・畑」が確定から落ちるため固定しない（保留）。
+# L9-3 の大字は、辞書に無くても実在する大字ならよい（L10-1。試験は下の L10-1 の節）。
 # L9-3・L7-5: 同じ市町の大字が辞書にあれば当てる（直前の大字は、その項目の物でなくてよい）。
 def test_oaza_listed_in_dictionary(villa, tmp_path):
     rows = [(r[0], r[1], r[2], "函南町:平井；函南町:丹那", r[4]) if r[0] == "T001" else r
@@ -449,4 +453,146 @@ def test_nai_with_full_stop(villa, syn, text):
 ])
 def test_nai_with_full_stop_and_other_subject(villa, syn, before):
     texts = [before + NAME + "内。", before + NAME + "内！"]
+    assert confirmed_among(villa, syn, texts) == []
+
+
+# ---------------------------------------------------------------- L10-1 実在する大字・「字」
+
+# L10-1: その市町に実在する大字（fujiview の表）なら、辞書に無くても当てる（A）。
+@pytest.mark.parametrize("location", [
+    "函南町丹那" + NAME, "函南町畑" + NAME, "函南町畑毛" + NAME,
+    "静岡県田方郡函南町丹那" + NAME + "529－587",
+])
+def test_real_oaza_location(villa, syn, location):
+    level, record = judged(villa, syn, "headline", "中古戸建", location=location)
+    assert level == "確定", record["villa"]
+    assert [(v["id"], v["basis"]) for v in record["villa"]] == [("T001", "A")]
+
+
+# L10-1: 実データの形（種辞書）。丹那・畑・畑毛は確定。
+@pytest.mark.parametrize("location", [
+    "函南町丹那南箱根ダイヤランド529－587",
+    "静岡県田方郡函南町畑南箱根ダイヤランド",
+    "田方郡函南町丹那南箱根ダイヤランド",
+    "函南町畑毛伊豆エメラルドタウン",
+])
+def test_real_oaza_seed_shapes(villa, seed, location):
+    level, record = judged(villa, seed, "headline", "中古戸建", location=location)
+    assert level == "確定", record["villa"]
+
+
+# L10-1・L9-1 前: 実在する大字の後ろは B でも使える。
+def test_real_oaza_before_predicate(villa, syn):
+    assert not_as(villa, syn, ["函南町丹那" + NAME + "内の中古戸建"]) == []
+
+
+# L10-1: 名前の前が「字」1字の時も当てる。
+@pytest.mark.parametrize("location", [
+    "函南町平井字" + NAME, "函南町丹那字" + NAME, "函南町字" + NAME,
+])
+def test_aza_before_name(villa, syn, location):
+    level, record = judged(villa, syn, "headline", "中古戸建", location=location)
+    assert level == "確定", record["villa"]
+
+
+# L10-1: 市町を除いた残りが実在の大字と一致しなければ当てない（別の市町の大字も同じ）。
+@pytest.mark.parametrize("location", [
+    "函南町大野" + NAME, "函南町丹那東" + NAME, "函南町丹那熱川" + NAME, "函南町畑新" + NAME,
+])
+def test_not_a_real_oaza(villa, syn, location):
+    record = make(villa, syn, location=location)
+    _assert_not_matched(record)
+    assert villa.level(syn, record) != "確定"
+
+
+# L10-1: 大字の表が無い時は、辞書の大字だけを使う（例外にしない）。
+def test_without_oaza_table(villa, tmp_path, monkeypatch):
+    fujiview = importlib.import_module("fujiview")
+    monkeypatch.setattr(fujiview, "DEFAULT_TABLE_PATH", tmp_path / "none.json")
+    monkeypatch.setattr(fujiview, "_index_cache", None)
+    monkeypatch.delitem(sys.modules, "villa")  # 読み込み直し（終了後は元に戻る）
+    fresh = importlib.import_module("villa")
+    dic = fresh.load(write_dict(tmp_path / "d.csv"))
+    listed = make(fresh, dic, location="函南町平井" + NAME)
+    assert fresh.level(dic, listed) == "確定"
+    _assert_not_matched(make(fresh, dic, location="函南町丹那" + NAME))
+
+
+# ---------------------------------------------------------------- L10-2 期・区画・丁目の述語
+
+# L10-2（L7-2・設計§2の打ち消し）: 期・丁目の後ろが近く・隣なら確定にしない。
+@pytest.mark.parametrize("rest", ["第2期の近くの住宅", "2丁目の隣の土地", "3区画の近くの家"])
+def test_phase_predicate_with_neighbour(villa, syn, rest):
+    assert confirmed_among(villa, syn, [NAME + rest]) == []
+
+
+# ---------------------------------------------------------------- L10-4 県・郡、見出しの「内」
+
+# L10-4: 説明文は、名前の前に県・郡が付いてもよい。
+@pytest.mark.parametrize("text", [
+    "静岡県田方郡函南町平井" + NAME + "内の中古戸建",
+    "静岡県函南町" + NAME + "内。",
+    "田方郡函南町丹那" + NAME + "に建つ",
+    "静岡県 田方郡 函南町" + NAME + "内の土地",
+])
+def test_prefecture_before_name_in_description(villa, syn, text):
+    level, record = judged(villa, syn, "description", text)
+    assert level == "確定", record["villa"]
+
+
+# L10-4・L9-1: 県・郡の前に別の言葉があれば確定にしない。
+def test_words_before_prefecture(villa, syn):
+    texts = ["当社は静岡県田方郡函南町" + NAME + "内の中古戸建",
+             "最寄りの店は静岡県函南町" + NAME + "内。"]
+    assert confirmed_among(villa, syn, texts) == []
+
+
+# L10-4: 見出しが「名前＋内」で終わる時は B。
+@pytest.mark.parametrize("headline", [
+    NAME + "内", NAME + "別荘地内", "函南町平井" + NAME + "内", "本物件は" + NAME + "内",
+])
+def test_headline_ending_with_nai(villa, syn, headline):
+    level, record = judged(villa, syn, "headline", headline)
+    assert level == "確定", record["villa"]
+    assert [(v["id"], v["basis"]) for v in record["villa"]] == [("T001", "B")]
+
+
+# L10-4・L9-1・L9-2: 前が条件を満たさない、または施設が続けば確定にしない。
+@pytest.mark.parametrize("headline", [
+    "当社は" + NAME + "内", "最寄りのスーパーは" + NAME + "内", NAME + "内管理事務所",
+])
+def test_headline_nai_not_confirmed(villa, syn, headline):
+    level, record = judged(villa, syn, "headline", headline)
+    assert level != "確定", record["villa"]
+
+
+# ---------------------------------------------------------------- L10-5 否定の掛かる場所
+
+# L10-5: 離れた所の「ありません」「なく」では落とさない。
+@pytest.mark.parametrize("tail", [
+    "で、雨漏りはありません", "です、駐車場の不足もなく快適", "、高低差はほとんどありません",
+    "、眺めを遮る建物はありません",
+])
+def test_distant_negation_keeps_it(villa, syn, tail):
+    texts = [NAME + p + n + tail for p in SOME_PRED for n in SOME_NOUN]
+    assert not_as(villa, syn, texts) == []
+
+
+# L10-5: 述語と名詞の間、名詞の直後に掛かる否定は確定にしない。
+@pytest.mark.parametrize("rest", [
+    "内にない中古戸建", "内にはない土地", "内に建つのではない住宅",
+    "内の中古戸建ではありません", "内の中古戸建ではない", "内の中古戸建でない",
+    "内の土地ではなく隣の区画", "内の家ではありません", "内の区画ではない",
+])
+def test_negation_on_predicate_or_noun(villa, syn, rest):
+    assert confirmed_among(villa, syn, [NAME + rest]) == []
+
+
+# L10-5: 「区域外」「かは要確認」「と思われがち」は、同じ文のどこにあっても落とす。
+@pytest.mark.parametrize("tail", [
+    "で、眺望は良いものの敷地の一部は区域外", "、南向きで広い庭がありますが区画内かは要確認",
+    "です、温泉も引けて別荘地内と思われがち",
+])
+def test_doubt_far_in_same_sentence(villa, syn, tail):
+    texts = [NAME + p + n + tail for p in SOME_PRED for n in SOME_NOUN]
     assert confirmed_among(villa, syn, texts) == []
