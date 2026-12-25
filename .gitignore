@@ -28,6 +28,8 @@ data/*
 !data/snapshots/
 !data/archive/
 !data/fujimap/
+# 別荘地の名称辞書（data/villa/villa_areas.csv）は追跡する（villa.py が読む）
+!data/villa/
 
 # Claude Code のローカル設定（ユーザー名・絶対パスを含むため公開リポジトリには載せない）
 .claude/
