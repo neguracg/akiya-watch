@@ -3,7 +3,7 @@
 
 # @owns 題名の先頭の名前と所在地の大字による確定（契約R1〜R5）の独立試験
 
-正本: docs/tasks/20261226_ho06_contract.md の R と V（裁定。Rより優先）。既存の規則は docs/tasks/20261225_r13_contract.md の L。
+正本: docs/tasks/20261226_ho06_contract.md の R と V・X（裁定。Rより優先）。既存の規則は docs/tasks/20261225_r13_contract.md の L。
 辞書は一時ファイル（名称は架空）と、公開済みの docs/research/20261225_villa_areas_seed.csv。
 条件1〜6は、確定になる1つの例を1か所だけ変えた対で見る。通信しない。
 """
@@ -94,7 +94,10 @@ def test_location_forms(dic, location):
     "月影ニュータウン内ではありません", "駅前ではありません",                    # V2: その名前の後ろだけ
 ])
 def test_plain_description_keeps_t(dic, description):
-    assert_t(dic, make(dic, description=description))
+    # X4: 対象の id だけを見る（説明に出る別の id の記録は L2 のとおり残ってよい）
+    record = make(dic, description=description)
+    assert [v for v in record["villa"] if v["id"] == "T001"] == [{"id": "T001", "basis": "T", "where": "見出し"}]
+    assert villa.level(dic, record) == "確定"
 
 
 # ---------------------------------------------------------------- R1-1 確認済・題名の先頭
@@ -257,6 +260,27 @@ def test_not_inside_in_any_field(dic, field, text):
     record = make(dic, **{field: text})
     assert record["villa"] == NAME_ONLY                       # 根拠の種類は今のまま
     assert villa.level(dic, record) == "不明"
+
+
+# ---------------------------------------------------------------- X1・X2 空白・記号を飛ばした最初の語
+
+@pytest.mark.parametrize("tail", [
+    # X1: 距離や交通（打ち消しは、題名全体で落とす条件6の語にない物を使う）
+    "、徒歩5分", "（車5分）", "☆バス10分", "・1.5km", "、300m", "【5分】",
+    "　近くの家", "、周辺の家", "☆入口すぐ", "（手前の角地）", "・向かいの家",
+    # X2: 方角＋隣・方角＋側の
+    "東隣の家", "　西隣の土地", "、北隣の区画", "　南側の一般住宅", "（東側の家）",
+])
+def test_next_word_is_distance_or_neighbor(dic, tail):
+    assert_unknown(dic, make(dic, N + tail))
+
+
+@pytest.mark.parametrize("tail", [
+    "　南側道路の土地", "　富士山を望む", "　約50坪の売地",            # 裁定が挙げた対
+    "、富士山眺望", "（温泉権利付）", "　200㎡の土地", "　南側バルコニーの家",
+])
+def test_next_word_does_not_drop_t(dic, tail):
+    assert_t(dic, make(dic, N + tail))
 
 
 # ---------------------------------------------------------------- V7 説明欄の B と T・キャンプ場の CSV
