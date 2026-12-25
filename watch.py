@@ -656,7 +656,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline; from detail_id import detail_id  #取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -3590,7 +3590,7 @@ def _apply_outcome(row: dict, outcome, html: str, dry_run: bool, today: str) -> 
         p["tab"] = row["tab"]
     archive = load_archive(sid)
     vanish = outcome is None or fetchstate.vanishes(outcome.state)
-    keys, unseen, added = history.merge(snapshot, archive, props, today, name, vanish)
+    keys, unseen, added = history.merge(snapshot, archive, props, today, name, vanish, detail_id)
     if outcome is None:
         row["state"], row["note"] = fetchstate.WATCH, "アダプタ未実装 — ハッシュ監視（変更検知）"
     else:
