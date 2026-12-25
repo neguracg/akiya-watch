@@ -653,7 +653,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate, syncstate, villaview  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -754,6 +754,7 @@ def _make_record(url, text, price, area, area_est, flag_text, filters,
         "reikin": reikin,
         "first_seen": None,
         "last_seen": None,
+        **({} if is_rent else villaview.judged(filters, machi, location, text[:120], flag_text)),
     }
 
 
@@ -3629,6 +3630,7 @@ def run(dry_run: bool = False, only: str = "") -> int:
     global _MACHI_NAMES
     _MACHI_NAMES = _build_machi_names(filters)
     _expand_camp_tiers(sites, filters)
+    villaview.attach(filters, BASE_DIR)   # 別荘地の辞書
     # tab: camp / rent のサイトはそれぞれ filters.camp / filters.rent で閾値を上書きした
     # 判定を使う（定義元は urls.yaml。ハードコード禁止）。
     camp_filters = {**filters, **(filters.get("camp") or {})}
@@ -3752,6 +3754,7 @@ def run(dry_run: bool = False, only: str = "") -> int:
             f"（only={only!r} dry_run={dry_run}）。本番成果物は変更しない。"
         )
     results, disappeared = carryover.finish(results, disappeared, sites, today, {"home": filters, "camp": camp_filters, "rent": rent_filters})
+    tabstate.log_unknown_towns(results, filters, log)
     emit_reports(results, config, filters, disappeared, dry_run, preview=preview)
 
     bad =sum(1 for r in results if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))
@@ -3792,7 +3795,7 @@ def emit_reports(results: list, config: dict, filters: dict, disappeared: list, 
     csv_path = REPORTS_DIR / f"{ymd}.csv"
     html_path.write_text(html_doc, encoding="utf-8")
     index_path.write_text(html_doc, encoding="utf-8")  # 最新の複製＝既定表示
-    write_csv_report(csv_path, results)
+    write_csv_report(csv_path, results, filters.get(villaview.KEY))
     sources_path = BASE_DIR / "SOURCES.md"
     write_sources_md(sources_path, config, results)
     log.info(f"report(html):  {html_path}")
@@ -3860,6 +3863,7 @@ def rebuild() -> int:
     global _MACHI_NAMES
     _MACHI_NAMES = _build_machi_names(filters)
     _expand_camp_tiers(sites, filters)
+    villaview.attach(filters, BASE_DIR)
     camp_filters = {**filters, **(filters.get("camp") or {})}
     rent_filters = {**filters, **(filters.get("rent") or {})}
     today = date.today().isoformat()
@@ -4005,7 +4009,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
                 "kanrihi": p.get("kanrihi"),
                 "shikikin": p.get("shikikin"),
                 "reikin": p.get("reikin"),
-                "url": p["url"], "asof": carryover.month_day(p.get("as_of", "")),  # 前回分の取得日（当日は空）
+                "url": p["url"], "asof": carryover.month_day(p.get("as_of", "")), **listrows.embed(p), **tabstate.embed(p),  # 前回分の取得日（当日は空）・旧いkey
                 "dk": p["key"],  # バックエンドdedupキー（url+"|"+text[:60]）。非表示永続化に使用
                 "ng": bool(p.get("ng_areas")),
                 "ng_areas": p.get("ng_areas", []),  # NGエリア該当ログ用（クライアント側でDATAから抽出）
@@ -4016,6 +4020,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
                     p.get("rebuild_reason", "") or "", p.get("shubetsu", "") or "",
                 ]),
             })
+    villaview.annotate(filters, [p for r in results for p in r["props"]], data)
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     added = [(r["name"], p) for r in results for p in r["added_items"]]
     added.sort(key=lambda t: (t[1]["price_man"] if t[1]["price_man"] is not None else 1 << 30))
@@ -4049,7 +4054,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         })
     disappeared_json = json.dumps(disappeared_data, ensure_ascii=False).replace("</", "<\\/")
 
-    css = _REPORT_CSS + carryover.CSS
+    css = _REPORT_CSS + carryover.CSS + villaview.CSS
 
     # 日付ドロップダウン（過去14日）
     opts = []
@@ -4089,8 +4094,8 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         "cautionBase": filters.get("caution_keywords", []),
         "interestRent": rent_over.get("interest_keywords", []),
         "cautionRent": rent_over.get("caution_keywords", []),
-        "newWindowDays": NEW_WINDOW_DAYS,
-    }, ensure_ascii=False)
+        "newWindowDays": NEW_WINDOW_DAYS, "villa": villaview.config(filters), "houseTowns": tabstate.house_towns(filters),
+    }, ensure_ascii=False).replace("</", "<\\/")
 
     H = ["<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'>",
          "<meta name='viewport' content='width=device-width, initial-scale=1'>",
@@ -4154,7 +4159,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     # (c) 除外エリア
     H.append("<div class='prow'><b>除外エリア</b>"
              + _help("所在地にこの地名を含む物件を一覧から隠します。")
-             + " <button id='areaBtn'>除外エリアを編集…</button></div>")
+             + " <button id='areaBtn'>除外エリアを編集…</button></div>" + villaview.row_html(filters))
     H.append("<div class='prow'>表示 <span class='cnt' id='cnt'>—</span></div>")
     H.append("</div>")
     # 「除外エリア」ポップアップ
@@ -4229,7 +4234,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     H.append("const CONFIG=" + config_js + ";")
     H.append("const SUMMARY=" + summary_json + ";")
     H.append("const DISAPPEARED=" + disappeared_json + ";")
-    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
+    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + listrows.JS + tabstate.JS + syncstate.JS + villaview.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
     H.append("</script>")
     H.append("</body></html>")
     return "\n".join(H)
@@ -4555,7 +4560,7 @@ function filterValue(k,d){return k==='site'?shortSite(d.site):d[k];}
 // colsFor(tab)から呼ぶ。inTabBucketは関数宣言でホイストされるため、テキスト上の定義位置が
 // このあとでも呼び出し時点（render時）には問題なく参照できる）。
 function siteOptsForTab(tab){
-  return [...new Set(DATA.filter(d=>inTabBucket(d,tab)).map(d=>shortSite(d.site)))].sort();
+  return [...new Set(DATA.filter(d=>inListBucket(d,tab)).map(d=>shortSite(d.site)))].sort();
 }
 // タブ別の列定義。rentタブは坪単価・建築可否・地目を出さず、間取り・築年を出す。
 function colsFor(tab){
@@ -4603,215 +4608,10 @@ function hFirstSeen(v){if(v==null||v<0)return'';if(v<=7)return'background:#1a7d3
 function rbClass(m){return {'○':'rb-ok','△':'rb-wn','×':'rb-ng'}[m]||'rb-uk';}
 function normLoc(s){return (s||'').replace('静岡県','').replace(/\s+/g,'');}
 
-// ---- 状態 ----
-// キャンプ場土地(camp)・賃貸(rent)タブは既定で価格・面積を絞らない（手広く構えて目で選ぶ方針）
-function defState(){return{tab:'sarachi',priceMin:0,priceMaxSarachi:1500,priceMaxIe:3000,priceMaxCamp:null,priceMaxRent:null,amin:CONFIG.amin,amax:null,aminCamp:null,amaxCamp:null,aminRent:null,amaxRent:null,cf:{},sort:{k:null,d:1}};}
+// ---- 状態（タブ別の条件・保存の形は tabstate.py）----
 let S=defState();
 
-// ---- localStorage (akiyawatch_ プレフィックス) ----
-const LS_TAB='akiyawatch_tab', LS_PRICE='akiyawatch_price';
-const LS_AREA_FILTER='akiyawatch_area', LS_HIDDEN='akiyawatch_hidden';
-const LS_FAV='akiyawatch_fav', LS_EXAREAS='akiyawatch_exareas';
-const LS_OLD_EXAREAS='akiya.exareas.v2';
-function lsGet(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v==null?def:v;}catch(e){return def;}}
-// lsSaveRaw: localStorageへの書き込みのみ（同期はしない）。lsSave: 書き込み＋同期スケジュール。
-// 呼び出し側（お気に入り/非表示/フィルタ等）は既存どおり lsSave を使えば自動で同期対象になる。
-function lsSaveRaw(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-// DIRTY_KEYS: このタブでローカル変更があり、まだサーバへ確定していないlocalStorageキーの集合。
-// キー単位で管理するのは、pull時に「サーバ優先で丸ごと上書き／丸ごとローカルpush」の二択だと、
-// 触っていないキー（例: fav）まで巻き添えで失われるため。触ったキーだけローカル優先で残し、
-// 触っていないキーはサーバ優先でマージする（syncPull参照）。
-// PUT成功時だけ空に戻す。失敗時やpull完走前の編集時は残したままにし、
-// 次の同期機会（次の操作 or ページ離脱）で再送する（無限リトライはしない）。
-const DIRTY_KEYS=new Set();
-function lsSave(k,v){lsSaveRaw(k,v);DIRTY_KEYS.add(k);scheduleSync();}
-
-// ---- 状態同期（多端末共有。任意機能＝?u=キーが無い/不正なブラウザではUKEY=nullになり、
-// 以降のfetchは一切発生しない。state-api側の実装は別担当のためここでは触らない）----
-const SYNC_API='https://staff.negura.website/akiya-state';
-const LS_UKEY='akiyawatch_ukey';
-function isValidUkey(v){return typeof v==='string'&&/^[a-z0-9_-]{1,32}$/.test(v);}
-// ?u= > localStorage記憶 > null の優先順。?u=off は記憶を消して明示的に同期解除する。
-// UKEY_INVALID: ?u=は付いていたが形式不正だったことを覚えておき、後段でバッジに警告を出すためのフラグ
-// （UKEY自体はnullのまま＝形式不正の値を記憶キーへフォールバックさせることはしない）。
-let UKEY_INVALID=false;
-function resolveUkey(){
-  let params=[];
-  try{params=new URLSearchParams(location.search).getAll('u');}catch(e){}
-  if(params.length){
-    // ?u=ken&u=off のように複数指定されていても、offが1つでも含まれていれば停止を優先する（大小文字無視）。
-    if(params.some(v=>String(v).trim().toLowerCase()==='off')){
-      try{localStorage.removeItem(LS_UKEY);}catch(e){}
-      return null;
-    }
-    const uParam=params[0]; // offが無ければ従来どおり最初の指定を採用
-    if(isValidUkey(uParam)){try{localStorage.setItem(LS_UKEY,uParam);}catch(e){} return uParam;}
-    UKEY_INVALID=true; // 記憶キーへは意図的にフォールバックしない（不正値の温存を防ぐ）
-    return null;
-  }
-  let stored=null;
-  try{stored=localStorage.getItem(LS_UKEY);}catch(e){}
-  return isValidUkey(stored)?stored:null;
-}
-// resolveUkey()がLS_UKEYを書き換える前の値を読んでおく（キー切替検知用）。
-let _prevUkeyRaw=null;
-try{_prevUkeyRaw=localStorage.getItem(LS_UKEY);}catch(e){}
-const UKEY=resolveUkey();
-// KEY_SWITCHED: 「前回このブラウザで使ったキーと違う」または「このブラウザで初めてキーを使う」。
-// この場合はローカルの状態(tab/price/area/hidden/fav/exareas)をシードに使わない＝サーバ側だけを
-// 適用する（サーバが空なら空のまま始める）。前の利用者のお気に入り等が別人のキーへ初回シードで
-// アップロードされてしまう事故を防ぐため（実例: ?u=ayakoで開いたら前の利用者のローカル★が
-// ayakoのサーバ状態へ初回シードされてしまった）。同じキーの再訪なら従来どおりローカルを維持する。
-const KEY_SWITCHED=(UKEY!=null&&UKEY!==_prevUkeyRaw);
-if(KEY_SWITCHED){
-  [LS_TAB,LS_PRICE,LS_AREA_FILTER,LS_HIDDEN,LS_FAV,LS_EXAREAS,LS_OLD_EXAREAS].forEach(k=>{
-    try{localStorage.removeItem(k);}catch(e){}
-  });
-}
-// PULLED: このページ表示中にGETが200で完了し、サーバ状態の適用 or シードのどちらかが
-// 確定したときだけtrue。falseの間はscheduleSync/syncPushNow/flushSyncNowが一切pushしない
-// （貧弱なローカル状態でサーバの正データを上書きする事故を防ぐ）。
-let PULLED=false;
-if(UKEY_INVALID)setSyncStatus('invalid'); // ?u=形式不正を無言のままにしない
-let _syncTimer=null;
-// 連続保存（★連打等）で毎回PUTしないためのデバウンス。
-// UKEYが無い、またはpull未完走(PULLED=false)なら即return＝fetch自体を作らない。
-function scheduleSync(){
-  if(!UKEY||!PULLED)return;
-  if(_syncTimer)clearTimeout(_syncTimer);
-  _syncTimer=setTimeout(()=>{_syncTimer=null;syncPushNow();},800);
-}
-// state-api契約の6キーを、今のlocalStorageの生の値からそのまま組み立てる。
-// 未保存(=null)のキーはpayloadに含めない：「サーバに無いキー＝ローカルを維持」という
-// syncPull側の意味論と対にするための取り決めで、ここでnullを送ってサーバ側の値を
-// 消してしまわないようにする（syncPull側のフォールバック実装だけでは、他デバイスが
-// 先にnullをPUTしてしまえば手遅れになるため、送信側でも防ぐ＝多層防御）。
-function buildStatePayload(){
-  const p={v:1};
-  const tab=lsGet(LS_TAB,null); if(tab!=null)p.tab=tab;
-  const price=lsGet(LS_PRICE,null); if(price!=null)p.price=price;
-  const area=lsGet(LS_AREA_FILTER,null); if(area!=null)p.area=area;
-  const hidden=lsGet(LS_HIDDEN,null); if(hidden!=null)p.hidden=hidden;
-  const fav=lsGet(LS_FAV,null); if(fav!=null)p.fav=fav;
-  const exareas=lsGet(LS_EXAREAS,null); if(exareas!=null)p.exareas=exareas;
-  return p;
-}
-function fetchWithTimeout(url,opts,ms){
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),ms||8000);
-  const o=Object.assign({credentials:'omit'},opts,{signal:ctrl.signal});
-  return fetch(url,o).finally(()=>clearTimeout(timer));
-}
-async function syncPushNow(){
-  if(!UKEY||!PULLED)return;
-  try{
-    const res=await fetchWithTimeout(SYNC_API+'/state/'+encodeURIComponent(UKEY),{
-      method:'PUT',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({state:buildStatePayload()})
-    },8000);
-    if(res.ok){DIRTY_KEYS.clear();setSyncStatus('synced');}
-    else{
-      // PUT失敗(429含む)は静かに握りつぶす。localStorageには既に保存済みなのでデータは失われないが、
-      // DIRTY_KEYSは残したままにして次の同期機会(次の操作 or ページ離脱)で再送する。
-      if(res.status===404)setSyncStatus('unregistered');else setSyncStatus('local');
-    }
-  }catch(e){setSyncStatus('local');}
-}
-// リモート優先で上書きした後、localStorageから状態一式を読み直して再描画する
-// （restoreState/HIDDEN/FAVOR/EXAREASの再構築＋applyStateToControls/updateTabUI/renderの一式）。
-// S=defState()を先に行うのは、restoreStateが「値が非nullの項目だけSを上書きする」設計のため。
-// これをやらないと、サーバに無いキーの分だけ古いメモリ上のS（pull前の値）が残留し、
-// 次のユーザー操作でのsaveStateでサーバへ書き戻ってしまう。
-// ただしS.sort/S.cfはlocalStorageに永続化されない純UI状態(同期対象外)のため、
-// defState()に巻き込まれて黙って消えないよう退避・復元する。
-function reloadAllStateFromLocalStorage(){
-  const prevSort=S.sort, prevCf=S.cf;
-  S=defState();
-  S.sort=prevSort; S.cf=prevCf;
-  restoreState();
-  HIDDEN=loadKV(LS_HIDDEN);
-  FAVOR=loadKV(LS_FAV);
-  EXAREAS=loadExareas();
-  applyStateToControls();
-  updateTabUI();
-  render();
-}
-async function syncPull(){
-  if(!UKEY)return;
-  setSyncStatus('syncing');
-  try{
-    const res=await fetchWithTimeout(SYNC_API+'/state/'+encodeURIComponent(UKEY),{method:'GET'},8000);
-    if(res.status===404){setSyncStatus('unregistered');return;} // 未知キー→同期を諦める(PULLEDは立てない=push禁止のまま)
-    if(!res.ok){setSyncStatus('local');return;} // 5xx等→ローカル継続。PULLEDは立てない(=以後push禁止)。
-    const data=await res.json();
-    const st=(data&&data.state)?data.state:null;
-    // 実質空（キーが無い、または全キーがnull）のレコードは「レコード未作成」と同じ扱いにする。
-    // でないと、まっさらな端末が先にGETしただけで既存の★・非表示が全消去される。
-    const hasContent=!!(st&&Object.keys(st).some(k=>k!=='v'&&st[k]!=null));
-    // GET自体はここで確定＝以後pushしても安全（サーバの実データ or その不在を確認済み）。
-    // 下のシード分岐が呼ぶsyncPushNow()自身がPULLEDガードを持つため、その前にtrueにする必要がある。
-    PULLED=true;
-    if(hasContent){
-      // キー単位マージ: 「サーバに値がある(非null) かつ このタブでまだ触っていない(DIRTY_KEYSに無い)」
-      // キーだけサーバ優先でlocalStorageへ書き戻す。触ったキーはローカルの値を維持する。
-      // (旧実装はhasContent&&DIRTYで丸ごとサーバ優先をスキップしローカルを丸ごとpushしていたが、
-      //  それだと取りこぼし1件を守るためにサーバ側の他キー(お気に入り等)を全消去してしまっていた)
-      const serverKV=[[LS_TAB,st.tab],[LS_PRICE,st.price],[LS_AREA_FILTER,st.area],
-        [LS_HIDDEN,st.hidden],[LS_FAV,st.fav],[LS_EXAREAS,st.exareas]];
-      serverKV.forEach(([lsKey,val])=>{if(val!=null&&!DIRTY_KEYS.has(lsKey))lsSaveRaw(lsKey,val);});
-      reloadAllStateFromLocalStorage();
-      setSyncStatus('synced');
-      // マージ後のlocalStorageは全キーが揃っている(サーバ由来+ローカル由来)ため、
-      // ここでpushしてもサーバ側の他キーが消えることはない。触ったキーが無ければpush不要。
-      if(DIRTY_KEYS.size>0)scheduleSync();
-    }else{
-      // サーバが実質空 → ローカルを正として押し返す（空レコードでの全消去を防ぐ）。
-      await syncPushNow();
-    }
-  }catch(e){
-    // ネットワークエラー/タイムアウト → 静かにlocalStorageのまま継続（エラーダイアログは出さない）。
-    // PULLEDは立てない(=以後push禁止のまま。貧弱なローカル状態でサーバの正データを上書きしない)。
-    setSyncStatus('local');
-  }
-}
-// デバウンス中の離脱（日付ドロップダウンの即時遷移・タブを閉じる等）で保留中の変更が
-// 消えるのを防ぐ。UKEY無し/pull未完走(PULLED=false)の端末には一切影響しない(fetchを作らない)。
-function flushSyncNow(){
-  if(!UKEY||!PULLED)return;
-  if(DIRTY_KEYS.size===0)return; // 送るべき変更が無ければ何もしない
-  if(_syncTimer){clearTimeout(_syncTimer);_syncTimer=null;}
-  // sendBeaconはPUTを送れないため使わない。keepalive:trueのfetchでページ離脱後も送信を継続させる。
-  try{
-    fetch(SYNC_API+'/state/'+encodeURIComponent(UKEY),{
-      method:'PUT',credentials:'omit',keepalive:true,
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({state:buildStatePayload()})
-    }).then(res=>{if(res&&res.ok)DIRTY_KEYS.clear();}).catch(()=>{});
-  }catch(e){}
-}
-// pagehideはwindowに発火するイベントで、documentのリスナには届かない(実測確認済み)。
-// documentに登録すると常時発火せず、デバウンス中の離脱(日付ドロップダウンの即時遷移等)で
-// 保留中のPUTが飛ばずに消える。visibilitychangeはdocumentで正しく発火するのでそのまま。
-window.addEventListener('pagehide',flushSyncNow);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSyncNow();});
-// 沈黙故障に気づくための小さな表示。UKEYがnullの間はこの関数自体が呼ばれない
-// （syncPull/syncPushNowが先頭でreturnするため）ので、既定の見た目は一切変わらない。
-function setSyncStatus(kind){
-  const el=document.getElementById('syncStatus'); if(!el)return;
-  el.style.display='inline-block';
-  el.classList.remove('st-syncing','st-synced','st-local','st-unregistered','st-invalid');
-  el.classList.add('st-'+kind);
-  const labels={syncing:'☁ 同期中…',synced:'☁ '+UKEY,local:'⚠ ローカルのみ',unregistered:'⚠ キー未登録',invalid:'⚠ キーが正しくありません'};
-  const tips={
-    syncing:'この端末の検索条件・お気に入り・非表示を他の端末と照合しています。',
-    synced:'この端末の検索条件・お気に入り・非表示は「'+UKEY+'」という名前で他の端末と共有されています。',
-    local:'他の端末と通信できていません。この端末には保存されているので操作は失われません。',
-    unregistered:'「'+UKEY+'」はまだ使えない名前です。共有するには登録が必要です（この端末には保存されています）。',
-    invalid:'URLの?u=の形式が正しくありません（半角英数字と-_のみ、32文字以内）。この端末はローカルのみで動作します。'
-  };
-  const lab=document.getElementById('syncStatusLabel'); if(lab)lab.textContent=labels[kind]||'';
-  const tip=document.getElementById('syncStatusTip'); if(tip)tip.textContent=tips[kind]||'';
-}
+// 端末の保存(lsGet・lsSave・LS_*)と状態APIとの同期は syncstate.py
 
 // 除外エリア: タブ(sarachi/ie/camp/rent)ごとに独立したリストを持つ。使い分けが人によって
 // 違う「個人の事情」であってツールの機能ではないため、全タブ同じロジックを適用したうえで
@@ -4835,7 +4635,7 @@ function normalizeExareasByTab(obj){
 // EXAREASが壊れた形のままcurExareas().some()がTypeErrorになりrender()全体が止まり、
 // 全タブが恒久的に0件表示になる（localStorageを手動で消すまで直らない）。
 function loadExareas(){
-  const nv=localStorage.getItem(LS_EXAREAS);
+  const nv=lsRaw(LS_EXAREAS);
   if(nv!=null){
     try{
       const v=JSON.parse(nv);
@@ -4847,7 +4647,7 @@ function loadExareas(){
       if(v&&typeof v==='object')return normalizeExareasByTab(v);
     }catch(e){}
   }
-  const ov=localStorage.getItem(LS_OLD_EXAREAS);
+  const ov=lsRaw(LS_OLD_EXAREAS);
   if(ov!=null){
     try{
       const v=JSON.parse(ov);
@@ -4868,106 +4668,24 @@ let EXAREAS=loadExareas();
 // 現在のタブの除外エリア配列（無ければ空配列を用意して返す）。
 function curExareas(){return EXAREAS[S.tab]||(EXAREAS[S.tab]=[]);}
 
-// 非表示／お気に入りは Map<bdk, snapshot>。物件が今日のデータから消えても
-// snapshot で表示し続け、物件自体が消滅するまでリストに残す。
-// 旧形式(bdk文字列の配列)は snapshot=null として移行読込する。
-function loadKV(key){
-  const raw=lsGet(key,[]); const m=new Map();
-  (raw||[]).forEach(e=>{
-    if(typeof e==='string')m.set(e,null);
-    else if(e&&e.bdk)m.set(e.bdk,e.snap||null);
-  });
-  return m;
-}
-function saveKV(key,map){lsSave(key,[...map.entries()].map(([bdk,snap])=>({bdk,snap})));}
+// 非表示／お気に入りは Map<bdk, snapshot>。物件が消えても snapshot で出し続ける（照合と操作は listrows.py）
 let HIDDEN=loadKV(LS_HIDDEN);
 let FAVOR=loadKV(LS_FAV);
 
-function saveState(){
-  lsSave(LS_TAB,S.tab);
-  lsSave(LS_PRICE,{min:S.priceMin,maxSarachi:S.priceMaxSarachi,maxIe:S.priceMaxIe,maxCamp:S.priceMaxCamp,maxRent:S.priceMaxRent});
-  lsSave(LS_AREA_FILTER,{min:S.amin,max:S.amax,minCamp:S.aminCamp,maxCamp:S.amaxCamp,minRent:S.aminRent,maxRent:S.amaxRent});
-}
-function saveHidden(){saveKV(LS_HIDDEN,HIDDEN);}
-function saveFav(){saveKV(LS_FAV,FAVOR);}
 function saveAreas(){lsSave(LS_EXAREAS,EXAREAS);}
 
-// bdk から表示用スナップショットを作る（レコードを浅くコピー）
-function snapOf(rep){
-  const keys=['url','dk','loc','price','area','tsubo','shubetsu','shubetsu_reason',
-    'rb','rbreason','setsudo','machi','chimoku','first_seen','site','interests','cautions','zokujin','tab',
-    'madori','chikunen','kanrihi','shikikin','reikin','fuji','fuji_lo','fuji_med','fuji_max','fuji_n','fuji_oaza'];
-  const o={}; keys.forEach(k=>o[k]=rep[k]); return o;
-}
-function bdkOf(g){return g.rep.dk||g.dk;}
-// Map(bdk->snap) を描画用グループ配列に。現存グループがあれば最新を使い、無ければ snapshot を使う。
-function groupsFromMap(map){
-  const out=[];
-  map.forEach((snap,bdk)=>{
-    const live=GROUPS.find(g=>bdkOf(g)===bdk);
-    if(live)out.push(live);
-    // snapshotのdays_agoは保存時点の値のまま古びるため持たず、新着扱いにはしない(daysAgo:null)。
-    else if(snap)out.push({dk:bdk,rep:snap,sites:[snap.site||'—'],daysAgo:null,gone:true});
-  });
-  return out;
-}
-
-function restoreState(){
-  const tab=lsGet(LS_TAB,null);
-  if(tab==='sarachi'||tab==='ie'||tab==='camp'||tab==='rent')S.tab=tab;
-  const price=lsGet(LS_PRICE,null);
-  if(price){if(price.min!=null)S.priceMin=price.min;if(price.maxSarachi!=null)S.priceMaxSarachi=price.maxSarachi;if(price.maxIe!=null)S.priceMaxIe=price.maxIe;if(price.maxCamp!==undefined)S.priceMaxCamp=price.maxCamp;if(price.maxRent!==undefined)S.priceMaxRent=price.maxRent;}
-  const area=lsGet(LS_AREA_FILTER,null);
-  if(area){S.amin=(area.min!=null?area.min:S.amin);S.amax=(area.max!=null?area.max:S.amax);
-    if(area.minCamp!==undefined)S.aminCamp=area.minCamp;if(area.maxCamp!==undefined)S.amaxCamp=area.maxCamp;
-    if(area.minRent!==undefined)S.aminRent=area.minRent;if(area.maxRent!==undefined)S.amaxRent=area.maxRent;}
-}
-
-// ---- グループ化（JS側dedup: normLoc+面積+価格）----
-// daysAgo = グループ内での最小のfirst_seen経過日数（重複掲載のどれかが直近ならグループごと新着扱い）。
-const GROUPS=[],KIDX={};
-DATA.forEach((d,i)=>{
-  d._dk = d.loc ? (normLoc(d.loc)+'|'+d.area+'|'+d.price) : ('u'+i);
-  if(KIDX[d._dk]===undefined){KIDX[d._dk]=GROUPS.length;GROUPS.push({dk:d._dk,rep:d,sites:[d.site],daysAgo:(d.days_ago==null?null:d.days_ago)});}
-  else{const g=GROUPS[KIDX[d._dk]];if(!g.sites.includes(d.site))g.sites.push(d.site);
-    if(d.days_ago!=null&&(g.daysAgo==null||d.days_ago<g.daysAgo))g.daysAgo=d.days_ago;}
-});
+buildGroups();  // 行のまとめ方（所在地+面積+価格）と表示する掲載の選び方は listrows.py
 
 // ---- フィルタ ----
-// タブ(sarachi/ie/camp/rent)への所属判定。キャンプ場土地(camp)・賃貸(rent)は独立タブ:
-// 各タブは自分のtabのレコードのみ、homeレコードは更地/家付きのみ。
-// NGエリア該当ログ等、DATAをタブ別に絞り込む他の描画でも同じ判定を使い回す。
-// 2026-09-05(B3): home由来(更地/家付き)でも面積がCONFIG.campAmin(1,000㎡)以上なら、
-// 再クロールせずcampタブにも表示する（沼津・三島・函南等のSUUMO/LIFULL既存監視の
-// 大面積土地をキャンプ場土地タブでも見せる）。DATA(inTabBucket)とDISAPPEARED
-// (inTabBucketDisappeared)の両方から呼ぶ共通判定。
-function isLargeHomeForCamp(siteTab,areaSqm){
-  return siteTab==='home'&&CONFIG.campAmin!=null&&areaSqm!=null&&areaSqm>=CONFIG.campAmin;
-}
-function inTabBucket(d,tab){
-  if(tab==='camp')return d.tab==='camp'||isLargeHomeForCamp(d.tab,d.area);
-  if(tab==='rent')return d.tab==='rent';
-  if(d.tab==='camp'||d.tab==='rent')return false;
-  const isHouse=HOUSE_TYPES.has(d.shubetsu);
-  if(tab==='sarachi')return !isHouse;
-  if(tab==='ie')return isHouse;
-  return true;
-}
-// お気に入り/非表示のスナップショットはtabを持たない旧形式で保存されている場合があるため、
-// その場合だけ互換維持として全タブに表示する（tabがあれば inTabBucket と同じ判定）。
-function inTabBucketOrUntagged(d,tab){return d.tab==null?true:inTabBucket(d,tab);}
 function passFilters(d){
-  if(!inTabBucket(d,S.tab)||!passRooms(d))return false;  // passRoomsは賃貸の部屋数下限(CONFIG.rentRoomsMin。間取り不明は通す)
+  if(!inListBucket(d,S.tab)||!passRooms(d))return false;  // passRoomsは賃貸の部屋数下限(CONFIG.rentRoomsMin。間取り不明は通す)
   // 駐車場は住居ではなく月額数千円のため、混ぜると「安い順」の上位を占めて
   // 住む物件が埋もれる。既定で隠し、種別フィルタで明示的にチェックすれば出す。
   if(S.tab==='rent'&&d.shubetsu==='駐車場'){
     const cf=S.cf['shubetsu'];
     if(!(cf&&cf.set&&cf.set.includes('駐車場')))return false;
   }
-  const loc=d.loc||'';
-  // 除外エリアは全タブ共通のロジックで適用する（賃貸だけ特別扱いにしない＝個人の使い分けは
-  // タブ別リストの中身で吸収する。どのエリアを入れるかは利用者がタブごとに選ぶ）。
-  if(curExareas().some(a=>a.on&&a.name&&loc.includes(a.name)))return false;
+  if(excludedByArea(d))return false;  // 除外エリアの照合(tabstate.py)
   for(const k in S.cf){const cf=S.cf[k],v=filterValue(k,d);
     if(cf.t==='range'){if(v==null)return false;if(cf.min!=null&&v<cf.min)return false;if(cf.max!=null&&v>cf.max)return false;}
     else if(cf.t==='check'){if(cf.set&&!cf.set.includes(String(v==null?'—':v)))return false;}
@@ -5031,7 +4749,7 @@ function cellHtmlInner(k,d,g){
       // マッチしない場合はlocをそのまま返す）。
       const m=loc.match(/^(〒\d{3}-\d{4})([\s\S]*)$/);
       const label=m?("<span class=locpost>"+m[1]+"</span>"+m[2]):loc;
-      return "<td class='loccell'>"+label+"</td>";
+      return "<td class='loccell'>"+label+villaMark(d)+"</td>";  // 別荘地の目印(villaview.py)
     }
     case 'machi':
       return "<td>"+esc(d.machi||'—')+"</td>";
@@ -5078,11 +4796,9 @@ function cellHtml(k,d,g){
 }
 function rowHtml(g,inHidden,cols){
   const d=g.rep;
-  const bdk=d.dk||g.dk;
-  const op=inHidden?("<button class=restorebtn data-bdk='"+esc(bdk)+"'>戻す</button>")
-                   :("<button class=hidebtn data-bdk='"+esc(bdk)+"'>非表示</button>");
-  const isFav=FAVOR.has(bdk);
-  const fav="<td class=favcell><button class='favbtn"+(isFav?' on':'')+"' data-bdk='"+esc(bdk)+"' title='お気に入り'>"+(isFav?'★':'☆')+"</button></td>";
+  const bdk=g.mark||g.key, at=" data-bdk='"+esc(g.key)+"'"+(d._i!=null?" data-i='"+d._i+"'":'');
+  const op=inHidden?("<button class=restorebtn"+at+">戻す</button>"):("<button class=hidebtn"+at+">非表示</button>");
+  const fav="<td class=favcell><button class='favbtn"+(g.lit?' on':'')+"'"+at+" title='お気に入り'>"+(g.lit?'★':'☆')+"</button></td>";
   let cells='';
   cols.forEach(c=>{cells+=cellHtml(c.k,d,g);});
   return "<tr"+markAttr(bdk)+">"  // 行の赤枠マーク(rowmark.py)
@@ -5134,23 +4850,24 @@ function renderColChips(cols){
 function render(){
   const tab=S.tab, cols=colsFor(tab), ncol=cols.length+3;  // +3 = お気に入り★/詳細/非表示
   renderColChips(cols);
-  let vis=GROUPS.filter(g=>{const bdk=bdkOf(g);return !HIDDEN.has(bdk)&&passFilters(g.rep);});
+  const states=GROUPS.map(rowState).filter(Boolean);  // 出せる掲載がある行（非表示を含む）
+  const vis=states.filter(s=>!s.hidden).map(s=>Object.assign(rowView(s.g,s.shown,s.lit),{state:s}));
   sortGroups(vis);
   // 物件ブラウザ（凡例つき）
   document.getElementById('mainTbl').innerHTML=tbl(vis,false,true,cols,ncol,tab);
   // 新着（凡例なし＝上と重複のため）。直近CONFIG.newWindowDays日以内のみ、新しい順固定
   // （同日内は価格の安い順）。メイン表(vis)の並べ替え状態とは独立させる。
-  const nv=vis.filter(g=>g.daysAgo!=null&&g.daysAgo<=CONFIG.newWindowDays);
+  const nv=vis.filter(g=>g.daysAgo!=null&&g.daysAgo<=CONFIG.newWindowDays).map(g=>rowView(g.state.g,g.state.recent,g.lit));
   nv.sort((A,B)=>{if(A.daysAgo!==B.daysAgo)return A.daysAgo-B.daysAgo;
     const pa=(A.rep.price==null)?1e12:A.rep.price,pb=(B.rep.price==null)?1e12:B.rep.price;return pa-pb;});
   document.getElementById('newTbl').innerHTML=tbl(nv,false,false,cols,ncol,tab);
   // お気に入り（消滅まで残す。除外エリア等の絞り込みは無視して常に表示。ただしタブは絞る＝
   // 賃貸タブを見ているのに更地の★が出ないように。tab無し(旧形式)は互換維持で全タブ表示）
-  const fav=sortGroups(groupsFromMap(FAVOR).filter(g=>inTabBucketOrUntagged(g.rep,tab)));
+  const fav=sortGroups(markedViews(FAVOR));
   document.getElementById('favTbl').innerHTML=tbl(fav,false,false,cols,ncol,tab);
   const favC=document.getElementById('favCnt');if(favC)favC.textContent='('+fav.length+'件)';
   // 非表示（消滅まで残す。同様にタブで絞る）
-  const hid=sortGroups(groupsFromMap(HIDDEN).filter(g=>inTabBucketOrUntagged(g.rep,tab)));
+  const hid=sortGroups(markedViews(HIDDEN).concat(otherTabHiders(states)));
   document.getElementById('hiddenTbl').innerHTML=tbl(hid,true,false,cols,ncol,tab);
   document.getElementById('hiddenCnt').textContent='('+hid.length+'件)';
   // NGエリア該当ログ・消滅・サイト別サマリもタブ別に絞ってJS描画（mainTbl等と同じ流儀）。
@@ -5160,7 +4877,8 @@ function render(){
   // 件数表示（内部用語"グループ"を使わない）
   const msg='該当 '+vis.length+'件（全'+GROUPS.length+'件中）・新着 '+nv.length+'件';
   document.getElementById('cnt').textContent=msg;
-  const ct=document.getElementById('cntTop');if(ct)ct.textContent='該当 '+vis.length+'件・新着 '+nv.length+'件';
+  const villaTail=renderVilla(states);  // 別荘地の切替の行と件数(villaview.py)
+  const ct=document.getElementById('cntTop');if(ct)ct.textContent='該当 '+vis.length+'件・新着 '+nv.length+'件'+villaTail;
   updateTabUI();
 }
 
@@ -5288,7 +5006,7 @@ function renderAreaList(){
   const box=document.getElementById('areaList'); if(!box)return;
   const list=curExareas();
   box.innerHTML=list.length?list.map(a=>
-    "<div class=arow><label><input type=checkbox class=areachk data-name='"+esc(a.name)+"' "+(a.on?'checked':'')+"> "+esc(a.name)+"</label><b class=delx data-name='"+esc(a.name)+"'>×</b></div>"
+    "<div class='arow"+(villaAreaNote(a.name)?' delegated':'')+"'><label><input type=checkbox class=areachk data-name='"+esc(a.name)+"' "+(a.on?'checked':'')+"> "+esc(a.name)+"</label><b class=delx data-name='"+esc(a.name)+"'>×</b>"+villaAreaNote(a.name)+"</div>"
   ).join(''):"<div class=muted>（除外エリアなし）</div>";
   // 今どのタブの除外リストを編集しているかを見出しに出す（全タブ共通の機能である旨も分かるように）
   const lbl=document.getElementById('areaPopTabLabel'); if(lbl)lbl.textContent='（'+(TAB_LABELS[S.tab]||S.tab)+'）';
@@ -5316,6 +5034,9 @@ function openPopup(k,anchorEl){
   }
   h+="<div class=pr><button data-act=apply>適用</button><button data-act=clear>解除</button><button data-act=close>閉じる</button></div>";
   pop.innerHTML=h; pop.dataset.k=k; pop.dataset.f=col.f||'';
+  placePopup(pop,anchorEl);
+}
+function placePopup(pop,anchorEl){
   if(window.innerWidth<=700){
     pop.classList.add('mobilepos'); pop.style.left=''; pop.style.top='';
   } else {
@@ -5340,13 +5061,6 @@ document.getElementById('popup').addEventListener('click',e=>{
   else if(act==='close'){closePopup(); return;}
   render();
 });
-
-// ---- bdk から代表レコードを引く（現存→お気に入り→非表示の順）----
-function repByBdk(bdk){
-  const g=GROUPS.find(g=>bdkOf(g)===bdk);
-  if(g)return g.rep;
-  return FAVOR.get(bdk)||HIDDEN.get(bdk)||{dk:bdk,loc:'',price:null,area:null};
-}
 
 // ---- モバイル: 見出し行sticky(B-3)用に.topbarの実高さを測って--topbarHへ反映する。
 // タイトル文字列の長さや同期バッジ(#syncStatus)の表示有無で高さが変わるため、固定px値
@@ -5415,14 +5129,9 @@ if(window.ResizeObserver){
     const chk=e.target.closest('.areachk'); if(chk){const a=curExareas().find(a=>a.name===chk.dataset.name);if(a){a.on=chk.checked;saveAreas();render();}}});
 
   document.addEventListener('click',e=>{
-    const fb=e.target.closest('.favbtn'); if(fb){e.stopPropagation();const bdk=fb.dataset.bdk;
-      if(FAVOR.has(bdk))FAVOR.delete(bdk); else FAVOR.set(bdk,snapOf(repByBdk(bdk)));
-      saveFav();render();return;}
+    if(markClick(e)||villaClick(e))return;  // ★・非表示・戻す(listrows.py)・別荘地の目印(villaview.py)
     const th=e.target.closest('th.col'); if(th){e.stopPropagation();openPopup(th.dataset.k,th);return;}
     const chip=e.target.closest('.colchip'); if(chip){e.stopPropagation();openPopup(chip.dataset.k,chip);return;}
-    const hb=e.target.closest('.hidebtn'); if(hb){e.stopPropagation();const bdk=hb.dataset.bdk;
-      HIDDEN.set(bdk,snapOf(repByBdk(bdk)));saveHidden();render();return;}
-    const rb=e.target.closest('.restorebtn'); if(rb){HIDDEN.delete(rb.dataset.bdk);saveHidden();render();return;}
     const sec=e.target.closest('h2.sec'); if(sec){const t=document.getElementById(sec.dataset.target);sec.classList.toggle('open');t.classList.toggle('open');return;}
     rowMarkClick(e);const pop=document.getElementById('popup'); if(pop.style.display==='block'&&!pop.contains(e.target))closePopup();
     const ap=document.getElementById('areaPop'); if(ap.style.display==='block'&&!ap.contains(e.target)&&e.target.id!=='areaBtn')ap.style.display='none';
@@ -5477,7 +5186,7 @@ def write_sources_md(path: Path, config: dict, results: list) -> None:
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-def write_csv_report(path: Path, results: list) -> None:
+def write_csv_report(path: Path, results: list, villa_dic=None) -> None:
     """Excel 用。UTF-8 with BOM（utf-8-sig）。所在地は全文保持。"""
     import csv
 
@@ -5485,7 +5194,7 @@ def write_csv_report(path: Path, results: list) -> None:
         w = csv.writer(f)
         w.writerow(["サイト", "市町", "種別", "種別根拠", "所在地", "価格(万円)", "土地面積(㎡)",
                     "坪単価(万円/坪)", "種別上限(万円)", "地目", "都市計画", "接道",
-                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(p10-p90)", "富士山可視度(最大)", "取得日"])
+                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(p10-p90)", "富士山可視度(最大)", "取得日", "別荘地"])
         for r in results:
             for p in r["props"]:
                 w.writerow([
@@ -5508,6 +5217,7 @@ def write_csv_report(path: Path, results: list) -> None:
                     _flag_text(p),
                     p["url"],
                     p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", "")), p.get("as_of") or p.get("last_seen") or "",  # 富士山可視度2列(fujimap連携B)と取得日
+                    villaview.csv_value(villa_dic, p),
                 ])
 
 

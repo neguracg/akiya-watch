@@ -18,6 +18,7 @@ from shubetsu import HOUSE_SHUBETSU
 _KEPT = ("shubetsu", "shubetsu_reason", "madori", "chikunen", "kanrihi", "shikikin", "reikin",
          "rebuild_mark", "rebuild_reason", "chimoku", "toshikeikaku", "setsudo", "tsubo_man",
          "verdict", "interest", "caution", "ng_areas", "zokujinsei", "machi", "tab", "area_estimated")
+VILLA_KEPT = ("villa", "villa_dict", "villa_unnamed")   # 別荘地の判定（villa.py）。付いた掲載だけ保存する
 
 
 def read_json(path) -> dict:
@@ -97,6 +98,7 @@ def merge(snapshot: dict, archive: dict, props: list, today: str, site_name: str
             "location": p["location"], "price_man": p["price_man"],
             "area_sqm": p["area_sqm"], "url": p["url"], "text": p["text"],
             **{name: p.get(name) for name in _KEPT},
+            **{name: p[name] for name in VILLA_KEPT if name in p},
             **({"aliases": aliases} if aliases else {}),
         }
     carried = set(continued.values())   # 続きのある旧い key は消滅にも unseen にもしない

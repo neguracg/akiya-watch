@@ -9,6 +9,7 @@ watch の部品は関数の中で import する（watch がこのモジュール
 from datetime import date
 
 import fetchstate
+import history
 import pacing
 
 STALE_KEY = "stale_display_days"   # filters の設定名。無ければ前回分は出さない（値は未定・J2）
@@ -67,6 +68,10 @@ def restore(snapshot: dict, site: dict, site_filters: dict) -> list:
                 location=location, default_type=_type_hint(url),
                 shubetsu_override=("賃貸その他" if site_tab == "rent" else None))
 
+        for name in history.VILLA_KEPT:   # 別荘地の判定は保存した物だけ（無ければ画面を作る時に判定し直す）
+            rec.pop(name, None)
+            if name in v:
+                rec[name] = v[name]
         rec["key"] = key
         rec["first_seen"] = v.get("first_seen") or v.get("last_seen") or ""
         rec["last_seen"] = v.get("last_seen") or ""
