@@ -659,7 +659,7 @@ from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_J
 def _make_record(url, text, price, area, area_est, flag_text, filters,
                  location="", default_type="更地", shubetsu_override=None,
                  madori=None, chikunen=None, kanrihi_yen=None,
-                 shikikin=None, reikin=None, headline="", vacancy_source=False, chimoku=None) -> dict:
+                 shikikin=None, reikin=None, headline="", vacancy_source=False, chimoku=None, comment="") -> dict:
     """共通テーブルへの正規化レコードを作る。flag_text はフラグ・属性判定に使う範囲のテキスト。
 
     サーバ側ではハード除外しない（C方針）。判定は数値のみ:
@@ -754,7 +754,7 @@ def _make_record(url, text, price, area, area_est, flag_text, filters,
         "reikin": reikin,
         "first_seen": None,
         "last_seen": None,
-        **({} if is_rent else villaview.judged(filters, machi, location, text[:120], flag_text)),
+        **({} if is_rent else villaview.judged(filters, machi, location, text[:120], flag_text, comment)),
     }
 
 
@@ -1198,7 +1198,7 @@ def _extract_lifull_cards(soup, base_url, filter_keywords, filters, page=None):
         address = _lifull_address(card, specs)
         unread += not address
         out.append(_make_record(url, name or card_text[:60], price, area, False, card_text, filters,
-                                location=address or name, default_type=dtype))
+                                location=address or name, default_type=dtype, comment=villaview.comment_of(card, "p.textFeatureComment")))
     if unread:
         log.warning(f"[lifull] 住所が読めず掲載名を所在地にした物件{unread}件: {base_url}")
     return out
@@ -1721,7 +1721,7 @@ def _resort_bukken_cards(soup, base_url, filter_keywords, filters, page=None):
         headline = card_headline(card, card_text)
         dtype = "中古戸建" if "戸建て" in headline else "更地"   # 中古住宅・中古別荘は shubetsu.py が掲載名で見る
         out.append(_make_record(url, card_text[:60], price, None, False,
-                                card_text, filters, location=location, default_type=dtype, headline=headline))
+                                card_text, filters, location=location, default_type=dtype, headline=headline, comment=villaview.comment_of(card, "p.txt")))
     return out
 
 
