@@ -440,19 +440,10 @@ _CHIMOKU_TOKENS = ("宅地", "畑", "田", "山林", "雑種地", "原野", "牧
 _CHIMOKU_LABEL_RE = re.compile(r"地目[\s:：]*([^\s/／、,，]{1,6})")
 
 
-def extract_chimoku(text: str) -> str:
-    """地目（宅地/畑/山林/雑種地 等）。ラベル「地目」優先、無ければ単独語。無ければ —。"""
-    m = _CHIMOKU_LABEL_RE.search(text)
-    if m:
-        val = m.group(1)
-        for t in _CHIMOKU_TOKENS:
-            if t in val:
-                return t
-        return val
-    for t in _CHIMOKU_TOKENS:
-        if t in text:
-            return t
-    return "—"
+def extract_chimoku(text: str, field: str = None) -> str:
+    """地目。アダプタが地目の欄として読んだ値 field、無ければ本文の「地目」の後ろ。一覧の語に当たらなければ —。"""
+    m = _CHIMOKU_LABEL_RE.search(f"地目 {field}" if field else text)
+    return next((t for t in _CHIMOKU_TOKENS if m and t in m.group(1)), "—")
 
 
 def extract_toshikeikaku(text: str) -> str:
@@ -586,29 +577,11 @@ def _frontage(text):
 
 
 _ZOKUJIN_TOKENS = ("農家住宅", "分家住宅", "農家", "分家")
-_FURUYA_TOKENS = ("古家", "古屋", "古家付", "上物あり", "現況古家", "建物あり", "要解体")
 
 
 def detect_zokujinsei(text: str) -> bool:
     """属人性（農家住宅/分家住宅 等）の疑いを検知。"""
     return any(t in text for t in _ZOKUJIN_TOKENS)
-
-
-def classify_shubetsu(text: str, default_type: str):
-    """物件種別を 更地/古家付き土地/中古戸建/空き家 に分類。戻り値 (種別, 判定根拠)。
-    default_type は adapter が URL/カテゴリから渡すヒント（更地は汎用の既定）。本文で上書き判定する。"""
-    if "空き家" in text or "空家" in text:
-        return "空き家", "掲載に空き家表記"
-    # 土地系。家系ヒント(中古戸建/空き家)の時は本文の「土地」(土地面積等)だけでは入らず、古家表記がある時のみ（#954）
-    land = "土地" in text and "戸建" not in text and (default_type not in ("中古戸建", "空き家") or any(t in text for t in _FURUYA_TOKENS))
-    if default_type in ("更地", "古家付き土地") or land:
-        if any(t in text for t in _FURUYA_TOKENS):
-            return "古家付き土地", "土地＋古家/上物の表記"
-        return "更地", "土地カテゴリ（建物表記なし）"
-    # 戸建系
-    if default_type == "中古戸建" or any(t in text for t in ("中古", "戸建", "一戸建", "住宅")):
-        return "中古戸建", "中古戸建/住宅カテゴリ"
-    return default_type, "既定（URL種別）"
 
 
 _HOUSE_SHUBETSU = ("空き家", "古家付き土地", "中古戸建")
@@ -683,13 +656,13 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline; from detail_id import detail_id  #取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
                  location="", default_type="更地", shubetsu_override=None,
                  madori=None, chikunen=None, kanrihi_yen=None,
-                 shikikin=None, reikin=None) -> dict:
+                 shikikin=None, reikin=None, headline="", vacancy_source=False, chimoku=None) -> dict:
     """共通テーブルへの正規化レコードを作る。flag_text はフラグ・属性判定に使う範囲のテキスト。
 
     サーバ側ではハード除外しない（C方針）。判定は数値のみ:
@@ -706,6 +679,7 @@ def _make_record(url, text, price, area, area_est, flag_text, filters,
       madori/chikunen/kanrihi_yen … 間取り/築年テキスト/管理費(円)。賃貸adapterのみ設定。
       shikikin/reikin … 敷金/礼金の表記そのまま（例 "2ヵ月"/"6.7万円"/"無"）。無理に
                         数値化しない。取得元に値が無ければ None（"不明"と"無"は区別する）。
+    種別の根拠の headline/vacancy_source は shubetsu.py、chimoku（地目の欄の値）は extract_chimoku を参照。
     """
     interest = [kw for kw in filters.get("interest_keywords", []) if kw in flag_text]
     caution = [kw for kw in filters.get("caution_keywords", []) if kw in flag_text]
@@ -729,7 +703,8 @@ def _make_record(url, text, price, area, area_est, flag_text, filters,
     if is_rent:
         shubetsu, shubetsu_reason = shubetsu_override, "賃貸カテゴリ（掲載種別）"
     else:
-        shubetsu, shubetsu_reason = classify_shubetsu(flag_text, default_type)
+        shubetsu, shubetsu_reason = classify_shubetsu(flag_text, default_type, headline=headline,
+                                                      vacancy_source=vacancy_source)
     ceiling = ceiling_for(shubetsu, filters)
     area_min = filters.get("area_min_sqm", 330)
     # 下限が0以下（賃貸のarea_min_sqm等）／rooms_min未指定の項目は判定条件から外す（売買タブの挙動は不変）。
@@ -745,7 +720,7 @@ def _make_record(url, text, price, area, area_est, flag_text, filters,
 
     zokujin = detect_zokujinsei(flag_text)
     toshikeikaku = extract_toshikeikaku(flag_text)
-    chimoku = extract_chimoku(flag_text)
+    chimoku = extract_chimoku(flag_text, chimoku)
     if is_rent:
         # 賃貸は「再建築/新築可否」の観点が無意味（借家であり土地取得ではないため）。
         rb_mark, rb_reason = "—", "賃貸のため対象外"
@@ -983,7 +958,7 @@ def _extract_takken_cards(soup, base_url: str, filters: dict, page=None) -> list
         else:
             dtype = "中古戸建"  # 売住宅/新築/中古 等
         rec = _make_record(url, text, price, area, area_est, card_text, filters,
-                           location=location, default_type=dtype)
+                           location=location, default_type=dtype, vacancy_source=True)
         page.card(rec["key"])
         out.append(rec)
     return out
@@ -1180,8 +1155,18 @@ def _lifull_card_specs(card):
     return {}
 
 
+def _lifull_address(card, specs) -> str:
+    """「交通所在地」（「所在地」）の欄の静岡県から欄の終わりまで。県名が無い・市町が読めなければ空。"""
+    labels = ("交通所在地", "所在地")
+    th = card.find(lambda t: t.name == "th" and t.get_text(strip=True) in labels)
+    td = th.find_next_sibling("td") if th else None   # 土地は見出し行と値の行が別なので specs から
+    cell = "".join((td.get_text() if td else next((specs[k] for k in labels if k in specs), "")).split())
+    address = cell[cell.find("静岡県"):] if "静岡県" in cell else ""
+    return address if municipality.leading(address, _MACHI_NAMES) else ""
+
+
 def _extract_lifull_cards(soup, base_url, filter_keywords, filters, page=None):
-    out, page = [], page or fetchstate.Page()
+    out, page, unread = [], page or fetchstate.Page(), 0
     dtype = "中古戸建" if "/kodate/" in base_url else "更地"
     for card in soup.select("div.mod-mergeBuilding--sale"):
         specs = _lifull_card_specs(card)
@@ -1193,7 +1178,7 @@ def _extract_lifull_cards(soup, base_url, filter_keywords, filters, page=None):
         # 中古戸建は土地面積優先、無ければ建物面積で代替。
         area = _first_sqm(specs.get("土地面積", "")) or _first_sqm(specs.get("建物面積", ""))
         nm = card.select_one(".bukkenName")
-        location = nm.get_text(" ", strip=True) if nm else ""
+        name = nm.get_text(" ", strip=True) if nm else ""   # 見出し・key・絞り込みは掲載名のまま
         url = ""
         for a in card.find_all("a", href=True):
             if re.search(r"/(tochi|kodate)/b-\d", a["href"]):
@@ -1202,10 +1187,14 @@ def _extract_lifull_cards(soup, base_url, filter_keywords, filters, page=None):
         if not page.card(url):
             continue
         card_text = card.get_text(" ", strip=True)
-        if not page.want(filter_keywords, location + " " + card_text, location):
+        if not page.want(filter_keywords, name + " " + card_text, name):
             continue
-        out.append(_make_record(url, location or card_text[:60], price, area, False,
-                                card_text, filters, location=location, default_type=dtype))
+        address = _lifull_address(card, specs)
+        unread += not address
+        out.append(_make_record(url, name or card_text[:60], price, area, False, card_text, filters,
+                                location=address or name, default_type=dtype, chimoku=specs.get("地目")))
+    if unread:
+        log.warning(f"[lifull] 住所が読めず掲載名を所在地にした物件{unread}件: {base_url}")
     return out
 
 
@@ -1296,8 +1285,8 @@ def parse_mano(first_html, base_url, filter_keywords, filters, session):
             continue   # 土地の表でない（建物の）建築中・新築。築年月に建った年がある物は中古なので残す（契約J）
         if not page.want(filter_keywords, location, location):
             continue
-        out.append(_make_record(url, location or card_text[:60], price, area, False,
-                                card_text, filters, location=location, default_type="中古戸建" if "建物面積" in specs else "更地"))
+        out.append(_make_record(url, location or card_text[:60], price, area, False, card_text, filters,
+                                location=location, default_type="中古戸建" if "建物面積" in specs else "更地", chimoku=specs.get("地目")))
     return fetchstate.single_list("mano", page, out)
 
 
@@ -1604,8 +1593,9 @@ def parse_sanrinbank(first_html, base_url, filter_keywords, filters, session):
         area = round(float(marea.group(1).replace(",", "")) * TSUBO_TO_SQM, 1) if marea else None
         mp = re.search(r"価\s*格\s*(\S{1,24})", text)
         price = _sanrinbank_price(mp.group(1)) if mp else None
-        out.append(_make_record(url, location or text[:60], price, area, False,
-                                text, filters, location=location, default_type="更地"))
+        mk = re.search(r"地\s*目\s*(\S+)", text)   # 「地   目」は字の間が空くので本文のラベルとして読めない
+        out.append(_make_record(url, location or text[:60], price, area, False, text, filters,
+                                location=location, default_type="更地", chimoku=mk.group(1) if mk else None))
     return fetchstate.single_list("sanrinbank", page, out)
 
 
@@ -1635,8 +1625,8 @@ def _resort_estate_cards(soup, base_url, filter_keywords, filters, page=None):
         if not page.want(filter_keywords, hay, location or re.search(r"\S+県", card_text)):
             continue
         dtype = "中古戸建" if re.search(r"\d\s*[SLDK]{1,4}\b|\dLDK", card_text) else "更地"
-        out.append(_make_record(url, location or card_text[:60], price, None, False,
-                                card_text, filters, location=location, default_type=dtype))
+        out.append(_make_record(url, location or card_text[:60], price, None, False, card_text, filters,
+                                location=location, default_type=dtype, headline=card_headline(card, card_text)))
     return out
 
 
@@ -1693,8 +1683,8 @@ def _tokaiyajima_cards(soup, base_url, filter_keywords, filters, page=None):
         area = _tokaiyajima_area(card_text, price)
         dtype = "中古戸建" if "戸建" in card_text[:60] else "更地"
         title = card_text.split("【", 1)[0].strip()
-        out.append(_make_record(url, title[:60] or card_text[:60], price, area, False,
-                                card_text, filters, location=location, default_type=dtype))
+        out.append(_make_record(url, title[:60] or card_text[:60], price, area, False, card_text, filters,
+                                location=location, default_type=dtype, headline=a.get_text(" ", strip=True)))
     return out
 
 
@@ -1729,9 +1719,10 @@ def _resort_bukken_cards(soup, base_url, filter_keywords, filters, page=None):
         if not page.want(filter_keywords, location, location):
             continue
         price = parse_price_man(card_text)
-        dtype = "中古戸建" if any(t in card_text for t in ("中古別荘", "中古住宅", "戸建て")) else "更地"
+        headline = card_headline(card, card_text)
+        dtype = "中古戸建" if "戸建て" in headline else "更地"   # 中古住宅・中古別荘は shubetsu.py が掲載名で見る
         out.append(_make_record(url, card_text[:60], price, None, False,
-                                card_text, filters, location=location, default_type=dtype))
+                                card_text, filters, location=location, default_type=dtype, headline=headline))
     return out
 
 
@@ -1811,8 +1802,8 @@ def parse_sanrin_net(first_html, base_url, filter_keywords, filters, session):
         area = _yamaichiba_sqm(specs.get("面積", ""))
         price = parse_price_man(specs.get("価格", ""))
         card_text = card.get_text(" ", strip=True)
-        out.append(_make_record(url, location or card_text[:60], price, area, False,
-                                card_text, filters, location=location, default_type="更地"))
+        out.append(_make_record(url, location or card_text[:60], price, area, False, card_text, filters,
+                                location=location, default_type="更地", chimoku=specs.get("地目")))
     return fetchstate.single_list("sanrin_net", page, out)
 
 
@@ -2964,8 +2955,8 @@ def _extract_juwa_cards(soup, base_url, filter_keywords, filters, page=None) -> 
         row_text = tr.get_text(" ", strip=True)
         if not page.want(filter_keywords, location + " " + row_text, location):
             continue
-        out.append(_make_record(url, location or row_text[:60], price, area, False,
-                                row_text, filters, location=location, default_type="更地"))
+        out.append(_make_record(url, location or row_text[:60], price, area, False, row_text, filters,   # [4]=地目/用途地域
+                                location=location, default_type="更地", chimoku=tds[4].get_text(" ", strip=True) if len(tds) > 4 else None))
     return out
 
 
@@ -3599,7 +3590,7 @@ def _apply_outcome(row: dict, outcome, html: str, dry_run: bool, today: str) -> 
         p["tab"] = row["tab"]
     archive = load_archive(sid)
     vanish = outcome is None or fetchstate.vanishes(outcome.state)
-    keys, unseen, added = history.merge(snapshot, archive, props, today, name, vanish)
+    keys, unseen, added = history.merge(snapshot, archive, props, today, name, vanish, detail_id)
     if outcome is None:
         row["state"], row["note"] = fetchstate.WATCH, "アダプタ未実装 — ハッシュ監視（変更検知）"
     else:

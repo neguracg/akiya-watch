@@ -71,6 +71,8 @@ def restore(snapshot: dict, site: dict, site_filters: dict) -> list:
         rec["first_seen"] = v.get("first_seen") or v.get("last_seen") or ""
         rec["last_seen"] = v.get("last_seen") or ""
         rec["tab"] = v.get("tab") or site_tab
+        if v.get("aliases"):   # 引き継いだ掲載の旧い key（history.py）
+            rec["aliases"] = v["aliases"]
         props.append(rec)
     return props
 
