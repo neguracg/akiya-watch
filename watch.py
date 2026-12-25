@@ -1631,9 +1631,9 @@ def _resort_estate_cards(soup, base_url, filter_keywords, filters, page=None):
     out, page = [], page or fetchstate.Page()
     for url, card in _bukken_items(soup, base_url, page):
         card_text = card.get_text(" ", strip=True)
-        mloc = re.search(r"静岡県(?!境)\S*(?:「[^」]*」)?", card_text)   # 「静岡県境まで」は所在地でない
-        location = mloc.group(0) if mloc else ""
-        pe =card.select_one(".price")
+        # 「静岡県」の後ろが市町村名か「」の物だけが所在地（「静岡県境まで」「静岡県内屈指の」等の文は違う）
+        location = next((m for m in re.findall(r"静岡県\s*\S*(?:「[^」]*」)?", card_text) if re.match(r"静岡県\s*「", m) or municipality.starts(m, _MACHI_NAMES)), "")
+        pe = card.select_one(".price")
         price = parse_price_man(pe.get_text(" ", strip=True)) if pe else parse_price_man(card_text)
         # 県名の所在地は「」の外に市町村名が無ければ「読めない」（「山梨県境まで」等の文は所在地でない）。他は静岡県は所在地、無ければ本文で判定
         address = location or next((a for a in re.findall(r"[一-龠]{2,3}県\s*\S*", card_text)
