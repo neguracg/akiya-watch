@@ -297,3 +297,34 @@ def test_end_to_end_with_real_adapters(monkeypatch, tmp_path):
     assert page.summary["sest_t"]["reason"] == "今回の対象外"
     assert {p.name: p.read_bytes() for p in env["snap"].glob("*.json") if p.stem != "suumo_t"} == others
     assert (tmp_path / "SOURCES.md").read_bytes() == sources
+
+
+# ---------------------------------------------------------------- W6 裁定
+@pytest.mark.parametrize("kind", ["失敗", "robots"])
+def test_w6_preview_is_written_even_when_all_chosen_failed(make, kind):
+    """W6: 確認用は全部失敗でも _preview.html を書く（終了値は20）。"""
+    w = make_world(make)
+    behaviors = {}
+    if kind == "robots":
+        w.robots_denied = {"s_a"}
+    else:
+        behaviors = {"s_a": failed()}
+    before = w.tree()
+    assert not (w.reports / "_preview.html").exists()
+    assert w.refresh("s_a", behaviors=behaviors) == 20
+    assert w.changed(before) == {"reports/_preview.html"}
+
+
+def test_w6_publish_prunes_old_dated_files_like_a_normal_run(make):
+    """W6: --publish の古い日付別ファイルの整理は通常実行と同じ（14日は残し、15日からは消す）。"""
+    w = make_world(make)
+    names = {}
+    for days in (14, 15, 40):
+        ymd = w.days_ago(days).replace("-", "")
+        names[days] = {f"reports/{ymd}.html", f"reports/{ymd}.csv"}
+        for name in names[days]:
+            (w.base / name).write_text("old", encoding="utf-8")
+    assert w.refresh("s_a", publish=True) == 0
+    left = set(w.tree())
+    assert names[14] <= left
+    assert not (names[15] | names[40]) & left

@@ -8,7 +8,7 @@ import re
 
 import pytest
 
-from carryover_harness import failed
+from carryover_harness import failed, zero
 from refresh_harness import RefreshWorld, item, marked, ok, site
 from test_carryover_js import _NODE, _text, render
 
@@ -82,3 +82,36 @@ def test_normal_run_line_is_unchanged(make):
     assert _counts(w) == {
         "sarachi": (None, (2, 1, 1)), "ie": (None, (2, 1, 1)),
         "camp": (None, None), "rent": (None, (1, 0, 1))}
+
+
+# ---------------------------------------------------------------- W5 裁定
+def test_w5_two_sentences_are_separated_by_a_period(make):
+    """W5: 2つの文は「。」で区切る。"""
+    w = make({"h_b": 2})
+    assert w.refresh("h_a,h_b,c_a", publish=True, behaviors={"h_b": failed()}) == 10
+    text = _text(render(w.page(), "sarachi")[0]["view"])
+    assert "表示なし1件）。今日取れなかったサイトが1件あります" in text
+
+
+@pytest.mark.parametrize("fails", [True, False], ids=["失敗あり", "全部成功"])
+def test_w5_tab_without_unchosen_rows_keeps_the_current_sentence_only(tmp_path, monkeypatch, fails):
+    """W5: 今のタブに対象外の行が無ければ、今の文だけ（失敗も無ければ何も出ない）。"""
+    sites = [site("h_c", "丙社"), marked("r_a", "貸社", tab="rent"), marked("r_b", "賃社", tab="rent")]
+    w = RefreshWorld(tmp_path, monkeypatch, sites)
+    w.seed({"h_c": 2, "r_b": 2}, {s["id"]: ok(item(s["id"] + "-1", f"静岡県三島市テスト町{n}-1"))
+                                  for n, s in enumerate(sites, 1)})
+    behaviors = {"r_b": failed()} if fails else {}
+    assert w.refresh("r_a,r_b", publish=True, behaviors=behaviors) == (10 if fails else 0)
+    counts = _counts(w)
+    assert counts["rent"] == (None, (1, 1, 0) if fails else None)
+    assert counts["sarachi"] == ((0, 1, 0), None)
+
+
+def test_w5_unchosen_site_that_succeeded_with_zero_listings_counts_as_hidden(tmp_path, monkeypatch):
+    """W5: 0件で成功した対象外サイトは、載せた物が無いので K。"""
+    sites = [marked("h_a", "甲社"), site("h_c", "丙社"), site("h_z", "零社")]
+    w = RefreshWorld(tmp_path, monkeypatch, sites)
+    w.seed({"h_c": 2}, {"h_a": ok(item("h_a-1", "静岡県三島市テスト町1-1")),
+                        "h_c": ok(item("h_c-1", "静岡県三島市テスト町2-1")), "h_z": zero()})
+    assert w.refresh("h_a", publish=True) == 0
+    assert _counts(w)["sarachi"] == ((1, 1, 1), None)

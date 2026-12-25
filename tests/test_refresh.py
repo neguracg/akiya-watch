@@ -248,3 +248,41 @@ def test_process_exit_code_and_script_entry(tmp_path):
     assert not (tmp_path / "reports" / "index.html").exists()
     assert run("--refresh=zzz") == 2
     assert run("--publish") == 2
+
+
+# ---------------------------------------------------------------- W4 裁定
+@pytest.mark.parametrize("spec", [" a", "a ", "a, c", "ok,ok", "none,ok"])
+def test_w4_choose_refuses_spaces_and_repeated_keywords(spec):
+    """W4: id の前後の空白・ok,ok・none,ok は拒否。"""
+    with pytest.raises(refresh.Refused):
+        refresh.choose(spec, PLAIN)
+
+
+@pytest.mark.parametrize("spec", ["a", "none"])
+def test_w4_choose_refuses_duplicate_ids_in_config(spec):
+    """W4: urls.yaml の id の重複は拒否（選ばない id の重複でも）。"""
+    with pytest.raises(refresh.Refused):
+        refresh.choose(spec, PLAIN + _sites(("b", "b2.example", None)))
+
+
+@pytest.mark.parametrize("case", ["idの重複", "okの重ね書き"])
+def test_w4_refusal_from_main_sends_and_writes_nothing(make, case):
+    """W4・T3: 入口でも送信0・書き込み0・終了値2。"""
+    w = make_world(make)
+    spec = "ok,ok"
+    if case == "idの重複":
+        spec = "s_a"
+        path = w.base / "urls.yaml"
+        config = yaml.safe_load(path.read_text(encoding="utf-8"))
+        config["sites"].append({**config["sites"][1], "url": "https://dup.example/list/"})
+        path.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    _assert_refused(w, [f"--refresh={spec}", "--publish"])
+
+
+def test_w4_empty_only_is_the_same_as_not_given(make):
+    """W4: 空の --only= は指定なしと同じ。"""
+    w = make_world(make)
+    before = w.tree()
+    assert w.cli("--refresh=s_a", "--only=", "--publish") == 0
+    assert "reports/index.html" in w.changed(before)
+    assert {d["site"] for d in w.page().data} == {"甲社", "乙社", "丙社", "丁社"}
