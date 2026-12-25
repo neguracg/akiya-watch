@@ -3762,7 +3762,7 @@ def run(dry_run: bool = False, only: str = "", chosen: str | None = None, publis
             f"--only/--dry-run 指定のためpreview出口(reports/_preview.html)のみに書く"
             f"（only={only!r} dry_run={dry_run}）。本番成果物は変更しない。"
         )
-    results, disappeared = carryover.finish(results, disappeared, sites, today, by_tab)
+    results, disappeared = carryover.finish(plan.keep_denied(results) if plan else results, disappeared, sites, today, by_tab)
     tabstate.log_unknown_towns(results, filters, log)
     own = plan.check(results) if plan else results   # 本番を書く直前の守り（refresh.py）。終了値は取りに行った物だけで数える
     bad = sum(1 for r in own if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))

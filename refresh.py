@@ -214,6 +214,14 @@ class Plan:
                    last_success=str(self.w.load_snapshot(site["id"]).get("fetched_at", ""))[:10])
         return row
 
+    def keep_denied(self, rows: list) -> list:
+        """前回 robots 不可だった物を選んで取れなかった時は、不可が続いているとみなす（契約Z9。前回分を出さない）。"""
+        for row in rows:
+            if (row["id"] in self.ids & self.denied and row["state"] in _NOT_GOT
+                    and not row["reason"].startswith(fetchstate.ROBOTS)):
+                row["reason"] = f"{SKIPPED_ROBOTS}・{row['reason']}"
+        return rows
+
     def _records(self) -> dict:
         """選んでいないサイトの保存記録（snapshots・archive）の中身。"""
         mine = {f"{i}.json" for i in self.ids}

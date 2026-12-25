@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """対象を選んだ更新の、実装者が足した試験（固定の独立試験が見ていない所）。AW-20261226-HO06
 
-根拠は docs/tasks/20261226_ho06_contract.md の Z1・Z7・Z8。通信はしない。
+根拠は docs/tasks/20261226_ho06_contract.md の Z1・Z7〜Z9。通信はしない。
 """
 import json
 import re
@@ -10,6 +10,7 @@ import threading
 import pytest
 
 import refresh
+from carryover_harness import http, partial
 from refresh_harness import RefreshWorld, item, marked, ok, site
 from test_refresh_domain import A, B, CHOSEN, _listing, net  # noqa: F401（net は fixture）
 
@@ -94,3 +95,25 @@ def test_z1_a_thread_left_behind_keeps_its_own_site():
     worker.join(5)
     assert seen == ["止まった"]
     plan._allow("https://d.example.test/list")   # 今のサイトは送れる
+
+
+@pytest.mark.parametrize("failure", [lambda: http(500), lambda: http(0), partial], ids=["HTTP500", "接続エラー", "部分"])
+def test_z9_a_denied_site_that_could_not_be_checked_stays_hidden(tmp_path, monkeypatch, failure):
+    """Z9: 不可だったサイトを選んで取れなければ、前回分を出さず、不可の引き継ぎも続く。取れれば解ける。"""
+    good = {sid: ok(item(sid + "-1", LOC.format(n))) for n, sid in enumerate(("s_a", "s_b"), 1)}
+    w = RefreshWorld(tmp_path, monkeypatch, [marked("s_a", "甲社"), marked("s_b", "乙社")])
+    w.seed({"s_a": 2, "s_b": 2}, good)
+    w.robots_denied = {"s_a"}
+    assert w.refresh("s_a,s_b", publish=True) == 10
+    w.robots_denied = set()
+    saved = w.record("s_a")
+    assert w.refresh("s_a,s_b", publish=True, behaviors={**good, "s_a": failure()}) == 10
+    for spec in (None, "none"):
+        if spec:
+            assert w.refresh(spec, publish=True) == 0
+        page = w.page()
+        assert page.items("甲社") == [] and page.gone("甲社") == []
+        assert page.summary["s_a"]["reason"].startswith("robots制限（前回の巡回）")
+    assert w.record("s_a") == saved
+    assert w.refresh("s_a", publish=True, behaviors=good) == 0
+    assert w.page().items("甲社")
