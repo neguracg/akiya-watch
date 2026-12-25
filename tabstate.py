@@ -5,7 +5,20 @@
 契約の正本: docs/tasks/20261225_r13_contract.md の P2・P6の5・P7の7。
 JS は watch の _FILTER_JS より前に連結する。LS_*・lsGet・lsSave と画面の状態 S は呼び先の時点で使える。
 価格の保存は既存の項目名（min・maxSarachi…）を残し、タブ別の下限（minSarachi…）を足す。
+除外エリアの照合もここ（タブごとの条件）。LIFULL売買だけは掲載名も見る（契約 P8-1）。
 """
+from urllib.parse import urlsplit
+
+
+def embed(p: dict) -> dict:
+    """ページの掲載1件に足す項目。LIFULL売買だけ掲載名（hd）を渡し、除外エリアの照合に使う。
+
+    以前は掲載名が所在地だったので、住所を所在地にしても今隠れている物件が戻らないようにする。
+    """
+    host = urlsplit(p["url"]).hostname or ""
+    lifull_sale = (host == "homes.co.jp" or host.endswith(".homes.co.jp")) and p.get("tab") != "rent"
+    return {"hd": p["text"]} if lifull_sale else {}
+
 
 # inTabBucket が使う HOUSE_TYPES は _FILTER_JS の const（呼ぶのは初回 render 以後）
 JS = r"""
@@ -27,6 +40,12 @@ function inTabBucket(d,tab){
   if(tab==='sarachi')return !isHouse;
   if(tab==='ie')return isHouse;
   return true;
+}
+// 除外エリアの照合。全タブ共通のロジック（賃貸だけ特別扱いにしない＝個人の使い分けはタブ別の
+// リストの中身で吸収する。どのエリアを入れるかは利用者がタブごとに選ぶ）。
+function excludedByArea(d){
+  const loc=d.loc||'', name=d.hd||'';   // hd は LIFULL売買の掲載名だけ
+  return curExareas().some(a=>a.on&&a.name&&(loc.includes(a.name)||name.includes(a.name)));
 }
 // お気に入り/非表示のスナップショットはtabを持たない旧形式で保存されている場合があるため、
 // その場合だけ互換維持として全タブに表示する（tabがあれば inTabBucket と同じ判定）。

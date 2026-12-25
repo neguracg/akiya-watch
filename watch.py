@@ -4007,7 +4007,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
                 "kanrihi": p.get("kanrihi"),
                 "shikikin": p.get("shikikin"),
                 "reikin": p.get("reikin"),
-                "url": p["url"], "asof": carryover.month_day(p.get("as_of", "")), **listrows.embed(p),  # 前回分の取得日（当日は空）・旧いkey
+                "url": p["url"], "asof": carryover.month_day(p.get("as_of", "")), **listrows.embed(p), **tabstate.embed(p),  # 前回分の取得日（当日は空）・旧いkey
                 "dk": p["key"],  # バックエンドdedupキー（url+"|"+text[:60]）。非表示永続化に使用
                 "ng": bool(p.get("ng_areas")),
                 "ng_areas": p.get("ng_areas", []),  # NGエリア該当ログ用（クライアント側でDATAから抽出）
@@ -4885,10 +4885,7 @@ function passFilters(d){
     const cf=S.cf['shubetsu'];
     if(!(cf&&cf.set&&cf.set.includes('駐車場')))return false;
   }
-  const loc=d.loc||'';
-  // 除外エリアは全タブ共通のロジックで適用する（賃貸だけ特別扱いにしない＝個人の使い分けは
-  // タブ別リストの中身で吸収する。どのエリアを入れるかは利用者がタブごとに選ぶ）。
-  if(curExareas().some(a=>a.on&&a.name&&loc.includes(a.name)))return false;
+  if(excludedByArea(d))return false;  // 除外エリアの照合(tabstate.py)
   for(const k in S.cf){const cf=S.cf[k],v=filterValue(k,d);
     if(cf.t==='range'){if(v==null)return false;if(cf.min!=null&&v<cf.min)return false;if(cf.max!=null&&v>cf.max)return false;}
     else if(cf.t==='check'){if(cf.set&&!cf.set.includes(String(v==null?'—':v)))return false;}
