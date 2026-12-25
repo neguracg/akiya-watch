@@ -141,6 +141,12 @@ def vanishes(state: str) -> bool:
     return state in (DONE, OUT_OF_SCOPE, ZERO)
 
 
+def limited_reason(ending: str) -> str:
+    """「上限・範囲制限」になった理由（行の理由と備考に出す文）。"""
+    return {"robots": "robots制限で続きを取らない",
+            "end": "読めないカードがあるため消滅を確定しない"}.get(ending, "上限頁で停止（続きあり）")
+
+
 def exit_code(rc: int) -> int:
     """run() の戻り値(0・1・2)をプロセスの終了コード(0・10・20)へ。1 は想定外の停止だけに使う。"""
     return {0: 0, 1: 10, 2: 20}[rc]
@@ -244,6 +250,8 @@ class Tally:
                 raise fail(f"物件0件（カード{self.cards}枚が対象外と言えない。読めない{self.unreadable}枚）")
             if state == DONE:
                 state = OUT_OF_SCOPE
+        elif self.unreadable and state == DONE:   # 読めないカードは前回の物件かもしれない＝消滅を確定できない
+            state = LIMITED
         out = Cards(self.props.values())
         out.declared, out.raw, out.pages = self.declared, len(self.keys), max(self.taken, 1)
         out.excluded, out.unreadable, out.ending, out.state = self.excluded, self.unreadable, ending, state

@@ -3606,7 +3606,7 @@ def _apply_outcome(row: dict, outcome, html: str, dry_run: bool, today: str) -> 
         row.update(state=outcome.state, declared=outcome.declared, fetched=outcome.raw)
         notes = []
         if outcome.state == fetchstate.LIMITED:
-            row["reason"] = "robots制限で続きを取らない" if outcome.ending == "robots" else "上限頁で停止（続きあり）"
+            row["reason"] = fetchstate.limited_reason(outcome.ending)
             notes.append(row["reason"])
         if outcome.unreadable:
             notes.append(f"読めないカード{outcome.unreadable}件")
