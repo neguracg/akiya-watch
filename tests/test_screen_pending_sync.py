@@ -301,6 +301,35 @@ def test_unknown_result_that_arrives_late_does_not_lose_marks(base, kind):
     assert _server(server) == ([LOC, LOC3], [LOC2, LOC4])
 
 
+@pytest.mark.parametrize("kind", ["neterr", "timeout", "離脱時の重なり"])
+def test_unknown_result_is_remembered_across_reload(base, kind):
+    """P7-3・4: 結果不明の送信があった事は再読込後も残り、再読込後の成功1回では印を消さない。"""
+    b, server = base
+    b.star(A)
+    b.settle()
+    old = b.open("PUT")[0]
+    if kind == "離脱時の重なり":
+        b.hide(B)
+        b.load()                                    # 離脱の送信が重なる（どちらも応答なし）
+    else:
+        _fail(b, kind)
+        b.load(leave=False)
+        b.hide(B)                                   # 読み込みが返る前の操作
+    for r in b.open("GET"):
+        b.ok(r)
+    b.settle()
+    sent = b.open("PUT")
+    assert sent and LOC2 in snap_locs(sent[0].state, "hidden"), "再読込の後に送らない"
+    b.ok(sent[0])                                   # 再読込後の成功は1回だけ
+    server.arrive(old)                              # 古い内容が後から届く
+    assert LOC2 not in _server(server)[1], "前提: 古い内容で上書きされた"
+    b.load(leave=False)
+    b.serve()
+    assert b.is_hidden(B), "結果不明を忘れ、再読込後の成功1回で印を消した"
+    assert b.starred(A)
+    assert _server(server) == ([LOC, LOC3], [LOC2, LOC4])
+
+
 @pytest.mark.parametrize("order", ["古い方の応答が先", "離脱の応答が先"])
 def test_leave_overlapping_a_send_does_not_lose_marks(base, order):
     """P3: 離脱時に重なった送信の後は、次の成功1回で印を消さない（応答の順が入れ替わっても）。"""

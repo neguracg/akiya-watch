@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """R13 P4「別荘地を除く」切替（D3）の独立試験。AW-20261225-HO02
 
-根拠: docs/tasks/20261225_r13_contract.md の P4（2026-12-25 の裁定を含む）・L2・L3・L5・L8、
+根拠: docs/tasks/20261225_r13_contract.md の P4（2026-12-25 の裁定を含む）・P7・L2・L3・L5・L8、
 villa_filter_design の §2（保存・辞書が無い時）・§4・§7（V4〜V10・V13）。
 見るのは画面・localStorage・送信・偽サーバの内容・保存記録・CSV。切替はチェックの横の
 「別荘地を除く」の文字で探す。画面の行は価格（○万）で見分ける。
@@ -44,6 +44,8 @@ ON = {503, 504, 700}
 # OFFで戻る: 501(所在地) 502(説明) 507(別名) 508(市町が空) 509(括弧) 600(同じ行の片方) 900(大きい土地)
 BACK = {501, 502, 507, 508, 509, 600, 900}
 OFF = ON | BACK
+# 切替が無い今の更地（除外エリア既定）。初期OFFで別荘地名を一部残す人は、これに外した分が足される
+TODAY = {502, 503, 504, 600, 700}
 
 
 def _home():
@@ -308,7 +310,7 @@ def test_switch_does_not_hide_on_camp_tab(device):
 def test_area_editor_explains_delegated_names(local):
     """P4: 編集画面で「別荘地の切替に含まれます」。キャンプ場土地では出さない。"""
     local.press("除外エリアを編集")
-    assert "別荘地の切替に含まれます" in _text(local)
+    assert "別荘地の切替に含まれます" in _text(local) and "切替を使うと" not in _text(local)
     local.tab("camp")
     local.press("除外エリアを編集")
     assert "テストヒルズ" in _text(local) and "別荘地の切替に含まれます" not in _text(local)
@@ -316,26 +318,58 @@ def test_area_editor_explains_delegated_names(local):
 
 # ---------------------------------------------------------------- V9 初期値・保存・同期
 @_needs_node
-@pytest.mark.parametrize("areas,expected", [
-    (None, True),
-    (_areas(), True),
-    (_areas(remove=("テストヒルズ",)), False),
-    (_areas(remove=("テスト高原", "テスト　高原")), False),
-    (_areas(off=("テストヒルズ",)), False),
-    (_areas(remove=("テスト町9丁目",)), True),
-    (_areas(remove=("テスト未確認台",)), True),
+@pytest.mark.parametrize("areas,expected,shown", [
+    (None, True, ON),
+    (_areas(), True, ON),
+    (_areas(remove=("テストヒルズ",)), False, TODAY | {507}),
+    (_areas(remove=("テスト高原", "テスト　高原")), False, TODAY | {501, 508, 509, 900}),
+    (_areas(off=("テストヒルズ",)), False, TODAY | {507}),
+    (_areas(remove=("テスト町9丁目",)), True, ON | {505}),
+    (_areas(remove=("テスト未確認台",)), True, ON | {506}),
 ], ids=["未保存", "既定のまま", "別名を消した", "正式名を消した", "別名を外した",
         "別荘地でない地名を消した", "未確認の名前を消した"])
-def test_initial_value(device, areas, expected):
-    """V9・§4の表: 既定の別荘地名を自分で外した・消した人はOFF、他はON。計算値は保存しない。"""
+def test_initial_value(device, areas, expected, shown):
+    """V9・§4の表・P7-2: 別荘地名を自分で外した人は初期OFFで、今の見え方のまま。他はON。"""
     b = device()
     if areas is not None:
         b.set_storage("akiyawatch_exareas", areas)
     b.load("")
     assert _checked(b) is expected
-    assert (501 in _prices(b)) is (not expected)
-    assert (508 in _prices(b)) is (not expected)
+    assert _prices(b) == shown
+    if not expected:
+        assert "除外中" not in _text(b)
     assert b.stored("akiyawatch_villa") is None, "操作していないのに初期値を保存した"
+
+
+@_needs_node
+def test_only_operated_off_stops_the_names_the_user_kept(device):
+    """P7-2: 残した別荘地名の除外が止まるのは、切替を操作してOFFにした時だけ。"""
+    b = device()
+    b.set_storage("akiyawatch_exareas", _areas(remove=("テストヒルズ",)))
+    b.load("")
+    assert _prices(b) == TODAY | {507}, "未操作のOFFで、残した別荘地名が働かなくなった"
+    b.toggle_villa()                                  # 操作してON
+    assert _checked(b) is True and _prices(b) == ON
+    b.toggle_villa()                                  # 操作してOFF
+    assert _checked(b) is False and {501, 508, 509, 900} <= _prices(b), "操作のOFFで止まらない"
+    b.load("")
+    assert {501, 508, 509, 900} <= _prices(b)
+
+
+@_needs_node
+def test_area_editor_wording_before_the_switch_is_used(device):
+    """P7-2: 未操作のOFFの間の説明は「切替を使うと、…」。操作した後は通常の説明。"""
+    b = device()
+    b.set_storage("akiyawatch_exareas", _areas(remove=("テストヒルズ",)))
+    b.load("")
+    b.press("除外エリアを編集")
+    assert "切替を使うと、別荘地の切替に含まれます" in _text(b)
+    b.press("閉じる")
+    b.toggle_villa()
+    b.toggle_villa()
+    b.press("閉じる")
+    b.press("除外エリアを編集")
+    assert "別荘地の切替に含まれます" in _text(b) and "切替を使うと" not in _text(b)
 
 
 @_needs_node
@@ -485,7 +519,7 @@ def test_broken_dictionary_leaves_exclude_areas_as_before(device, reports, name)
     b = device(result=reports(name))
     b.set_storage("akiyawatch_villa", {"sarachi": False})
     b.load("")
-    assert _prices(b) == {502, 503, 504, 600, 700}
+    assert _prices(b) == TODAY
     assert not any(w in _text(b) for w in ("除外中", "別荘地かも"))
 
 
