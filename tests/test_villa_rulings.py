@@ -165,7 +165,8 @@ def test_c_seed_real_shape(villa, seed):
     "星見台高原　眺望良好の売地",
 ])
 def test_not_c(villa, syn, headline):
-    assert villa.level(syn, make(villa, syn, headline=headline)) == "不明"
+    # HO06 V3: 大字が一致しない所在地では、今も不明
+    assert villa.level(syn, make(villa, syn, location="函南町丹那", headline=headline)) == "不明"
 
 
 # ---------------------------------------------------------------- L8-4 未確認の名前と「別荘地内」

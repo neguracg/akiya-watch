@@ -334,7 +334,8 @@ def test_basis_c(villa, syn, headline):
     "星見台高原別荘地　南道路の土地",
 ])
 def test_name_alone_is_unknown(villa, syn, headline):
-    assert villa.level(syn, make(villa, syn, headline=headline)) == "不明"
+    # HO06 V3: 大字が一致しない所在地では、今も不明
+    assert villa.level(syn, make(villa, syn, location="函南町丹那", headline=headline)) == "不明"
 
 
 # ---------------------------------------------------------------- N 打ち消し
