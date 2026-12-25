@@ -12,8 +12,8 @@ _FURUYA_TOKENS = ("古家", "古屋", "古家付", "上物あり", "現況古家
 # 掲載名・種別欄の「空き家」。直後が解体などなら建物の話で、種別ではない
 _VACANT_RE = re.compile(r"空き?家(?!\s*(?:解体|撤去|渡し|対策))")
 _VACANCY_BANK_RE = re.compile(r"空き?家バンク")
-# 掲載名・種別欄の「中古住宅」「中古別荘」。直後がこれらなら物件の種類ではない
-_USED_HOUSE_RE = re.compile(r"中古(?:住宅|別荘)(?!\s*(?:向き|用地|建築|可|にも|として|跡))")
+# 掲載名・種別欄の「中古住宅」「中古別荘」。直前が「元」か、直後がこれらなら物件の種類ではない
+_USED_HOUSE_RE = re.compile(r"(?<!元)中古(?:住宅|別荘)(?!\s*(?:向き|用地|建築|可|にも|として|跡|解体|付き土地|の跡地))")
 _NOT_A_HOUSE_AD = ("事業譲渡", "営業中", "宿泊施設", "賃貸", "貸家")
 _PRICE_IN_CARD_RE = re.compile(r"[\d,.]+\s*(?:億|万円)")
 
@@ -49,14 +49,14 @@ def classify_shubetsu(text: str, default_type: str, *, headline: str = "", liste
 def card_headline(card, card_text: str) -> str:
     """日本マウント系のカードの掲載名（h3 から価格の欄を除いた文字）。説明文は入れない。
 
-    会員限定のカードは説明文が無いので、案内より前の文字を使う。h3 が無い時は価格より前。どちらも無ければ空。
+    h3 があれば必ず h3。無い時だけ、会員限定のカード（説明文が無い）は案内より前、ほかは価格より前。どちらも無ければ空。
     """
     h3 = card.find("h3")
-    if "現在会員様" in card_text:
-        head = card_text
-    elif h3 is not None:
+    if h3 is not None:
         head = " ".join(s.strip() for s in h3.find_all(string=True)
                         if s.strip() and not s.find_parent(class_="price"))
+    elif "現在会員様" in card_text:
+        head = card_text
     else:
         end = _PRICE_IN_CARD_RE.search(card_text)
         head = card_text[:end.start()] if end else ""
