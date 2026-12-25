@@ -1,4 +1,4 @@
-"""villa.py の「許す形だけが確定になる」試験（docs/tasks/20261225_r13_contract.md の L9-1〜6・L10-1〜5）。
+"""villa.py の「許す形だけが確定になる」試験（docs/tasks/20261225_r13_contract.md の L9-1〜6・L10-1〜5・L11-1〜4、L8-6〜8）。
 
 見る性質: 許す形（前・後ろ・名詞・終わり方）を1つでも外れた文は、打ち消し語の一覧に
 無い言い回しでも確定にならない。表は「1か所だけを外す」形で、ほかの軸は許す値を回す。
@@ -28,9 +28,13 @@ PRED_OK = ["内の", "内に建つ", "に建つ", "にある", "に佇む", "に
            "第2期の", "3区画の", "2丁目の", "別荘地第3期の"]  # L10-2
 NOUNS = ["中古戸建", "戸建", "一戸建て", "中古住宅", "住宅", "中古別荘", "別荘", "土地", "売地",
          "更地", "古家", "平屋", "ログハウス", "物件", "家", "区画", "平坦地"]  # 末尾3つは L10-3
-END_OK = ["", "。", "！南向き", "☆南向き", "です", "です。温泉付き", "で、南向き", "480万円",
-          "　3LDK", "3LDK 480万円",
-          "、南向き", "で南向き", "、函南駅まで車10分"]  # L10-3
+END_OK = ["", "。", "！南向き", "☆南向き", "です", "です。温泉付き", "480万円",
+          "　3LDK", "3LDK 480万円"]
+# L10-3・L11-1: 「、」「で」で続けてよいのは、種別のはっきりした名詞の後ろだけ。
+END_COMMA = ["、南向き", "で南向き", "で、南向き", "、函南駅まで車10分"]
+SPECIFIC_NOUNS = ["中古戸建", "売戸建", "戸建", "一戸建て", "中古住宅", "中古別荘", "平屋",
+                  "ログハウス", "売地", "更地", "古家"]
+GENERIC_NOUNS = ["物件", "土地", "住宅", "別荘", "家", "区画", "平坦地"]
 # (イ) 述語で文が終わる形。
 CLOSING_OK = ["に建つ", "にある", "にあります", "に位置する", "に位置します", "に佇む",
               "内に建つ", "内にあります", "別荘地内にある"]
@@ -574,7 +578,7 @@ def test_headline_nai_not_confirmed(villa, syn, headline):
     "、眺めを遮る建物はありません",
 ])
 def test_distant_negation_keeps_it(villa, syn, tail):
-    texts = [NAME + p + n + tail for p in SOME_PRED for n in SOME_NOUN]
+    texts = [NAME + p + n + tail for p in SOME_PRED for n in ("中古戸建", "平屋", "売地")]
     assert not_as(villa, syn, texts) == []
 
 
@@ -596,3 +600,163 @@ def test_negation_on_predicate_or_noun(villa, syn, rest):
 def test_doubt_far_in_same_sentence(villa, syn, tail):
     texts = [NAME + p + n + tail for p in SOME_PRED for n in SOME_NOUN]
     assert confirmed_among(villa, syn, texts) == []
+
+
+# ---------------------------------------------------------------- L11-1 「、」「で」と名詞
+
+# L11-1: 種別のはっきりした名詞は「、」「で」で続けても確定。
+@pytest.mark.parametrize("noun", SPECIFIC_NOUNS)
+def test_comma_after_specific_noun(villa, syn, noun):
+    texts = [NAME + p + noun + e for p in SOME_PRED for e in END_COMMA]
+    assert not_as(villa, syn, texts) == []
+
+
+# L11-1: 「物件」「土地」「住宅」「別荘」「家」「区画」「平坦地」の後ろの「、」「で」は確定にしない。
+@pytest.mark.parametrize("noun", GENERIC_NOUNS + ["売土地", "古家付き土地"])
+def test_comma_after_generic_noun(villa, syn, noun):
+    texts = [NAME + p + noun + e for p in SOME_PRED for e in END_COMMA]
+    assert confirmed_among(villa, syn, texts) == []
+
+
+# L11-1・L11-2: 前の版の裁定で誤って確定し得た広告の形。
+@pytest.mark.parametrize("rest", [
+    "内の物件、多数取り揃え", "内の土地、高価買取中", "内の住宅でお悩みの方",
+])
+def test_advertisement_after_noun(villa, seed, rest):
+    assert confirmed_among(villa, seed, [N + rest]) == []
+
+
+# ---------------------------------------------------------------- L11-2 売買の呼びかけの語
+
+# L11-2: 同じ文にこれらの語があれば、ほかの条件が合っていても確定にしない。
+@pytest.mark.parametrize("word,phrase", [
+    ("買取", "高価買取も受付中"), ("取り揃え", "各種取り揃え"), ("取扱", "取扱あり"),
+    ("多数", "ほか多数"), ("お探し", "お探しの方へ"), ("お悩み", "お悩みの方へ"),
+    ("募集", "会員募集中"), ("ご紹介", "ご紹介します"), ("弊社", "弊社管理"),
+    ("当社", "当社売主"),
+])
+def test_solicitation_word_in_same_sentence(villa, syn, word, phrase):
+    assert word in phrase
+    texts = [NAME + "内の中古戸建です、" + phrase, NAME + "内の中古戸建、" + phrase,
+             NAME + "内の" + word + "の中古戸建", NAME + "に建つ中古住宅です（" + phrase + "）"]
+    assert confirmed_among(villa, syn, texts) == []
+
+
+# L11-2: 別の文にある時は落とさない。
+@pytest.mark.parametrize("other", ["当社が仲介します", "詳しくは弊社まで", "ほかの物件も多数ご紹介"])
+def test_solicitation_word_in_other_sentence(villa, syn, other):
+    assert not_as(villa, syn, [NAME + "内の中古戸建です。" + other]) == []
+
+
+# ---------------------------------------------------------------- L11-3 位置をずらす語
+
+# L11-3: 述語と名詞の間の修飾に位置をずらす語があれば確定にしない。
+@pytest.mark.parametrize("word", [
+    "向かい", "裏手", "裏", "手前", "正面", "並び", "先", "奥", "外れ", "入口", "横", "そば", "至近",
+])
+def test_position_word_in_modifier(villa, syn, word):
+    preds = SOME_PRED + ["第2期の", "の一角の"]
+    texts = [NAME + p + word + "の" + n for p in preds for n in ("中古戸建", "土地", "家")]
+    assert confirmed_among(villa, syn, texts) == []
+
+
+# L11-3: 位置の語が別の文にある時は落とさない。
+def test_position_word_in_other_sentence(villa, syn):
+    texts = [NAME + "内の中古戸建です。裏手は緑地", NAME + "内の平屋。向かいに公園"]
+    assert not_as(villa, syn, texts) == []
+
+
+# ---------------------------------------------------------------- L11-4 残りの形
+
+# L11-4: 離れた「ではない」と、「かは」の無い「要確認」では落とさない。
+@pytest.mark.parametrize("text", [
+    NAME + "内の中古戸建です、詳細は要確認",
+    NAME + "内の土地です（境界は要確認）",
+    NAME + "内の中古戸建です、駐車は1台とは限った話ではない",
+    NAME + "内の平屋で、ペットは不可ではない",
+])
+def test_distant_dewanai_and_youkakunin_keep_it(villa, syn, text):
+    assert not_as(villa, syn, [text]) == []
+
+
+# L11-4: 説明文が「。」の無い「内」で終わる時は確定にしない。
+@pytest.mark.parametrize("text", [
+    NAME + "内", NAME + "別荘地内", "本物件は" + NAME + "内", "函南町平井" + NAME + "内",
+])
+def test_description_ending_with_bare_nai(villa, syn, text):
+    level, record = judged(villa, syn, "description", text)
+    assert level != "確定", record["villa"]
+
+
+# L11-4: 「内☆」だけで終わる時は確定にしない。
+@pytest.mark.parametrize("text", [NAME + "内☆", NAME + "別荘地内☆"])
+def test_ending_with_nai_and_star(villa, syn, text):
+    assert confirmed_among(villa, syn, [text]) == []
+
+
+# L11-4・L10-4: 見出しの県・郡は説明文と同じに扱う。
+@pytest.mark.parametrize("headline", [
+    "静岡県田方郡函南町平井" + NAME + "内の中古戸建",
+    "静岡県函南町" + NAME + "内。",
+    "田方郡函南町丹那" + NAME + "に建つ",
+    "静岡県田方郡函南町" + NAME + "内",
+])
+def test_prefecture_before_name_in_headline(villa, syn, headline):
+    level, record = judged(villa, syn, "headline", headline)
+    assert level == "確定", record["villa"]
+
+
+# L11-4: 所在地で名前の前が「の」・番地の数字なら確定にしない。
+@pytest.mark.parametrize("location", [
+    "函南町平井の" + NAME, "函南町の" + NAME, "函南町平井1234" + NAME,
+    "函南町丹那1234-5" + NAME + "内", "函南町平井１２３４－５" + NAME,
+])
+def test_location_with_no_or_number_before_name(villa, syn, location):
+    record = make(villa, syn, location=location)
+    assert villa.level(syn, record) != "確定", record["villa"]
+
+
+# ---------------------------------------------------------------- L8-6 所在地の名前の後ろの括弧
+
+# L8-6: 「駅」があり交通の語・数字だけの括弧（[ ] でも）と、番号だけの括弧は A。
+@pytest.mark.parametrize("tail", [
+    "（函南駅 徒歩10分）", "（函南駅からバス5分）", "[函南駅]", "［熱海駅 バス15分］",
+    "(55-361）", "（123）",
+])
+def test_station_or_number_bracket_is_a(villa, syn, tail):
+    level, record = judged(villa, syn, "headline", "中古戸建",
+                           location="函南町平井" + NAME + tail)
+    assert level == "確定", record["villa"]
+    assert [(v["id"], v["basis"]) for v in record["villa"]] == [("T001", "A")]
+
+
+# L8-6: 「」の駅の注記、交通以外の語がある括弧、括弧の後ろに言葉がある形は A にしない。
+@pytest.mark.parametrize("tail", [
+    "「函南駅」", "（函南駅前の管理事務所）", "[管理事務所]", "（55-361）そば",
+])
+def test_other_bracket_is_not_a(villa, syn, tail):
+    record = make(villa, syn, location="函南町平井" + NAME + tail)
+    assert villa.level(syn, record) == "不明", record["villa"]
+
+
+# ---------------------------------------------------------------- L8-7 names
+
+# L8-7: 確定なら確定の名前だけ（不明の名前は混ぜない）。
+@pytest.mark.parametrize("machi,description,official", [
+    ("函南町", "月影ニュータウン内の住宅。" + NAME + "まで車5分", "月影ニュータウン"),
+    ("函南町", NAME + "内の住宅。月影ニュータウンまで車5分", NAME),
+    ("伊豆の国市", NAME + "内の住宅。月影ニュータウン内の住宅", "月影ニュータウン"),  # 市町違いは不明の側
+])
+def test_names_only_confirmed(villa, syn, machi, description, official):
+    record = make(villa, syn, machi=machi, location=machi, description=description)
+    assert villa.level(syn, record) == "確定", record["villa"]
+    assert villa.names(syn, record) == [official]
+
+
+# ---------------------------------------------------------------- L8-8 前半
+
+# L8-8: 「名前＋分譲地＋種別」は C にしない。
+@pytest.mark.parametrize("word", ["中古戸建", "売戸建", "売地", "土地"])
+def test_bunjochi_type_is_not_c(villa, syn, word):
+    record = make(villa, syn, headline=NAME + "分譲地" + word)
+    assert villa.level(syn, record) == "不明", record["villa"]
