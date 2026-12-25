@@ -583,7 +583,7 @@ def test_walk_exactly_ten_pages_is_done(run):
 def test_walk_small_shortfall_on_last_page_is_done(run):
     # E1・B6: 1頁30件で宣言39の2頁を取り切れば、1件の差は残して完了
     out = run(first_of_two(), {url_of(2): ok(second_of_two(31, 38))})
-    assert (out.state, len(out), out.declared, out.raw) == (fetchstate.DONE, 38, 39, 38)
+    assert (out.state, len(out), out.declared, out.raw) == (fetchstate.LIMITED, 38, 39, 38)   # 契約M1
 
 
 def test_walk_missing_whole_page_is_partial(run):

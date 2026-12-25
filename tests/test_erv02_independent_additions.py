@@ -167,10 +167,10 @@ def test_short_middle_page_with_shortfall_is_partial():
     assert e.state == fs.PARTIAL
 
 
-@pytest.mark.parametrize("sizes,declared", [([20, 3, 20], 43), ([20, 20, 19], 60)],
+@pytest.mark.parametrize("sizes,declared,state", [([20, 3, 20], 43, fs.DONE), ([20, 20, 19], 60, fs.LIMITED)],  # 契約M1
                          ids=["宣言どおりの短い途中頁", "最後の頁だけ短い"])
-def test_short_page_that_is_not_a_gap_is_done(sizes, declared):
-    assert three(sizes, declared)().state == fs.DONE
+def test_short_page_that_is_not_a_gap_is_done(sizes, declared, state):
+    assert three(sizes, declared)().state == state
 
 
 # 03:15: 枚数は重複込みで数える
@@ -183,7 +183,7 @@ def test_middle_page_size_counts_duplicates():
 
 # I3: has_declared でない登録には当てない
 def test_gap_check_is_only_for_has_declared():
-    assert three([20, 3, 20], 60, has=False)().state == fs.DONE
+    assert three([20, 3, 20], 60, has=False)().state == fs.LIMITED   # 契約M1（部分にはしない）
 
 
 # I3: page_size の無い登録は、1頁目のカード枚数（重複込み）を使う
@@ -209,7 +209,7 @@ def test_athouse_short_middle_page_is_partial(monkeypatch):
 
 def test_athouse_short_last_page_is_done(monkeypatch):
     out = athouse_three(monkeypatch, [5, 5, 4], 15)
-    assert (out.state, len(out)) == (fs.DONE, 14)
+    assert (out.state, len(out)) == (fs.LIMITED, 14)   # 契約M1
 
 
 def lifull_three(sizes, declared):
