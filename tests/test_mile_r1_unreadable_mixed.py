@@ -363,6 +363,8 @@ LIMIT_SITES = {
     "single_list-more": (lambda: single_site(listed=True, more="more"), CAP),
     "lifull-cap": (lambda: lifull_site(stop="cap"), CAP),
     "lifull-denied": (lambda: lifull_site(stop="robots"), DENIED),
+    "walk-途中-robots": (lambda: walk_site(where=(2,), stop="robots"), DENIED),
+    "lifull-途中-denied": (lambda: lifull_site(where=2, stop="robots"), DENIED),
     "実-lifull賃貸-denied": (lambda: _stopped(lifull_rent_site, "robots"), DENIED),
     "実-u2-robots": (lambda: _stopped(u2_site, "robots"), DENIED),
     "実-kodate_result-robots": (lambda: _stopped(kodate_site, "robots"), DENIED),
