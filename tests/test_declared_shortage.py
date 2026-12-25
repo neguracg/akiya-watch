@@ -544,6 +544,8 @@ FAILING = {
     "頁送りなし": _single(ok(1), declared=2),
     "不足が1頁分以上": _single(ok(1), declared=31, pager=True),
     "件数が読めない": _single(ok(1), pager=True),
+    "根拠未登録の不足": _single(ok(1), fs.Source("t", page_size=30, has_declared=True, verified=False),
+                        declared=2, pager=True),
     "single_list-不足": _listed(ok(1), 2),
     "single_list-重複で枚数だけ一致": _listed(ok(1, 1), 2),
     "実-fudosoken-不足": _fudosoken,
