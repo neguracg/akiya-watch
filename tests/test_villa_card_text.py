@@ -261,21 +261,33 @@ OTHER_SENTENCE = [
     ["徒歩圏！", "売地", HOUSE],
     ["最寄りの\n売地", HOUSE],
     ["姉妹物件は\n売地", "980万円", HOUSE],
-    ["徒歩圏？", "売地", HOUSE],           # L13-7: 「同じ文」は句点・！・？・改行・記号で切る
-    ["徒歩圏★", "売地", HOUSE],
-    ["徒歩圏☆", "売地", HOUSE],
-    ["姉妹物件は★", "売地", "980万円", HOUSE],
+    ["徒歩圏？", "売地", HOUSE],           # L13-9: 「同じ文」は句点・！・？・改行だけで切る
     ["弟は？", "中古戸建", "980万円", HOUSE],
     ["チェック", "高台。", "売地", "980万円", HOUSE],
     ["陽当たり良好です。", "中古戸建", HOUSE],
-    ["成約済み事例★", "中古戸建", HOUSE],
 ]
 
 
-# L13-7・L13-8: 見るのは同じ文の中の語だけ。
+# L13-8・L13-9: 見るのは同じ文の中の語だけ。
 @pytest.mark.parametrize("parts", OTHER_SENTENCE, ids=ids(OTHER_SENTENCE))
 def test_previous_sentence_is_not_seen(villa, dic, parts):
     assert not_confirmed_by_description(villa, dic, parts) == []
+
+
+SYMBOL_DOES_NOT_CUT = [
+    ["徒歩圏★", "売地", HOUSE],                  # L13-9: ★では切らないので「徒歩圏」を見る
+    ["徒歩圏☆", "売地", HOUSE],                  # L13-9: ☆も同じ
+    ["姉妹物件は★", "売地", "980万円", HOUSE],   # L13-9: ★の前の「姉妹物件は」を見る
+    ["成約済み事例★", "中古戸建", HOUSE],        # L13-9: 契約の例
+    ["【近隣物件】", "売地", HOUSE],             # L13-9: 契約の例（【】でも切らない）
+    ["近隣物件", "【価格】", "980万円", HOUSE],  # L13-9: 【】の前の「近隣物件」を見る
+]
+
+
+# L13-9: 空白の道で語を調べる範囲は、☆★【】などの記号では切らない。
+@pytest.mark.parametrize("parts", SYMBOL_DOES_NOT_CUT, ids=ids(SYMBOL_DOES_NOT_CUT))
+def test_symbol_does_not_cut_sentence(villa, dic, parts):
+    assert not_unknown(villa, dic, parts) == []
 
 
 # L13-8（対）: 切れ目の後ろの同じ文にある許さない語は見る。
