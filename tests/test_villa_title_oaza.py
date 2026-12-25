@@ -382,6 +382,30 @@ def test_still_unknown_in_description_with_matching_oaza(dic):
         assert_unknown(dic, make(dic, "中古戸建", description=text))
 
 
+# ---------------------------------------------------------------- Y6 「別荘地」「分譲地」という語にも同じ否定
+
+@pytest.mark.parametrize("field,text", [
+    ("description", "別荘地内ではありません"),
+    ("description", "別荘地の外です"),
+    ("description", "当別荘地には含まれません"),
+    ("description", N + "の敷地の外です"),
+    ("description", "分譲地の中ではありません"),
+    ("comment", "別荘地内ではありません"),
+    ("comment", "当別荘地には含まれません"),
+    ("headline", TITLE + "　別荘地の外です"),
+    ("headline", TITLE + "　別荘地内ではありません"),
+], ids=["内ではない", "の外", "含まれない", "名前の敷地の外", "分譲地の中", "説明欄の内ではない", "説明欄の含まれない",
+        "題名の外", "題名の内ではない"])
+def test_denial_of_the_villa_land_word(dic, field, text):
+    assert_unknown(dic, make(dic, **{field: text}))
+
+
+@pytest.mark.parametrize("description", ["閑静な別荘地内です", "別荘地の外観", "分譲地内の外壁塗装済"],
+                         ids=["内です", "外観", "外壁塗装済"])
+def test_villa_land_word_without_denial_keeps_t(dic, description):
+    assert_t(dic, make(dic, description=description))
+
+
 # ---------------------------------------------------------------- V7 説明欄の B と T・キャンプ場の CSV
 
 def test_comment_b_beats_t(dic):
