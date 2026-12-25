@@ -3,7 +3,7 @@
 
 # @owns 題名の先頭の名前と所在地の大字による確定（契約R1〜R5）の独立試験
 
-正本: docs/tasks/20261226_ho06_contract.md の R。既存の規則は docs/tasks/20261225_r13_contract.md の L。
+正本: docs/tasks/20261226_ho06_contract.md の R と V（裁定。Rより優先）。既存の規則は docs/tasks/20261225_r13_contract.md の L。
 辞書は一時ファイル（名称は架空）と、公開済みの docs/research/20261225_villa_areas_seed.csv。
 条件1〜6は、確定になる1つの例を1か所だけ変えた対で見る。通信しない。
 """
@@ -47,8 +47,9 @@ def seed():
     return villa.load(SEED)
 
 
-def make(dic, headline=TITLE, *, machi="函南町", location=LOC, description=""):
-    judged = villa.judge(dic, machi=machi, location=location, headline=headline, description=description)
+def make(dic, headline=TITLE, *, machi="函南町", location=LOC, description="", comment=""):
+    judged = villa.judge(dic, machi=machi, location=location, headline=headline, description=description,
+                         comment=comment)
     return {"machi": machi, "location": location, "text": headline, **judged}
 
 
@@ -71,6 +72,7 @@ TITLES = [
     "（" + N + "）南向き", "〔" + N + "〕南向き", "《" + N + "》南向き",
     N + "別荘地第2期　南向き", N + "分譲地3区画　南向き", N + "2丁目　南向き",
     N + "　富士山を望む中古別荘", N + "　海まで徒歩5分",                             # R4
+    N + "　ログハウス眺望良好",                                                       # V1: カタカナは落とさない
 ]
 
 
@@ -89,6 +91,7 @@ def test_location_forms(dic, location):
 # R1-4: 説明（カード全文）に名前があるだけ・別の id の打ち消しでは、落とさない
 @pytest.mark.parametrize("description", [
     TITLE + " 980万円 函南町平井 土地面積 330㎡", "月影ニュータウンまで車5分",
+    "月影ニュータウン内ではありません", "駅前ではありません",                    # V2: その名前の後ろだけ
 ])
 def test_plain_description_keeps_t(dic, description):
     assert_t(dic, make(dic, description=description))
@@ -122,6 +125,10 @@ def test_name_not_at_head(dic, headline):
     ("V014", "あじろ南熱海が丘", "熱海市", "下多賀"),
     ("V017", "芙蓉の森林", "裾野市", "須山"),
     ("V019", "東急天城高原", "伊豆市", "冷川"),
+    # V6: 同じ長さの書き違いと、正式名の一部でない「小松ヶ原別荘地」は使える
+    ("V004", "伊豆富士見高原小松ケ原", "伊豆の国市", "奈古谷"),
+    ("V004", "小松ヶ原別荘地", "伊豆の国市", "奈古谷"),
+    ("V014", "あじろ南熱海ガ丘", "熱海市", "下多賀"),
 ])
 def test_full_names_and_other_aliases(seed, area_id, name, machi, oaza):
     assert_t(seed, make(seed, name + "　眺望の家", machi=machi, location=machi + oaza), area_id)
@@ -213,6 +220,55 @@ def test_text_right_after_the_name(dic, tail):
 @pytest.mark.parametrize("tail", ["徒歩5分", "風の家"])
 def test_text_right_after_the_bracket(dic, tail):
     assert_unknown(dic, make(dic, "【" + N + "】" + tail))
+
+
+# ---------------------------------------------------------------- V1 名前の直後がひらがな・内・外
+
+@pytest.mark.parametrize("tail", [
+    "の眺めが自慢の家", "　の眺め", "で過ごす時間", "別荘地で過ごす", "分譲地にて", "第2期は好評",
+    "内の友人の家", "別荘地内の友人の家", "　内装リフォーム済", "　外観リフォーム済",
+])
+def test_hiragana_nai_soto_after_the_name(dic, tail):
+    assert_unknown(dic, make(dic, N + tail))
+
+
+def test_hiragana_after_the_bracket(dic):
+    assert_unknown(dic, make(dic, "【" + N + "】の家"))
+
+
+# ---------------------------------------------------------------- V2 どの欄でも「〜ではない」なら T にしない
+
+NAME_ONLY = [{"id": "T001", "basis": "名前だけ", "where": "見出し"}]
+
+
+@pytest.mark.parametrize("field,text", [
+    ("description", N + "内ではありません"),
+    ("description", N + "内ではない"),
+    ("description", N + "内ではなく町中の家"),
+    ("description", N + "内でない"),
+    ("description", N + "内じゃない"),
+    ("description", N + "の中ではありません"),
+    ("description", N + "区域ではありません"),
+    ("description", N + "別荘地内ではありません"),
+    ("comment", N + "内ではありません"),
+    ("headline", TITLE + "　" + N + "内ではありません"),
+], ids=["内ではありません", "ではない", "ではなく", "でない", "じゃない", "の中", "区域", "別荘地内", "説明欄", "題名"])
+def test_not_inside_in_any_field(dic, field, text):
+    record = make(dic, **{field: text})
+    assert record["villa"] == NAME_ONLY                       # 根拠の種類は今のまま
+    assert villa.level(dic, record) == "不明"
+
+
+# ---------------------------------------------------------------- V7 説明欄の B と T・キャンプ場の CSV
+
+def test_comment_b_beats_t(dic):
+    record = make(dic, comment=N + "内の中古戸建です")
+    assert record["villa"] == [{"id": "T001", "basis": "B", "where": "説明"}]
+    assert villa.level(dic, record) == "確定"
+
+
+def test_camp_csv_has_the_name(dic):
+    assert villaview.csv_value(dic, {**_saved(dic), "tab": "camp"}) == N
 
 
 # ---------------------------------------------------------------- R1-6 題名のどこかの語・別の名前
