@@ -9,6 +9,8 @@ import json
 import os
 from collections import Counter
 
+from shubetsu import HOUSE_SHUBETSU
+
 # 2026-07-26以降: --rebuild が種別・間取り・敷金礼金・建築可否等を正確に復元できるよう、判定済みの
 # 確定値も保存する（カード全文(flag_text)は保存しない＝判定結果だけで rebuild は再現できるため）。
 # verdict は _make_record が必ず非None文字列で設定するため、--rebuild 側はこのキーの有無を
@@ -39,14 +41,11 @@ def write_json(path, data: dict) -> None:
         tmp.unlink(missing_ok=True)
 
 
-_HOUSE = ("中古戸建", "古家付き土地", "空き家")   # 引き継ぎの「家か土地か」。これ以外は土地
-
-
 def _identity(record: dict):
     """同じ掲載か比べる値 (市町, 所在地, 面積, 家か)。1つでも欠ければ None。"""
     machi, area, kind = record.get("machi"), record.get("area_sqm"), record.get("shubetsu")
     location = "".join((record.get("location") or "").split())   # 空白の差は無視
-    return (machi, location, area, kind in _HOUSE) if machi and location and area and kind else None
+    return (machi, location, area, kind in HOUSE_SHUBETSU) if machi and location and area and kind else None
 
 
 def _continued(prev: dict, unseen: dict, props: list, detail_id) -> dict:
