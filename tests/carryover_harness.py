@@ -200,6 +200,7 @@ class World:
     # ---- 設定 ----
     def set_stale(self, stale):
         filters = copy.deepcopy(_real_filters())
+        filters.pop("house_towns", None)   # 本番の設定に左右されない（要る試験は set_filters で足す）
         filters.pop("stale_display_days", None)
         if stale is not None:
             filters["stale_display_days"] = stale

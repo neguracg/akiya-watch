@@ -482,6 +482,7 @@ class VillaWorld(World):
     def set_stale(self, stale):
         import yaml
         filters = copy.deepcopy(_real_filters())
+        filters.pop("house_towns", None)   # 本番の設定に左右されない（要る試験は set_filters で足す）
         filters["stale_display_days"] = stale
         filters["exclude_areas"] = self.exclude
         (self.base / "urls.yaml").write_text(
