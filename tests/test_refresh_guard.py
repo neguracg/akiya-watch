@@ -254,6 +254,7 @@ def test_preview_does_not_stop_but_warns(make, monkeypatch, caplog, guard):
     """T9: 確認用の時は止めずに、本番なら止まる理由を警告ログに出す。"""
     w = make()
     caplog.set_level(logging.WARNING)
+    caplog.clear()     # 準備の巡回の警告は比べる対象に入れない
     assert w.refresh("s_a", behaviors={"s_a": _ok("a", 1, 2)}) == 0
     clean = _warnings(caplog)
     caplog.clear()
