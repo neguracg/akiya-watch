@@ -3593,9 +3593,9 @@ def _apply_outcome(row: dict, outcome, html: str, dry_run: bool, today: str) -> 
         row.update(state=outcome.state, declared=outcome.declared, fetched=outcome.raw)
         notes = []
         if outcome.state == fetchstate.LIMITED:
-            row["reason"] = fetchstate.limited_reason(outcome.ending)
+            row["reason"] = outcome.shortfall or fetchstate.limited_reason(outcome.ending)
             notes.append(row["reason"])
-        if outcome.unreadable:
+        if outcome.unreadable and not outcome.shortfall:   # 件数不足の理由は読めない枚数も含む
             notes.append(f"読めないカード{outcome.unreadable}件")
         row["note"] = "・".join(notes)
     row["raw"] = len(props)
