@@ -2,7 +2,7 @@
 
 # @owns 1サイトの取得結果の状態（完了・部分・失敗など）と、その状態で保存・消滅・再掲してよいか
 
-契約の正本: docs/tasks/20261225_contract.md（B・C・F・G）。
+契約の正本: docs/tasks/20261225_contract.md（B・C・F・G・K・M）。
 アダプタは「1頁を読む関数（Page を返す）」と登録（Source）だけを持ち、頁を追う繰り返しと
 終わりの判定はここに置く。watch.py は import しない（依存は watch → ここ の一方向）。
 """
@@ -136,6 +136,7 @@ class Cards(list):
     declared = None
     raw = excluded = unreadable = pages = 0
     ending = state = ""
+    shortfall = ""   # 宣言件数に足りずに「上限・範囲制限」にした時の理由（行と備考に出す）
 
 
 def saves(state: str) -> bool:
@@ -165,6 +166,7 @@ class Tally:
         self.props, self.keys, self.sets = {}, set(), []
         self.declared = None
         self.cards = self.excluded = self.unreadable = 0
+        self.listed = 0   # 宣言件数と比べる枚数。前の頁にあった識別子は数えず、同じ頁の中の重複は枚数どおり
         self.first_size = self.first_cards = 0   # 1頁目の枚数（重複を除く／込み）
         self.short = ""   # 次の頁があるのに1頁分に満たなかった頁（終端で宣言件数に足りない時だけ効く）
 
@@ -189,6 +191,8 @@ class Tally:
             return "repeat"
         self.sets.append(keys)
         self.taken += 1
+        # 仮の識別子（?n。card・skip が付ける頁内の番号）は、頁が違えば別のカード
+        self.listed += sum(k not in self.keys or (isinstance(k, str) and k[:1] == "?" and k[1:].isdecimal()) for k in page.card_keys)
         self.keys |= keys
         self.first_size = self.first_size or len(keys)
         self.first_cards = self.first_cards or len(page.card_keys)
@@ -257,7 +261,14 @@ class Tally:
                 state = OUT_OF_SCOPE
         elif self.unreadable and state == DONE:   # 読めないカードは前回の物件かもしれない＝消滅を確定できない
             state = LIMITED
+        shortfall = ""
+        if ending == "end" and self.declared is not None and self.listed < self.declared:   # 頁の終わりまで取っても件数に足りない（契約M）
+            state = LIMITED
+            shortfall = f"宣言{self.declared}件に対し取得{self.listed}件のため消滅を確定しない"
+            if self.unreadable:
+                shortfall += f"・読めないカード{self.unreadable}件"
         out = Cards(self.props.values())
+        out.shortfall = shortfall
         out.declared, out.raw, out.pages = self.declared, len(self.keys), max(self.taken, 1)
         out.excluded, out.unreadable, out.ending, out.state = self.excluded, self.unreadable, ending, state
         log.info(f"[{self.source.tag}] {state} pages={out.pages} cards={len(out)} raw={out.raw} "
