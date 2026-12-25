@@ -3,7 +3,7 @@
 # @owns 物件が別荘地の中にあるかの判定
 
 契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L13 が先の項より優先。L13-8 まで）。設計: 20261225_villa_filter_design.md。
-説明欄（カードの説明の要素）と、題名の先頭の名前＋所在地の大字（T）は docs/tasks/20261226_ho06_contract.md の Q・R・V。
+説明欄（カードの説明の要素）と、題名の先頭の名前＋所在地の大字（T）は docs/tasks/20261226_ho06_contract.md の Q・R・V・X。
 確定は「許す形」（A=_address_head＋_A_TAIL、B=_affirms、C=_C_TAIL、T=_title_ids）に当てはまる時だけ。打ち消し語の一覧（N の節）は、
 確定でない名前を N と「名前だけ」に分けるためにあり、そこに無い言い回しが確定になる事は無い。
 保存するのは id・根拠の種類・欄・辞書の版だけで、原文の引用は持たない。
@@ -314,10 +314,12 @@ def _has_unnamed(text: str) -> bool:
 _OPENER = re.compile(r"[【\[「『(〔《]?")
 _TITLE_SUFFIX = re.compile(r"(?:[」』】)\]〕》]|別荘分譲地|別荘地|分譲地|第?[0-9]+(?:期|丁目|区画)|区画)*")
 _TITLE_NEXT = re.compile(   # 名前（と付け足し）の直後にあれば T にしない
-    r"[ぁ-ゖ内外]"
-    r"|" + _NEG_WORDS + r"|" + _POSITION +
+    r"[ぁ-ゖ内外]|風|並み|月極|駐車|大浴場|管理会社|温泉(?:大?浴場|施設|会館)|" + _FACILITY.pattern
+)
+_TITLE_NEXT_WORD = re.compile(   # 同じ位置から空白・記号を飛ばした最初の語にあれば T にしない（X1〜X3）
+    r"(?:[^\w]|[_ー〇])*(?:" + _NEG_WORDS + r"|" + _POSITION +
     r"|徒歩|車|バス|タクシー|約?[0-9][0-9.,]*(?:分|km|m(?!2)|キロ|メートル)"   # 交通・距離（m2 は面積）
-    r"|風|並み|月極|駐車|大浴場|管理会社|温泉(?:大?浴場|施設|会館)|" + _FACILITY.pattern
+    r"|[東西南北]{1,3}(?:隣|側の))"   # 「東隣の家」「南側の一般住宅」。「南側道路の土地」は落とさない
 )
 _TITLE_WORDS = re.compile(   # 題名のどこかにあれば T にしない
     _DOUBT.pattern +
@@ -353,8 +355,9 @@ def _title_ids(dic, machi: str, location, headline) -> set:
     if not found or _TITLE_WORDS.search(text):
         return set()
     start, end, ids = found[0]
+    after = _TITLE_SUFFIX.match(text, end).end()
     if (not _OPENER.fullmatch(text, 0, start) or end - start <= 2
-            or _TITLE_NEXT.match(text, _TITLE_SUFFIX.match(text, end).end())):
+            or _TITLE_NEXT.match(text, after) or _TITLE_NEXT_WORD.match(text, after)):
         return set()
     return {i for i in ids
             if dic.areas[i]["status"] == _USED
