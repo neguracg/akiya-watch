@@ -194,11 +194,17 @@ function carryNote(g){
   const rest=now.length?"ほか"+(now.length>2?now.length+"件":esc(now.join('・')))+"は本日確認":(others>0?"ほか"+others+"件":"");
   return {title,tail:"<span class=carrynote><b>"+esc(g.rep.asof)+"時点</b> "+rest+"</span>"};
 }
-// 件数表示の下の1行。数えるのは今のタブに属するサイトの数
+// 件数表示の下の1行。数えるのは今のタブに属するサイトの数。skipped は対象を選んだ更新で取りに行っていないサイト
 function renderCarryLine(){
   const el=document.getElementById('carryLine'); if(!el)return;
-  const rows=SUMMARY.filter(r=>siteBelongsToUiTab(r.tab,S.tab)&&['部分','失敗','未実行'].includes(r.state));
-  const shown=rows.filter(r=>r.carried>0).length;
-  el.textContent=rows.length?'今日取れなかったサイトが'+rows.length+'件あります（前回の内容を表示'+shown+'件・表示なし'+(rows.length-shown)+'件）':'';
+  const mine=SUMMARY.filter(r=>siteBelongsToUiTab(r.tab,S.tab));
+  const bad=r=>['部分','失敗','未実行'].includes(r.state);
+  const skipped=mine.filter(r=>r.skipped), rows=mine.filter(r=>!r.skipped&&bad(r));
+  const shown=list=>list.filter(r=>r.carried>0).length;
+  const count=(label,list)=>label+shown(list)+'件・表示なし'+(list.length-shown(list))+'件）';
+  const text=[];
+  if(skipped.length)text.push('今回取り直したのは'+mine.filter(r=>!r.skipped&&!bad(r)).length+'件。ほかは前回の内容'+count('（表示',skipped));
+  if(rows.length)text.push('今日取れなかったサイトが'+rows.length+'件あります'+count('（前回の内容を表示',rows));
+  el.textContent=text.join('。');
 }
 """

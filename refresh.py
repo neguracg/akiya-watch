@@ -2,14 +2,204 @@
 
 # @owns 対象を選んだ更新の、対象の選択と、公開物を書く前の守り
 
-契約の正本: docs/tasks/20261226_ho06_contract.md の T。
+契約の正本: docs/tasks/20261226_ho06_contract.md の T・W。
+対象外のサイトは通信せず、前回分の表示（carryover.py）にそのまま通す。
+watch は import しない（スクリプト実行では別の写しになるため、呼ぶ側がモジュールを渡す）。
 """
+import json
+import re
+import urllib.parse
+
+import carryover
+import fetchstate
+
 UNDECIDED = {"homes.co.jp": "#1355", "resort-estate.com": "#1360"}   # 本人の判断待ち。決まるまでの止め具
+SKIPPED = "今回の対象外"
+SKIPPED_ROBOTS = f"{fetchstate.ROBOTS}（前回の巡回）"   # robots で始まる理由は carryover が前回分を出さない
+_NOT_GOT = (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN)
 
 
 class Refused(Exception):
     """始める前の条件、または公開物を書く直前の守りに反した。"""
 
 
+def _undecided(url: str) -> str:
+    """判断待ちのドメイン（下位ドメインを含む。大文字小文字とポートは無視）ならその名前。"""
+    host = (urllib.parse.urlsplit(url).hostname or "").rstrip(".")
+    return next((d for d in UNDECIDED if host == d or host.endswith("." + d)), "")
+
+
 def choose(spec: str, sites: list) -> list:
-    raise NotImplementedError
+    """`--refresh` の指定を、取り直すサイトの id（urls.yaml の順・重複なし）にする。"""
+    ids = [s["id"] for s in sites]
+    if len(set(ids)) != len(ids):
+        raise Refused("urls.yaml の id が重複している")
+    marked = {s["id"] for s in sites if s.get("refresh") == "ok"}
+    if spec == "none":
+        return []
+    if spec == "ok":
+        wanted = marked
+        if not wanted:
+            raise Refused("`refresh: ok` の印があるサイトが無い")
+    else:
+        wanted = set()
+        for token in spec.split(","):
+            if token != token.strip() or token in ("", "none", "ok") or token not in ids:
+                raise Refused(f"--refresh の指定が読めないか、知らない id: {token!r}")
+            if token not in marked:
+                raise Refused(f"`refresh: ok` の印が無い id: {token}")
+            wanted.add(token)
+    held = [s["id"] for s in sites if s["id"] in wanted and _undecided(s["url"])]
+    if held:
+        raise Refused(f"判断待ちのドメインは選べない: {', '.join(held)}")
+    return [i for i in ids if i in wanted]
+
+
+def add_arguments(parser):
+    """`--refresh` と `--publish` を足し、同じ parser を返す。"""
+    parser.add_argument("--refresh", help="対象を選んだ更新。none|ok|<id>[,<id>…]。"
+                        "選んだサイトだけ取り直し、ほかは保存分を出す。既定は確認用（reports/_preview.html だけ）。")
+    parser.add_argument("--publish", action="store_true",
+                        help="--refresh の結果を、本番のページと選んだサイトの保存記録に書く（SOURCES.md は書かない）。")
+    return parser
+
+
+def check_rebuild(args) -> None:
+    if args.refresh is not None or args.publish:
+        raise Refused("--refresh・--publish は --rebuild と併用できない")
+
+
+def plan(w, spec, publish: bool, other_mode: bool, config: dict, sites: list, tab_filters: dict, today: str):
+    """通常実行なら None。w は watch のモジュール。条件に反すれば、送信も書き込みもする前に Refused。"""
+    if spec is None:
+        if publish:
+            raise Refused("--publish は --refresh と一緒に使う")
+        return None
+    if other_mode:
+        raise Refused("--refresh は --only・--dry-run と併用できない")
+    return Plan(w, choose(spec, config["sites"]), publish, sites, tab_filters, today)
+
+
+def _previous_robots(path) -> set:
+    """直前の通常実行が robots 不可だったURL（SOURCES.md の表を、列の見出しの名前で読む）。"""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError) as e:
+        raise Refused(f"SOURCES.md が読めない: {type(e).__name__}") from e
+    table = [[c.strip() for c in line.split("|")[1:-1]] for line in lines if line.startswith("|")]
+    if not table or not {"URL", "最終HTTP"} <= set(table[0]):
+        raise Refused("SOURCES.md に URL・最終HTTP の列を持つ表が無い")
+    denied = set()
+    for cells in table[1:]:
+        if len(cells) != len(table[0]):
+            raise Refused("SOURCES.md の表に、列の数が見出しと違う行がある")
+        row = dict(zip(table[0], cells))
+        if row["最終HTTP"] == fetchstate.ROBOTS or (
+                row.get("取得状態") in _NOT_GOT and row.get("理由", "").startswith(fetchstate.ROBOTS)):
+            denied.add(row["URL"])
+    return denied
+
+
+def _public_urls(path) -> set:
+    """今の公開ページの物件と消滅の欄にある url。読めなければ例外（OSError・ValueError）。"""
+    html = path.read_text(encoding="utf-8")
+    urls = set()
+    for name in ("DATA", "DISAPPEARED"):
+        found = re.search(rf"const {name}=(.*?);\n", html)
+        if not found:
+            raise ValueError(f"公開ページに {name} が無い")
+        rows = json.loads(found.group(1))
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            raise ValueError(f"公開ページの {name} の形が違う")
+        urls |= {r.get("url") for r in rows}
+    return urls
+
+
+class Plan:
+    """1回の「対象を選んだ更新」。作る時に、始める前の条件を全部確かめる。"""
+
+    def __init__(self, w, chosen: list, publish: bool, sites: list, tab_filters: dict, today: str):
+        self.w, self.publish, self.all = w, publish, sites
+        self.tab_filters, self.today = tab_filters, today
+        self.limit = tab_filters["home"].get(carryover.STALE_KEY)
+        if not (type(self.limit) is int and self.limit >= 0):
+            raise Refused(f"filters.{carryover.STALE_KEY} が0以上の整数でない（対象外が全部消える）")
+        self.denied = _previous_robots(w.BASE_DIR / "SOURCES.md")
+        self.ids = set(chosen)
+        self.sites = [s for s in sites if s["id"] in self.ids]   # 取りに行く物（順は通常実行のまま）
+        self.before = self._records()
+        unpublished = self._unpublished()
+        if unpublished:
+            self._stop(unpublished)
+        w.log.info(f"対象を選んだ更新（{'本番' if publish else '確認用'}）: 取り直す{len(self.sites)}サイト・"
+                   f"対象外{len(sites) - len(self.sites)}サイト（保存分を出す）")
+
+    def _stop(self, text: str) -> None:
+        """本番は止める。確認用は止めずに、本番なら止まる理由を警告に出す。"""
+        if self.publish:
+            raise Refused(text)
+        self.w.log.warning(f"本番（--publish）なら止まる: {text}")
+
+    def skipped(self, site: dict) -> dict:
+        """対象外のサイトの行。前回分を載せるかは carryover.finish が決める。"""
+        row = self.w._new_row(site)
+        reason = SKIPPED_ROBOTS if site["url"] in self.denied else SKIPPED
+        row.update(state=fetchstate.NOT_RUN, reason=reason, http="—", skipped=True,
+                   note=f"{reason}（前回データ保持）",
+                   last_success=str(self.w.load_snapshot(site["id"]).get("fetched_at", ""))[:10])
+        return row
+
+    def _records(self) -> dict:
+        """選んでいないサイトの保存記録（snapshots・archive）の中身。"""
+        mine = {f"{i}.json" for i in self.ids}
+        return {str(p): p.read_bytes() for folder in (self.w.DATA_DIR, self.w.ARCHIVE_DIR)
+                for p in folder.rglob("*") if p.is_file() and p.name not in mine}
+
+    def _unpublished(self) -> str:
+        """守り4: 判断待ちのドメインの前回分・消滅の欄に、今の公開ページに無い掲載があれば、その説明。"""
+        shown = {}   # ドメイン -> 載せる掲載の url
+        for site in self.all:
+            domain = _undecided(site["url"])
+            if not domain:
+                continue
+            rows, gone = carryover.finish([self.skipped(site)], [], self.all, self.today, self.tab_filters)
+            urls = {p["url"] for p in rows[0]["props"]} | {a.get("url", "") for _, a, _, _ in gone}
+            if urls:
+                shown.setdefault(domain, set()).update(urls)
+        if not shown:
+            return ""
+
+        def counts(by_domain):
+            return "・".join(f"{d}（{UNDECIDED[d]}）{len(u)}件" for d, u in by_domain.items())
+
+        try:
+            public = _public_urls(self.w.REPORTS_DIR / "index.html")
+        except (OSError, ValueError) as e:
+            return (f"今の公開ページが読めず、判断待ちのドメインの掲載が公開済みか確かめられない"
+                    f"（{type(e).__name__}。載せる掲載: {counts(shown)}）")
+        missing = {d: urls - public for d, urls in shown.items() if urls - public}
+        return f"判断待ちのドメインに、今の公開ページに無い掲載がある: {counts(missing)}" if missing else ""
+
+    def check(self, rows: list) -> None:
+        """守り1〜3。公開物を書く直前に呼ぶ。"""
+        problems = []
+        if sorted(r["id"] for r in rows) != sorted(s["id"] for s in self.all):
+            problems.append("行が urls.yaml の全サイト分、1つずつになっていない")
+        if self._records() != self.before:
+            problems.append("選んでいないサイトの保存記録が、実行中に変わった")
+        shown = {r["id"]: len(r["props"]) for r in rows}
+        short = []
+        for site in self.all:
+            if site["id"] in self.ids or site.get("republish") == "hold" or site["url"] in self.denied:
+                continue
+            snapshot = self.w.load_snapshot(site["id"])
+            age = carryover._age(snapshot, self.today)[1]
+            if age is not None and 0 <= age <= self.limit:
+                saved = sum(isinstance(v, dict) for v in (snapshot.get("keys") or {}).values())
+                if shown.get(site["id"]) != saved:
+                    short.append(site["id"])
+        if short:
+            problems.append(f"保存した件数が載らない対象外のサイトがある: {', '.join(short)}")
+        if problems:
+            self._stop(f"公開物を書く前の守り: {'。'.join(problems)}。起きないはずの異常のため、本番のページは書かない。"
+                       "選んだサイトの保存記録は巻き戻さないので、この作業フォルダごと捨ててやり直す")
