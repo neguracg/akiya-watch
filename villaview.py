@@ -45,19 +45,16 @@ def config(filters: dict):
     if dic is None:
         return None
     if dic.error:   # ファイルの場所（実行した端末の絶対パス）は公開ページに出さない
-        detail = dic.error.split(": ", 1)[1] if dic.error.startswith("ValueError: ") else dic.error.split(":", 1)[0]
-        return {"error": f"別荘地の辞書が使えません（{detail}）"}
+        kind, _, detail = dic.error.partition(": ")
+        reasons = {"ValueError": detail, "FileNotFoundError": "辞書のファイルがありません"}
+        return {"error": f"別荘地の辞書が使えません（{reasons.get(kind, '辞書のファイルを読めません')}）"}
     return {"error": "", "names": [n for a in dic.areas.values() if a["status"] == _USED
                                    for n in (a["name"], *a["aliases"])]}
 
 
 def row_html(filters: dict) -> str:
-    """検索条件の「除外エリア」の下に置く行。出し入れは JS（更地・家付き土地のタブだけ）。"""
-    if filters.get(KEY) is None:
-        return ""
-    return ("<div class='prow' id='villaRow' style='display:none'>"
-            "<label title='別荘地の中にあると確認できた物件を一覧から隠します'>"
-            "<input type='checkbox' id='villaChk'> <b>別荘地を除く</b></label> <span id='villaNote' class='cnt'></span></div>")
+    """検索条件の「除外エリア」の下の置き場。中身は更地・家付き土地のタブでだけ JS が入れる。"""
+    return "" if filters.get(KEY) is None else "<div class='prow' id='villaRow' style='display:none'></div>"
 
 
 def _why(item: dict) -> str:
@@ -154,13 +151,16 @@ function villaChecked(){const v=villaOperated();return v===undefined?villaInitia
 // 除外エリアのうち別荘地の名前の項目は、切替を操作して OFF にした時だけ働かない（未操作の見え方は変えない）
 function villaFreed(name){return villaOn(S.tab)&&VILLA_NAMES.has(vnorm(name))&&(VILLA_IGNORE||villaOperated()===false);}
 function villaHides(g){return villaOn(S.tab)&&!VILLA_IGNORE&&villaChecked()&&g.listings.some(d=>d.vg);}
+const VILLA_ROW="<label title='別荘地の中にあると確認できた物件を一覧から隠します'>"
+  +"<input type='checkbox' id='villaChk'> <b>別荘地を除く</b></label> <span id='villaNote' class='cnt'></span>";
 // 切替の行と件数。戻り値は件数表示の後ろに足す文。states は今の条件で出せる行
 function renderVilla(states){
   const row=document.getElementById('villaRow');
   if(!VILLA||!row)return '';
   const sale=S.tab==='sarachi'||S.tab==='ie';
   row.style.display=sale?'':'none';
-  if(!sale)return '';
+  if(!sale){row.innerHTML='';return '';}   // 対象外のタブには、隠れた部品も置かない
+  if(!row.firstChild)row.innerHTML=VILLA_ROW;
   const box=document.getElementById('villaChk'), note=document.getElementById('villaNote');
   if(VILLA.error){box.checked=false;box.disabled=true;note.textContent=VILLA.error;return '';}
   box.disabled=false; box.checked=villaChecked();
@@ -175,9 +175,10 @@ function renderVilla(states){
   return n>0?'・別荘地'+n+'件を除外中':'';
 }
 (function(){
-  const box=document.getElementById('villaChk'); if(!box)return;
-  box.addEventListener('change',()=>{
-    if(!villaOn(S.tab))return;
+  const row=document.getElementById('villaRow'); if(!row)return;
+  row.addEventListener('change',e=>{
+    const box=e.target;
+    if(box.id!=='villaChk'||!villaOn(S.tab))return;
     const v=villaValues(lsGet(LS_VILLA,null)); v[S.tab]=!!box.checked;   // 操作したタブだけ持つ
     lsSave(LS_VILLA,v); render();
   });
