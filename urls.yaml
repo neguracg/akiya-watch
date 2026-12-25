@@ -1293,6 +1293,80 @@ sites:
   #   出ずリンク監視型（価格None・面積None）で実装。物件が増えたときに気づけることが
   #   目的。建物リンク=/chintai/tokai/shizuoka/{市}/{団地名}-{id}/ ----
 
+  # ---- 地元業者の中古戸建 第1便（8社10ページ・同じ配信基盤。2026-12-25 本人承認 #1356）。
+  #   市町は住所の行で決める。新築は載せない（読み取り=kodate_result.py）。利用条件の確認=
+  #   docs/research/20261225_batch1_terms_check.md ----
+  - id: kodate_result_ozaki_atami
+    name: "尾崎ランド 熱海市"
+    url: "https://www.ozakiland.co.jp/sp-kodate/shizuoka/result/atami-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_room_izunokuni
+    name: "ルーム・アシスト 伊豆の国市"
+    url: "https://www.room-assist.co.jp/kodate/shizuoka/result/izunokuni-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_room_mishima
+    name: "ルーム・アシスト 三島市"
+    url: "https://www.room-assist.co.jp/kodate/shizuoka/result/mishima-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_room_shimizu
+    name: "ルーム・アシスト 清水町"
+    url: "https://www.room-assist.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_nirafu_izunokuni
+    name: "韮山不動産取引所 伊豆の国市"
+    url: "https://www.nirafu.co.jp/kodate/shizuoka/result/izunokuni-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_coconest_susono
+    name: "ココネスト・スルガ 裾野市"
+    url: "https://www.suruga-coconest.jp/kodate/shizuoka/result/susono-city.html?page=1"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_very_susono
+    name: "ベリー不動産 裾野市"
+    url: "https://www.very-e.jp/kodate/shizuoka/result/susono-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_kubota_susono
+    name: "オフィスクボタ 裾野市"
+    url: "https://www.office-kubota.jp/kodate/shizuoka/result/susono-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_fstyle_mishima
+    name: "不動産Style 三島市"
+    url: "https://www.fudousanstyle.jp/kodate/shizuoka/result/mishima-city.html?page=1"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_homepartners_shimizu
+    name: "ホームパートナーズ 清水町"
+    url: "https://www.homepartners-shizuoka.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+
 # ============================================================================
 # 監視対象外/保留/フェーズ2/未着手（実測済み・SOURCES.md 記録用。巡回はしない）
 # ============================================================================
