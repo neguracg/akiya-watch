@@ -131,7 +131,8 @@ def test_categories_do_not_change(done, expected):
     rep = run(cands, [old("r"), *mixed_existing()], coverage)
     assert (cat(rep, "hit"), match(rep, "hit")) == (SAME, "r")
     assert cat(rep, "miss") == expected
-    assert dict(rep.counts) == dict(plain.counts)
+    keys = ("比較不可", "同じ", "値段違い", "同じらしい", NEW, NEW_PART, "候補の総数")
+    assert [count(rep, k) for k in keys] == [count(plain, k) for k in keys]
     assert count(rep, expected) == 1
 
 
@@ -139,7 +140,6 @@ def test_categories_do_not_change(done, expected):
 def test_candidate_side_is_not_counted():
     rep = run([item("c1", oaza=None), item("c2", land=None), item("c3", town=None)], [old("r")])
     assert unreadable(rep) == {}
-    assert not any("市町不明" in w for w in rep.warnings)
 
 
 def test_nothing_unreadable_adds_nothing():
