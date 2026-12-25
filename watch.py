@@ -3749,13 +3749,13 @@ def run(dry_run: bool = False, only: str = "", chosen: str | None = None, publis
         results.append(row)
 
     # 本番成果物(reports/index.html・日付別html/csv・SOURCES.md)を書くのは「引数なしの
-    # 通常実行」だけにする（F・2026-09-05）。--only は対象サイトだけの部分データで
+    # 通常実行」と --refresh の --publish（SOURCES.md は除く）だけにする（F・2026-09-05）。--only は対象サイトだけの部分データで
     # index.html/SOURCES.mdを上書きし他サイトの分を消してしまう実害があり、--dry-run も
     # 「本番成果物は書かない」側に統一する（docs/SPEC.md §8・docs/BUGLOG.md）。
     preview = bool(only) or dry_run
-    if preview:
+    if preview and not plan:
         log.info(
-            f"--only/--dry-run/確認用の--refresh のためpreview出口(reports/_preview.html)のみに書く"
+            f"--only/--dry-run 指定のためpreview出口(reports/_preview.html)のみに書く"
             f"（only={only!r} dry_run={dry_run}）。本番成果物は変更しない。"
         )
     results, disappeared = carryover.finish(results, disappeared, sites, today, by_tab)
@@ -3776,7 +3776,7 @@ def emit_reports(results: list, config: dict, filters: dict, disappeared: list, 
                  preview: bool = False, sources: bool = True) -> None:
     """レポート出力（html/index/csv/SOURCES.md）を書き出す共通処理。
 
-    引数なしの通常実行（run(dry_run=False, only="")）だけが preview=False で本番成果物を書く。
+    本番成果物を書くのは、引数なしの通常実行と run(publish=True)（sources=False＝SOURCES.md は書かない）だけ。
 
     preview=True のときは reports/_preview.html だけを書き、本番成果物
     （reports/index.html・日付別html・csv・SOURCES.md）は一切書き換えない・削除もしない
@@ -3784,7 +3784,7 @@ def emit_reports(results: list, config: dict, filters: dict, disappeared: list, 
     を飛ばした簡易データで作るため本番を上書きしてはならない）②`run()`が`--only`または
     `--dry-run`を検知したとき（F・2026-09-05。`--only`は対象サイトだけの部分データで
     index.html/SOURCES.mdを上書きし他サイトの分を消してしまう実害が実際に起きたため、
-    本番成果物を書くのは「引数なしの通常実行」だけに一本化した。docs/SPEC.md §8・
+    本番成果物を書く経路を上の2つに限る。docs/SPEC.md §8・
     docs/BUGLOG.md）。preview_note付きのHTMLを本番同名パスへ絶対に書かないことが
     この分岐の目的（過去に確認用の再生成が本番を劣化させて上書きした事故がある）。
     """
