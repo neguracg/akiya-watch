@@ -3,7 +3,7 @@
 
 # @owns 題名の先頭の名前と所在地の大字による確定（契約R1〜R5）の独立試験
 
-正本: docs/tasks/20261226_ho06_contract.md の R と V・X（裁定。Rより優先）。既存の規則は docs/tasks/20261225_r13_contract.md の L。
+正本: docs/tasks/20261226_ho06_contract.md の R と V・X・Y（裁定。Rより優先）。既存の規則は docs/tasks/20261225_r13_contract.md の L。
 辞書は一時ファイル（名称は架空）と、公開済みの docs/research/20261225_villa_areas_seed.csv。
 条件1〜6は、確定になる1つの例を1か所だけ変えた対で見る。通信しない。
 """
@@ -281,6 +281,105 @@ def test_next_word_is_distance_or_neighbor(dic, tail):
 ])
 def test_next_word_does_not_drop_t(dic, tail):
     assert_t(dic, make(dic, N + tail))
+
+
+# ---------------------------------------------------------------- Y1 名前から離れた「別荘地の外」
+
+@pytest.mark.parametrize("field,text", [
+    ("description", "当物件は別荘地外です"),
+    ("description", "南向きの平坦地。なお分譲地外となります"),
+    ("description", "別荘地ではありません"),
+    ("description", "別荘地ではなく町内の住宅地"),
+    ("description", "分譲地でない土地"),
+    ("description", "別荘地じゃない静かな場所"),
+    ("comment", "こちらは別荘地外です"),
+    ("location", "函南町平井1234（別荘地外）"),
+    ("headline", TITLE + "　分譲地ではありません"),
+], ids=["別荘地外", "離れた分譲地外", "ではありません", "ではなく", "でない", "じゃない", "説明欄", "所在地", "題名"])
+def test_outside_villa_land_in_any_field(dic, field, text):
+    assert_unknown(dic, make(dic, **{field: text}))
+
+
+# Y1: 「区域外」は本文では見ない
+@pytest.mark.parametrize("description", ["都市計画区域外", "土砂災害警戒区域外です", "市街化区域外の土地"])
+def test_other_kuikigai_keeps_t(dic, description):
+    assert_t(dic, make(dic, description=description))
+
+
+# ---------------------------------------------------------------- Y2 名前と否定の間の語・足した否定
+
+@pytest.mark.parametrize("field,text", [
+    ("description", N + "の敷地外です"),
+    ("description", N + "敷地外"),
+    ("description", N + "の区域内ではありません"),
+    ("description", N + "には含まれません"),
+    ("description", N + "は含まれない土地"),
+    ("description", N + "別荘地には含まれません"),
+    ("description", N + "のエリアではありません"),
+    ("description", N + "の管理区域外です"),
+    ("description", N + "の分譲地の中ではない"),
+    ("comment", N + "の敷地外です"),
+    ("location", "函南町平井1234（" + N + "の敷地外）"),
+], ids=["の敷地外", "敷地外", "区域内ではない", "には含まれない", "は含まれない", "別荘地に含まれない",
+        "エリア", "管理区域外", "分譲地の中", "説明欄", "所在地"])
+def test_widened_denial_after_the_name(dic, field, text):
+    record = make(dic, **{field: text})
+    assert_unknown(dic, record)
+
+
+# Y2: 「外観」「外壁」「外構」の「外」は否定でない
+@pytest.mark.parametrize("description", [N + "の外観", N + "外壁塗装済", N + "の敷地の外構工事済"],
+                         ids=["外観", "外壁塗装済", "外構"])
+def test_exterior_words_keep_t(dic, description):
+    assert_t(dic, make(dic, description=description))
+
+
+# ---------------------------------------------------------------- Y3 題名の名前の直後の「前の」「下の」「対面」
+
+@pytest.mark.parametrize("tail", [
+    "前の家", "　下の土地", "、対面の角地", "（前の区画）", "☆下の平屋", "　対面",
+])
+def test_front_below_opposite(dic, tail):
+    assert_unknown(dic, make(dic, N + tail))
+
+
+@pytest.mark.parametrize("tail", ["　前面道路が広い家", "　下水道完備", "、前面道路6m"],
+                         ids=["前面道路", "下水道", "前面道路6m"])
+def test_road_and_drain_keep_t(dic, tail):
+    assert_t(dic, make(dic, N + tail))
+
+
+# ---------------------------------------------------------------- Y4 A・B・C は Y で消えない
+
+@pytest.mark.parametrize("kw,basis,where", [
+    ({"location": "函南町平井" + N, "description": "別荘地外"}, "A", "所在地"),
+    ({"location": "函南町平井" + N, "headline": N + "前の家"}, "A", "所在地"),
+    ({"headline": N + " 中古戸建", "description": "別荘地ではありません"}, "C", "見出し"),
+    ({"headline": N + "内の中古戸建", "description": N + "の敷地外に駐車場"}, "B", "見出し"),
+    ({"comment": N + "内の中古戸建です", "description": "分譲地外"}, "B", "説明"),
+], ids=["A", "Aと前の", "C", "B見出し", "B説明欄"])
+def test_abc_are_not_removed(dic, kw, basis, where):
+    record = make(dic, **kw)
+    assert record["villa"] == [{"id": "T001", "basis": basis, "where": where}]
+    assert villa.level(dic, record) == "確定"
+
+
+# ---------------------------------------------------------------- Y5 大字が一致しても不明の文
+
+# 所在地を替えた既存試験の文のうち、T の形に当たらない物を、大字が一致する側に残す
+@pytest.mark.parametrize("headline", [
+    "値下げ" + N + "中古戸建", N + "の眺めが自慢の中古戸建",
+    N + "別荘地で過ごす静かな時間", N + "別荘地で過ごす、南向きの戸建",
+])
+def test_still_unknown_with_matching_oaza(dic, headline):
+    assert_unknown(dic, make(dic, headline))
+
+
+def test_still_unknown_in_description_with_matching_oaza(dic):
+    for text in ("【" + N + "】家庭菜園の楽しめる中古戸建", "[" + N + "] 吹抜けと木の窓が魅力の住まい",
+                 N + "別荘地！移築した古民家！", N + "別荘地！中古戸建",
+                 N + "別荘地で過ごす静かな時間", N + "別荘地で過ごす、南向きの戸建"):
+        assert_unknown(dic, make(dic, "中古戸建", description=text))
 
 
 # ---------------------------------------------------------------- V7 説明欄の B と T・キャンプ場の CSV
