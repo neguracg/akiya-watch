@@ -653,7 +653,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -4231,7 +4231,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     H.append("const CONFIG=" + config_js + ";")
     H.append("const SUMMARY=" + summary_json + ";")
     H.append("const DISAPPEARED=" + disappeared_json + ";")
-    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + listrows.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
+    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + listrows.JS + tabstate.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
     H.append("</script>")
     H.append("</body></html>")
     return "\n".join(H)
@@ -4605,9 +4605,7 @@ function hFirstSeen(v){if(v==null||v<0)return'';if(v<=7)return'background:#1a7d3
 function rbClass(m){return {'○':'rb-ok','△':'rb-wn','×':'rb-ng'}[m]||'rb-uk';}
 function normLoc(s){return (s||'').replace('静岡県','').replace(/\s+/g,'');}
 
-// ---- 状態 ----
-// キャンプ場土地(camp)・賃貸(rent)タブは既定で価格・面積を絞らない（手広く構えて目で選ぶ方針）
-function defState(){return{tab:'sarachi',priceMin:0,priceMaxSarachi:1500,priceMaxIe:3000,priceMaxCamp:null,priceMaxRent:null,amin:CONFIG.amin,amax:null,aminCamp:null,amaxCamp:null,aminRent:null,amaxRent:null,cf:{},sort:{k:null,d:1}};}
+// ---- 状態（タブ別の条件・保存の形は tabstate.py）----
 let S=defState();
 
 // ---- localStorage (akiyawatch_ プレフィックス) ----
@@ -4724,12 +4722,12 @@ async function syncPushNow(){
 // S=defState()を先に行うのは、restoreStateが「値が非nullの項目だけSを上書きする」設計のため。
 // これをやらないと、サーバに無いキーの分だけ古いメモリ上のS（pull前の値）が残留し、
 // 次のユーザー操作でのsaveStateでサーバへ書き戻ってしまう。
-// ただしS.sort/S.cfはlocalStorageに永続化されない純UI状態(同期対象外)のため、
+// ただしS.sort/S.cfsはlocalStorageに永続化されない純UI状態(同期対象外)のため、
 // defState()に巻き込まれて黙って消えないよう退避・復元する。
 function reloadAllStateFromLocalStorage(){
-  const prevSort=S.sort, prevCf=S.cf;
+  const prevSort=S.sort, prevCfs=S.cfs;
   S=defState();
-  S.sort=prevSort; S.cf=prevCf;
+  S.sort=prevSort; S.cfs=prevCfs;
   restoreState();
   HIDDEN=loadKV(LS_HIDDEN);
   FAVOR=loadKV(LS_FAV);
@@ -4874,49 +4872,11 @@ function curExareas(){return EXAREAS[S.tab]||(EXAREAS[S.tab]=[]);}
 let HIDDEN=loadKV(LS_HIDDEN);
 let FAVOR=loadKV(LS_FAV);
 
-function saveState(){
-  lsSave(LS_TAB,S.tab);
-  lsSave(LS_PRICE,{min:S.priceMin,maxSarachi:S.priceMaxSarachi,maxIe:S.priceMaxIe,maxCamp:S.priceMaxCamp,maxRent:S.priceMaxRent});
-  lsSave(LS_AREA_FILTER,{min:S.amin,max:S.amax,minCamp:S.aminCamp,maxCamp:S.amaxCamp,minRent:S.aminRent,maxRent:S.amaxRent});
-}
 function saveAreas(){lsSave(LS_EXAREAS,EXAREAS);}
-
-function restoreState(){
-  const tab=lsGet(LS_TAB,null);
-  if(tab==='sarachi'||tab==='ie'||tab==='camp'||tab==='rent')S.tab=tab;
-  const price=lsGet(LS_PRICE,null);
-  if(price){if(price.min!=null)S.priceMin=price.min;if(price.maxSarachi!=null)S.priceMaxSarachi=price.maxSarachi;if(price.maxIe!=null)S.priceMaxIe=price.maxIe;if(price.maxCamp!==undefined)S.priceMaxCamp=price.maxCamp;if(price.maxRent!==undefined)S.priceMaxRent=price.maxRent;}
-  const area=lsGet(LS_AREA_FILTER,null);
-  if(area){S.amin=(area.min!=null?area.min:S.amin);S.amax=(area.max!=null?area.max:S.amax);
-    if(area.minCamp!==undefined)S.aminCamp=area.minCamp;if(area.maxCamp!==undefined)S.amaxCamp=area.maxCamp;
-    if(area.minRent!==undefined)S.aminRent=area.minRent;if(area.maxRent!==undefined)S.amaxRent=area.maxRent;}
-}
 
 buildGroups();  // 行のまとめ方（所在地+面積+価格）と表示する掲載の選び方は listrows.py
 
 // ---- フィルタ ----
-// タブ(sarachi/ie/camp/rent)への所属判定。キャンプ場土地(camp)・賃貸(rent)は独立タブ:
-// 各タブは自分のtabのレコードのみ、homeレコードは更地/家付きのみ。
-// NGエリア該当ログ等、DATAをタブ別に絞り込む他の描画でも同じ判定を使い回す。
-// 2026-09-05(B3): home由来(更地/家付き)でも面積がCONFIG.campAmin(1,000㎡)以上なら、
-// 再クロールせずcampタブにも表示する（沼津・三島・函南等のSUUMO/LIFULL既存監視の
-// 大面積土地をキャンプ場土地タブでも見せる）。DATA(inTabBucket)とDISAPPEARED
-// (inTabBucketDisappeared)の両方から呼ぶ共通判定。
-function isLargeHomeForCamp(siteTab,areaSqm){
-  return siteTab==='home'&&CONFIG.campAmin!=null&&areaSqm!=null&&areaSqm>=CONFIG.campAmin;
-}
-function inTabBucket(d,tab){
-  if(tab==='camp')return d.tab==='camp'||isLargeHomeForCamp(d.tab,d.area);
-  if(tab==='rent')return d.tab==='rent';
-  if(d.tab==='camp'||d.tab==='rent')return false;
-  const isHouse=HOUSE_TYPES.has(d.shubetsu);
-  if(tab==='sarachi')return !isHouse;
-  if(tab==='ie')return isHouse;
-  return true;
-}
-// お気に入り/非表示のスナップショットはtabを持たない旧形式で保存されている場合があるため、
-// その場合だけ互換維持として全タブに表示する（tabがあれば inTabBucket と同じ判定）。
-function inTabBucketOrUntagged(d,tab){return d.tab==null?true:inTabBucket(d,tab);}
 function passFilters(d){
   if(!inTabBucket(d,S.tab)||!passRooms(d))return false;  // passRoomsは賃貸の部屋数下限(CONFIG.rentRoomsMin。間取り不明は通す)
   // 駐車場は住居ではなく月額数千円のため、混ぜると「安い順」の上位を占めて

@@ -95,7 +95,8 @@ function otherTabHiders(states){
 function pressedListing(btn){
   const i=btn.dataset.i, key=btn.dataset.bdk;
   if(i!=null)return DATA[i];
-  return FAVOR.get(key)||HIDDEN.get(key)||{dk:key,loc:'',price:null,area:null};
+  const live=LIVE.get(key);   // 今の掲載があればその内容を保存する
+  return live?live[0]:(FAVOR.get(key)||HIDDEN.get(key)||{dk:key,loc:'',price:null,area:null});
 }
 // 印を消す: 押した欄の値と、その掲載・行を今のタブで点けている（隠している）掲載の分（旧い key を含む）
 function clearMarks(map,btn){
@@ -111,7 +112,7 @@ function markClick(e){
   e.stopPropagation();
   const key=btn.dataset.bdk;
   if(btn.classList.contains('favbtn')){
-    if(btn.classList.contains('on'))clearMarks(FAVOR,btn); else FAVOR.set(key,snapOf(pressedListing(btn)));
+    if(btn.classList.contains('on')||FAVOR.has(key))clearMarks(FAVOR,btn); else FAVOR.set(key,snapOf(pressedListing(btn)));
     saveFav();
   } else {
     if(btn.classList.contains('restorebtn'))clearMarks(HIDDEN,btn); else HIDDEN.set(key,snapOf(pressedListing(btn)));
