@@ -56,7 +56,8 @@ _DENIAL = re.compile(r"ない|ません|なく|無い|無く|違い|違う|扱|�
 _ELSEWHERE = re.compile(
     r"(?:ある|あります|建つ|位置する|の|、|,)*(?:別荘|管理|共同|共用|各種|町営)*"
     r"(?:事務所|センター|管理棟|管理所|管理会社|施設|バス停|停留所|ゴルフ|レストラン|ホテル|旅館|クラブハウス|売店"
-    r"|スーパー|コンビニ|商店|郵便局|診療所|テニス|プール|公園|浴場|大浴場|会館|温泉(?:が|を|は|大?浴場|施設|会館))"
+    r"|スーパー|コンビニ|商店|郵便局|診療所|テニス|プール|公園|浴場|大浴場|会館|温泉(?:が|を|は|大?浴場|施設|会館)"
+    r"|当社|弊社|営業所|案内所|モデルハウス|モデルルーム|物件(?:を|情報|一覧))"
     r"|も|他の|別の"
 )
 _SENTENCE_END = re.compile(r"[。!?]")
@@ -95,10 +96,14 @@ def _town_pattern(towns) -> str:
     return "(?:" + "|".join([*map(re.escape, sorted(towns, key=len, reverse=True)), _ANY_TOWN]) + ")"
 
 
-def _is_address_head(prefix: str, towns) -> bool:
+def _is_address_head(prefix: str, towns, known_oaza) -> bool:
+    """名前の前が住所の頭か。市町があれば大字は任意の漢字、市町が無ければ辞書に載る大字か何も無い時だけ。"""
     found = re.fullmatch(
-        _HEAD + _town_pattern(towns) + r"?(?:大字|字)?([一-龠々ヶケノ之]{0,6})(?:[0-9ー]+(?:番地?)?の?)?", prefix)
-    return bool(found) and not _NOT_OAZA.search(found.group(1))
+        _HEAD + "(" + _town_pattern(towns) + r")?(?:大字|字)?([一-龠々ヶケノ之]{0,6})(?:[0-9ー]+(?:番地?)?の?)?", prefix)
+    if not found:
+        return False
+    town, oaza = found.groups()
+    return not _NOT_OAZA.search(oaza) if town else not oaza or oaza in known_oaza
 
 
 # ---- 名称の無い「別荘地内」等（L7-7）
@@ -122,6 +127,7 @@ class Dictionary:
         self.version = version
         self.error = error
         self.towns = {town for area in self.areas.values() for town in area["towns"]}
+        self.oaza = {oaza for area in self.areas.values() for oaza in area["oaza"]}
         owners = {}   # 正規化した名前 → それを名乗る id（未確認の名前も、長い方を採る照合には加える）
         for area_id, area in self.areas.items():
             for name in {_norm(n) for n in (area["name"], *area["aliases"])} - {""}:
@@ -143,7 +149,8 @@ def _parse(text: str) -> dict:
         if any(row[c] is None for c in _COLUMNS):
             raise ValueError(f"{reader.line_num}行目の列が足りない")
         area_id, name, status = row["id"].strip(), row["name"].strip(), row["status"].strip()
-        towns = [t for t in (_norm(town.partition(":")[0]) for town in _split(row["towns"].replace("：", ":"))) if t]
+        places = [_norm(place).partition(":") for place in _split(row["towns"])]   # 「市町:大字」
+        towns = [town for town, _, _ in places if town]
         if not area_id or area_id in areas:
             raise ValueError(f"id が空か重複: {reader.line_num}行目")
         if not _norm(name):
@@ -152,7 +159,8 @@ def _parse(text: str) -> dict:
             raise ValueError(f"未知の status: {area_id}")
         if status == _USED and not towns:
             raise ValueError(f"確認済なのに towns が空: {area_id}")
-        areas[area_id] = {"name": name, "aliases": _split(row["aliases"]), "towns": towns, "status": status}
+        areas[area_id] = {"name": name, "aliases": _split(row["aliases"]), "status": status,
+                          "towns": towns, "oaza": [oaza for _, _, oaza in places if oaza]}
     return areas
 
 
@@ -181,12 +189,12 @@ def _occurrences(dic, text: str):
     return sorted(taken, key=lambda item: item[0])
 
 
-def _basis(where: str, text: str, start: int, end: int, towns) -> str:
+def _basis(where: str, text: str, start: int, end: int, towns, known_oaza) -> str:
     """名前の1つの出現の根拠。"""
     if _NEG_BEFORE.search(text[:start]) or _NEG_AFTER.match(text, end):
         return "N"
     if where == "所在地":
-        return "A" if _A_TAIL.fullmatch(text, end) and _is_address_head(text[:start], towns) else "名前だけ"
+        return "A" if _A_TAIL.fullmatch(text, end) and _is_address_head(text[:start], towns, known_oaza) else "名前だけ"
     if where == "見出し" and start == 0 and _C_TAIL.fullmatch(text, end):
         return "C"
     predicate = _PREDICATE.match(text, end)
@@ -208,7 +216,7 @@ def judge(dic, *, machi, location, headline, description="") -> dict:
             used = [i for i in ids if dic.areas[i]["status"] == _USED]
             if not used:
                 continue
-            basis = _basis(where, text, start, end, towns)
+            basis = _basis(where, text, start, end, towns, dic.oaza)
             if end - start <= 2 and basis != "A":   # 2文字以下の名前は所在地の住所だけに使う
                 continue
             for area_id in used:
