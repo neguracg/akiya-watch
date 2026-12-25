@@ -121,11 +121,14 @@ def annotate(filters: dict, props: list, data: list) -> None:
 
 
 # 目印は所在地の下の行に出す（所在地の欄は幅を超えると省略記号で切れるため。表の列は増やさない）
+# 狭い画面は1行にして省略記号（行が伸びすぎないように。全文は押すと出る）
 CSS = (
     ".listtbl .villamark{display:block;white-space:normal;margin:1px 0 0;padding:0 3px;font-size:10px;"
     "line-height:1.3;text-align:left;border:1px solid #b08968;border-radius:3px;background:#fff7ec;"
     "color:#6b4a2b;cursor:pointer;}"
     ".arow.delegated label{color:#999;}.arow .villanote{display:block;color:#999;font-size:11px;}"
+    "@media(max-width:700px){.listtbl .villamark{width:100%;box-sizing:border-box;white-space:nowrap;"
+    "overflow:hidden;text-overflow:ellipsis;}}"
 )
 
 # watch の _FILTER_JS より前に連結する。S・curExareas・render・placePopup は呼ぶ時点で使える
