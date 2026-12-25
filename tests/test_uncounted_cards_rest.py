@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""契約L6: 横展開で残った数え漏れ（形が崩れた掲載を消滅にしない・二重に数えない）（AKIYA-20261225-ERV02）。
+"""契約L6・L7: 横展開で残った数え漏れ（形が崩れた掲載を消滅にしない・二重に数えない）（AKIYA-20261225-ERV02）。
 
 # @owns 契約L6の各項目（日本マウント・LIFULL賃貸・SUUMO賃貸・いい部屋ネット・山林売買.net・山林バンク）の独立試験
 
-正本: docs/tasks/20261225_contract.md の L5・L6（と K・C3・C4）。合成HTMLだけ。ネットワーク・実時間は使わない。
+正本: docs/tasks/20261225_contract.md の L5・L6・L7（と K・C3・C4）。合成HTMLだけ。ネットワーク・実時間は使わない。
 筋書きと道具は test_uncounted_cards と同じ。物件の番号: 1=そのまま / 2=形が崩れる / 3=本当に無くなる。
 """
 import pytest
@@ -32,7 +32,10 @@ def _like(kind, card, keywords=None):
 # ---------------------------------------------------------------- 日本マウント
 def _mount_card(n, form):
     address = {"ok": f"静岡県沼津市西浦{n}", "別荘地名だけ": "静岡県「架空高原別荘地」",
-               "山梨の別荘地名だけ": "山梨県「架空高原別荘地」", "対象外の市町": f"静岡県熱海市架空{n}"}[form]
+               "山梨の別荘地名だけ": "山梨県「架空高原別荘地」", "対象外の市町": f"静岡県熱海市架空{n}",
+               "別荘地名に対象の語": "静岡県「沼津高原別荘地」", "別荘地名に市の名": "静岡県「沼津市の別荘地」",
+               "市町の後ろに別荘地名": f"静岡県沼津市西浦{n}「架空別荘地」",
+               "対象外の市町と別荘地名": f"静岡県熱海市架空{n}「沼津高原別荘地」"}[form]
     return f'<a href="/detail/{n}"><span class="price">1000万円</span> {address} 土地</a>'
 
 
@@ -126,6 +129,8 @@ BANK = _like(SANRINBANK, _bank_card)
 # ================================================================ 形が崩れた掲載は unseen に残る
 BROKEN = {
     "日本マウント-別荘地名だけ": (MOUNT6, "別荘地名だけ"),
+    "日本マウント-別荘地名に対象の語": (MOUNT6, "別荘地名に対象の語"),          # L7: 「」の中では決めない
+    "日本マウント-別荘地名に市の名": (MOUNT6, "別荘地名に市の名"),
     "日本マウント-山梨の別荘地名だけ": (MOUNT6, "山梨の別荘地名だけ"),
     "日本マウント山梨-別荘地名だけ": (YAMANASHI, "別荘地名だけ"),
     "LIFULL賃貸-data-hrefなし": (LIFULL6, "data-hrefなし"),
@@ -198,8 +203,9 @@ def test_really_gone_listing_vanishes(monkeypatch, tmp_path, kind):
 
 
 # L6: 市町村名を読めて対象外の掲載は、今までどおり対象外＝完了で消滅
-@pytest.mark.parametrize("kind,form", [(MOUNT6, "対象外の市町"), (YAMANASHI, "対象外の市町"), (NET, "対象外")],
-                         ids=["日本マウント", "日本マウント山梨", "山林売買.net"])
+@pytest.mark.parametrize("kind,form", [(MOUNT6, "対象外の市町"), (MOUNT6, "対象外の市町と別荘地名"),
+                                       (YAMANASHI, "対象外の市町"), (NET, "対象外")],
+                         ids=["日本マウント", "日本マウント-別荘地名に対象の語", "日本マウント山梨", "山林売買.net"])
 def test_readable_out_of_area_is_still_excluded(monkeypatch, tmp_path, kind, form):
     site = Site(kind, monkeypatch, tmp_path)
     site.first_run(1, 2)
@@ -269,3 +275,70 @@ def test_eheya_building_without_rooms_is_counted(monkeypatch, name, address, unr
     (page,) = pages
     assert (len(page.props), page.unreadable, page.excluded, len(page.card_keys)) == (
         1, unreadable, 0, 1 + unreadable)
+
+
+# L7: 市町村名が「」の外にあれば、別荘地名が付いても今までどおり残る
+def test_mount_municipality_before_resort_name_is_listed(monkeypatch, tmp_path):
+    site = Site(MOUNT6, monkeypatch, tmp_path)
+    site.first_run(1, 2)
+    row = site.run(1, (2, "市町の後ろに別荘地名"))
+    assert (row["state"], row["fetched"]) == (fs.DONE, 2) and "読めないカード" not in row["note"]
+    assert set(site.records("keys")) == site.urls(1, 2)
+
+
+# ================================================================ LIFULL賃貸: 包む枠・内側の枠・見出し部の無い建物（L7）
+def _wrapped(shape):
+    """一覧全体を mergeBuilding の枠が包み、建物の中にも mergeBuilding の枠がある一覧。"""
+    def inner(body):
+        return f'<div class="mod-mergeBuilding__inner">{body}</div>'
+
+    def card(n, form):
+        rooms = f"<table>{_lifull_room(n)}</table>"
+        if form == "見出し部なし":
+            return _lifull_building(rooms)
+        if form == "見出し部なし・内側に部屋の表":
+            return _lifull_building(inner(rooms))
+        if form == "部屋の行なし":
+            return _lifull_building(_lifull_header(n) + "<table></table>")
+        body = inner(rooms) if shape == "内側に部屋の表" else rooms + inner(f'<a href="/chintai/b-{n}/">建物の詳細</a>')
+        return _lifull_building(_lifull_header(n) + body)
+
+    return Kind(LIFULL_RENT.sid, LIFULL_RENT.base, LIFULL_RENT.url, card,
+                lambda cards: f'<div class="mod-mergeBuildingList">{"".join(cards)}</div>', LIFULL_RENT.keywords)
+
+
+def _saved(site):
+    """保存された記録の (url, 所在地)。同じ部屋が別の建物の名で二重に保存されれば増える。"""
+    return sorted((r["url"], r["location"]) for r in site._read("snap")["keys"].values())
+
+
+def _own(site, *nums):
+    return sorted((site.kind.url(n), f"静岡県沼津市大岡{n}") for n in nums)
+
+
+SHAPES = ["内側にリンクだけ", "内側に部屋の表"]
+
+
+# L7: 見出し部1つにつき建物1つ。包む枠は建物に数えず、各部屋は自分の建物の所在地で1回だけ
+@pytest.mark.parametrize("shape", SHAPES)
+def test_lifull_rent_wrapper_is_not_a_building(monkeypatch, tmp_path, shape):
+    site = Site(_wrapped(shape), monkeypatch, tmp_path)
+    site.first_run(1, 2, 3)
+    assert _saved(site) == _own(site, 1, 2, 3)
+    row = site.run(1)
+    assert (row["state"], row["fetched"]) == (fs.DONE, 1) and "読めないカード" not in row["note"]
+    assert _saved(site) == _own(site, 1) and set(site.records("archive")) == site.urls(2, 3)
+
+
+# L7・L6: 包む枠の中でも、見出し部の無い建物・部屋の行の無い建物は「読めない」1枚（内側の枠で二重に数えない）
+@pytest.mark.parametrize("form", ["見出し部なし", "見出し部なし・内側に部屋の表", "部屋の行なし"])
+@pytest.mark.parametrize("shape", SHAPES)
+def test_lifull_rent_broken_building_inside_wrapper(monkeypatch, tmp_path, shape, form):
+    site = Site(_wrapped(shape), monkeypatch, tmp_path)
+    site.first_run(1, 2, 3)
+    row = site.run(1, (2, form))
+    assert not site.urls(2) & set(site.records("archive"))
+    assert (row["state"], site.records("archive")) == (fs.LIMITED, {})
+    assert "読めないカード1件" in row["note"] and _saved(site) == _own(site, 1)
+    assert set(site.records("unseen")) == site.urls(2, 3)
+    settles(site)
