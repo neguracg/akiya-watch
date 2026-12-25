@@ -653,7 +653,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate, syncstate  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate, syncstate, villaview  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -754,6 +754,7 @@ def _make_record(url, text, price, area, area_est, flag_text, filters,
         "reikin": reikin,
         "first_seen": None,
         "last_seen": None,
+        **({} if is_rent else villaview.judged(filters, machi, location, text[:120], flag_text)),
     }
 
 
@@ -3631,6 +3632,7 @@ def run(dry_run: bool = False, only: str = "") -> int:
     global _MACHI_NAMES
     _MACHI_NAMES = _build_machi_names(filters)
     _expand_camp_tiers(sites, filters)
+    villaview.attach(filters, BASE_DIR)   # 別荘地の辞書
     # tab: camp / rent のサイトはそれぞれ filters.camp / filters.rent で閾値を上書きした
     # 判定を使う（定義元は urls.yaml。ハードコード禁止）。
     camp_filters = {**filters, **(filters.get("camp") or {})}
@@ -3794,7 +3796,7 @@ def emit_reports(results: list, config: dict, filters: dict, disappeared: list, 
     csv_path = REPORTS_DIR / f"{ymd}.csv"
     html_path.write_text(html_doc, encoding="utf-8")
     index_path.write_text(html_doc, encoding="utf-8")  # 最新の複製＝既定表示
-    write_csv_report(csv_path, results)
+    write_csv_report(csv_path, results, filters.get(villaview.KEY))
     sources_path = BASE_DIR / "SOURCES.md"
     write_sources_md(sources_path, config, results)
     log.info(f"report(html):  {html_path}")
@@ -3862,6 +3864,7 @@ def rebuild() -> int:
     global _MACHI_NAMES
     _MACHI_NAMES = _build_machi_names(filters)
     _expand_camp_tiers(sites, filters)
+    villaview.attach(filters, BASE_DIR)
     camp_filters = {**filters, **(filters.get("camp") or {})}
     rent_filters = {**filters, **(filters.get("rent") or {})}
     today = date.today().isoformat()
@@ -4018,6 +4021,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
                     p.get("rebuild_reason", "") or "", p.get("shubetsu", "") or "",
                 ]),
             })
+    villaview.annotate(filters, [p for r in results for p in r["props"]], data)
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     added = [(r["name"], p) for r in results for p in r["added_items"]]
     added.sort(key=lambda t: (t[1]["price_man"] if t[1]["price_man"] is not None else 1 << 30))
@@ -4051,7 +4055,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         })
     disappeared_json = json.dumps(disappeared_data, ensure_ascii=False).replace("</", "<\\/")
 
-    css = _REPORT_CSS + carryover.CSS
+    css = _REPORT_CSS + carryover.CSS + villaview.CSS
 
     # 日付ドロップダウン（過去14日）
     opts = []
@@ -4091,8 +4095,8 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         "cautionBase": filters.get("caution_keywords", []),
         "interestRent": rent_over.get("interest_keywords", []),
         "cautionRent": rent_over.get("caution_keywords", []),
-        "newWindowDays": NEW_WINDOW_DAYS,
-    }, ensure_ascii=False)
+        "newWindowDays": NEW_WINDOW_DAYS, "villa": villaview.config(filters),
+    }, ensure_ascii=False).replace("</", "<\\/")
 
     H = ["<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'>",
          "<meta name='viewport' content='width=device-width, initial-scale=1'>",
@@ -4156,7 +4160,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     # (c) 除外エリア
     H.append("<div class='prow'><b>除外エリア</b>"
              + _help("所在地にこの地名を含む物件を一覧から隠します。")
-             + " <button id='areaBtn'>除外エリアを編集…</button></div>")
+             + " <button id='areaBtn'>除外エリアを編集…</button></div>" + villaview.row_html(filters))
     H.append("<div class='prow'>表示 <span class='cnt' id='cnt'>—</span></div>")
     H.append("</div>")
     # 「除外エリア」ポップアップ
@@ -4231,7 +4235,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     H.append("const CONFIG=" + config_js + ";")
     H.append("const SUMMARY=" + summary_json + ";")
     H.append("const DISAPPEARED=" + disappeared_json + ";")
-    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + listrows.JS + tabstate.JS + syncstate.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
+    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + listrows.JS + tabstate.JS + syncstate.JS + villaview.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
     H.append("</script>")
     H.append("</body></html>")
     return "\n".join(H)
@@ -4746,7 +4750,7 @@ function cellHtmlInner(k,d,g){
       // マッチしない場合はlocをそのまま返す）。
       const m=loc.match(/^(〒\d{3}-\d{4})([\s\S]*)$/);
       const label=m?("<span class=locpost>"+m[1]+"</span>"+m[2]):loc;
-      return "<td class='loccell'>"+label+"</td>";
+      return "<td class='loccell'>"+label+villaMark(d)+"</td>";  // 別荘地の目印(villaview.py)
     }
     case 'machi':
       return "<td>"+esc(d.machi||'—')+"</td>";
@@ -4874,7 +4878,8 @@ function render(){
   // 件数表示（内部用語"グループ"を使わない）
   const msg='該当 '+vis.length+'件（全'+GROUPS.length+'件中）・新着 '+nv.length+'件';
   document.getElementById('cnt').textContent=msg;
-  const ct=document.getElementById('cntTop');if(ct)ct.textContent='該当 '+vis.length+'件・新着 '+nv.length+'件';
+  const villaTail=renderVilla(states);  // 別荘地の切替の行と件数(villaview.py)
+  const ct=document.getElementById('cntTop');if(ct)ct.textContent='該当 '+vis.length+'件・新着 '+nv.length+'件'+villaTail;
   updateTabUI();
 }
 
@@ -5002,7 +5007,7 @@ function renderAreaList(){
   const box=document.getElementById('areaList'); if(!box)return;
   const list=curExareas();
   box.innerHTML=list.length?list.map(a=>
-    "<div class=arow><label><input type=checkbox class=areachk data-name='"+esc(a.name)+"' "+(a.on?'checked':'')+"> "+esc(a.name)+"</label><b class=delx data-name='"+esc(a.name)+"'>×</b></div>"
+    "<div class='arow"+(villaAreaNote(a.name)?' delegated':'')+"'><label><input type=checkbox class=areachk data-name='"+esc(a.name)+"' "+(a.on?'checked':'')+"> "+esc(a.name)+"</label><b class=delx data-name='"+esc(a.name)+"'>×</b>"+villaAreaNote(a.name)+"</div>"
   ).join(''):"<div class=muted>（除外エリアなし）</div>";
   // 今どのタブの除外リストを編集しているかを見出しに出す（全タブ共通の機能である旨も分かるように）
   const lbl=document.getElementById('areaPopTabLabel'); if(lbl)lbl.textContent='（'+(TAB_LABELS[S.tab]||S.tab)+'）';
@@ -5030,6 +5035,9 @@ function openPopup(k,anchorEl){
   }
   h+="<div class=pr><button data-act=apply>適用</button><button data-act=clear>解除</button><button data-act=close>閉じる</button></div>";
   pop.innerHTML=h; pop.dataset.k=k; pop.dataset.f=col.f||'';
+  placePopup(pop,anchorEl);
+}
+function placePopup(pop,anchorEl){
   if(window.innerWidth<=700){
     pop.classList.add('mobilepos'); pop.style.left=''; pop.style.top='';
   } else {
@@ -5122,7 +5130,7 @@ if(window.ResizeObserver){
     const chk=e.target.closest('.areachk'); if(chk){const a=curExareas().find(a=>a.name===chk.dataset.name);if(a){a.on=chk.checked;saveAreas();render();}}});
 
   document.addEventListener('click',e=>{
-    if(markClick(e))return;  // ★・非表示・戻す(listrows.py)
+    if(markClick(e)||villaClick(e))return;  // ★・非表示・戻す(listrows.py)・別荘地の目印(villaview.py)
     const th=e.target.closest('th.col'); if(th){e.stopPropagation();openPopup(th.dataset.k,th);return;}
     const chip=e.target.closest('.colchip'); if(chip){e.stopPropagation();openPopup(chip.dataset.k,chip);return;}
     const sec=e.target.closest('h2.sec'); if(sec){const t=document.getElementById(sec.dataset.target);sec.classList.toggle('open');t.classList.toggle('open');return;}
@@ -5179,7 +5187,7 @@ def write_sources_md(path: Path, config: dict, results: list) -> None:
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-def write_csv_report(path: Path, results: list) -> None:
+def write_csv_report(path: Path, results: list, villa_dic=None) -> None:
     """Excel 用。UTF-8 with BOM（utf-8-sig）。所在地は全文保持。"""
     import csv
 
@@ -5187,7 +5195,7 @@ def write_csv_report(path: Path, results: list) -> None:
         w = csv.writer(f)
         w.writerow(["サイト", "市町", "種別", "種別根拠", "所在地", "価格(万円)", "土地面積(㎡)",
                     "坪単価(万円/坪)", "種別上限(万円)", "地目", "都市計画", "接道",
-                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(p10-p90)", "富士山可視度(最大)", "取得日"])
+                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(p10-p90)", "富士山可視度(最大)", "取得日", "別荘地"])
         for r in results:
             for p in r["props"]:
                 w.writerow([
@@ -5210,6 +5218,7 @@ def write_csv_report(path: Path, results: list) -> None:
                     _flag_text(p),
                     p["url"],
                     p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", "")), p.get("as_of") or p.get("last_seen") or "",  # 富士山可視度2列(fujimap連携B)と取得日
+                    villaview.csv_value(villa_dic, p),
                 ])
 
 

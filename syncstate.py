@@ -18,8 +18,9 @@ const LS_TAB='akiyawatch_tab', LS_PRICE='akiyawatch_price';
 const LS_AREA_FILTER='akiyawatch_area', LS_HIDDEN='akiyawatch_hidden';
 const LS_FAV='akiyawatch_fav', LS_EXAREAS='akiyawatch_exareas';
 const LS_OLD_EXAREAS='akiya.exareas.v2';
+const LS_VILLA='akiyawatch_villa';
 const SYNC_ITEMS=[['tab',LS_TAB],['price',LS_PRICE],['area',LS_AREA_FILTER],['hidden',LS_HIDDEN],
-  ['fav',LS_FAV],['exareas',LS_EXAREAS]];   // 状態APIの項目名と端末のキー
+  ['fav',LS_FAV],['exareas',LS_EXAREAS],['villa',LS_VILLA]];   // 状態APIの項目名と端末のキー
 const MEM=new Map();  // 端末に書けなかった値（容量超過）。有る間はこちらを読むので同じ動きが続く
 function lsRaw(k){if(MEM.has(k))return MEM.get(k);try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsGet(k,def){try{const v=JSON.parse(lsRaw(k));return v==null?def:v;}catch(e){return def;}}
@@ -120,7 +121,11 @@ function scheduleSync(){
 // 「サーバに無いキー＝ローカルを維持」という syncPull 側の意味論と対で、null でサーバの値を消さない。
 function buildStatePayload(p){
   const out={v:1};
-  SYNC_ITEMS.forEach(([n,k])=>{const val=p.items[n]?p.items[n].val:lsGet(k,null);if(val!=null)out[n]=val;});
+  SYNC_ITEMS.forEach(([n,k])=>{
+    let val=p.items[n]?p.items[n].val:lsGet(k,null);
+    if(n==='villa'&&!Object.keys(val=villaValues(val)).length)val=null;   // 壊れた値は送らない
+    if(val!=null)out[n]=val;
+  });
   return out;
 }
 function fetchWithTimeout(url,opts,ms){
@@ -208,7 +213,8 @@ async function syncPull(){
       // 未送信の項目は手元の値を保ち、この後に送る。
       // (丸ごと「サーバ優先 or ローカルpush」の二択だと、触っていない項目まで巻き添えで失われる)
       const p=readPend();
-      SYNC_ITEMS.forEach(([n,k])=>{if(st[n]!=null&&!p.items[n])lsSaveRaw(k,st[n]);});
+      SYNC_ITEMS.forEach(([n,k])=>{if(n!=='villa'&&st[n]!=null&&!p.items[n])lsSaveRaw(k,st[n]);});
+      if(!p.items.villa)mergeVilla(st.villa);
       reloadAllStateFromLocalStorage();
       setSyncStatus('synced');
       // マージ後の端末は全項目が揃っている(サーバ由来+ローカル由来)ため、

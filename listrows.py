@@ -60,7 +60,7 @@ function snapOf(d){
 function marked(map,d){return keysOf(d).some(k=>map.has(k));}
 // 今のタブと条件で出る掲載から行の状態を作る。出る掲載が無ければ null（行を出さない）
 function rowState(g){
-  const passing=g.listings.filter(passFilters);
+  const passing=villaHides(g)?[]:g.listings.filter(passFilters);   // 別荘地の行は丸ごと隠す(villaview.py)
   if(!passing.length)return null;
   const shown=passing[0];
   const recent=passing.find(d=>d.days_ago!=null&&d.days_ago<=CONFIG.newWindowDays)||shown;  // 新着の欄の表示

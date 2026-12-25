@@ -45,7 +45,7 @@ function inTabBucket(d,tab){
 // リストの中身で吸収する。どのエリアを入れるかは利用者がタブごとに選ぶ）。
 function excludedByArea(d){
   const loc=d.loc||'', name=d.hd||'';   // hd は LIFULL売買の掲載名だけ
-  return curExareas().some(a=>a.on&&a.name&&(loc.includes(a.name)||name.includes(a.name)));
+  return curExareas().some(a=>a.on&&a.name&&(loc.includes(a.name)||name.includes(a.name))&&!villaFreed(a.name));
 }
 // お気に入り/非表示のスナップショットはtabを持たない旧形式で保存されている場合があるため、
 // その場合だけ互換維持として全タブに表示する（tabがあれば inTabBucket と同じ判定）。
