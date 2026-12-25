@@ -52,10 +52,10 @@ def judged(villa, dic, field, text, machi="函南町", location="函南町平井
     return villa.level(dic, record), record
 
 
-def not_as(villa, dic, texts, expected="確定"):
+def not_as(villa, dic, texts, expected="確定", **place):
     """見出しと説明の両方で見て、level が expected にならなかった物を返す。"""
     return [(field, text, level) for text in texts for field in FIELDS
-            for level in [judged(villa, dic, field, text)[0]] if level != expected]
+            for level in [judged(villa, dic, field, text, **place)[0]] if level != expected]
 
 
 def confirmed_among(villa, dic, texts):
@@ -758,7 +758,8 @@ def test_names_only_confirmed(villa, syn, machi, description, official):
 # L8-8: 「名前＋分譲地＋種別」は C にしない。
 @pytest.mark.parametrize("word", ["中古戸建", "売戸建", "売地", "土地"])
 def test_bunjochi_type_is_not_c(villa, syn, word):
-    record = make(villa, syn, headline=NAME + "分譲地" + word)
+    # HO06 V3: 大字が一致しない所在地では、今も不明
+    record = make(villa, syn, location="函南町丹那", headline=NAME + "分譲地" + word)
     assert villa.level(syn, record) == "不明", record["villa"]
 
 
@@ -985,7 +986,8 @@ def test_person_in_modifier(villa, syn, phrase):
     NAME + "別荘地で過ごす、南向きの戸建",
 ])
 def test_left_unknown(villa, syn, text):
-    assert not_as(villa, syn, [text], "不明") == []
+    # HO06 V3: 大字が一致しない所在地では、今も不明
+    assert not_as(villa, syn, [text], "不明", location="函南町丹那") == []
 
 
 # L12-5: 飾りの言葉が前に付いた「別荘地で過ごす」も確定にしない。
