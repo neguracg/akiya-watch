@@ -16,7 +16,7 @@ def embed(p: dict) -> dict:
     return {"al": p["aliases"]} if p.get("aliases") else {}
 
 
-# keysOf・rowState が使う passFilters・inTabBucket・normLoc は _FILTER_JS 側の関数（巻き上げで呼べる）
+# 使う passFilters・normLoc（_FILTER_JS）と inListBucket（tabstate.py）は関数なので巻き上げで呼べる
 JS = r"""
 // ---- 行（群）: 所在地+面積+価格が一致する掲載。listings は報告の順（先頭が今までの代表）----
 // daysAgo = 群の中の最小のfirst_seen経過日数（重複掲載のどれかが直近なら群ごと新着扱い）。
@@ -75,7 +75,7 @@ function markedViews(map){
   map.forEach((snap,key)=>{
     const live=LIVE.get(key);
     if(live){
-      const d=live.find(x=>inTabBucket(x,S.tab));
+      const d=live.find(x=>inListBucket(x,S.tab));
       if(d&&!seen.has(d)){seen.add(d);out.push(rowView(GROUP_OF.get(d),d,marked(FAVOR,d)));}
     } else if(snap&&inTabBucketOrUntagged(snap,S.tab)){
       // snapshotのdays_agoは保存時点の値のまま古びるため持たず、新着扱いにはしない(daysAgo:null)。
@@ -86,7 +86,7 @@ function markedViews(map){
 }
 // 別のタブの「今までの代表」の印だけで隠れている行は、このタブの非表示の欄にも出して戻せるようにする
 function otherTabHiders(states){
-  return states.filter(s=>!inTabBucket(s.spots[0],S.tab)&&marked(HIDDEN,s.spots[0])
+  return states.filter(s=>!inListBucket(s.spots[0],S.tab)&&marked(HIDDEN,s.spots[0])
       &&!s.spots.slice(1).some(d=>marked(HIDDEN,d)))
     .map(s=>rowView(s.g,s.spots[0],marked(FAVOR,s.spots[0])));
 }

@@ -6,8 +6,26 @@
 JS は watch の _FILTER_JS より前に連結する。LS_*・lsGet・lsSave と画面の状態 S は呼び先の時点で使える。
 価格の保存は既存の項目名（min・maxSarachi…）を残し、タブ別の下限（minSarachi…）を足す。
 除外エリアの照合もここ（タブごとの条件）。LIFULL売買だけは掲載名も見る（契約 P8-1）。
+キャンプ用の収集先の家付きのうち filters.house_towns の市町の物は、家付き土地の一覧にも出す（契約 P5・P6の6）。
 """
 from urllib.parse import urlsplit
+
+from shubetsu import HOUSE_SHUBETSU
+
+
+def house_towns(filters: dict) -> list:
+    """設定の市町名。無い・空・配列でない時は空（今と全く同じ）。"""
+    towns = filters.get("house_towns")
+    return [t for t in towns if isinstance(t, str) and t] if isinstance(towns, list) else []
+
+
+def log_unknown_towns(results: list, filters: dict, log) -> None:
+    """市町が読めず家付き土地に出せない件数を巡回のログに出す（設定がある時だけ）。"""
+    if not house_towns(filters):
+        return
+    count = sum(1 for r in results if r.get("tab") == "camp"
+                for p in r["props"] if p.get("shubetsu") in HOUSE_SHUBETSU and not p.get("machi"))
+    log.info(f"市町が読めず、家付き土地に出さないキャンプ用の収集先の家付き: {count}件")
 
 
 def embed(p: dict) -> dict:
@@ -47,9 +65,15 @@ function excludedByArea(d){
   const loc=d.loc||'', name=d.hd||'';   // hd は LIFULL売買の掲載名だけ
   return curExareas().some(a=>a.on&&a.name&&(loc.includes(a.name)||name.includes(a.name))&&!villaFreed(a.name));
 }
+// 一覧・新着・件数・お気に入り・非表示・掲載サイトの候補の所属。inTabBucket に、キャンプ用の収集先の
+// 対象市町の家付き(CONFIG.houseTowns)を家付き土地にも足す。NGログ・消滅・サマリは inTabBucket のまま。
+function inListBucket(d,tab){
+  if(inTabBucket(d,tab))return true;
+  return tab==='ie'&&d.tab==='camp'&&HOUSE_TYPES.has(d.shubetsu)&&(CONFIG.houseTowns||[]).includes(d.machi);
+}
 // お気に入り/非表示のスナップショットはtabを持たない旧形式で保存されている場合があるため、
-// その場合だけ互換維持として全タブに表示する（tabがあれば inTabBucket と同じ判定）。
-function inTabBucketOrUntagged(d,tab){return d.tab==null?true:inTabBucket(d,tab);}
+// その場合だけ互換維持として全タブに表示する（tabがあれば inListBucket と同じ判定）。
+function inTabBucketOrUntagged(d,tab){return d.tab==null?true:inListBucket(d,tab);}
 
 // ---- 状態 ----
 // 列の絞り込み(cf)と価格の下限(priceMin)はタブごと。並べ替えは全タブ共通。S.cf・S.priceMin は今のタブの分を指す。

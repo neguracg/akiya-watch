@@ -3756,6 +3756,7 @@ def run(dry_run: bool = False, only: str = "") -> int:
             f"（only={only!r} dry_run={dry_run}）。本番成果物は変更しない。"
         )
     results, disappeared = carryover.finish(results, disappeared, sites, today, {"home": filters, "camp": camp_filters, "rent": rent_filters})
+    tabstate.log_unknown_towns(results, filters, log)
     emit_reports(results, config, filters, disappeared, dry_run, preview=preview)
 
     bad =sum(1 for r in results if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))
@@ -4095,7 +4096,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         "cautionBase": filters.get("caution_keywords", []),
         "interestRent": rent_over.get("interest_keywords", []),
         "cautionRent": rent_over.get("caution_keywords", []),
-        "newWindowDays": NEW_WINDOW_DAYS, "villa": villaview.config(filters),
+        "newWindowDays": NEW_WINDOW_DAYS, "villa": villaview.config(filters), "houseTowns": tabstate.house_towns(filters),
     }, ensure_ascii=False).replace("</", "<\\/")
 
     H = ["<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'>",
@@ -4561,7 +4562,7 @@ function filterValue(k,d){return k==='site'?shortSite(d.site):d[k];}
 // colsFor(tab)から呼ぶ。inTabBucketは関数宣言でホイストされるため、テキスト上の定義位置が
 // このあとでも呼び出し時点（render時）には問題なく参照できる）。
 function siteOptsForTab(tab){
-  return [...new Set(DATA.filter(d=>inTabBucket(d,tab)).map(d=>shortSite(d.site)))].sort();
+  return [...new Set(DATA.filter(d=>inListBucket(d,tab)).map(d=>shortSite(d.site)))].sort();
 }
 // タブ別の列定義。rentタブは坪単価・建築可否・地目を出さず、間取り・築年を出す。
 function colsFor(tab){
@@ -4679,7 +4680,7 @@ buildGroups();  // 行のまとめ方（所在地+面積+価格）と表示す�
 
 // ---- フィルタ ----
 function passFilters(d){
-  if(!inTabBucket(d,S.tab)||!passRooms(d))return false;  // passRoomsは賃貸の部屋数下限(CONFIG.rentRoomsMin。間取り不明は通す)
+  if(!inListBucket(d,S.tab)||!passRooms(d))return false;  // passRoomsは賃貸の部屋数下限(CONFIG.rentRoomsMin。間取り不明は通す)
   // 駐車場は住居ではなく月額数千円のため、混ぜると「安い順」の上位を占めて
   // 住む物件が埋もれる。既定で隠し、種別フィルタで明示的にチェックすれば出す。
   if(S.tab==='rent'&&d.shubetsu==='駐車場'){
