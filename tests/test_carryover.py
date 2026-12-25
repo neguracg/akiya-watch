@@ -360,11 +360,11 @@ def test_csv_existing_columns_are_unchanged(make_world, stale):
 
 @pytest.mark.parametrize("stale", [None, 7])
 def test_csv_last_column_is_fetch_date_for_today(make_world, stale):
-    """D8: 最後の列「取得日」を足し、当日分は実行日。"""
+    """D8: 列「取得日」を足し、当日分は実行日。後ろは R13 の「別荘地」（契約P7-1）。"""
     w = make_world([site("s_a", "甲社")], stale)
     r = w.run(s_a=ok(item("g1")))
-    assert r.csv_header == OLD_HEADER + ["取得日"]
-    assert [len(row) for row in r.csv_rows] == [22]
+    assert r.csv_header == OLD_HEADER + ["取得日", "別荘地"]
+    assert [len(row) for row in r.csv_rows] == [23]
     assert _same_day(r.csv_rows[0][21], w.today.isoformat())
 
 
@@ -374,7 +374,7 @@ def test_csv_carried_row_has_saved_date(make_world):
     w.run(s_a=ok(item("g1")), s_b=ok(item("b1", LOC3)))
     w.age("s_a", 4)
     r = w.run(s_a=failed())
-    assert r.csv_header == OLD_HEADER + ["取得日"]
+    assert r.csv_header == OLD_HEADER + ["取得日", "別荘地"]
     by_site = {row[0]: row for row in r.csv_rows}
     assert by_site["甲社"][:21] == _old_values(w.days_ago(24))
     assert _same_day(by_site["甲社"][21], w.days_ago(4))
