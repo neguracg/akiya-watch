@@ -168,7 +168,7 @@ def test_short_page_is_done_when_the_declared_count_is_reached():
 
 def test_shortfall_from_a_short_last_page_only_is_done():
     out = _walk_pages(SIZED, _ids(0, 20), _ids(20, 24), declared=25)
-    assert (out.state, out.raw, out.declared) == (fs.DONE, 24, 25)
+    assert (out.state, out.raw, out.declared) == (fs.LIMITED, 24, 25)   # 契約M1
 
 
 def test_duplicate_cards_on_a_full_page_count_as_shown():
