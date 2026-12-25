@@ -2,14 +2,16 @@
 
 # @owns 端末の保存の読み書きと状態APIとの同期（利用者キー・未送信の印・送信の順）
 
-契約の正本: docs/tasks/20261225_r13_contract.md の P3・P7の3〜5・8。
+契約の正本: docs/tasks/20261225_r13_contract.md の P3・P7の3〜5・8・P9。
 JS は watch の _FILTER_JS より前に連結する（利用者の切り替えの消去と未送信分の戻しを、画面が
 保存を読むより先に行うため）。reloadAllStateFromLocalStorage が使う S・HIDDEN 等は呼ぶ時点で使える。
 状態API は PUT の内容で全体を置き換える。API は変えない。
 
-未送信の印: akiyawatch_pending_<利用者キー> = {seq, unsure, flying, items:{項目名:{v:版, val:値}}}
+未送信の印: akiyawatch_pending_<利用者キー> = {seq, unsure, flying, items:{項目名:{v:版, val:値, base:元の値}}}
   seq=使った最大の版（項目を消しても戻さない）/ unsure=結果の分からない送信があった /
   flying=送信を始めて結果を受け取っていない（画面が落ちた後は unsure として扱う）
+  base=最初の未送信の操作の直前に画面が使っていた値。サーバの値を受け取ったら base→val の差分だけを
+  サーバの値へ当てる（merge3）。利用者が触っていない物を、手元の古い値や既定値で置き換えないため。
 """
 
 JS = r"""
@@ -81,11 +83,57 @@ function readPend(){
 }
 function writePend(p){lsSaveRaw(pendKey(),p);}
 function hasPending(p){return Object.keys(p.items).length>0;}
-function markPending(name,val){
-  const p=readPend();
+// prev=この操作の直前に画面が使っていた値
+function markPending(name,val,prev){
+  const p=readPend(), old=p.items[name];
   p.seq=Math.max(p.seq+1,Date.now());   // 保存が壊れても版が戻らない
-  p.items[name]={v:p.seq,val:val};
+  // 元の値は最初の未送信の操作の時の物を持ち続ける。元の値の無い控えには後から付けない（足すだけの扱い）
+  let base=old?old.base:prev;
+  // 送った値が届いたかもしれない間に戻す操作をした時は、戻した事も差分に残す
+  if(old&&base!==undefined&&(p.unsure||p.flying))base=merge3(val,prev,base);
+  p.items[name]={v:p.seq,val:val,base:base};
   writePend(p);
+}
+
+// ---- 3方向の突き合わせ ----
+// 元の値 base → 手元の値 mine で変わった所だけを theirs へ当てる。並び（★・非表示・除外エリア）は
+// 名前ごと、まとまりは項目ごと。同じ所を両方で変えていれば手元が勝つ。theirs に無い所は手元の値。
+// base が無い時は、並びは手元にある物を足すだけ（何も消さない）、ほかは手元の値。
+const sameValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const isGroup=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function merge3(base,mine,theirs){
+  if(theirs===undefined)return mine;
+  if(mine===undefined)return theirs;
+  if(Array.isArray(mine)&&Array.isArray(theirs)){
+    const byName=a=>new Map((Array.isArray(a)?a:[]).filter(e=>e).map(e=>[e.bdk||e.name,e]));
+    const b=byName(base), m=byName(mine), out=byName(theirs);
+    b.forEach((e,k)=>{if(!m.has(k))out.delete(k);});
+    m.forEach((e,k)=>{if(base===undefined?!out.has(k):!sameValue(b.get(k),e))out.set(k,e);});
+    return [...out.values()];
+  }
+  if(isGroup(mine)&&isGroup(theirs)){
+    const out={};
+    Object.keys(Object.assign({},theirs,mine)).forEach(k=>{out[k]=merge3(base&&base[k],mine[k],theirs[k]);});
+    return out;
+  }
+  return base!==undefined&&sameValue(base,mine)?theirs:mine;
+}
+// サーバの値を、画面が使う値の形にする（読み方は端末の保存の復元と同じ）。読めなければ undefined
+function serverValue(name,v){
+  if(name==='price'){const s=defState();restorePrice(v,s);return priceValue(s);}
+  if(name==='area'){const s=defState();restoreArea(v,s);return areaValue(s);}
+  if(name==='hidden'||name==='fav')return kvList(kvMap(v));
+  if(name==='exareas')   // 配列1本の旧い形は loadExareas と同じく売買3タブへ
+    return normalizeExareasByTab(Array.isArray(v)?{sarachi:v,ie:v,camp:v,rent:[]}:v);
+  if(name==='villa')return villaValues(v);
+  return isTab(v)?v:undefined;
+}
+// 画面が今使っている値（項目名→JSON）。値が変わらない保存を未送信にせず、差分の元の値にする
+let SHOWN={};
+function noteShown(){
+  const now={tab:S.tab,price:priceValue(S),area:areaValue(S),hidden:kvList(HIDDEN),fav:kvList(FAVOR),
+    exareas:EXAREAS,villa:villaValues(lsGet(LS_VILLA,null))};
+  Object.keys(now).forEach(n=>{SHOWN[n]=JSON.stringify(now[n]);});
 }
 // 読み込みの最初: 未送信の値を手元の値にする。結果を受け取らないまま落ちた送信は「結果不明」
 if(UKEY){
@@ -95,10 +143,15 @@ if(UKEY){
 }
 // 呼び出し側（お気に入り/非表示/条件）は lsSave を使えば自動で同期対象になる。
 function lsSave(k,v){
-  const changed=lsRaw(k)!==JSON.stringify(v);
   lsSaveRaw(k,v);
   const item=SYNC_ITEMS.find(([n,key])=>key===k);
-  if(UKEY&&item&&changed)markPending(item[0],v);
+  if(UKEY&&item){
+    const name=item[0], now=JSON.stringify(v), before=SHOWN[name];
+    if(before!==now){
+      markPending(name,v,before===undefined?undefined:JSON.parse(before));
+      SHOWN[name]=now;
+    }
+  }
   scheduleSync();
 }
 
@@ -136,7 +189,7 @@ function fetchWithTimeout(url,opts,ms){
 }
 function send(keepalive){
   const p=readPend(), body=JSON.stringify({state:buildStatePayload(p)});
-  const s={body,keepalive,overlapped:FLYING.length>0,vers:Object.entries(p.items).map(([n,it])=>[n,it.v])};
+  const s={body,keepalive,overlapped:FLYING.length>0,vers:Object.entries(p.items).map(([n,it])=>[n,it.v,it.val])};
   // 重なった送信は届く順が分からない。どちらの成功も「確かに届いた」に数えない
   if(s.overlapped){FLYING.forEach(f=>{f.overlapped=true;});p.unsure=true;}
   FLYING.push(s);
@@ -161,7 +214,10 @@ function sent(s,result){
   if(result==='ok'){
     if(s.overlapped)confirm=true;
     else if(p.unsure){p.unsure=false;confirm=true;}
-    else s.vers.forEach(([n,v])=>{if(p.items[n]&&p.items[n].v===v)delete p.items[n];});
+    else s.vers.forEach(([n,v,val])=>{   // 確かに届いた。送信中に次の操作があれば、元の値を届いた値へ進める
+      const it=p.items[n]; if(!it)return;
+      if(it.v===v)delete p.items[n]; else it.base=val;
+    });
   }
   if(!hasPending(p))p.unsure=confirm=false;
   p.flying=FLYING.length>0&&hasPending(p);
@@ -192,10 +248,30 @@ function reloadAllStateFromLocalStorage(){
   applyStateToControls();
   updateTabUI();
   render();
+  noteShown();
+}
+// サーバの値を端末へ。未送信でない項目はサーバの値のまま、未送信の項目は差分だけをサーバの値へ当てる
+function applyServer(st){
+  const p=readPend();
+  SYNC_ITEMS.forEach(([n,k])=>{
+    if(st[n]==null)return;   // サーバに無い項目は手元の値のまま
+    const it=p.items[n];
+    if(!it){if(n!=='villa')lsSaveRaw(k,st[n]);return;}
+    const theirs=serverValue(n,st[n]), val=merge3(it.base,it.val,theirs);
+    // 元の値は受け取ったサーバの値にする。結果不明の間は、後から届く古い送信で戻されても
+    // 同じ差分をもう一度当てられるように、差分を保つ元の値にする
+    if(!p.unsure)it.base=theirs;
+    else if(it.base!==undefined)it.base=merge3(it.val,it.base,val);
+    it.val=val;
+    lsSaveRaw(k,val);
+  });
+  if(hasPending(p))writePend(p);
+  if(!p.items.villa)mergeVilla(st.villa);
 }
 async function syncPull(){
   if(!UKEY)return;
   setSyncStatus('syncing');
+  noteShown();   // 最初の await より前＝利用者の操作より前に、画面が使っている値を控える
   try{
     const res=await fetchWithTimeout(SYNC_API+'/state/'+encodeURIComponent(UKEY),{method:'GET'},8000);
     if(res.status===404){setSyncStatus('unregistered');return;} // 未知キー→同期を諦める(PULLEDは立てない=push禁止のまま)
@@ -210,11 +286,9 @@ async function syncPull(){
     PULLED=true;
     if(hasContent){
       // 項目ごとのマージ: サーバに値がある(非null)項目はサーバ優先で端末へ書き戻す。
-      // 未送信の項目は手元の値を保ち、この後に送る。
+      // 未送信の項目は手元の差分をサーバの値へ当て、この後に送る。
       // (丸ごと「サーバ優先 or ローカルpush」の二択だと、触っていない項目まで巻き添えで失われる)
-      const p=readPend();
-      SYNC_ITEMS.forEach(([n,k])=>{if(n!=='villa'&&st[n]!=null&&!p.items[n])lsSaveRaw(k,st[n]);});
-      if(!p.items.villa)mergeVilla(st.villa);
+      applyServer(st);
       reloadAllStateFromLocalStorage();
       setSyncStatus('synced');
       // マージ後の端末は全項目が揃っている(サーバ由来+ローカル由来)ため、
