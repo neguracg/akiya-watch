@@ -370,12 +370,24 @@ def test_return_code(monkeypatch, tmp_path, kinds, rc):
     assert run(env)["rc"] == rc
 
 
-# C7: 起動部は exit_code で読み替える
-def test_main_block_uses_exit_code():
+# C7・HO06 T1: main は run の結果を exit_code で読み替えて返し、起動部はその値で終了する
+def test_main_block_uses_exit_code(monkeypatch, tmp_path):
+    for kinds, code in ((["done"], 0), (["done", "failed"], 10), (["failed"], 20)):
+        folder = tmp_path / str(code)
+        folder.mkdir()
+        with monkeypatch.context() as patch:
+            setup(patch, folder, {kind: outcome(kind) for kind in kinds})
+            assert watch.main([]) == code, kinds
+
+    def bypass(*a, **k):
+        raise AssertionError("起動部が main を通らずに実行した")
+
     tree = ast.parse((ROOT / "watch.py").read_text(encoding="utf-8"))
-    main = next(n for n in tree.body if isinstance(n, ast.If) and "__main__" in ast.dump(n.test))
-    called = {getattr(n.func, "attr", getattr(n.func, "id", "")) for n in ast.walk(main) if isinstance(n, ast.Call)}
-    assert "exit_code" in called
+    block = next(n for n in tree.body if isinstance(n, ast.If) and "__main__" in ast.dump(n.test))
+    names = {**vars(watch), "__name__": "__main__", "main": lambda *a, **k: 37, "run": bypass, "rebuild": bypass}
+    with pytest.raises(SystemExit) as stopped:     # 起動部の本体だけを、main を差し替えて実行する
+        exec(compile(ast.Module(body=block.body, type_ignores=[]), "watch.py", "exec"), names)
+    assert stopped.value.code == 37
 
 
 # ------------------------------------------------------------------ C8 保存の失敗・壊れた記録
