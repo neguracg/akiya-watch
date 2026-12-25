@@ -3,6 +3,7 @@
 # @owns 物件が別荘地の中にあるかの判定
 
 契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L13 が先の項より優先。L13-8 まで）。設計: 20261225_villa_filter_design.md。
+説明欄（カードの説明の要素）は docs/tasks/20261226_ho06_contract.md の Q・V。
 確定は「許す形」（A=_address_head＋_A_TAIL、B=_affirms、C=_C_TAIL）に当てはまる時だけ。打ち消し語の一覧（N の節）は、
 確定でない名前を N と「名前だけ」に分けるためにあり、そこに無い言い回しが確定になる事は無い。
 保存するのは id・根拠の種類・欄・辞書の版だけで、原文の引用は持たない。
@@ -63,6 +64,7 @@ _NAME_CHAR = re.compile(r"[一-龠々ヶァ-ヺーんA-Za-z0-9]")   # ひらが�
 _JOINTS = set("県郡字")   # 漢字でも、これが直前なら別の名前の一部ではない
 _PREFECTURE = r"(?:静岡県|神奈川県|山梨県)?(?:[一-龠]{1,3}郡)?"
 _LEAD_WORDS = re.compile(r"^(?:本物件は|当物件は|物件は|こちらは)")
+_SETTING = re.compile(r"^(?:自然豊かな|緑豊かな|閑静な)")   # 説明欄だけ、住所の前に1つ（契約Q3-b・V4）
 
 
 def _joins(before: str) -> bool:
@@ -168,13 +170,29 @@ _THIS_PROPERTY = re.compile("内?" + _VERB + r"(?:本|当)物件は")
 _DOUBT = re.compile(r"と思われ|かは|区域外|買取|取り?揃え|取り?扱|多数|お探し|お悩み|募集|ご紹介|弊社|当社")
 
 
-def _lead_is_address(before: str, dic, machi: str, towns) -> bool:
+# ---- 説明欄（契約Q3・Q4・V4・V8）。ここの形は説明欄にだけ足す。所在地・見出し・説明（カード全文）には使わない
+_COMMENT = "説明欄"
+_LOCATED = re.compile(r"に所在(?=する|します)")   # 「に位置する」と同じ。同じ字数で置き換えるので空白の位置はずれない
+_AREA_END = re.compile(   # 名前＋内の＋20字以内の修飾＋別荘地（です）で文が終わる
+    r"内の(?P<modifier>[^、,]{0,20}?)別荘地(?:です)?(?=$|" + _MARK_SET + r")")
+_QUOTE_OPEN = re.compile(r"[〇○]?[「『]")
+_PARTICLE_HEAD = r"(?:の|に|は|が|で|と|へ|を|も|や|か|まで|から|より|など|だけ)"
+# 欄の先頭の札「名前内」。丸（〇○）は後ろが助詞でない時だけ。○は飾りでもあるので、丸を先に分ける
+_QUOTE_CLOSE = re.compile(
+    r"(?:別荘地|分譲地)?内[」』](?:$|[〇○](?!" + _PARTICLE_HEAD + r")|(?![〇○])" + _MARK_SET + r")")
+# 欄のどこかにあれば、欄の全体を使わない（_DOUBT のほか）
+_OTHER_TALK = re.compile(
+    r"成約|売約|姉妹|(?:近隣|関連|類似)物件|(?:他の?|別の?|ほかの)物件|(?:最寄り|周辺)施設|事例|こちらも")
+
+
+def _lead_is_address(before: str, dic, machi: str, towns, rich=False) -> bool:
     """名前より前が、許す形（住所の頭・決まった言い方・「、」で終わる飾りの句）だけか。"""
     lead = _LEAD_SPLIT.split(before)[-1]
     cut = max(lead.rfind("、"), lead.rfind(","))
     if cut >= 0 and _BAD_PHRASE.search(lead[:cut]):
         return False
-    return _address_head(_LEAD_WORDS.sub("", lead[cut + 1:]), dic, machi, towns)
+    head = _LEAD_WORDS.sub("", lead[cut + 1:])
+    return _address_head(_SETTING.sub("", head) if rich else head, dic, machi, towns)
 
 
 # ---- 説明文の元の空白（L13）
@@ -208,21 +226,28 @@ def _opens(text: str, gap: int, gaps, dic, machi: str, towns) -> bool:
         for word in _words(text, gap, gaps))
 
 
-def _front(text: str, start: int, gaps, dic, machi: str, towns) -> bool:
+def _front(text: str, start: int, gaps, dic, machi: str, towns, rich=False) -> bool:
     """名前の前の条件（L9-1）。説明文は、元の空白から名前までがその条件に当てはまってもよい（L13-3）。"""
-    return _lead_is_address(text[:start], dic, machi, towns) or any(
-        gap <= start and _lead_is_address(text[gap:start], dic, machi, towns)
+    return _lead_is_address(text[:start], dic, machi, towns, rich) or any(
+        gap <= start and _lead_is_address(text[gap:start], dic, machi, towns, rich)
         and _opens(text, gap, gaps, dic, machi, towns) for gap in gaps)
 
 
 def _affirms(where: str, text: str, start: int, end: int, dic, machi: str, towns, gaps=frozenset()) -> bool:
-    """見出し・説明の名前の出現が、B の許す形に当てはまるか。"""
+    """見出し・説明・説明欄の名前の出現が、B の許す形に当てはまるか。"""
     sentence = _SENTENCE_END.split(text[:start])[-1] + _SENTENCE_END.split(text[start:])[0]
-    if _DOUBT.search(sentence) or not _front(text, start, gaps, dic, machi, towns):
+    if _DOUBT.search(sentence):
+        return False
+    if where == _COMMENT and _QUOTE_OPEN.fullmatch(text, 0, start) and _QUOTE_CLOSE.match(text, end):
+        return True   # 欄の先頭の札（Q3-d）。前は丸とかぎ括弧だけなので、住所の頭の条件は見ない
+    if not _front(text, start, gaps, dic, machi, towns, where == _COMMENT):
         return False
     pos = _SUFFIX.match(text, end).end()
     if (_CLOSED.match(text, pos) or _THIS_PROPERTY.match(text, pos)
             or (where == "見出し" and _HEADLINE_NAI.match(text, pos))):
+        return True
+    area = _AREA_END.match(text, pos) if where == _COMMENT else None
+    if area and not (_BAD_MODIFIER.search(area["modifier"]) or _FACILITY.search(area["modifier"])):
         return True
     for predicate in _TO_NOUN:
         found = predicate.match(text, pos)
@@ -392,6 +417,21 @@ def _town_names(dic, machi: str) -> tuple:
     return tuple(sorted(dic.towns | ({machi} - {""}), key=len, reverse=True))
 
 
+def _comment_confirmed(dic, comment, machi: str, towns) -> set:
+    """説明欄の文だけで確定になる id（契約Q2〜Q4）。市町が合わない id は含めない（不明を足さないため）。"""
+    text = _LOCATED.sub("に位置", _lines(comment))
+    if _DOUBT.search(text) or _OTHER_TALK.search(text):
+        return set()
+    gaps = _gaps(comment)
+    found = set()
+    for start, end, ids in _occurrences(dic, text):
+        if end - start <= 2 or not (_spaced(text, start, gaps) or _own_name(text[:start], dic, machi, towns)):
+            continue
+        if _basis(_COMMENT, text, start, end, dic, machi, towns, gaps) == "B":
+            found.update(i for i in ids if dic.areas[i]["status"] == _USED and machi in dic.areas[i]["towns"])
+    return found
+
+
 def judge(dic, *, machi, location, headline, description="", comment="") -> dict:
     """保存する3項目（villa・villa_dict・villa_unnamed）を返す。"""
     if dic.error:
@@ -413,6 +453,10 @@ def judge(dic, *, machi, location, headline, description="", comment="") -> dict
             for area_id in used:
                 if area_id not in best or _STRENGTH[basis] > _STRENGTH[best[area_id]["basis"]]:
                     best[area_id] = {"id": area_id, "basis": basis, "where": where}
+    # 説明欄から足すのは確定（B）だけ。A・B・C の付いた id は変えない（契約Q2）
+    for area_id in _comment_confirmed(dic, comment, machi, towns):
+        if best.get(area_id, {}).get("basis") not in ("A", "B", "C"):
+            best[area_id] = {"id": area_id, "basis": "B", "where": "説明"}
     return {
         "villa": [best[i] for i in sorted(best)],
         "villa_dict": dic.version,

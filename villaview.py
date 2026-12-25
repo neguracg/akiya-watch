@@ -2,7 +2,7 @@
 
 # @owns 画面の「別荘地を除く」切替（状態・件数・目印）と、判定の結果を記録・画面・CSVへ渡す形
 
-契約の正本: docs/tasks/20261225_r13_contract.md の P4・P7。判定そのものは villa.py だけが持ち、ここは呼ぶだけ。
+契約の正本: docs/tasks/20261225_r13_contract.md の P4・P7（説明欄は 20261226_ho06_contract.md の Q・V）。判定そのものは villa.py だけが持ち、ここは呼ぶだけ。
 辞書は run()・rebuild() の初めに1回読み、filters に載せて _make_record と報告へ渡す（attach）。
 辞書を載せていない filters では、何も足さない。説明文の引用は、記録にもページにも入れない。
 """
@@ -25,16 +25,18 @@ def attach(filters: dict, base_dir: Path) -> None:
 
 
 def comment_of(card, selector: str) -> str:
-    """カードの説明の要素の文字（契約Q1）。"""
-    raise NotImplementedError
+    """カードの説明の要素の文字（契約Q1・V5）。当たった要素を改行でつなぎ、要素の中の空白と<br>は半角空白にする。"""
+    texts = (" ".join(el.get_text(" ").split()) for el in card.select(selector))
+    return "\n".join(t for t in texts if t)
 
 
 def judged(filters: dict, machi, location, headline, description, comment="") -> dict:
-    """巡回した掲載に付ける3項目（所在地・見出し・カードの全文で判定する）。"""
+    """巡回した掲載に付ける3項目（所在地・見出し・カードの全文・説明欄で判定する）。"""
     dic = filters.get(KEY)
     if dic is None:
         return {}
-    return villa.judge(dic, machi=machi, location=location, headline=headline, description=description)
+    return villa.judge(dic, machi=machi, location=location, headline=headline, description=description,
+                       comment=comment)
 
 
 def csv_value(dic, p: dict) -> str:
