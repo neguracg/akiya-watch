@@ -1,4 +1,4 @@
-"""villa.py の「許す形だけが確定になる」試験（docs/tasks/20261225_r13_contract.md の L9-1〜6・L10-1〜5・L11-1〜4、L8-6〜8）。
+"""villa.py の「許す形だけが確定になる」試験（docs/tasks/20261225_r13_contract.md の L9-1〜6・L10-1〜5・L11-1〜4・L12-1〜5、L8-6〜8）。
 
 見る性質: 許す形（前・後ろ・名詞・終わり方）を1つでも外れた文は、打ち消し語の一覧に
 無い言い回しでも確定にならない。表は「1か所だけを外す」形で、ほかの軸は許す値を回す。
@@ -168,8 +168,8 @@ def test_noun_followed_by_something_else(villa, syn, tail):
 # L9-1 後ろ(ア): 修飾に句読点・「まで」「から」「へ」「は」「より」があるか、20字を超える。
 @pytest.mark.parametrize("modifier", [
     "温泉まで徒歩3分の", "駅から近い", "駅へ続く道沿いの", "眺望は抜群の", "相場より割安な",
-    "南向き、日当たり良好な", "南向き。おすすめの", MOD21,
-], ids=["まで", "から", "へ", "は", "より", "読点", "句点", "21字"])
+    "南向き。おすすめの", MOD21,
+], ids=["まで", "から", "へ", "は", "より", "句点", "21字"])
 def test_disallowed_modifier(villa, syn, modifier):
     assert len(MOD21) == 21
     texts = [NAME + p + modifier + n for p in SOME_PRED for n in SOME_NOUN]
@@ -760,3 +760,234 @@ def test_names_only_confirmed(villa, syn, machi, description, official):
 def test_bunjochi_type_is_not_c(villa, syn, word):
     record = make(villa, syn, headline=NAME + "分譲地" + word)
     assert villa.level(syn, record) == "不明", record["villa"]
+
+
+# ---------------------------------------------------------------- L12-1 述語の直後・修飾の「、」
+
+COMMA_PRED = ["内に位置する", "内にある", "内に建つ", "別荘地内にある", "に建つ", "に佇む"]
+COMMA_MOD = ["開放感あふれる眺望が魅力の", "自然豊かな環境に包まれた", "南向き、日当たり良好な"]
+
+
+def comma_forms(noun, end="", before="", name=NAME):
+    """述語の直後の「、」と、修飾の中の「、」の両方の形。"""
+    after = [before + name + p + "、" + m + noun + end for p in COMMA_PRED for m in COMMA_MOD]
+    inside = [before + name + p + "南向き、日当たり良好な" + noun + end for p in SOME_PRED]
+    return after + inside
+
+
+# L12-1: 種別のはっきりした名詞で文が終われば、「、」があっても確定。
+@pytest.mark.parametrize("noun", SPECIFIC_NOUNS)
+def test_comma_with_specific_noun(villa, syn, noun):
+    assert not_as(villa, syn, comma_forms(noun)) == []
+
+
+# L12-1: 名詞の後ろは、です・記号で終わってよい。
+@pytest.mark.parametrize("end", ["。", "です", "です。", "！", "。温泉付き"])
+def test_comma_form_sentence_endings(villa, syn, end):
+    assert not_as(villa, syn, comma_forms("戸建", end)) == []
+
+
+# L12-1: 契約に引いた実例の書き方（種辞書）。
+@pytest.mark.parametrize("machi,text", [
+    ("函南町", N + "内に位置する、開放感あふれる眺望が魅力の戸建"),
+    ("熱海市", "南熱海ガ丘別荘地内にある、自然豊かな環境に包まれた戸建"),
+])
+def test_comma_contract_examples(villa, seed, machi, text):
+    level, record = judged(villa, seed, "description", text, machi=machi, location=machi)
+    assert level == "確定", record["villa"]
+
+
+# L12-1: 種別のはっきりしない名詞は、「、」のある形では確定にしない。
+@pytest.mark.parametrize("noun", GENERIC_NOUNS + ["売土地", "古家付き土地"])
+def test_comma_with_generic_noun(villa, syn, noun):
+    assert confirmed_among(villa, syn, comma_forms(noun) + comma_forms(noun, "です")) == []
+
+
+# L12-1: 同じ形でも、名詞が物件でなければ確定にしない。
+@pytest.mark.parametrize("noun", [
+    "カフェ", "管理事務所", "温泉", "露天風呂", "不動産会社", "集会所", "ホテル", "公園", "商店",
+    "戸建専門の会社", "平屋風のレストラン", "ログハウス風の管理棟",
+])
+def test_comma_with_other_noun(villa, syn, noun):
+    assert confirmed_among(villa, syn, comma_forms(noun)) == []
+
+
+# L12-1: 文が名詞（＋です・記号）で終わらなければ確定にしない。
+@pytest.mark.parametrize("tail", [
+    "を販売する会社", "も掲載中", "で温泉付き", "、函南駅まで車10分", "の隣", "など", "を望む高台",
+    "に泊まれる宿", "480万円",
+])
+def test_comma_form_must_end_at_noun(villa, syn, tail):
+    assert confirmed_among(villa, syn, comma_forms("戸建", tail)) == []
+
+
+# L12-1・L9〜L11: 「、」を許しても、ほかの条件はそのまま掛かる。
+@pytest.mark.parametrize("rest", [
+    "内にある、向かいの戸建", "内に位置する、裏手の平屋", "内にある、当社管理の戸建",
+    "内にある、多数の戸建", "内にある、駅まで車5分の戸建", "内にある、熱海から近い戸建",
+    "内にある、相場より割安な戸建", "内にある、静かな戸建ではありません",
+    "内にある、静かな戸建です（区域外）", "内にある、古さは否めない戸建と思われがち",
+    "内にある、緑豊かで閑静な環境と抜群の眺望と温泉の権利をあわせ持つ戸建",
+])
+def test_comma_form_keeps_other_conditions(villa, syn, rest):
+    assert confirmed_among(villa, syn, [NAME + rest]) == []
+
+
+# 設計§2の原則（対象物件そのものが中にある根拠がある時だけ）: 比べる・たとえる話は確定にしない。
+@pytest.mark.parametrize("rest", [
+    "内の別荘と比べて、お得な戸建", "内に匹敵する、眺望の戸建", "内にあるような、静かな戸建",
+])
+def test_comma_form_comparison(villa, syn, rest):
+    assert confirmed_among(villa, syn, [NAME + rest]) == []
+
+
+# L12-1・L9-1: 主語が違う文は、同じ形でも確定にしない。
+@pytest.mark.parametrize("before", [
+    "当社は", "最寄りのスーパーは", "姉妹物件は", "本物件ではなく", "弟の家は", "向かいは",
+    "徒歩圏の", "参考にした成約事例は",
+])
+def test_comma_form_other_subject(villa, syn, before):
+    assert confirmed_among(villa, syn, comma_forms("戸建", before=before)) == []
+
+
+# ---------------------------------------------------------------- L12-2 述語＋本物件は／当物件は
+
+# L12-2: 「名前（＋別荘地）＋述語＋本物件は／当物件は」は B。
+@pytest.mark.parametrize("subject", ["本物件は", "当物件は"])
+@pytest.mark.parametrize("pred", ["に佇む", "に建つ", "にある", "に位置する",
+                                  "別荘地に佇む", "別荘地内に建つ"])
+def test_this_property_after_predicate(villa, syn, pred, subject):
+    text = NAME + pred + subject + "、土地面積238㎡建物面積88.09㎡の戸建"
+    for field in FIELDS:
+        level, record = judged(villa, syn, field, text)
+        assert level == "確定", (field, record["villa"])
+        assert [(v["id"], v["basis"]) for v in record["villa"]] == [("T001", "B")]
+
+
+# L12-2: 述語でない語、ほかの主語は確定にしない。
+@pytest.mark.parametrize("rest", [
+    "の近くに建つ本物件は", "を望む高台に建つ本物件は", "に隣接する本物件は", "まで車5分の本物件は",
+    "に建つ別荘は", "にあるカフェは", "に建つ当社は", "に建つ姉妹物件は", "にある管理事務所は",
+    "に建つ隣の物件は", "にある本物件の売主は", "にあると思われる本物件は",
+])
+def test_other_subject_after_predicate(villa, syn, rest):
+    text = NAME + rest + "、南向きの中古戸建です"
+    assert confirmed_among(villa, syn, [text]) == []
+
+
+# L12-2・L9〜L11: 本物件の形でも、ほかの条件はそのまま掛かる。
+@pytest.mark.parametrize("tail", [
+    "区域外の土地に建つ戸建", "当社売主の戸建", "多数の実績がある戸建", "区画内かは要確認の戸建",
+])
+def test_this_property_keeps_other_conditions(villa, syn, tail):
+    assert confirmed_among(villa, syn, [NAME + "に建つ本物件は、" + tail]) == []
+
+
+# L12-2・L9-1 前: 前の条件は同じ。
+@pytest.mark.parametrize("before", ["当社は", "姉妹物件は", "弟の家は"])
+def test_this_property_other_before(villa, syn, before):
+    text = before + NAME + "に建つ本物件は、南向きの中古戸建です"
+    assert confirmed_among(villa, syn, [text]) == []
+
+
+# ---------------------------------------------------------------- L12-3 名前の前の飾りの句
+
+# L12-3: 禁止の語を含まない「〜、」の句は、名前の前にあってよい。
+@pytest.mark.parametrize("phrase", [
+    "緑豊かで閑静な高台、", "眺望良好な南向き、", "陽当たり抜群の角地、",
+])
+def test_decorative_phrase_before_name(villa, syn, phrase):
+    texts = [phrase + NAME + "内の中古戸建です。", phrase + NAME + "内の土地",
+             phrase + NAME + "に建つ本物件は、南向きの中古戸建です"]
+    assert not_as(villa, syn, texts) == []
+
+
+# L12-3: 「平家建の」「戸建の」が直前に付く「別荘」は、種別のはっきりした物とみなす。
+@pytest.mark.parametrize("form", ["平家建の", "戸建の"])
+def test_decorated_villa_noun(villa, syn, form):
+    text = "緑豊かで閑静な高台、" + NAME + "別荘地内の温泉付き、" + form + "別荘です。"
+    assert not_as(villa, syn, [text]) == []
+
+
+# L12-3: 契約に引いた実例の書き方（種辞書）。
+def test_decorative_contract_example(villa, seed):
+    text = "緑豊かで閑静な高台、三井伊豆山別荘地内の温泉付き、平家建の別荘です。"
+    level, record = judged(villa, seed, "description", text, machi="熱海市", location="熱海市伊豆山")
+    assert level == "確定", record["villa"]
+
+
+# L12-3: 建物の形が直前に付かない「別荘」と、ほかのはっきりしない名詞は確定にしない。
+@pytest.mark.parametrize("noun", [
+    "別荘", "人気の別荘", "平家建の眺めの良い別荘", "平家建の住宅", "戸建の物件", "平家建の家",
+])
+def test_undecorated_villa_noun(villa, syn, noun):
+    text = "緑豊かで閑静な高台、" + NAME + "別荘地内の温泉付き、" + noun + "です。"
+    assert confirmed_among(villa, syn, [text]) == []
+
+
+# L12-3: 句に「は」「が」「も」「から」「まで」「へ」「分」「徒歩」「車」「近」「隣」「弊社」「当社」があれば不可。
+@pytest.mark.parametrize("word,phrase", [
+    ("は", "人気は抜群、"), ("が", "私たちが管理、"), ("も", "別荘も扱う、"),
+    ("から", "駅から遠い、"), ("まで", "駅まで遠い、"), ("へ", "熱海へ続く道、"),
+    ("分", "駅5分、"), ("徒歩", "徒歩圏、"), ("車", "車で楽々、"), ("近", "スーパー近く、"),
+    ("隣", "お隣、"), ("弊社", "弊社管理、"), ("当社", "当社売主、"),
+])
+def test_phrase_with_banned_word(villa, syn, word, phrase):
+    assert word in phrase
+    texts = [phrase + NAME + "内の中古戸建です。", phrase + NAME + "に建つ",
+             phrase + NAME + "内の中古戸建、南向き"]
+    assert confirmed_among(villa, syn, texts) == []
+
+
+# L12-3・L9-1・L7-2: ほかの物件や向かいの話は「飾りの句」ではない。
+@pytest.mark.parametrize("phrase", ["姉妹物件、", "他の物件、", "向かい、", "道を挟んで向かい、"])
+def test_phrase_about_another_property(villa, syn, phrase):
+    assert confirmed_among(villa, syn, [phrase + NAME + "内の中古戸建です。"]) == []
+
+
+# L12-3: 「、」で終わっていない言葉が前にある時は、今のとおり当てない。
+@pytest.mark.parametrize("phrase", ["緑豊かな高台", "静かな高台の先の", "閑静な高台の"])
+def test_phrase_without_comma(villa, syn, phrase):
+    assert confirmed_among(villa, syn, [phrase + NAME + "内の中古戸建です。"]) == []
+
+
+# L12-3: 飾りの句があっても、後ろの条件はそのまま掛かる。
+@pytest.mark.parametrize("rest", [
+    "内のカフェです。", "内の土地を高価買取中", "を望む高台の戸建です。", "に隣接する土地です。",
+    "内の管理事務所です。", "内の中古戸建ではありません。",
+])
+def test_phrase_keeps_other_conditions(villa, syn, rest):
+    assert confirmed_among(villa, syn, ["緑豊かで閑静な高台、" + NAME + rest]) == []
+
+
+# ---------------------------------------------------------------- L12-4 人・所有者を表す語
+
+# L12-4: 修飾に人・所有者を表す語があれば確定にしない。
+@pytest.mark.parametrize("phrase", [
+    "友人の", "管理人の", "知人の", "親戚の", "所有者の", "オーナーの", "売主の",
+])
+def test_person_in_modifier(villa, syn, phrase):
+    texts = [NAME + p + phrase + n + e for p in SOME_PRED for n in ("家", "別荘", "中古戸建", "平屋")
+             for e in ("", "です")]
+    texts += [NAME + "内にある、" + phrase + "戸建"]
+    assert confirmed_among(villa, syn, texts) == []
+
+
+# ---------------------------------------------------------------- L12-5 不明のまま
+
+# L12-5: 括弧の札だけ、「別荘地！」で始まるだけ、「別荘地で過ごす」は不明。
+@pytest.mark.parametrize("text", [
+    "【" + NAME + "】家庭菜園の楽しめる中古戸建",
+    "[" + NAME + "] 吹抜けと木の窓が魅力の住まい",
+    NAME + "別荘地！移築した古民家！",
+    NAME + "別荘地！中古戸建",
+    NAME + "別荘地で過ごす静かな時間",
+    NAME + "別荘地で過ごす、南向きの戸建",
+])
+def test_left_unknown(villa, syn, text):
+    assert not_as(villa, syn, [text], "不明") == []
+
+
+# L12-5: 飾りの言葉が前に付いた「別荘地で過ごす」も確定にしない。
+def test_spend_time_with_decoration(villa, syn):
+    assert confirmed_among(villa, syn, ["自然豊かな" + NAME + "別荘地で過ごす静かな時間"]) == []
