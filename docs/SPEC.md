@@ -399,7 +399,7 @@ urls.yaml(sites)
 | `u2_` | `parse_u2` | ページャ（`link[rel=next]`・最大8頁） | 1 |
 | `yamaichiba_` | `parse_yamaichiba` | 単一ページ＋詳細ページ補完（最大6件）。見出しを読めない記事は、リンク・価格・物件番号のどれかがあれば「読めない」 | 1 |
 | `sanrinbank_` | `parse_sanrinbank` | 全国トップだけ（所在地一致抽出。続きがあるので上限・範囲制限）。「物件No」が無くても所在地の欄がある行（リンクか価格の欄あり）は「読めない」。リンクの無い行も「読めない」（一覧のURLを物件のURLにしない） | 1 |
-| `resort_estate_` | `parse_resort_estate` | ページャ（`li.next`・最大12頁。2頁目以降はrobotsで不可＝上限・範囲制限）。一覧の直下の`/detail/`でないリンクは、物件番号か価格があれば「読めない」（`resortbukken_`と共通）。静岡県・山梨県などの県名の所在地は「」の外だけで判定し、市町村名（`municipality.py`）が無ければ「読めない」（別荘地名から市町は補わない）。県名の無いカードは本文で判定 | 2 |
+| `resort_estate_` | `parse_resort_estate` | ページャ（`li.next`・最大12頁。2頁目以降はrobotsで不可＝上限・範囲制限）。一覧の直下の`/detail/`でないリンクは、物件番号か価格があれば「読めない」（`resortbukken_`と共通）。県名の所在地は「」の外に市町村名（`municipality.py`）が無ければ「読めない」（別荘地名から市町は補わない。「山梨県境まで」のような文は所在地とみなさない）。市町の絞り込みは、静岡県は所在地の「」の外、それ以外と県名の所在地が無いカードは本文で判定 | 2 |
 | `izuhighland_` | `parse_izuhighland` | リンク監視型（価格・面積なし） | 1 |
 | `tokaiyajima_` | `parse_tokaiyajima` | ページャ（「»」のリンク・最大12頁） | 1 |
 | `resortbukken_` | `parse_resort_bukken` | ページャ（`li.next`・最大12頁）。所在地は本文の先頭から見て最初の市町村名（`municipality.py`）で始まる語とその次の語（無ければ「読めない」） | 3 |

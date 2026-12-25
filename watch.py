@@ -1635,11 +1635,11 @@ def _resort_estate_cards(soup, base_url, filter_keywords, filters, page=None):
         location = mloc.group(0) if mloc else ""
         pe = card.select_one(".price")
         price = parse_price_man(pe.get_text(" ", strip=True)) if pe else parse_price_man(card_text)
-        # 県名の所在地は「」の外だけで市町を判定し（説明文や別荘地名の字を使わない）、市町村名が無ければ「読めない」。
-        # 県名の無いカードと、市町村名のある山梨などのカードは本文で判定する
-        address = (location or "".join(re.findall(r"(?:山梨|神奈川)県\S*", card_text)[:1])).split("「")[0]
-        named = municipality.starts(address, _MACHI_NAMES)
-        hay = "" if address and not named else address if location else card_text
+        # 県名の所在地は「」の外に市町村名が無ければ「読めない」（「山梨県境まで」等の文は所在地でない）。他は静岡県は所在地、無ければ本文で判定
+        address = location or next((a for a in re.findall(r"[一-龠]{2,3}県\s*\S*", card_text)
+                                    if "県「" in "".join(a.split()) or municipality.starts(a, _MACHI_NAMES)), "")
+        named = municipality.starts(address.split("「")[0], _MACHI_NAMES)
+        hay = "" if address and not named else address.split("「")[0] if location else card_text
         if not page.want(filter_keywords, hay, named):
             continue
         dtype = "中古戸建" if re.search(r"\d\s*[SLDK]{1,4}\b|\dLDK", card_text) else "更地"
