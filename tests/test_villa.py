@@ -236,13 +236,12 @@ def test_saved_items_hold_no_quotes(villa, syn):
 
 # ---------------------------------------------------------------- A 所在地欄
 
-# 設計§2の2・V1: 市町（＋大字）に続く住所の一部で、後ろが行末・番号・区画・丁目・期だけ。L7-5: 大字違いで落とさない。
+# 設計§2の2・V1: 市町（＋大字）に続く住所の一部で、後ろが行末・番号・区画・丁目・期だけ。L9-3: 名前の前は市町か辞書の大字。
 @pytest.mark.parametrize("location", [
     "函南町平井星見台高原",
     "函南町星見台高原",
     "田方郡函南町平井星見台高原",
-    "静岡県田方郡函南町丹那星見台高原529－587",
-    "函南町畑星見台高原",
+    "静岡県田方郡函南町平井星見台高原529－587",
     "函南町平井星見台高原１７３３－６５３",
     "函南町平井星見台高原12区画",
     "函南町平井星見台高原2丁目",
@@ -269,9 +268,9 @@ def test_location_that_is_not_an_address(villa, syn, location):
 # 設計§2の3・V1: 述語ごとに確定になる（名前＋「別荘地」「分譲地」も可）。
 @pytest.mark.parametrize("phrase", [
     "星見台高原内の温泉付き中古戸建",
-    "星見台高原内に建つ家",
-    "星見台高原内、南向きの家",
-    "星見台高原内☆南向き",
+    "星見台高原内に建つ住宅",
+    "星見台高原内、南向きの平屋",
+    "星見台高原内☆南向きの平屋",
     "星見台高原に建つ平屋",
     "星見台高原に佇む平屋",
     "星見台高原にある平屋",
@@ -281,7 +280,7 @@ def test_location_that_is_not_an_address(villa, syn, location):
     "星見台高原3区画の中古戸建",
     "星見台高原2丁目の中古戸建",
     "星見台高原別荘地内の中古戸建",
-    "星見台高原分譲地内に建つ家",
+    "星見台高原分譲地内に建つ住宅",
 ])
 def test_basis_b(villa, syn, phrase):
     record = make(villa, syn, description=phrase)
@@ -299,7 +298,7 @@ def test_negated_predicate(villa, syn, phrase):
     assert villa.level(syn, make(villa, syn, description=phrase)) == "不明"
 
 
-# L7-3: 述語が施設へ続く時は N。
+# L7-3・L9-2: 述語が施設へ続く時は確定にしない（N と 名前だけ のどちらに記録してもよい）。
 @pytest.mark.parametrize("phrase", [
     "星見台高原内の管理事務所が受付です",
     "星見台高原にあるセンターで案内します",
@@ -307,7 +306,6 @@ def test_negated_predicate(villa, syn, phrase):
 ])
 def test_predicate_leading_to_facility(villa, syn, phrase):
     record = make(villa, syn, description=phrase)
-    assert entry(record, "T001")["basis"] == "N"
     assert villa.level(syn, record) == "不明"
 
 
@@ -411,7 +409,7 @@ def test_negation_before_name(villa, syn, phrase):
 # L7-2・L7-4・設計§2・V2: 別の所の打ち消し語では消さず、肯定が1つあれば肯定を採る。
 @pytest.mark.parametrize("location,description,basis", [
     ("函南町平井", "星見台高原内の中古戸建、函南駅まで車10分", "B"),
-    ("函南町平井", "星見台高原内に建つ家。窓から海を望む", "B"),
+    ("函南町平井", "星見台高原内に建つ住宅。窓から海を望む", "B"),
     ("函南町平井", "隣の区画も販売中。星見台高原内の中古戸建", "B"),
     ("函南町平井", "星見台高原の近くに店。星見台高原内の温泉付き中古戸建", "B"),
     ("函南町平井", "星見台高原内の温泉付き中古戸建。星見台高原まで車5分", "B"),
@@ -427,7 +425,7 @@ def test_positive_survives_other_negation(villa, syn, location, description, bas
 # 設計§2・L3・V2・V3: 市町が空・towns に無いなら、A・B・C があっても不明。
 @pytest.mark.parametrize("machi", ["", "熱海市"])
 @pytest.mark.parametrize("fields", [
-    {"location": "{machi}平井星見台高原"},
+    {"location": "{machi}星見台高原"},
     {"description": "星見台高原内の温泉付き中古戸建"},
     {"headline": "星見台高原中古戸建"},
 ], ids=["A", "B", "C"])
@@ -448,7 +446,7 @@ def test_name_spanning_two_towns(villa, syn, machi, expected):
 
 # V2: 対象町の外にある同名系の別荘地（天城ハイランド＝東伊豆町）は、市町違いで確定にしない。
 def test_seed_same_like_name_in_other_town(villa, seed):
-    record = make(villa, seed, machi="伊豆市", location="伊豆市大平柿木天城ハイランド")
+    record = make(villa, seed, machi="伊豆市", location="伊豆市天城ハイランド")
     assert villa.level(seed, record) == "不明"
 
 

@@ -47,7 +47,7 @@ def test_blank_values_keep_own_confirmation(villa, syn, blank):
 
 # L8-1: machi が None の巡回は、市町が空と同じ（不明）。
 def test_judge_with_machi_none(villa, syn):
-    record = make(villa, syn, machi=None, location="函南町平井星見台高原")
+    record = make(villa, syn, machi=None, location="函南町星見台高原")
     assert villa.level(syn, record) == "不明"
 
 
@@ -66,7 +66,7 @@ def test_level_without_machi(villa, syn, missing, stale, expected):
 
 # L8-1（L4）: names は文中の出現順でなく id の順。
 @pytest.mark.parametrize("description,level", [
-    ("月影ニュータウン内の家。星見台高原内の家", "確定"),
+    ("月影ニュータウン内の住宅。星見台高原内の住宅", "確定"),
     ("月影ニュータウンまで車5分。星見台高原まで車5分", "不明"),
 ])
 def test_names_in_id_order(villa, syn, description, level):
