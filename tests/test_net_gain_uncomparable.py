@@ -1,4 +1,4 @@
-"""独立試験の追補 AW-20261225-HO02 / 契約 M-d 裁定1〜3（以下「裁定N」）。合成データ。通信しない。
+"""独立試験の追補 AW-20261225-HO02 / 契約 M-d 裁定1〜6（以下「裁定N」）。物件は合成、大字の表は実物。通信しない。
 
 原文: docs/tasks/20261225_r13_contract.md M-d。固定済みの3ファイルは変えず、部品を借りる。
 """
@@ -8,7 +8,15 @@ import unicodedata
 
 import pytest
 
-from test_net_gain import NEW, NEW_PART, SAME, by_id, cat, count, field, item, match, ng, run
+import fujiview
+from test_net_gain import (NEW, NEW_PART, NOCMP, SAME, by_id, cat, count, field, item, match, ng,
+                           record, run, snap)
+
+
+@pytest.fixture(autouse=True)
+def real_oaza_table(monkeypatch):
+    """他の試験が差し替えた表を持ち越さず、実物の大字の表を読み直させる。"""
+    monkeypatch.setattr(fujiview, "_index_cache", None)
 
 
 def both_ways(**written):
@@ -172,3 +180,113 @@ def test_only_the_pair_within_existing_is_a_duplicate():
                 item("j", source="B", land=600.0)]
     rep = run([item("k", source="B")], existing)
     assert (cat(rep, "k"), match(rep, "k")) == (SAME, "k")
+
+
+# ---- 裁定4: 「字」より後ろを除くのは、前の部分がその市町の大字の時だけ --------
+
+def pair(town, left, right):
+    a, b = item("c1", town=town, oaza=left), item("e1", source="B", town=town, oaza=right)
+    return ng().classify(a, b), ng().classify(b, a)
+
+
+# 守る: 裁定4「平井字南谷下」は「平井」。前の部分の確認にも市町と文字の統一（裁定1）が効く。
+@pytest.mark.parametrize("town, written, plain", [
+    ("函南町", "平井字南谷下", "平井"), ("三島市", "川原ヶ谷字上", "川原ケ谷")])
+def test_koaza_is_cut_after_a_known_oaza(town, written, plain):
+    assert pair(town, written, plain) == (2, 2)
+
+
+def test_koaza_is_cut_when_town_has_county():
+    a = item("c1", town="静岡県田方郡函南町", oaza="平井字南谷下")
+    assert ng().classify(a, item("e1", source="B")) == 2
+
+
+# 守る: 裁定4「無ければそのまま（本字千本・十字は変えない）」。表はその市町のものを見る。
+@pytest.mark.parametrize("town, left, right", [
+    pytest.param("沼津市", "本字千本", "本字仲町", id="two-hon-aza-towns"),
+    pytest.param("沼津市", "本字千本", "本", id="hon-aza-is-not-cut"),
+    pytest.param("小田原市", "十字", "十", id="name-ending-in-aza"),
+    pytest.param("函南町", "架空台字上原", "架空台", id="not-in-table"),
+    pytest.param("三島市", "平井字上原", "平井", id="oaza-of-another-town"),
+])
+def test_aza_is_kept_without_a_known_oaza(town, left, right):
+    assert pair(town, left, right) == (None, None)
+
+
+@pytest.mark.parametrize("town, name", [("沼津市", "本字千本"), ("小田原市", "十字")])
+def test_names_containing_aza_stay_comparable(town, name):
+    assert pair(town, name, name) == (2, 2)
+
+
+# 守る: 裁定4は compare の束ねと照合でも同じ。別の「本字」の町は束ねず、当てない。
+def test_compare_keeps_hon_aza_towns_apart():
+    cands = [item("c1", town="沼津市", oaza="本字千本"),
+             item("c2", source="B", town="沼津市", oaza="本字仲町")]
+    existing = [item("e1", source="C", town="沼津市", oaza="本字宮町")]
+    rep = run(cands, existing, {"沼津市": {"done": 1, "total": 1}})
+    assert sorted(by_id(rep)) == ["c1", "c2"]
+    assert (cat(rep, "c1"), cat(rep, "c2")) == (NEW, NEW)
+
+
+# ---- 裁定5: from_snapshot の大字の読み取り -----------------------------------
+
+# 守る: 裁定5「同じ文字の寄せを使う。返す大字は表の表記」。表どおりの表記もそのまま読める。
+@pytest.mark.parametrize("location, machi, oaza", [
+    ("静岡県三島市川原ヶ谷1", "三島市", "川原ケ谷"),
+    ("静岡県三島市川原ケ谷1", "三島市", "川原ケ谷"),
+    ("静岡県三島市川原ヶ谷初音1", "三島市", "川原ケ谷初音"),
+    ("静岡県三島市旭ケ丘2", "三島市", "旭ヶ丘"),
+    ("静岡県三島市松ヶ丘3", "三島市", "松が丘"),
+    ("静岡県熱海市林が丘町4", "熱海市", "林ガ丘町"),
+    ("静岡県伊豆市湯ヶ島5", "伊豆市", "湯ケ島")])
+def test_from_snapshot_reads_oaza_across_spellings(location, machi, oaza):
+    got = ng().from_snapshot(snap(record(location=location, machi=machi)), "S1", "2026-12-24")
+    assert got[0]["oaza"] == oaza
+
+
+# ---- 裁定6: 収集状況の市町名と match_source ----------------------------------
+
+# 守る: 裁定6「coverage の市町名にも同じ統一をかける」。
+@pytest.mark.parametrize("town, key, done, expected", [
+    ("静岡県田方郡函南町", "函南町", 2, NEW), ("函南町", "静岡県田方郡函南町", 2, NEW),
+    ("函南町", "田方郡函南町", 2, NEW), (" 函南町", "函南町　", 2, NEW),
+    ("静岡県田方郡函南町", "函南町", 1, NEW_PART), ("函南町", "田方郡函南町", 1, NEW_PART)])
+def test_coverage_town_is_unified(town, key, done, expected):
+    rep = run([item("c1", town=town)], [], {key: {"done": done, "total": 2}})
+    assert cat(rep, "c1") == expected
+    if expected == NEW:
+        assert not rep.warnings
+
+
+def source_of(rep, id):
+    return field(by_id(rep)[id], "match_source") or ""
+
+
+# 守る: 裁定6「Report.rows に match_source（相手の業者）」。同じ id の相手を業者で特定できる。
+def test_match_source_tells_which_counterpart():
+    existing = [item("x", source="C", land=200.0), item("x", source="B", land=400.0)]
+    rep = run([item("c1", land=200.0), item("c2", land=400.0)], existing)
+    assert (match(rep, "c1"), source_of(rep, "c1")) == ("x", "C")
+    assert (match(rep, "c2"), source_of(rep, "c2")) == ("x", "B")
+
+
+# 守る: 裁定6。相手が複数なら、選ばれた相手（(source,id) の先頭）の業者。
+def test_match_source_follows_the_chosen_counterpart():
+    existing = [item("x", source="C", land=199.0), item("x", source="B", land=201.0)]
+    for order in (existing, existing[::-1]):
+        rep = run([item("c1", land=200.0)], order)
+        assert (match(rep, "c1"), source_of(rep, "c1")) == ("x", "B")
+        assert field(by_id(rep)["c1"], "match_count") == 2
+
+
+# 守る: 裁定6。束の相手でも、match と match_source は同じ1件を指す。
+def test_match_source_and_match_point_to_one_record():
+    rep = run([item("c1")], [item("e1", source="B"), item("e2", source="C")])
+    assert (source_of(rep, "c1"), match(rep, "c1")) in {("B", "e1"), ("C", "e2")}
+
+
+# 守る: 裁定6「無ければ空」。
+def test_match_source_is_empty_without_counterpart():
+    rep = run([item("new", land=500.0), item("nocmp", oaza=None)], [item("e1", source="B")])
+    assert (cat(rep, "new"), source_of(rep, "new")) == (NEW, "")
+    assert (cat(rep, "nocmp"), source_of(rep, "nocmp")) == (NOCMP, "")
