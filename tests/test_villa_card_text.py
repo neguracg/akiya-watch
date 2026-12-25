@@ -1,10 +1,9 @@
 # @owns 別荘地の判定の、カードの説明文の空白の扱い（契約L13）の独立試験
-"""docs/tasks/20261225_r13_contract.md の L13（根拠の略号 L13-1〜4。ほかは L6・L9〜L12）。
+"""docs/tasks/20261225_r13_contract.md の L13（根拠の略号 L13-1〜4・L13-7。ほかは L6・L9〜L12）。
 
 カード全文は見出し・価格・所在地・説明を空白でつないだ文字で、judge の description に渡る。
 辞書は一時ファイルで、名称は架空。
 所在地・見出しの期待値は L13-1「1件も変わらない」に従い、是正前（e6a149d0）の実測値を固定した。
-契約だけでは結果が決まらない形（「本物件は 名前」「眺望、 名前」「分譲中 名前」など）は固定しない。
 """
 import pytest
 
@@ -192,10 +191,15 @@ OTHER_SENTENCE = [
     ["徒歩圏！", "売地", HOUSE],
     ["最寄りの\n売地", HOUSE],
     ["姉妹物件は\n売地", "980万円", HOUSE],
+    ["徒歩圏？", "売地", HOUSE],           # L13-7: 「同じ文」は句点・！・？・改行・記号で切る
+    ["徒歩圏★", "売地", HOUSE],
+    ["徒歩圏☆", "売地", HOUSE],
+    ["姉妹物件は★", "売地", "980万円", HOUSE],
+    ["弟は？", "中古戸建", "980万円", HOUSE],
 ]
 
 
-# L13-1・L13-3: 「同じ文の中の」2語だけ。句点・！・改行の前は見ない。
+# L13-3・L13-7: 「同じ文の中の」語だけを見る。句点・！・？・改行・記号の前は、「の」「は」で終わる語も見ない。
 @pytest.mark.parametrize("parts", OTHER_SENTENCE, ids=ids(OTHER_SENTENCE))
 def test_previous_sentence_is_not_seen(villa, dic, parts):
     assert not_confirmed_by_description(villa, dic, parts) == []
@@ -247,17 +251,96 @@ def test_single_kanji_before_space(villa, dic, parts):
     assert bad == []
 
 
-# L13-2: 2字以上の語の後の空白は、少なくとも名前が当たる（確定か不明かは固定しない）。
-@pytest.mark.parametrize("word", ["熱川", "第二", "グランド"])
-def test_longer_word_before_space_is_at_least_matched(villa, dic, word):
-    bad = [(t, level, r["villa"]) for t, level, r in judged_cards(villa, dic, [word, HOUSE])
-           if level not in ("確定", "不明") or [v["id"] for v in r["villa"]] != ["T001"]]
-    assert bad == []
+SHORT_WORDS = ["熱川", "第二", "グランド", "高台", "眺望良好"]
+
+
+# L13-2・L13-7: 直前の語が漢字・カタカナだけの4字以下で種別の語でなければ、名前は当たるが不明。
+@pytest.mark.parametrize("parts", [[w, HOUSE] for w in SHORT_WORDS]
+                         + [["売地", "熱川", HOUSE], ["熱川", "函南町", HOUSE]],
+                         ids=lambda c: "/".join(c))
+def test_short_word_before_space_is_unknown(villa, dic, parts):
+    assert not_unknown(villa, dic, parts) == []
+
+
+# L13-7: 5字以上の語は、この条件に掛からない。
+@pytest.mark.parametrize("word", ["眺望絶佳地", "エアコン付", "ウッドテラス"])
+def test_long_word_before_space(villa, dic, word):
+    assert not_confirmed_by_description(villa, dic, [word, HOUSE]) == []
+
+
+# L13-7: 種別の語（L8-3 の C の語と L9-1・L10-3 の名詞）は、短くても不明にしない。
+@pytest.mark.parametrize("word", [
+    "中古戸建", "売戸建", "戸建", "中古住宅", "住宅", "中古別荘", "別荘", "土地", "売地", "売土地",
+    "更地", "古家", "平屋", "ログハウス", "区画", "平坦地", "空き家", "古家付き土地",
+])
+def test_type_word_before_space(villa, dic, word):
+    assert not_confirmed_by_description(villa, dic, [word, HOUSE]) == []
+
+
+# L13-7: 4字以下の条件は直前の語（飛ばした後）だけ。2語目には掛けない。
+def test_short_word_as_second_is_not_seen(villa, dic):
+    assert not_confirmed_by_description(villa, dic, ["高台", "売地", HOUSE]) == []
 
 
 # L13-2・L9-1: 空白の後の名前が述語を持たなければ不明。
 def test_name_alone_after_space(villa, dic):
     assert not_unknown(villa, dic, ["売地", "980万円", "函南町平井", N]) == []
+
+
+# ---------------------------------------------------------------- L13-7 裁定
+
+# 空白を詰めた文で今の条件を満たす物。続きの形は掛からない。
+KEPT = [
+    ["眺望、", HOUSE],
+    ["売地,", HOUSE],
+    ["緑豊かな高台、", HOUSE],
+    ["本物件は", HOUSE],
+    ["当物件は", HOUSE],
+    ["こちらは", HOUSE],
+    ["物件は", HOUSE],
+    ["函南町", HOUSE],
+    ["函南町", "平井", HOUSE],
+    ["静岡県", "田方郡", "函南町", HOUSE],
+    ["本物件は", "函南町", HOUSE],
+    ["南向き。", "本物件は", HOUSE],
+]
+
+
+# L13-7: 今の確定は減らさない。
+@pytest.mark.parametrize("parts", KEPT, ids=ids(KEPT))
+def test_confirmed_today_stays_confirmed(villa, dic, parts):
+    assert not_confirmed_by_description(villa, dic, parts) == []
+
+
+NO_OR_WA = [
+    ["最寄りの", "中古戸建", HOUSE],
+    ["人気の", "売地", HOUSE],
+    ["人気の", "980万円", HOUSE],
+    ["人気の", "中古戸建", "静岡県", "函南町", HOUSE],
+    ["弟は", "売地", HOUSE],
+    ["姉妹物件は", "中古戸建", "980万円", HOUSE],
+    ["本物件は", "中古戸建", "980万円", HOUSE],
+    ["弟は", "中古戸建", "980万円", HOUSE],
+    ["弟は", "中古戸建", "静岡県", "函南町", "980万円", HOUSE],
+    ["学校は", "中古戸建", "平屋", "3LDK", "980万円", HOUSE],
+]
+
+
+# L13-7: 「の」「は」で終わる語は直前の2語のどちらでも不明。「は」は同じ文なら3語より前でも不明。
+@pytest.mark.parametrize("parts", NO_OR_WA, ids=ids(NO_OR_WA))
+def test_no_and_wa_endings(villa, dic, parts):
+    assert not_unknown(villa, dic, parts) == []
+
+
+# L13-3・L13-7（対）: 「の」で終わる語は、3語目より前なら見ない。
+def test_no_ending_third_word_back(villa, dic):
+    assert not_confirmed_by_description(villa, dic, ["人気の", "中古戸建", "980万円", HOUSE]) == []
+
+
+# L13-7: 「分譲中」「車庫付」「先着順」の直後は不明のままでよい。
+@pytest.mark.parametrize("word", ["好評分譲中", "車庫付", "先着順"])
+def test_substring_of_banned_word(villa, dic, word):
+    assert not_unknown(villa, dic, [word, HOUSE]) == []
 
 
 # ---------------------------------------------------------------- L6 名前の中の空白の違い
