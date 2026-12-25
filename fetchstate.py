@@ -192,7 +192,7 @@ class Tally:
         self.sets.append(keys)
         self.taken += 1
         # 仮の識別子（?n。card・skip が付ける頁内の番号）は、頁が違えば別のカード
-        self.listed += sum(k not in self.keys or re.fullmatch(r"\?\d+", k) is not None for k in page.card_keys)
+        self.listed += sum(k not in self.keys or (isinstance(k, str) and k[:1] == "?" and k[1:].isdecimal()) for k in page.card_keys)
         self.keys |= keys
         self.first_size = self.first_size or len(keys)
         self.first_cards = self.first_cards or len(page.card_keys)
