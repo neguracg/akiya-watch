@@ -2,7 +2,7 @@
 
 # @owns 物件が別荘地の中にあるかの判定
 
-契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L12 が先の項より優先）。設計: 20261225_villa_filter_design.md。
+契約の正本: docs/tasks/20261225_r13_contract.md の L（後の裁定 L9〜L13 が先の項より優先）。設計: 20261225_villa_filter_design.md。
 確定は「許す形」（A=_address_head＋_A_TAIL、B=_affirms、C=_C_TAIL）に当てはまる時だけ。打ち消し語の一覧（N の節）は、
 確定でない名前を N と「名前だけ」に分けるためにあり、そこに無い言い回しが確定になる事は無い。
 保存するのは id・根拠の種類・欄・辞書の版だけで、原文の引用は持たない。
@@ -36,6 +36,19 @@ def _norm(text) -> str:
 def _lines(text) -> str:
     """本文用の正規化。改行は文の切れ目なので残す（L9-1）。"""
     return "\n".join(_norm(line) for line in str(text or "").splitlines())
+
+
+def _gaps(text) -> frozenset:
+    """_lines(text) の中で、元の空白（改行以外）があった位置。説明文の名前の前だけに使う（L13-1）。"""
+    found, offset = set(), 0
+    for line in str(text or "").splitlines():
+        length = 0
+        for word in unicodedata.normalize("NFKC", line).split():
+            if length:
+                found.add(offset + length)
+            length += len(word)
+        offset += length + 1
+    return frozenset(found)
 
 
 # 文の切れ目になる記号（。！改行と飾り）。「？」は名前の前の切れ目にはするが、肯定の終わりにはしない
@@ -164,10 +177,53 @@ def _lead_is_address(before: str, dic, machi: str, towns) -> bool:
     return _address_head(_LEAD_WORDS.sub("", lead[cut + 1:]), dic, machi, towns)
 
 
-def _affirms(where: str, text: str, start: int, end: int, dic, machi: str, towns) -> bool:
+# ---- 説明文の元の空白（L13）
+_LONE_KANJI = re.compile(r"(?<![一-龠々ヶァ-ヺーんA-Za-z0-9])[一-龠]$")   # 「東 〇〇」の「東」
+_CONTINUES = re.compile(r"[ぁ-ん、,・:(「]$")   # 文が次へ続く終わり方（です・ます・ましたは除く）
+_WORD_CHAR = re.compile(r"[ぁ-んァ-ヺ一-龠々A-Za-z0-9]")   # 記号だけの語は、前の2語に数えない
+
+
+def _words(text: str, pos: int, gaps) -> list:
+    """pos より前の、同じ文の中の語（元の空白で区切る）。"""
+    begin = max((m.end() for m in _SENTENCE_END.finditer(text, 0, pos)), default=0)
+    cuts = [begin, *sorted(g for g in gaps if begin < g < pos), pos]
+    return [text[a:b] for a, b in zip(cuts, cuts[1:]) if a < b]
+
+
+def _spaced(text: str, start: int, gaps) -> bool:
+    """名前の直前が元の空白で、その前が漢字1字の語でない（L13-2）。"""
+    return start in gaps and not _LONE_KANJI.search("".join(_words(text, start, gaps)[-1:]))
+
+
+def _opens(text: str, gap: int, gaps, dic, machi: str, towns) -> bool:
+    """元の空白 gap を文の頭とみなせるか。前の2語（市町・大字だけの語は飛ばす）が続きの形なら否（L13-3）。"""
+    seen = 0
+    for word in reversed(_words(text, gap, gaps)):
+        if machi and any(town in word for town in towns if town != machi):
+            return False
+        if _address_head(word, dic, machi, towns):
+            continue
+        if not seen and _CONTINUES.search(word) and not word.endswith(("です", "ます", "ました")):
+            return False
+        if _BAD_PHRASE.search(word) or _FACILITY.search(word):
+            return False
+        seen += bool(_WORD_CHAR.search(word))
+        if seen == 2:
+            break
+    return True
+
+
+def _front(text: str, start: int, gaps, dic, machi: str, towns) -> bool:
+    """名前の前の条件（L9-1）。説明文は、元の空白から名前までがその条件に当てはまってもよい（L13-3）。"""
+    return _lead_is_address(text[:start], dic, machi, towns) or any(
+        gap <= start and _lead_is_address(text[gap:start], dic, machi, towns)
+        and _opens(text, gap, gaps, dic, machi, towns) for gap in gaps)
+
+
+def _affirms(where: str, text: str, start: int, end: int, dic, machi: str, towns, gaps=frozenset()) -> bool:
     """見出し・説明の名前の出現が、B の許す形に当てはまるか。"""
     sentence = _SENTENCE_END.split(text[:start])[-1] + _SENTENCE_END.split(text[start:])[0]
-    if _DOUBT.search(sentence) or not _lead_is_address(text[:start], dic, machi, towns):
+    if _DOUBT.search(sentence) or not _front(text, start, gaps, dic, machi, towns):
         return False
     pos = _SUFFIX.match(text, end).end()
     if (_CLOSED.match(text, pos) or _THIS_PROPERTY.match(text, pos)
@@ -322,7 +378,7 @@ def _occurrences(dic, text: str):
     return sorted(taken, key=lambda item: item[0])
 
 
-def _basis(where: str, text: str, start: int, end: int, dic, machi: str, towns) -> str:
+def _basis(where: str, text: str, start: int, end: int, dic, machi: str, towns, gaps=frozenset()) -> str:
     """名前の1つの出現の根拠。"""
     if _NEG_BEFORE.search(text[:start]) or _NEG_AFTER.match(text, end):
         return "N"
@@ -331,7 +387,7 @@ def _basis(where: str, text: str, start: int, end: int, dic, machi: str, towns) 
         return "A" if found else "名前だけ"
     if where == "見出し" and start == 0 and _C_TAIL.fullmatch(text, end):
         return "C"
-    if _affirms(where, text, start, end, dic, machi, towns):
+    if _affirms(where, text, start, end, dic, machi, towns, gaps):
         return "B"
     predicate = _PREDICATE.match(text, end)
     return "N" if predicate and _denied_after(text, predicate.end()) else "名前だけ"
@@ -350,12 +406,13 @@ def judge(dic, *, machi, location, headline, description="") -> dict:
     best, unnamed = {}, False
     for where, raw in (("所在地", location), ("見出し", headline), ("説明", description)):
         text = _lines(raw)
+        gaps = _gaps(raw) if where == "説明" else frozenset()   # 所在地・見出しの判定は変えない（L13-1）
         unnamed = unnamed or _has_unnamed(text)
         for start, end, ids in _occurrences(dic, text):
             used = [i for i in ids if dic.areas[i]["status"] == _USED]
-            if not used or not _own_name(text[:start], dic, machi, towns):
+            if not used or not (_spaced(text, start, gaps) or _own_name(text[:start], dic, machi, towns)):
                 continue
-            basis = _basis(where, text, start, end, dic, machi, towns)
+            basis = _basis(where, text, start, end, dic, machi, towns, gaps)
             if end - start <= 2 and basis != "A":   # 2文字以下の名前は所在地の住所だけに使う
                 continue
             for area_id in used:
