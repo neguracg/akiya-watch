@@ -123,11 +123,27 @@ def test_e1_adapter_registered_by_prefix():
     assert fn is not watch.parse_fudosoken
 
 
-def test_e1_not_added_to_urls_yaml():
-    # E1・守る物: urls.yaml には足さない
-    text = (ROOT / "urls.yaml").read_text(encoding="utf-8")
-    assert yaml.safe_load(text)
-    assert "kodate_result_" not in text
+# 2026-12-25 本人承認（SPEC §13・#1356）の第1便。ここに無いURLは承認なしに足さない
+APPROVED = {
+    "kodate_result_ozaki_atami": "https://www.ozakiland.co.jp/sp-kodate/shizuoka/result/atami-city.html",
+    "kodate_result_room_izunokuni": "https://www.room-assist.co.jp/kodate/shizuoka/result/izunokuni-city.html",
+    "kodate_result_room_mishima": "https://www.room-assist.co.jp/kodate/shizuoka/result/mishima-city.html",
+    "kodate_result_room_shimizu": "https://www.room-assist.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html",
+    "kodate_result_nirafu_izunokuni": "https://www.nirafu.co.jp/kodate/shizuoka/result/izunokuni-city.html",
+    "kodate_result_coconest_susono": "https://www.suruga-coconest.jp/kodate/shizuoka/result/susono-city.html?page=1",
+    "kodate_result_very_susono": "https://www.very-e.jp/kodate/shizuoka/result/susono-city.html",
+    "kodate_result_kubota_susono": "https://www.office-kubota.jp/kodate/shizuoka/result/susono-city.html",
+    "kodate_result_fstyle_mishima": "https://www.fudousanstyle.jp/kodate/shizuoka/result/mishima-city.html?page=1",
+    "kodate_result_homepartners_shimizu": "https://www.homepartners-shizuoka.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html",
+}
+
+
+def test_e1_only_approved_urls_are_registered():
+    # E1・守る物: urls.yaml にあるのは承認された10件だけ（承認前の「足さない」を置き換え）
+    sites = yaml.safe_load((ROOT / "urls.yaml").read_text(encoding="utf-8"))["sites"]
+    assert {s["id"]: s["url"] for s in sites if s["id"].startswith("kodate_result_")} == APPROVED
+    hosts = {u.split("/")[2] for u in APPROVED.values()}
+    assert {s["id"] for s in sites if s["url"].split("/")[2] in hosts} == set(APPROVED)
 
 
 def test_e1_record_is_built_by_make_record():
