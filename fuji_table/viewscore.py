@@ -23,7 +23,8 @@ OK, UNKNOWN, AT_SEA = 0, 1, 2
 # 標本の位置(観測点からの距離m)。(この距離まで, 刻み)。最後は以遠すべて
 STEPS = ((2000.0, 10.0), (10000.0, 20.0), (None, 30.0))
 SIDES = (-500.0, -250.0, 250.0, 500.0)
-# 補間と座標の丸めの端数(1e-10m以下)の許し。これ以下の見える標高差は0、3,000mにこれだけ足りない山体は3,000m
+# 補間と座標の丸めの端数(1e-10m以下)の許し。これ以下の見える標高差は0。
+# 3,000m・登り返し50mの境目は、これだけ足りなくても届いたと数える
 _NOISE = 1e-6
 _CHUNK_SAMPLES = 200_000  # 一度に持つ標本の数(作業メモリを抑える)
 
@@ -131,7 +132,7 @@ def _scan(terrain, lat, lon, to_lat, to_lon, total):
     far_z = np.where(far, z, np.inf)[:, ::-1]
     low = np.minimum.accumulate(far_z, axis=1)
     with np.errstate(invalid="ignore"):  # 目標から5kmより外の標本がまだ無い所は inf-inf
-        rising = far[:, ::-1] & (far_z - low >= RISE)
+        rising = far[:, ::-1] & (far_z - low >= RISE - _NOISE)
     sea = (live & (kind == SEA))[:, ::-1]
     rise_at = np.where(rising.any(1), rising.argmax(1), n)
     sea_at = np.where(sea.any(1), sea.argmax(1), n)
