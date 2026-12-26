@@ -20,6 +20,7 @@ import re
 import time
 import zipfile
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
@@ -520,6 +521,26 @@ def _load_part(path, signature):
         return None
 
 
+class _SavedRows(Mapping):
+    """write_lots に渡す {市町: 行}。使う時に途中の結果から1市町分ずつ読む(約100万行を一度に持たない)。"""
+
+    def __init__(self, parts):
+        self._parts = parts   # {市町: (途中の結果のパス, 印)}
+
+    def __iter__(self):
+        return iter(self._parts)
+
+    def __len__(self):
+        return len(self._parts)
+
+    def __getitem__(self, city):
+        result = _load_part(*self._parts[city])
+        if result is None:   # 自分が書いた直後に読めない時は、欠けた表を作らずに止める
+            raise OSError(f"途中の結果を読み直せない: {city}")
+        return [(Parcel(oaza, chome, number, None, None, "", False, bool(block), 1), dict(zip(RADII, values)))
+                for oaza, chome, number, block, *values in result["rows"]]
+
+
 def _member_date(path):
     with zipfile.ZipFile(path) as z:
         info = next(i for i in z.infolist() if i.filename.endswith(".csv"))
@@ -597,7 +618,7 @@ def main(argv=None):
     parts = Path(args.work) / "lots"
     parts.mkdir(parents=True, exist_ok=True)
     isj_files = [Path(args.isj) / f"{code}000-24.0a.zip" for code in PREF_CODES]
-    results, pool = {}, None
+    results, saved, pool = {}, {}, None   # results は行を除いた数と丁目の一覧
     try:
         if workers > 1:
             os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # 子の確保を抑える(build と同じ)
@@ -615,7 +636,8 @@ def main(argv=None):
                 result = _city(city, args.parcels, args.isj, by_city[city], front, sided)
                 _replace(part, gzip.compress(json.dumps(
                     {"signature": signature, "result": result}, ensure_ascii=False).encode("utf-8"), mtime=0))
-            results[city] = result
+            saved[city] = part, signature
+            results[city] = {key: result[key] for key in ("counts", "chomes", "guess")}
             counts = result["counts"]
             report(f"  {n}/{len(cities)} {city}: 番地 {counts['番地']}・条件を満たす {counts['条件を満たす番地']}"
                    f"・点 {counts['正面の線を見た点']}・{'途中の結果を使用' if resumed else f'{time.time() - at:.0f}秒'}")
@@ -623,10 +645,7 @@ def main(argv=None):
         if pool:
             pool.shutdown(cancel_futures=True)
 
-    city_rows = {city: [(Parcel(oaza, chome, number, None, None, "", False, bool(block), 1),
-                         dict(zip(RADII, values))) for oaza, chome, number, block, *values in result["rows"]]
-                 for city, result in results.items()}
-    write_lots(args.out, city_rows, {c: r["chomes"] for c, r in results.items()},
+    write_lots(args.out, _SavedRows(saved), {c: r["chomes"] for c, r in results.items()},
                {c: r["guess"] for c, r in results.items()}, _meta(dem, [files[c] for c in cities], isj_files))
     _report_totals(results, report)
     out = Path(args.out)
