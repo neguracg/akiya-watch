@@ -232,3 +232,36 @@ def test_grouped_oaza_reaches_the_rows(tmp_path):
     # 点は 0,0,0,70,90(中央は0)。未評価は 宮町の2 + 点の無い小池の1
     assert (top["n"], top["na"], top["min"], top["med"], top["max"], top["n60"], top["parts"]) == (5, 3, 0, 0, 90, 2, 3)
     assert rows[("町丁", "中之郷宮町")]["max"] == 90 and rows[("町丁", "中之郷かぎあな")]["max"] == 0
+
+
+# ---------- 裁定 T-カ: 境界データの誤字の訂正(西伊豆町「宇九須月原」→「宇久須月原」)。止める条件は T-ヨ ----------
+# T-カ: load_regions で正しい名前になり、同じ町丁コードの宇久須の細分と同じ大字になる。town_name・oaza_name の答えは変えない
+def test_typo_in_boundary_is_corrected_by_load_regions_only(tmp_path):
+    made, _ = load_coded(tmp_path, [
+        ("西伊豆町", "宇九須月原", "0060", "01"), ("西伊豆町", "宇久須浜", "0060", "02"),
+        ("西伊豆町", "宇久須神田", "0060", "03"),
+        ("下田市", "宇九須月原", "0060", "01"),   # 訂正の一覧は市町つき。ほかの市町の同じ名前は直さない
+    ])
+    assert made == {("西伊豆町", "宇久須月原"): "宇久須", ("西伊豆町", "宇久須浜"): "宇久須",
+                    ("西伊豆町", "宇久須神田"): "宇久須", ("下田市", "宇九須月原"): "宇九須月原"}
+    assert town_name("宇九須月原") == "宇九須月原" and oaza_name("宇九須月原") == "宇九須月原"
+
+
+# T-カ・T-ヨ: 西伊豆町が境界データに在るのに元の名前が無い(配布元で直された場合を含む)時は、例外で止まる
+def test_missing_typo_name_stops_when_the_city_is_present(tmp_path):
+    fakemap.write_boundary(tmp_path, [
+        dict(pref="22", city="西伊豆町", name=name, kihon1="0060", kihon2=k2,
+             rings=[fakemap.square(138.78 + 0.02 * i, 34.80, 0.01)])
+        for i, (name, k2) in enumerate([("宇久須月原", "01"), ("宇久須浜", "02")])])
+    with pytest.raises(Exception) as stop:
+        load_regions(tmp_path / "data" / "boundary", ["西伊豆町"])
+    if isinstance(stop.value, NotImplementedError):   # 未実装を「止まった」に数えない
+        raise stop.value
+
+
+# T-カ・T-ヨ: 西伊豆町が境界データに無ければ止まらない(対象の一覧に西伊豆町が在っても)
+def test_missing_typo_name_does_not_stop_without_the_city(tmp_path):
+    fakemap.write_boundary(tmp_path, [
+        dict(pref="22", city="下田市", name="白浜", rings=[fakemap.square(138.96, 34.69, 0.01)])])
+    got = load_regions(tmp_path / "data" / "boundary", ["下田市", "西伊豆町"])
+    assert [(r.city, r.name, r.oaza) for r in got] == [("下田市", "白浜", "白浜")]
