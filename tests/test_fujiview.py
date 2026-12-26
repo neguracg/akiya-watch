@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""fujiview.py（富士山可視度の読込・大字照合）の単体テスト。
+"""fujiview.py・fujiplace.py（富士山可視度の読込・所在地の照合・表示の文字）の基本の試験。
 
-指示書 docs/tasks/20260919_fujimap_link.md D の要求ケースに対応。
-fixture: tests/fixtures/oaza_scores_sample.json（函南町: 平井/丹那/畑毛、
-御殿場市: 神山/神山平、伊豆市: 冷川）。
+元は指示書 docs/tasks/20260919_fujimap_link.md D の lookup()・summarize() の試験。FUJI-20261226-HO02 で
+契約（docs/tasks/20261226_fuji_contract.md の P・V）の関数へ置き換えた。同じ事（郡つき・空白・大字の接頭・
+神山/神山平の境目・束ね・空の市町・表示の文字）を確かめる。細かい反例は test_fuji_place.py・test_fuji_state.py。
 
 実行方法: プロジェクトルート(.venv)で `python -m pytest tests/test_fujiview.py -v`
 """
@@ -12,141 +12,76 @@ from pathlib import Path
 import pytest
 
 import fujiview
+from fuji_harness import BUNDLE, CITY, OOAZA, city_row, oaza, reset, use_table, write_table
 
-FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures" / "oaza_scores_sample.json"
 MISSING_PATH = Path(__file__).resolve().parent / "fixtures" / "does_not_exist_oaza_scores.json"
+
+ROWS = [
+    oaza("函南町", "平井", mn=0, med=40, mx=95), oaza("函南町", "丹那", mn=60, med=63, mx=70),
+    oaza("函南町", "畑毛", mn=0, med=0, mx=0, n60=0, nt=0), city_row("函南町", mx=96),
+    oaza("御殿場市", "神山", mx=51), oaza("御殿場市", "神山平", mx=52), city_row("御殿場市", mx=97),
+    oaza("伊豆市", "冷川", mx=53), city_row("伊豆市", mx=98),
+    oaza("富士市", "中之郷かぎあな", n=10, mn=0, med=10, mx=90), oaza("富士市", "中之郷宮町", n=30, mn=2, med=30, mx=60),
+    oaza("富士市", "中里", mx=54), city_row("富士市", mx=99),
+]
 
 
 @pytest.fixture(autouse=True)
-def _reset_and_load_fixture():
-    """各テストの前に fujiview の索引キャッシュをリセットし、サンプルfixtureを
-    読み直す（load_table(path=...)はキャッシュを常に上書きする実装のため、
-    前のテストの状態が残らない）。"""
-    fujiview._index_cache = None
-    fujiview.load_table(path=FIXTURE_PATH)
+def _table(tmp_path, monkeypatch):
+    """表の場所を試験用へ差し替える（実物の表の有無で結果を変えない）。"""
+    use_table(monkeypatch, write_table(tmp_path / "fuji_scores.json", ROWS))
     yield
+    reset()
+
+
+def _got(location, machi):
+    f = fujiview.embed_fields(location, machi)
+    return f["fuji_lv"], f["fuji_oaza"], f["fuji"]
+
+
+# ---------------------------------------------------------------- 所在地から大字（旧 lookup の試験の置き換え）
+@pytest.mark.parametrize("location,machi,expected", [
+    ("静岡県田方郡函南町平井1689-55", "函南町", (OOAZA, "平井", 95)),      # 郡つき
+    ("函南町 丹那", "函南町", (OOAZA, "丹那", 70)),                       # 空白
+    ("伊豆市大字冷川", "伊豆市", (OOAZA, "冷川", 53)),                    # 「大字」の接頭
+    ("御殿場市神山平２丁目2-2", "御殿場市", (OOAZA, "神山平", 52)),        # 神山と神山平の境目
+    ("御殿場市XX神山荘", "御殿場市", (CITY, "御殿場市", 97)),             # 途中の語の一部は採らない
+    ("静岡県富士市中之郷1234-5", "富士市", (BUNDLE, "中之郷〜（2地区）", 90)),
+    ("富士市中里99", "富士市", (OOAZA, "中里", 54)),                      # 単独の行は束ねない
+    ("富士市中1", "富士市", (CITY, "富士市", 99)),                        # 2文字未満は束ねない
+])
+def test_location_is_matched(location, machi, expected):
+    assert _got(location, machi) == expected
+
+
+@pytest.mark.parametrize("location,machi,why", [
+    ("函南町平井1689-55", "", "場所が読めない"),
+    ("沼津市大手町1-1", "沼津市", "対象の市町でない"),
+])
+def test_unknown_city_is_not_zero(location, machi, why):
+    got = fujiview.embed_fields(location, machi)
+    assert (got["fuji_st"], got["fuji"], got["fuji_why"]) == ("none", None, why)
+
+
+def test_load_table_returns_empty_when_file_missing():
+    """旧い表の読込（villa・net_gain が使う）は今のまま。"""
     fujiview._index_cache = None
+    assert fujiview.load_table(path=MISSING_PATH) == {}
+
+
+# ---------------------------------------------------------------- 表示の文字（旧 summarize の試験の置き換え）
+@pytest.mark.parametrize("location,label,main", [
+    ("函南町畑毛", "0", ("0", 0)),                  # 最大が0
+    ("函南町丹那", "60〜70", ("60〜70", 70)),        # 差が小さくても最小〜最大
+    ("函南町平井1689-55", "0〜95", ("0〜95", 95)),
+])
+def test_label_and_csv(location, label, main):
+    assert fujiview.label(fujiview.embed_fields(location, "函南町")) == label
+    assert tuple(map(str, fujiview.csv_fields(location, "函南町"))) == tuple(map(str, main))
 
 
 # ---------------------------------------------------------------------------
-# lookup(): 住所文字列から大字を特定する（3ステップ・神山/神山平ガード）
-# ---------------------------------------------------------------------------
-
-def test_lookup_full_address_with_gun_prefix():
-    # 「静岡県田方郡函南町平井1689-55」→ machi直後の残り文字列先頭が候補「平井」に一致
-    hit = fujiview.lookup("静岡県田方郡函南町平井1689-55", "函南町")
-    assert hit is not None
-    assert hit["oaza"] == "平井"
-    assert hit["lo"] == 5 and hit["hi"] == 80 and hit["med"] == 40 and hit["max"] == 95
-    assert hit["n"] == 123
-
-
-def test_lookup_strips_whitespace_between_machi_and_oaza():
-    # 「函南町 丹那」→ NFKC正規化後に空白除去してから残り文字列を作る
-    hit = fujiview.lookup("函南町 丹那", "函南町")
-    assert hit is not None
-    assert hit["oaza"] == "丹那"
-
-
-def test_lookup_strips_leading_ooaza_prefix():
-    # 「伊豆市大字冷川」→ 残り文字列の先頭の「大字」を除いてから候補と照合
-    hit = fujiview.lookup("伊豆市大字冷川", "伊豆市")
-    assert hit is not None
-    assert hit["oaza"] == "冷川"
-
-
-def test_lookup_prefers_longest_prefix_match_kamiyama_vs_kamiyamadaira():
-    # 候補に「神山」「神山平」の両方がある場合、残り文字列の先頭一致は最長の
-    # 「神山平」を採用する（既存interest_groupsの神山/神山平問題と同じ大字境界）。
-    hit = fujiview.lookup("御殿場市神山平２丁目2-2", "御殿場市")
-    assert hit is not None
-    assert hit["oaza"] == "神山平"
-
-
-def test_lookup_prefix_match_has_no_kanji_guard_when_longer_name_absent():
-    # 候補が fujimap の大字「完全一覧」である前提で、先頭一致にはガードを掛けない。
-    # 索引に「神山」しか無い（＝その市町に「神山平」という大字が存在しない）なら、
-    # 「神山平…」は大字 神山 の中の字名として神山に寄せる。奈古谷小松ケ原→奈古谷 と同じ型
-    # （2026-09-19 実測: ガード有りでは未照合270件中61件がこの型で落ちていた）。
-    fujiview._index_cache["御殿場市"] = {
-        "神山": fujiview._index_cache["御殿場市"]["神山"],
-    }
-    hit = fujiview.lookup("御殿場市神山平２丁目2-2", "御殿場市")
-    assert hit is not None and hit["oaza"] == "神山"
-
-
-def test_lookup_anywhere_fallback_keeps_kanji_guard():
-    # 先頭一致が無いときの「どこかに出現」の経路は oaza_hit() のガードを維持する
-    # （候補が完全一覧でも、住所以外の語の一部に大字名が含まれる誤爆を避ける）。
-    hit = fujiview.lookup("御殿場市 リゾート神山平ヒルズ", "御殿場市")
-    assert hit is not None and hit["oaza"] == "神山平"
-    hit2 = fujiview.lookup("御殿場市 XX神山荘", "御殿場市")
-    assert hit2 is None
-
-
-def test_lookup_groups_subdivided_rows_when_oaza_itself_is_absent():
-    # 表に「中之郷」単独行が無く「中之郷かぎあな」「中之郷宮町」しか無いとき、
-    # 住所「富士市中之郷1234-5」は両方を束ねた広めのレンジで返す（method=group）。
-    hit = fujiview.lookup("静岡県富士市中之郷1234-5", "富士市")
-    assert hit is not None and hit["method"] == "group"
-    assert (hit["lo"], hit["hi"], hit["max"], hit["n"]) == (0, 60, 90, 40)
-    assert hit["med"] == 25  # (40*10+20*30)/40
-    assert hit["oaza"].startswith("中之郷")
-    # 「中里」は単独行があるので通常の先頭一致（束ねない）
-    hit2 = fujiview.lookup("富士市中里99", "富士市")
-    assert hit2 is not None and hit2["oaza"] == "中里" and hit2["method"] == "cells"
-    # 2文字未満の先頭では束ねない（「中」だけで中里/中之郷を混ぜない）
-    assert fujiview.lookup("富士市中1", "富士市") is None
-
-
-def test_lookup_returns_none_when_machi_is_empty():
-    hit = fujiview.lookup("函南町平井1689-55", "")
-    assert hit is None
-
-
-def test_lookup_returns_none_when_machi_not_in_index():
-    # 索引には函南町/御殿場市/伊豆市しかない
-    hit = fujiview.lookup("沼津市大手町1-1", "沼津市")
-    assert hit is None
-
-
-def test_lookup_returns_none_when_table_file_missing():
-    fujiview._index_cache = None
-    idx = fujiview.load_table(path=MISSING_PATH)
-    assert idx == {}
-    hit = fujiview.lookup("函南町平井1689-55", "函南町")
-    assert hit is None
-
-
-# ---------------------------------------------------------------------------
-# summarize(): 表示ラベルの3規則（JS版cellHtmlInnerのcase 'fuji'と同じ規則）
-# ---------------------------------------------------------------------------
-
-def test_summarize_max_zero_returns_zero_label():
-    hit = fujiview.lookup("函南町畑毛", "函南町")
-    assert hit is not None and hit["max"] == 0
-    label, mx = fujiview.summarize(hit)
-    assert (label, mx) == ("0", 0)
-
-
-def test_summarize_narrow_range_returns_median_only():
-    # 丹那: p10=60,p90=65 → hi-lo=5 (境界値・5以下は中央値1つ)
-    hit = fujiview.lookup("函南町丹那", "函南町")
-    assert hit is not None and hit["hi"] - hit["lo"] == 5
-    label, mx = fujiview.summarize(hit)
-    assert (label, mx) == ("63", 70)
-
-
-def test_summarize_wide_range_returns_lo_to_hi_label():
-    # 平井: p10=5,p90=80 → hi-lo=75 (5より大きいのでレンジ表示)
-    hit = fujiview.lookup("函南町平井1689-55", "函南町")
-    assert hit is not None and hit["hi"] - hit["lo"] > 5
-    label, mx = fujiview.summarize(hit)
-    assert (label, mx) == ("5〜80", 95)
-
-
-# ---------------------------------------------------------------------------
-# help_html(): 参考情報detailsの直後に足す説明ブロック（指示書D。DOC_BASE_URL未設定/設定の
+# help_html(): 参考情報detailsの直後に足す説明ブロック（DOC_BASE_URL未設定/設定の
 # 出し分けと、campタブ限定の出し分けフック class='fujihelp' の存在を回帰させる）
 # ---------------------------------------------------------------------------
 
