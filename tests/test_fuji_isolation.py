@@ -14,10 +14,9 @@ from pathlib import Path
 
 import pytest
 
-import fujiplace
 import fujiview
 from carryover_harness import World, item, ok, site
-from fuji_harness import city_row, notices, oaza, reset, use_table, write_table
+from fuji_harness import city_row, notices, oaza, reset, swap_choose, use_table, write_table
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE_OLD = ROOT / "tests" / "fixtures" / "oaza_scores_sample.json"
@@ -200,12 +199,7 @@ def test_exception_during_matching_in_a_run(normal, tmp_path):
         calls.append(1)
         raise RuntimeError("試験の例外")
 
-    def patch(mp):
-        mp.setattr(fujiplace, "choose", boom)
-        if hasattr(fujiview, "choose"):
-            mp.setattr(fujiview, "choose", boom)
-
-    found = _run(tmp_path / "raising", patch=patch)
+    found = _run(tmp_path / "raising", patch=lambda mp: swap_choose(mp, boom))
     assert calls, "巡回が fujiplace.choose を通っていない"
     assert found["same"] == normal["same"]
     for slug in found["data"]:

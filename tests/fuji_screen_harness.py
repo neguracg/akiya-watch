@@ -72,9 +72,11 @@ function H_parseCss(css){const out=[];let order=0;
     else if(!head.startsWith('@'))H_split(head).forEach(sel=>out.push({sel,spec:H_spec(sel),decls:H_decls(body),order:order++}));
     i=j;}};
   walk(css.replace(/\/\*[\s\S]*?\*\//g,''));return out;}
-let H_cssKey=null,H_cssRules=[];
-function H_rules(){const css=CSS_TEXT+ROOT.querySelectorAll('style').map(e=>e.textContent).join('\n');
-  if(css!==H_cssKey){H_cssKey=css;H_cssRules=H_parseCss(css);}return H_cssRules;}
+let H_cssRules=null;   // 画面を写すたびに読み直す（script が <style> を足しても拾う）
+function H_rules(){
+  if(!H_cssRules)H_cssRules=H_parseCss(CSS_TEXT+ROOT.querySelectorAll('style').map(e=>e.textContent).join('\n'));
+  return H_cssRules;}
+const H_HEAT=['#1a7d36','#66bb6a','#ffe082','#ffb74d','#ef9a9a'];
 function H_attr(e,name){
   if(name.startsWith('data-')){const v=e.dataset[camel(name.slice(5))];if(v!==undefined)return String(v);}
   return e.attrs[name];}
@@ -145,12 +147,14 @@ function H_fujiCell(tr){
   return {fujiv:one('fujiv'),fujis:one('fujis'),
     tips:all.filter(x=>x.classList.contains('tip')&&H_visible(x,td)).map(H_allText),
     titles:all.map(x=>x.attrs.title).filter(Boolean),
-    bg:String(H_computed(td,'background')).toLowerCase(),
+    heat:[...new Set(all.filter(x=>!inTip(x)).map(x=>String(H_computed(x,'background')).toLowerCase())
+      .filter(v=>H_HEAT.includes(v)))],   // 色を td に付けても中の要素に付けても同じに読む
     look:all.filter(x=>!inTip(x)).map(x=>[x.tag,x.className,x.attrs.style||'',
       ...['background','color','opacity','filter'].map(p=>H_computed(x,p))].join('|')).join(' / '),
     marked:tr.classList.contains('marked')};}
 const H_snapBase=H_snap;
 H_snap=function(extra){
+  H_cssRules=null;
   const fuji={};
   for(const t of ['main','new','fav','hidden']){
     fuji[t]={};

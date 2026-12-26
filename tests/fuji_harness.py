@@ -7,6 +7,7 @@
 import importlib
 import json
 
+import fujiplace
 import fujiview
 
 KEYS13 = ("fuji", "fuji_max", "fuji_lo", "fuji_med", "fuji_n", "fuji_na", "fuji_n60", "fuji_nt",
@@ -68,6 +69,15 @@ def use_table(monkeypatch, path):
 
 def reset():
     importlib.reload(fujiview)
+
+
+def swap_choose(mp, replacement):
+    """fujiplace.choose を差し替える。fujiview が名前で取り込んでいても同じ物に差し替える。"""
+    original = fujiplace.choose
+    mp.setattr(fujiplace, "choose", replacement)
+    for name, value in list(vars(fujiview).items()):
+        if value is original:
+            mp.setattr(fujiview, name, replacement)
 
 
 def notices(out):

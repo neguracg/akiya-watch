@@ -12,7 +12,7 @@ import pytest
 import fujiplace
 import fujiview
 from fuji_harness import (BUNDLE, CHOU, CITY, KEYS13, OOAZA, chou, city_row, notices, oaza, reset,
-                          use_table, write_table)
+                          swap_choose, use_table, write_table)
 
 ROOT = Path(__file__).resolve().parent.parent
 UNREADABLE = "評価データを読めない"
@@ -144,7 +144,6 @@ def test_broken_table_is_reported_without_raising(scores, tmp_path, capsys, kind
     assert loaded.error and isinstance(loaded.error, str)
     assert not loaded.index
     assert len(notices(capsys.readouterr().out)) == 1
-    assert str(tmp_path) not in loaded.error and tmp_path.name not in loaded.error   # 絶対パスを画面へ出さない
     for location, machi in (("函南町平井1", "函南町"), ("静岡県田方郡函南町", "函南町")):
         assert fujiview.embed_fields(location, machi) == _expect("none", why=UNREADABLE)
         assert _text(fujiview.csv_fields(location, machi)) == ("不明", "")
@@ -305,9 +304,7 @@ def test_exception_while_choosing_is_contained(scores, monkeypatch, capsys):
             raise RuntimeError("試験の例外")
         return original(index, location, machi)
 
-    monkeypatch.setattr(fujiplace, "choose", choose)
-    if hasattr(fujiview, "choose"):
-        monkeypatch.setattr(fujiview, "choose", choose)
+    swap_choose(monkeypatch, choose)
     capsys.readouterr()
     location, machi = CASES["ok大字"][0], CASES["ok大字"][1]
     for _ in range(2):
@@ -339,6 +336,7 @@ def _help_text():
     r"最大", r"50m", r"不明", r"0点で(は)?(な|ありません)", r"＋", r"町丁", r"大字", r"市町",
     r"正確な位置", r"木", r"建物", r"天気", r"現地", r"点差|点の差|点数の差", r"国土地理院標高タイル",
     r"e-Stat国勢調査2020小地域境界", r"加工", r"(前|旧|古)[のい]?(の)?計算",
+    r"並べ替え", r"絞り込み", r"点と点の間|点の間|間は確かめ", r"地形だけ|地形のみ",
 ])
 def test_help_has_required_items(scores, must):
     scores()

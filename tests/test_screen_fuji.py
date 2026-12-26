@@ -17,7 +17,6 @@ from screen_harness import CAMP, FAV, HIDDEN, IE, NODE, RENT, SARACHI, ScreenWor
 
 pytestmark = pytest.mark.skipif(NODE is None, reason="node が無いので画面側の試験は省略")
 
-HEAT = {"#1a7d36", "#66bb6a", "#ffe082", "#ffb74d", "#ef9a9a"}
 NASTY = re.compile(r"null|undefined|NaN|None|\[object")
 K = "静岡県田方郡函南町"
 
@@ -133,9 +132,9 @@ def test_color_follows_max_and_city_is_paler(main_report):
     for slug, (_, _, _, value, color) in LISTINGS.items():
         cell = page.cell(urls[slug])
         if value is None:
-            assert cell["bg"] not in HEAT, f"不明に色が付いた: {slug} {cell['bg']}"
+            assert cell["heat"] == [], f"不明に色が付いた: {slug} {cell['heat']}"
         elif color:
-            assert cell["bg"] == color, f"{slug}: {cell['bg']}"
+            assert cell["heat"] == [color], f"{slug}: {cell['heat']}"
     assert page.cell(urls["city"])["look"] != page.cell(urls["a95"])["look"], "市町が大字と同じ濃さ"
 
 
@@ -375,7 +374,7 @@ def test_states_survive_after_listing_disappears(main_report, gone_report, starr
         now, then = page.cell(urls[slug], "fav"), starred.cell(urls[slug], "fav")
         assert (now["fujiv"], now["fujis"]) == (first, second), slug
         assert [_plain(t) for t in now["titles"]] == [_plain(t) for t in then["titles"]], slug
-        assert now["bg"] == then["bg"], slug
+        assert now["heat"] == then["heat"], slug
 
 
 def test_tip_works_on_disappeared_listing(main_report, gone_report, starred):
@@ -406,7 +405,7 @@ def test_old_snapshot_is_shown_as_unknown(main_report):
     for url in OLD_URLS:
         cell = pages[0].cell(url, "fav")
         assert (cell["fujiv"], cell["fujis"]) == ("不明", "旧い計算")
-        assert cell["bg"] not in HEAT
+        assert cell["heat"] == []
     cell = pages[1].cell(OLD_URLS[0], "fav")
     assert len(cell["tips"]) == 1 and "旧い計算" in cell["tips"][0]
     for text in [cell["tips"][0], *cell["titles"]]:
