@@ -22,6 +22,10 @@ python -m fuji_table.build --fujimap C:\Claude\31_fujimap --work C:\Claude\tmp\a
 | `<fujimap>/data/boundary/estat_{14,19,22}.zip` | e-Stat 国勢調査2020 小地域境界（神奈川・山梨・静岡） |
 | `urls.yaml` | 対象の市町 |
 
+## 入力やしきい値を変える時
+- 境界か標高を取り直したら、海とした画素のうち標高50m以上の画素に接する物が0件かを数える（2026-12-27 の実測は0件）。在れば、内陸の欠損を海（0m）と読んでいる疑い。
+- `terrain.py` の読み方・`SHORE_M` を変えたら、`_FORMAT` を上げる（上げないと、作業フォルダの古い標高の1枚を使い回し、表の `method` とずれる）。
+
 ## 出る物
 - `--out`: 表（JSON）。版・作成日時・格子・計算の定数・出典（取得日はファイルの日付）・行。行の項目は契約 T4。
 - `--work`: `dem_*.npy`（標高の1枚。約430MB。入力が同じなら使い回す）と、確かめ用の `points.npz`・`points_regions.json`（点ごとの値。表には入らない）。
