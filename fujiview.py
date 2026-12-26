@@ -259,10 +259,10 @@ def help_html() -> str:
         + failed +
         "<div><b>数字の意味</b>: 富士山が麓のほうから<b>どれだけ</b>見えるか。100＝麓まで見える、0＝どこも見えない。"
         "低い数字は、山頂だけが見える場合も、裾野だけが見える場合もあります。</div>"
-        "<div><code>0〜95</code>＝その範囲の中の一番小さい数字〜一番大きい数字／"
-        "<code>0</code>＝50mおきの点で調べて、どこからも見えないという推定（点と点の間は確かめていません）／"
-        "<code>不明</code>＝評価できていないという意味で、0点ではありません／"
-        "<code>＋</code>＝範囲の一部だけを評価した印（残りはもっと高いかもしれません）</div>"
+        "<div><code>0〜95</code>＝その範囲の中の一番小さい数字〜一番大きい数字</div>"
+        "<div><code>0</code>＝50mおきの点で調べて、どこからも見えないという推定（点と点の間は確かめていません）</div>"
+        "<div><code>不明</code>＝評価できていないという意味で、0点ではありません</div>"
+        "<div><code>＋</code>＝範囲の一部だけを評価した印（残りはもっと高いかもしれません）</div>"
         "<div>並べ替えと絞り込みは<b>最大</b>の数字で効きます。絞り込みの「評価できていない所がある物件も出す」は、"
         "初めはオンです。欄を押すと内訳が出ます。</div>"
         "<div><b>位置の細かさ</b>: 町丁（丁目まで）・大字・市町のどれか。所在地の文字から分かる範囲全体の数字で、"
@@ -279,12 +279,12 @@ def help_html() -> str:
 
 CSS = (
     ".listtbl td[data-k=fuji]{cursor:pointer;line-height:1.25;}"
-    ".fujis{font-size:10px;line-height:1.2;}"
+    # 欄の2段は、区切りのよい所（fujiWrap の <wbr>）でだけ折り返す。幅があれば1行のまま
+    ".fujiv,.fujis{white-space:normal;word-break:keep-all;}.fujin{white-space:nowrap;}.fujis{font-size:10px;line-height:1.2;}"
     ".fujitip{position:fixed;z-index:60;box-sizing:border-box;width:260px;max-width:calc(100vw - 8px);"
     "max-height:calc(100vh - 8px);overflow:auto;background:#333;color:#fff;padding:6px 9px;border-radius:5px;"
     "font-size:12px;line-height:1.5;text-align:left;white-space:pre-line;font-weight:normal;cursor:auto;}"
-    # 狭い画面: 2段目は折り返して列を広げない
-    "@media(max-width:700px){.fujiv{font-size:11px;}.fujis{width:48px;font-size:9px;white-space:normal;}}"
+    "@media(max-width:700px){.fujiv{font-size:11px;}.fujis{font-size:9px;}}"
 )
 
 # 状態（fuji_st）は Python（state_of）が決めた物を読むだけで、数から決め直さない。
@@ -334,9 +334,12 @@ function fujiTip(d){
   }
   return out.join('。\n')+'。';
 }
+// 欄の文字の折り返してよい所。狭い画面でも、2段のために列を広げて表を横にあふれさせない
+const FUJI_BREAK_RE=/(〜|一部|見えない|山頂は|大字(?=（束)|評価(?=でき|デー)|できた|データを|対象の|市町で(?=ない)|市町が|決まら|場所が)/g;
+function fujiWrap(s){return esc(s).replace(FUJI_BREAK_RE,'$1<wbr>').replace(/・/g,'<wbr>・').replace(/\d+＋/,'<span class=fujin>$&</span>');}
 function fujiCell(d){
-  return "<td style='"+hFuji(fujiValue(d),d.fuji_lv)+"' title=\""+esc(fujiTip(d))+"\"><div class=fujiv>"+esc(fujiLabel(d))
-    +"</div><div class=fujis>"+esc(fujiSub(d))+"</div></td>";
+  return "<td style='"+hFuji(fujiValue(d),d.fuji_lv)+"' title=\""+esc(fujiTip(d))+"\"><div class=fujiv>"+fujiWrap(fujiLabel(d))
+    +"</div><div class=fujis>"+fujiWrap(fujiSub(d))+"</div></td>";
 }
 // ---- 説明の開閉。欄を押すとその欄の中に開き、もう一度押すか別の所を押すと閉じる ----
 function fujiPlaceTip(td,tip){  // 画面の外へ切れない位置に置く（表の横スクロール枠にも切られない fixed）
@@ -377,6 +380,6 @@ function fujiApply(min,max){  // 上下限が両方空でも、オフなら「�
   if(min==null&&max==null&&unk)delete S.cf.fuji; else S.cf.fuji={t:'range',min:min,max:max,unk:unk};
 }
 function fujiLegend(){
-  return "<span class=lgline>富士山: 地形だけで見た見え度合い0〜100（大きいほどよく見える。色は一番大きい数字。不明は評価できていない。見方は↑参考情報）</span>";
+  return "<span class=lgline>富士山: 地形だけで見た見え度合い0〜100（大きいほど見える。色は最大の数字。見方は↑参考情報）</span>";
 }
 """
