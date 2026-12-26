@@ -15,11 +15,12 @@ import shapely
 import yaml
 from shapely.geometry import shape
 
+from fujiplace import chome_digits  # 丁目の漢数字の読み方は所在地の側と同じ1つ(裁定T-ナ)
+
 PREF_CODES = ("14", "19", "22")
 HCODE_WATER = 8154  # 水面調査区
 # 格子は全体で共通(緯度・経度の0からの整数倍)。経度の間隔はこの緯度の値に固定する
 _M_PER_DEG, _GRID_LAT = 111320.0, 35.085
-_KANJI = {c: i for i, c in enumerate("〇一二三四五六七八九")}
 # 境界データの誤字の訂正 (市町, 元の名前, 正しい名前)。load_regions だけで当てる(裁定T-カ)。
 # 足す時は、根拠を2つ注釈に書く: 町丁コードが正しい名前の細分と同じ事と、地番マスターの大字に正しい名前だけが在る事。
 TYPOS = (
@@ -37,22 +38,11 @@ class Region:
     geom: object
 
 
-def _kanji_int(s):
-    total, digit = 0, 0
-    for c in s:
-        if c in ("十", "百"):
-            total += (digit or 1) * (10 if c == "十" else 100)
-            digit = 0
-        else:
-            digit = digit * 10 + _KANJI[c]
-    return total + digit
-
-
 def town_name(raw):
     s = re.sub(r"\s+", "", unicodedata.normalize("NFKC", raw or ""))
     if s.startswith("大字"):
         s = s[2:]
-    return re.sub(r"([一二三四五六七八九十百〇]+)丁目", lambda m: f"{_kanji_int(m[1])}丁目", s)
+    return chome_digits(s)
 
 
 def oaza_name(raw):
