@@ -120,7 +120,7 @@ def test_shimoda_does_not_invent_chome(location):
     _assert_city(location, "下田市", 91)
 
 
-# ---------------------------------------------------------------- P3・P4③ 途中の一致
+# ---------------------------------------------------------------- P3・P4② 途中の一致
 @pytest.mark.parametrize("location,expected", [
     ("函南町「丹那」", (OOAZA, "丹那", 60)),
     ("函南町(丹那)", (OOAZA, "丹那", 60)),
@@ -207,28 +207,29 @@ def test_chou_match_is_not_bundled():
     assert _picked("静岡市葵区松富1丁目", "静岡市葵区", index) == (CHOU, "松富1丁目", 5)
 
 
-# ---------------------------------------------------------------- P4② 大字の行が無く細分だけ
+# ---------------------------------------------------------------- P4 表に行の無い名前は、頭が同じ大字を束ねない（P-チ）
 @pytest.mark.parametrize("location", [
     "静岡県富士市中之郷1234-5", "富士市中之郷", "富士市中之郷字宮下", "富士市中之郷（宮下）",
     "富士市中之郷、ほか", "富士市中之郷-3",
 ])
-def test_head_bundles_subdivisions(location):
-    assert _picked(location, "富士市") == (BUNDLE, "中之郷〜（2地区）", 40)
+def test_head_only_name_is_not_bundled(location):
+    """「中之郷」の行が無い表では、「中之郷…」で始まる大字があっても市町（別の町へ狭めない）。"""
+    _assert_city(location, "富士市", 98)
 
 
 @pytest.mark.parametrize("location,machi,city_max", [
-    ("富士市中1", "富士市", 98),            # 2文字未満では束ねない
+    ("富士市中1", "富士市", 98),            # 1文字だけの名前で似た大字を拾わない
     ("富士市富士ヶ嶺", "富士市", 98),        # 先頭を縮めて「富士見○○」を拾わない
     ("富士市天間1", "富士市", 98),           # 表に無い大字は似た名前で代用しない
     ("函南町字向山", "函南町", 99),
-    ("静岡県田方郡函南町", "函南町", 99),     # P4④ 市町だけ
+    ("静岡県田方郡函南町", "函南町", 99),     # P4③ 市町だけ
     ("函南町", "函南町", 99),
 ])
 def test_unmatched_falls_to_city(location, machi, city_max):
     _assert_city(location, machi, city_max)
 
 
-# ---------------------------------------------------------------- P7・P4② 束ねた行の中身（X4 合計と最大）
+# ---------------------------------------------------------------- P7 束ねた行の中身（X4 合計と最大）
 def _bundle(*members):
     index = index_of([*members, city_row("函南町")])
     place = _place("函南町中島5", "函南町", index)
@@ -242,7 +243,7 @@ def _values(r):
 
 def test_bundle_row_sums_and_extremes():
     got = _bundle(
-        oaza("函南町", "中島上", n=100, na=0, mn=10, med=20, mx=80, n60=5, nt=90, g=50, parts=2),
+        oaza("函南町", "中島", n=100, na=0, mn=10, med=20, mx=80, n60=5, nt=90, g=50, parts=2),
         oaza("函南町", "中島下", n=0, na=1, g=12.5),
         oaza("函南町", "中島東", n=30, na=4, mn=0, med=5, mx=40, n60=0, nt=10, g=50))
     assert _values(got) == {"n": 130, "na": 5, "min": 0, "med": None, "max": 80, "n60": 5,
@@ -251,7 +252,7 @@ def test_bundle_row_sums_and_extremes():
 
 def test_bundle_row_without_any_evaluated_point_stays_empty():
     """評価した点が1つも無い束ねは、min・max を0にしない。"""
-    got = _bundle(oaza("函南町", "中島上", n=0, na=1, g=12.5), oaza("函南町", "中島下", n=0, na=1, g=12.5))
+    got = _bundle(oaza("函南町", "中島", n=0, na=1, g=12.5), oaza("函南町", "中島下", n=0, na=1, g=12.5))
     assert _values(got) == {"n": 0, "na": 2, "min": None, "med": None, "max": None, "n60": 0,
                             "nt": 0, "g": 12.5, "parts": 2}
 
@@ -267,7 +268,7 @@ def test_machi_not_in_index():
 
 
 def test_city_without_city_row_is_not_target_when_unmatched():
-    """P4④: 大字が合わず市町の行も無い。"""
+    """P4③: 大字が合わず市町の行も無い。"""
     _assert_undecided("静岡県駿東郡長泉町架空1", "長泉町", "対象の市町でない")
 
 

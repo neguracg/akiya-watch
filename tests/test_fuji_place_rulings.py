@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """富士山可視度 F2: 所在地の照合のうち、大字が2つ並ぶ型・途中の一致の直前の字・丁目が複数・束ねの名前。FUJI-20261226-HO02
 
-根拠は docs/tasks/20261226_fuji_contract.md の §P の2〜7（daaa8fe9 で1つの決まりに書き直した版。P-ヘ）と
+根拠は docs/tasks/20261226_fuji_contract.md の §P の2〜7（209d636e の版。P-ヘ・P-チ・T-ワ）と
 裁定 P-ホ、要件 SPEC §14 AKIYA-FUJI-02。考え方は「所在地の中に別の大字が読めたら、どちらとも決めず広げる」。
 行は max の値で見分ける。
 """
@@ -15,7 +15,8 @@ INDEX = index_of([
     oaza("函南町", "畑毛", mx=20), city_row("函南町", mx=99),
     chou("富士市", "今泉1丁目", mx=11), chou("富士市", "今泉12丁目", mx=12), oaza("富士市", "今泉", mx=13),
     oaza("富士市", "富士見", mx=70),
-    oaza("富士市", "中之郷かぎあな", mx=40), oaza("富士市", "中之郷宮町", mx=30), city_row("富士市", mx=98),
+    oaza("富士市", "中之郷", mx=35), oaza("富士市", "中之郷かぎあな", mx=40), oaza("富士市", "中之郷宮町", mx=30),
+    city_row("富士市", mx=98),
     oaza("静岡市葵区", "松富", mx=59), oaza("静岡市葵区", "松富上組", mx=61),
     oaza("静岡市葵区", "北沼上", mx=63), city_row("静岡市葵区", mx=90),
     oaza("御殿場市", "神山", mx=51), oaza("御殿場市", "神山平", mx=52), city_row("御殿場市", mx=96),
@@ -89,7 +90,7 @@ def test_second_oaza_after_separator_falls_to_city(location):
     ("富士市中之郷かぎあな、中之郷宮町", "富士市", 98),    # 束ねていない時の似た名前は別の大字
     ("静岡市葵区松富1、北沼上", "静岡市葵区", 90),        # 束ねを選んだ後
     ("伊豆の国市奈古谷 (韮山)", "伊豆の国市", 80),        # 「韮山駅」の例の対照
-    ("富士市中之郷123 今泉", "富士市", 98),              # P6 の例（P4② が P4③ より先）
+    ("富士市中之郷123 今泉", "富士市", 98),              # P6 の例（どちらも表にある時）
     ("富士市中之郷123、今泉1丁目", "富士市", 98),
     ("静岡市葵区「北沼上」、松富", "静岡市葵区", 90),
     ("御殿場市神山平123、神山456", "御殿場市", 96),       # 神山平を選んだ時の神山は別の大字
@@ -129,7 +130,6 @@ def test_not_a_second_oaza(location, machi, expected):
 @pytest.mark.parametrize("location,machi,expected", [
     ("静岡市葵区松富123、松富上組", "静岡市葵区", (BUNDLE, "松富〜（2地区）", 61)),
     ("御殿場市神山123、神山平", "御殿場市", (BUNDLE, "神山〜（2地区）", 52)),
-    ("富士市中之郷、中之郷宮町", "富士市", (BUNDLE, "中之郷〜（2地区）", 40)),   # P6 の例
 ])
 def test_bundled_names_are_not_a_second_oaza(location, machi, expected):
     assert _picked(location, machi) == expected
@@ -171,7 +171,7 @@ def test_preceding_separator_or_symbol_accepts_middle_match(location):
     assert _picked(location, "函南町") == (OOAZA, "丹那", 60)
 
 
-# ---------------------------------------------------------------- P4③・P5 町丁の丁目が複数・途中の町丁は大字
+# ---------------------------------------------------------------- P4②・P5 町丁の丁目が複数・途中の町丁は大字
 @pytest.mark.parametrize("location", [
     "富士市今泉1丁目・2丁目",        # P5 の例（2丁目は表に無くてもよい）
     "富士市今泉1丁目・今泉",         # P5 の例
@@ -195,8 +195,8 @@ def test_several_chome_of_divided_oaza_are_bundled():
 
 # ---------------------------------------------------------------- P-ホ 束ねの名前の N は束ねた大字の行の数
 def test_bundle_name_counts_oaza_rows_not_parts():
-    index = index_of([oaza("函南町", "中島上", parts=2), oaza("函南町", "中島下", parts=1),
-                      oaza("函南町", "中島東", parts=3), chou("函南町", "中島上1丁目"), city_row("函南町")])
+    index = index_of([oaza("函南町", "中島", parts=2), oaza("函南町", "中島下", parts=1),
+                      oaza("函南町", "中島東", parts=3), chou("函南町", "中島1丁目"), city_row("函南町")])
     place = fujiplace.choose(index, "函南町中島5", "函南町")
     assert (place.level, place.name, place.row["parts"]) == (BUNDLE, "中島〜（3地区）", 6)
 
@@ -208,6 +208,49 @@ def test_bundle_name_with_base_row_counts_oaza_rows():
     assert (place.level, place.name, place.row["parts"]) == (BUNDLE, "松富〜（2地区）", 5)
 
 
-def test_chou_chosen_is_reported_as_chou():
+def test_chou_chosen_is_reported_as_chou_without_other_names():
     """対照: 後ろに番地だけなら町丁のまま。"""
     assert _picked("富士市今泉1丁目2", "富士市") == (CHOU, "今泉1丁目", 11)
+
+
+# ---------------------------------------------------------------- P-チ 増川の型・T-ワ 中之郷の型
+# 増川の型: 「増川」の行は無く、名前の頭が同じ別の町だけがある。
+# 中之郷の型: 町丁コードから大字の行が作られ、細分は町丁の行になる。
+TYPES = index_of([
+    oaza("富士市", "増川新町", mx=21), oaza("富士市", "平垣町", mx=22), oaza("富士市", "平垣本町", mx=23),
+    oaza("富士市", "中之郷", med=17, mx=35), chou("富士市", "中之郷かぎあな", mx=40),
+    chou("富士市", "中之郷宮町", mx=30), oaza("富士市", "今泉", mx=13), city_row("富士市", mx=98),
+])
+
+
+@pytest.mark.parametrize("location", [
+    "富士市増川123", "静岡県富士市増川1234-5", "富士市増川", "富士市増川字宮下",
+    "富士市平垣123",             # 頭が同じ町が2つあっても束ねない
+    "富士市今泉、中之郷",        # 別の大字が読める
+])
+def test_types_that_fall_to_city(location):
+    place = fujiplace.choose(TYPES, location, "富士市")
+    assert (place.level, place.why) == (CITY, ""), f"{location}: {place.level} {place.name} {place.why}"
+    assert place.row["max"] == 98
+
+
+@pytest.mark.parametrize("location,expected", [
+    ("富士市増川新町1", (OOAZA, "増川新町", 21)),             # 対照: 名前が全部合えば採る
+    ("富士市中之郷123", (OOAZA, "中之郷", 35)),
+    ("富士市中之郷", (OOAZA, "中之郷", 35)),
+    ("富士市中之郷字宮下", (OOAZA, "中之郷", 35)),
+    ("富士市中之郷宮町123", (CHOU, "中之郷宮町", 30)),
+    ("富士市中之郷かぎあな5", (CHOU, "中之郷かぎあな", 40)),
+    ("富士市中之郷、中之郷宮町", (OOAZA, "中之郷", 35)),       # 町丁の属する大字は別の大字でない
+    ("富士市中之郷宮町、中之郷", (OOAZA, "中之郷", 35)),       # P5 大字の名前だけが後に出たら大字
+    ("富士市「中之郷宮町」", (OOAZA, "中之郷", 35)),           # P4② 途中の町丁はその大字
+])
+def test_types_with_oaza_row(location, expected):
+    place = fujiplace.choose(TYPES, location, "富士市")
+    assert place.why == "", f"{location}: {place.why}"
+    assert (place.level, place.name, place.row["max"]) == expected
+
+
+def test_oaza_row_of_divided_name_keeps_median():
+    """T-ワ: 細分だけだった大字は大字の行になり、中央の値も出る。"""
+    assert fujiplace.choose(TYPES, "富士市中之郷123", "富士市").row["med"] == 17
