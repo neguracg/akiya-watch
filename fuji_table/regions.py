@@ -3,6 +3,7 @@
 # @owns 町丁・大字の名前のそろえ方と、範囲の中の格子点
 """
 import math
+import os
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -72,14 +73,34 @@ def iter_areas(boundary_dir):
                 yield record, geom if geom.is_valid else geom.buffer(0)
 
 
+def _align_oaza(members):
+    """町丁コード(KIHON1)が同じ組 [(KIHON2, Region)] は同じ大字の細分なので、oaza をそろえる(裁定T-ワ)。"""
+    bases = sorted({region.oaza for sub, region in members if sub == "00"}, key=len)
+    if bases:  # 枝番00の名前で始まる物を、その名前に
+        for _, region in members:
+            region.oaza = next((base for base in bases if region.oaza.startswith(base)), region.oaza)
+        return
+    names = {region.oaza for _, region in members}
+    head = os.path.commonprefix(sorted(names))
+    if len(names) >= 2 and len(head) >= 2:  # 00が無い組は、全部に共通の頭
+        for _, region in members:
+            region.oaza = head
+
+
 def load_regions(boundary_dir, cities):
     wanted = set(cities)
-    out = []
+    out, groups = [], {}
     for record, geom in iter_areas(boundary_dir):
         if record["CITY_NAME"] not in wanted:
             continue
         raw = (record["S_NAME"] or "").strip()
-        out.append(Region(record["PREF_NAME"], record["CITY_NAME"], town_name(raw), oaza_name(raw), geom))
+        region = Region(record["PREF_NAME"], record["CITY_NAME"], town_name(raw), oaza_name(raw), geom)
+        out.append(region)
+        code = str(record.get("KIHON1") or "").strip()
+        if code and region.name:  # コードや名前の無い小地域は組にしない
+            groups.setdefault((region.city, code), []).append((str(record.get("KIHON2") or "").strip(), region))
+    for members in groups.values():
+        _align_oaza(members)
     return out
 
 
