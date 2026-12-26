@@ -30,7 +30,7 @@ def _rows():
         city_row("函南町", n=900, na=13, mn=0, med=25, mx=99, n60=50, nt=500, parts=20),
         chou("富士市", "今泉1丁目", n=10, mn=5, med=33, mx=65, n60=2, nt=10),
         oaza("富士市", "今泉", n=200, mn=0, med=20, mx=75, n60=9, nt=150, parts=2),
-        oaza("富士市", "中之郷かぎあな", n=10, mn=0, med=10, mx=40, n60=0, nt=5),
+        oaza("富士市", "中之郷", n=10, mn=0, med=10, mx=40, n60=0, nt=5),
         oaza("富士市", "中之郷宮町", n=30, mn=2, med=12, mx=30, n60=0, nt=20),
         city_row("富士市", n=500, mn=0, med=18, mx=88, n60=30, nt=300, parts=30),
     ]
@@ -226,7 +226,8 @@ def test_bundle_keeps_unevaluated_and_zero(scores, members, state, mx, na, why):
     kinds = {"ok": lambda name, m: oaza("函南町", name, n=10, mx=m),
              "zero": lambda name, m: oaza("函南町", name, n=10, mn=0, med=0, mx=0, n60=0, nt=0),
              "empty": lambda name, m: oaza("函南町", name, n=0, na=1, g=12.5)}
-    rows = [kinds[k](f"中島{i}組", m) for i, (k, m) in enumerate(members)]
+    names = ["中島", "中島1組"]                       # 大字の行「中島」と、その名前で始まる行（P7 の束ね）
+    rows = [kinds[k](name, m) for name, (k, m) in zip(names, members)]
     scores([*rows, city_row("函南町")])
     got = fujiview.embed_fields("函南町中島5", "函南町")
     assert (got["fuji_lv"], got["fuji_st"], got["fuji"], got["fuji_na"], got["fuji_why"]) == \
@@ -370,9 +371,20 @@ def test_chou_row_without_identity_widens_to_oaza(scores, field):
         _expect("ok", 75, 0, 20, 200, 0, 9, 150, 50, "今泉", OOAZA)
 
 
+def test_oaza_row_and_missing_head_name_reach_page_fields(scores):
+    """T-ワ・P-チ: 大字の行がある細分の名前は大字（中央あり）。行の無い名前は市町（似た名前の町へ狭めない）。"""
+    scores([oaza("富士市", "中之郷", n=40, mn=1, med=17, mx=55, n60=0, nt=25),
+            chou("富士市", "中之郷宮町", n=30, mx=30), oaza("富士市", "増川新町", n=10, mx=20),
+            city_row("富士市", n=500, mn=0, med=18, mx=88, n60=30, nt=300)])
+    assert fujiview.embed_fields("富士市中之郷1234", "富士市") == \
+        _expect("ok", 55, 1, 17, 40, 0, 0, 25, 50, "中之郷", OOAZA)
+    assert fujiview.embed_fields("富士市増川1", "富士市") == \
+        _expect("ok", 88, 0, 18, 500, 0, 30, 300, 50, "富士市", CITY)
+
+
 def test_bundle_range_name_counts_rows(scores):
     """P-ホ: 画面とCSVへ渡る範囲の名前の N は、束ねた大字の行の数（parts の合計ではない）。"""
-    scores([oaza("函南町", "中島上", parts=2), oaza("函南町", "中島下", parts=3), city_row("函南町")])
+    scores([oaza("函南町", "中島", parts=2), oaza("函南町", "中島下", parts=3), city_row("函南町")])
     assert fujiview.embed_fields("函南町中島5", "函南町")["fuji_oaza"] == "中島〜（2地区）"
 
 
