@@ -1,0 +1,743 @@
+{
+ "sha": "1520793a751770b689157f98dbad2891d8b7dfb3",
+ "files": {
+  "tests/test_batch2_3_prep.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 3,
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_carryover.py": {
+   "rc": 0,
+   "sec": 12,
+   "want": 42,
+   "tests": 42,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_carryover_js.py": {
+   "rc": 0,
+   "sec": 7,
+   "want": 10,
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_check_ledger.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 59,
+   "tests": 59,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_classify_shubetsu.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 12,
+   "tests": 12,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_declared_shortage.py": {
+   "rc": 0,
+   "sec": 80,
+   "want": 92,
+   "tests": 92,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_erv02_independent_additions.py": {
+   "rc": 0,
+   "sec": 6,
+   "want": 87,
+   "tests": 87,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_erv02_review_fixes.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 32,
+   "tests": 32,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_erv02_ruling_j.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 35,
+   "tests": 35,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_fetchstate.py#1": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_fetchstate.py#2": {
+   "rc": 0,
+   "sec": 3,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_fetchstate.py#3": {
+   "rc": 0,
+   "sec": 2,
+   "want": 12,
+   "tests": 12,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_fujiview.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 16,
+   "tests": 16,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_kodate_registration.py": {
+   "rc": 0,
+   "sec": 3,
+   "want": 3,
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_kodate_result.py": {
+   "rc": 0,
+   "sec": 6,
+   "want": 129,
+   "tests": 129,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_lifull_location.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 13,
+   "tests": 13,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_listing_identity.py": {
+   "rc": 0,
+   "sec": 5,
+   "want": 29,
+   "tests": 29,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_mile_r1_unreadable_mixed.py": {
+   "rc": 0,
+   "sec": 12,
+   "want": 80,
+   "tests": 80,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_net_gain.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 121,
+   "tests": 121,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_net_gain_rulings.py": {
+   "rc": 0,
+   "sec": 7,
+   "want": 75,
+   "tests": 75,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_net_gain_uncomparable.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 75,
+   "tests": 75,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_pacing.py": {
+   "rc": 0,
+   "sec": 4,
+   "want": 21,
+   "tests": 21,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh.py": {
+   "rc": 0,
+   "sec": 43,
+   "want": 141,
+   "tests": 141,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_denial_release.py#1": {
+   "rc": 0,
+   "sec": 75,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_denial_release.py#2": {
+   "rc": 0,
+   "sec": 43,
+   "want": 68,
+   "tests": 68,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_domain.py": {
+   "rc": 0,
+   "sec": 27,
+   "want": 33,
+   "tests": 33,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_guard.py": {
+   "rc": 0,
+   "sec": 19,
+   "want": 37,
+   "tests": 37,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_js.py": {
+   "rc": 0,
+   "sec": 6,
+   "want": 9,
+   "tests": 9,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_own.py": {
+   "rc": 0,
+   "sec": 4,
+   "want": 8,
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_parity.py": {
+   "rc": 0,
+   "sec": 15,
+   "want": 17,
+   "tests": 17,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_published.py": {
+   "rc": 0,
+   "sec": 8,
+   "want": 16,
+   "tests": 16,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_robots_carry.py": {
+   "rc": 0,
+   "sec": 5,
+   "want": 14,
+   "tests": 14,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_run.py": {
+   "rc": 0,
+   "sec": 19,
+   "want": 53,
+   "tests": 53,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_refresh_unchanged.py": {
+   "rc": 0,
+   "sec": 8,
+   "want": 15,
+   "tests": 15,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_rent_rooms.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 28,
+   "tests": 28,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_resort_estate_phrases.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 5,
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_resort_estate_prefecture.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 12,
+   "tests": 12,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_robots_every_request.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 48,
+   "tests": 48,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_rowmark.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 2,
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_run_states.py": {
+   "rc": 0,
+   "sec": 4,
+   "want": 67,
+   "tests": 67,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_house_towns.py": {
+   "rc": 0,
+   "sec": 9,
+   "want": 16,
+   "tests": 16,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_lifull_exclusion.py": {
+   "rc": 0,
+   "sec": 5,
+   "want": 11,
+   "tests": 11,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_pending_sync.py": {
+   "rc": 0,
+   "sec": 23,
+   "want": 44,
+   "tests": 44,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_rep_marks.py": {
+   "rc": 0,
+   "sec": 9,
+   "want": 20,
+   "tests": 20,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_rep_rulings.py": {
+   "rc": 0,
+   "sec": 14,
+   "want": 34,
+   "tests": 34,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_sync_merge.py#1": {
+   "rc": 0,
+   "sec": 75,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_sync_merge.py#2": {
+   "rc": 0,
+   "sec": 81,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_sync_merge.py#3": {
+   "rc": 0,
+   "sec": 75,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_sync_merge.py#4": {
+   "rc": 0,
+   "sec": 63,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_sync_merge.py#5": {
+   "rc": 0,
+   "sec": 50,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_sync_merge.py#6": {
+   "rc": 0,
+   "sec": 19,
+   "want": 36,
+   "tests": 36,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_tab_filters.py": {
+   "rc": 0,
+   "sec": 7,
+   "want": 14,
+   "tests": 14,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_screen_villa_toggle.py": {
+   "rc": 0,
+   "sec": 21,
+   "want": 56,
+   "tests": 56,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_shubetsu_evidence.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 56,
+   "tests": 56,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_shubetsu_identity_rest.py": {
+   "rc": 0,
+   "sec": 2,
+   "want": 23,
+   "tests": 23,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_uncounted_cards.py": {
+   "rc": 0,
+   "sec": 5,
+   "want": 54,
+   "tests": 54,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_uncounted_cards_rest.py": {
+   "rc": 0,
+   "sec": 5,
+   "want": 48,
+   "tests": 48,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_urls_yaml.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 6,
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa.py#1": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa.py#2": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa.py#3": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa.py#4": {
+   "rc": 0,
+   "sec": 2,
+   "want": 84,
+   "tests": 84,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_card_text.py#1": {
+   "rc": 0,
+   "sec": 3,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_card_text.py#2": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_card_text.py#3": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_card_text.py#4": {
+   "rc": 0,
+   "sec": 1,
+   "want": 9,
+   "tests": 9,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_comment.py#1": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_comment.py#2": {
+   "rc": 0,
+   "sec": 2,
+   "want": 58,
+   "tests": 58,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_dict_additions.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 19,
+   "tests": 19,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_rulings.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 67,
+   "tests": 67,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_strict.py#1": {
+   "rc": 0,
+   "sec": 3,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_strict.py#2": {
+   "rc": 0,
+   "sec": 3,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_strict.py#3": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_strict.py#4": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_strict.py#5": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_strict.py#6": {
+   "rc": 0,
+   "sec": 3,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_strict.py#7": {
+   "rc": 0,
+   "sec": 3,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_strict.py#8": {
+   "rc": 0,
+   "sec": 1,
+   "want": 25,
+   "tests": 25,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_title_oaza.py#1": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_title_oaza.py#2": {
+   "rc": 0,
+   "sec": 2,
+   "want": 100,
+   "tests": 100,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_villa_title_oaza.py#3": {
+   "rc": 0,
+   "sec": 2,
+   "want": 33,
+   "tests": 33,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "tests/test_watch_units.py": {
+   "rc": 0,
+   "sec": 1,
+   "want": 42,
+   "tests": 42,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  }
+ }
+}
