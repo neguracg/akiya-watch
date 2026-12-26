@@ -6,13 +6,17 @@
 """
 import importlib
 import json
+from pathlib import Path
 
+import fujilot
 import fujiplace
 import fujiview
 
 KEYS13 = ("fuji", "fuji_max", "fuji_lo", "fuji_med", "fuji_n", "fuji_na", "fuji_n60", "fuji_nt",
           "fuji_g", "fuji_oaza", "fuji_lv", "fuji_st", "fuji_why")
 NEW7 = ("fuji_st", "fuji_na", "fuji_n60", "fuji_nt", "fuji_g", "fuji_lv", "fuji_why")  # 契約 S7
+PKEYS = ("fuji_p_lo", "fuji_p_hi", "fuji_p_by")          # F5 の契約 V8・V14 で足す3項目
+KEYS16 = KEYS13 + PKEYS
 OOAZA, CHOU, CITY, BUNDLE = "大字", "町丁", "市町", "大字（束ね）"
 
 
@@ -63,11 +67,15 @@ def index_of(rows):
 
 def use_table(monkeypatch, path):
     """読込の覚えを捨て（モジュールを読み直す）、表の場所を path にする。後で reset() を呼ぶ。"""
+    importlib.reload(fujilot)
     importlib.reload(fujiview)
     monkeypatch.setattr(fujiview, "SCORES_PATH", path, raising=False)
+    # 番地の表(F5)は、試験が別に置いた時だけ読ませる。実物の有無で結果を変えない
+    monkeypatch.setattr(fujilot, "LOTS_DIR", Path(path).with_name("no-lots"), raising=False)
 
 
 def reset():
+    importlib.reload(fujilot)
     importlib.reload(fujiview)
 
 

@@ -12,7 +12,7 @@ import pytest
 
 import fujiplace
 import fujiview
-from fuji_harness import (BUNDLE, CHOU, CITY, KEYS13, OOAZA, chou, city_row, notices, oaza, reset,
+from fuji_harness import (BUNDLE, CHOU, CITY, KEYS16, OOAZA, chou, city_row, notices, oaza, reset,
                           swap_choose, use_table, write_table)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,10 +55,11 @@ def _expect(st, fuji=None, lo=None, med=None, n=None, na=None, n60=None, nt=None
             name=None, lv="", why=""):
     return {"fuji": fuji, "fuji_max": fuji, "fuji_lo": lo, "fuji_med": med, "fuji_n": n, "fuji_na": na,
             "fuji_n60": n60, "fuji_nt": nt, "fuji_g": g, "fuji_oaza": name, "fuji_lv": lv,
-            "fuji_st": st, "fuji_why": why}
+            "fuji_st": st, "fuji_why": why,
+            "fuji_p_lo": None, "fuji_p_hi": None, "fuji_p_by": None}   # F5 V8: 番地の表が無い時は3つとも None
 
 
-# 名前 → (所在地, 市町, embed_fields の13項目, label, csv_fields, csv_extra)
+# 名前 → (所在地, 市町, embed_fields の16項目, label, csv_fields, csv_extra)
 CASES = {
     "ok大字": ("静岡県田方郡函南町平井1689-55", "函南町",
              _expect("ok", 95, 12, 40, 100, 0, 20, 90, 50, "平井", OOAZA),
@@ -183,7 +184,7 @@ def test_embed_label_and_csv_for_each_state(scores, case):
     location, machi, fields, label, main, extra = CASES[case]
     scores()
     got = fujiview.embed_fields(location, machi)
-    assert set(got) == set(KEYS13)
+    assert set(got) == set(KEYS16)
     assert got == fields
     assert fujiview.label(got) == label
     assert _text(fujiview.csv_fields(location, machi)) == main
@@ -279,7 +280,7 @@ def test_one_broken_row_only_affects_that_listing(scores, capsys, kind):
     location, machi = CASES["ok大字"][0], CASES["ok大字"][1]
     for _ in range(3):
         got = fujiview.embed_fields(location, machi)
-        assert set(got) == set(KEYS13)
+        assert set(got) == set(KEYS16)
         assert (got["fuji_st"], got["fuji_why"], got["fuji"], got["fuji_max"]) == ("none", UNREADABLE, None, None)
         assert fujiview.label(got) == "不明"
         assert _text(fujiview.csv_fields(location, machi)) == ("不明", "")

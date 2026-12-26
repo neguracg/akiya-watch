@@ -656,14 +656,15 @@ def test_rebuild_uses_saved_judgement(small, browse):
 
 
 def test_csv_gets_villa_column_and_keeps_all_rows(small):
-    """V5・P4: CSVの「別荘地」（確定の名前。複数は「・」）の右に富士山の3列（契約§V5・裁定V-ハ）。行は減らさない。"""
+    """V5・P4: CSVの「別荘地」（確定の名前。複数は「・」）の右に富士山の4列（契約§V5・裁定V-ハ・F5の§V13）。行は減らさない。"""
     w = small()
     r = w.run(s_a=ok(
         *THREE,
         item("two", f"{TOWN}テスト高原5-5", price=509, body="テスト湖畔内に位置する物件です"),
         item("u", f"{TOWN}テスト町5-5", price=503, body="テスト湖畔まで車5分の一般住宅")))
-    assert r.csv_header[-4:] == ["別荘地", "富士山可視度(中央)", "富士山の範囲の細かさ", "富士山の評価の状態"]
+    assert r.csv_header[-5:] == ["別荘地", "富士山可視度(中央)", "富士山の範囲の細かさ", "富士山の評価の状態",
+                                 "富士山の推定の範囲"]
     assert all(len(row) == len(r.csv_header) for row in r.csv_rows)
-    by_price = {row[r.csv_header.index("価格(万円)")]: row[-4] for row in r.csv_rows}
+    by_price = {row[r.csv_header.index("価格(万円)")]: row[-5] for row in r.csv_rows}
     assert by_price == {"501": "テスト高原", "502": "テスト高原", "504": "", "503": "",
                         "509": "テスト高原・テスト湖畔"}

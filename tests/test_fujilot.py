@@ -174,6 +174,36 @@ def test_read_lot_chomes_belong_to_city_and_oaza(tmp_path):
     assert _lot(fujilot.read_lot("富士市今泉2-232", IMAIZUMI, lots)) == ("今泉", 0, "2-232", False)
 
 
+# L1-7（裁定 L-イ）: 半角の1〜2桁だけ・3段・束ねの大字も、その数の丁目が在れば読み方が2通り
+SHORT = [("富士市今泉2", IMAIZUMI, "今泉", "2"), ("富士市今泉2-232-1", IMAIZUMI, "今泉", "2-232-1"),
+         ("富士市中之郷2-232", BUNDLED, "中之郷", "2-232")]
+WITH_2 = {"富士市": {"今泉": [1, 2], "中之郷": [1, 2]}}
+WITHOUT_2 = {"富士市": {"今泉": [1], "中之郷": [1]}}
+
+
+@pytest.mark.parametrize("location,where,oaza_name,number", SHORT)
+def test_read_lot_short_number_that_may_be_chome(tmp_path, location, where, oaza_name, number):
+    assert fujilot.read_lot(location, where, lots_of(tmp_path, chomes=WITH_2)) is None
+
+
+@pytest.mark.parametrize("location,where,oaza_name,number", SHORT)
+def test_read_lot_short_number_without_table_is_refused(location, where, oaza_name, number):
+    assert fujilot.read_lot(location, where, None) is None
+
+
+@pytest.mark.parametrize("location,where,oaza_name,number",
+                         [*SHORT, ("函南町平井12", HIRAI, "平井", "12")])      # 丁目の無い大字
+def test_read_lot_short_number_without_that_chome_is_a_lot(tmp_path, location, where, oaza_name, number):
+    lots = lots_of(tmp_path, chomes=WITHOUT_2)
+    assert _lot(fujilot.read_lot(location, where, lots)) == (oaza_name, 0, number, False)
+
+
+@pytest.mark.parametrize("location,said", [("富士市今泉2番地", True), ("富士市今泉2番", False)])
+def test_read_lot_said_or_ban_form_stays_a_lot(tmp_path, location, said):
+    lots = lots_of(tmp_path, chomes=WITH_2)
+    assert _lot(fujilot.read_lot(location, IMAIZUMI, lots)) == ("今泉", 0, "2", said)
+
+
 def test_read_lot_three_digits_needs_no_table():
     assert _lot(fujilot.read_lot("富士市今泉123-4", IMAIZUMI)) == ("今泉", 0, "123-4", False)
 
@@ -253,7 +283,8 @@ def test_lots_names_allow_the_same_variants_as_fujiplace(tmp_path, name):
 def test_city_file_is_read_on_first_use(tmp_path):
     """市町のファイルは、使う時に初めて読む。"""
     lots = lots_of(tmp_path, cities=_cities())
-    city_file(tmp_path, "函南町").write_bytes(gzip.compress((line("平井", "999", r100=(1, 2)) + "\n").encode("utf-8")))
+    changed = [line("平井", number, r100=(1, 2)) for number in ("997", "998", "999")]   # 行の数は index のまま
+    city_file(tmp_path, "函南町").write_bytes(gzip.compress("".join(x + "\n" for x in changed).encode("utf-8")))
     assert lots.find("函南町", "平井", 0, "999") is not None
 
 

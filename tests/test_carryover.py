@@ -341,9 +341,9 @@ OLD_HEADER = ["サイト", "市町", "種別", "種別根拠", "所在地", "価
               "坪単価(万円/坪)", "種別上限(万円)", "地目", "都市計画", "接道", "建築可否",
               "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定",
               "富士山可視度(最小〜最大)", "富士山可視度(最大)"]
-# 右端に足す3列（富士山の契約 docs/tasks/20261226_fuji_contract.md の V5）
-FUJI_TAIL_HEADER = ["富士山可視度(中央)", "富士山の範囲の細かさ", "富士山の評価の状態"]
-FUJI_TAIL = ["40", "市町", "評価済み"]
+# 右端に足す3列（富士山の契約 docs/tasks/20261226_fuji_contract.md の V5）と、F5 の1列（20261227_fuji_f5_contract.md の V13）
+FUJI_TAIL_HEADER = ["富士山可視度(中央)", "富士山の範囲の細かさ", "富士山の評価の状態", "富士山の推定の範囲"]
+FUJI_TAIL = ["40", "市町", "評価済み", ""]
 
 
 @pytest.fixture
@@ -373,11 +373,11 @@ def test_csv_existing_columns_are_unchanged(make_world, stale, fuji_city_table):
 
 @pytest.mark.parametrize("stale", [None, 7])
 def test_csv_last_column_is_fetch_date_for_today(make_world, stale, fuji_city_table):
-    """D8: 列「取得日」を足し、当日分は実行日。後ろは R13 の「別荘地」（契約P7-1）と富士山の3列。"""
+    """D8: 列「取得日」を足し、当日分は実行日。後ろは R13 の「別荘地」（契約P7-1）と富士山の4列。"""
     w = make_world([site("s_a", "甲社")], stale)
     r = w.run(s_a=ok(item("g1")))
     assert r.csv_header == OLD_HEADER + ["取得日", "別荘地"] + FUJI_TAIL_HEADER
-    assert [len(row) for row in r.csv_rows] == [26]
+    assert [len(row) for row in r.csv_rows] == [27]
     assert _same_day(r.csv_rows[0][21], w.today.isoformat())
     assert r.csv_rows[0][23:] == FUJI_TAIL
 
