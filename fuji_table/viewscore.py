@@ -44,7 +44,7 @@ class Settled:
     state: object
 
 
-def _distance_bearing(lat1, lon1, lat2, lon2):
+def distance_bearing(lat1, lon1, lat2, lon2):
     """点1から点2への大円の距離(m)と方位(rad)。"""
     p1, p2 = np.radians(lat1), np.radians(lat2)
     dl = np.radians(np.asarray(lon2) - np.asarray(lon1))
@@ -80,7 +80,7 @@ def _line(lat, lon, to_lat, to_lon, f):
 
     大円の上の4点(0・1/3・2/3・1)を通る3次式で出す(標本ごとの三角関数を省く。75kmで誤差1mm未満)。
     """
-    distance, bearing = _distance_bearing(lat, lon, to_lat, to_lon)
+    distance, bearing = distance_bearing(lat, lon, to_lat, to_lon)
     knots = [(lat, lon), _destination(lat, lon, bearing, distance / 3),
              _destination(lat, lon, bearing, distance * 2 / 3), (to_lat, to_lon)]
     weights = (-4.5 * (f - 1 / 3) * (f - 2 / 3) * (f - 1), 13.5 * f * (f - 2 / 3) * (f - 1),
@@ -96,7 +96,7 @@ def _targets(lat, lon, side_m):
     """目標: 剣ヶ峰。side_m があれば、剣ヶ峰から観測点を見て右(正)・左(負)へずらした点。"""
     to_lat, to_lon = np.full(lat.shape, PEAK[0]), np.full(lat.shape, PEAK[1])
     if side_m:
-        _, bearing = _distance_bearing(to_lat, to_lon, lat, lon)
+        _, bearing = distance_bearing(to_lat, to_lon, lat, lon)
         to_lat, to_lon = _destination(to_lat, to_lon, bearing + math.pi / 2, float(side_m))
     return to_lat, to_lon
 
@@ -164,7 +164,7 @@ def look(terrain, lat, lon, side_m=0.0):
     if not count:
         return Look(gain, span, top_seen, state)
     to_lat, to_lon = _targets(lat, lon, side_m)
-    total, _ = _distance_bearing(lat, lon, to_lat, to_lon)
+    total, _ = distance_bearing(lat, lon, to_lat, to_lon)
     order = np.argsort(total, kind="stable")   # 長さの近い線を束ねる
     at = 0
     while at < count:
@@ -216,7 +216,7 @@ def sees(terrain, lat, lon, to_lat, to_lon):
     z_ends, kind_ends = terrain.sample(lats, lons)
     if (kind_ends != LAND).any():
         return False
-    total, _ = _distance_bearing(lats[:1], lons[:1], lats[1:], lons[1:])
+    total, _ = distance_bearing(lats[:1], lons[:1], lats[1:], lons[1:])
     length = float(total[0])
     if length <= 0:
         return True

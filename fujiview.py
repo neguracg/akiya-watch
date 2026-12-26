@@ -213,6 +213,11 @@ def _add_estimate(fields: dict, location, machi, place, area, index) -> None:
     fields.update(added)
 
 
+def land_area(p: dict):
+    """掲載の記録 p の、番地の推定に渡す面積。賃貸は専有面積で土地の面積でないので渡さない(裁定V-ホ)。"""
+    return None if p.get("tab") == "rent" else p.get("area_sqm")
+
+
 def embed_fields(location: str, machi: str, area=None) -> dict:
     """画面の DATA へ埋め込む16項目。area(土地面積㎡)が無ければ番地の推定は付かない。
 

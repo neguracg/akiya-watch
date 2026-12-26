@@ -22,7 +22,7 @@ def test_lot_ranges_equal_the_plain_calculation():
         i = np.arange(math.floor((lat0 - 0.003) / lots._DLAT), math.ceil((lat0 + 0.003) / lots._DLAT))
         j = np.arange(math.floor((lon0 - 0.003) / lots._DLON), math.ceil((lon0 + 0.003) / lots._DLON))
         lat, lon = (a.ravel() for a in np.meshgrid(i * lots._DLAT, j * lots._DLON, indexing="ij"))
-        d, _ = viewscore._distance_bearing(lat0, lon0, lat, lon)
+        d, _ = viewscore.distance_bearing(lat0, lon0, lat, lon)
         best = -1
         for radius in lots.RADII:
             pick = d <= radius

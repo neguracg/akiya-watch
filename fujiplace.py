@@ -73,16 +73,16 @@ def _normalize(text) -> str:
 
 
 @lru_cache(maxsize=None)
-def _fold(name: str) -> str:
+def fold(name: str) -> str:
     """照合の時だけの形（空白なし、表記ゆれを寄せる）。表の名前は変えない。"""
     return "".join(_normalize(name).split()).translate(_FOLD)
 
 
 def _oaza_of(name: str, oazas: dict) -> str:
     """町丁の名前が属する大字: 名前の頭に一致する一番長い大字（§P の5。作る側が必ずそうなる名前を付ける）。"""
-    head = _fold(name)
-    matched = [oaza for oaza in oazas if head.startswith(_fold(oaza))]
-    return max(matched, key=lambda oaza: len(_fold(oaza))) if matched else _without_chome(name)
+    head = fold(name)
+    matched = [oaza for oaza in oazas if head.startswith(fold(oaza))]
+    return max(matched, key=lambda oaza: len(fold(oaza))) if matched else _without_chome(name)
 
 
 def _without_chome(name: str) -> str:
@@ -133,7 +133,7 @@ def _other_city(index, text: str, machi: str) -> bool:
     return False
 
 
-def _residual(text: str, machi: str) -> str:
+def residual(text: str, machi: str) -> str:
     """市町名の後ろ（無ければ全体から頭の県名・郡名を除く）。頭の空白と「大字」は落とす。"""
     at = text.find(machi)
     rest = text[at + len(machi):] if at >= 0 else _HEAD_PREF_RE.sub("", text, count=1)
@@ -194,8 +194,8 @@ class _Scan:
 
 def _starting_with(oazas: dict, chosen: str) -> list:
     """選んだ大字と、その名前で始まるもっと長い名前の大字（§P の7）。"""
-    head = _fold(chosen)
-    return [name for name in oazas if _fold(name).startswith(head)]
+    head = fold(chosen)
+    return [name for name in oazas if fold(name).startswith(head)]
 
 
 def _bundle(oazas: dict, machi: str, chosen: str, names: list) -> Place:
@@ -243,8 +243,8 @@ def choose(index, location, machi) -> Place:
     names = {}
     for kind, table in ((OOAZA, oazas), (CHOU, chous)):
         for name in table:
-            names.setdefault(_fold(name), []).append((kind, name))
-    scan = _Scan(_residual(text, machi), names)
+            names.setdefault(fold(name), []).append((kind, name))
+    scan = _Scan(residual(text, machi), names)
 
     # 選ぶ順: ①先頭の名前 ②途中の大字 ③市町。表に無い大字は、似た名前で代用しない（裁定 P-チ）
     head, found = scan.head(), scan.all()
@@ -262,7 +262,7 @@ def choose(index, location, machi) -> Place:
     if kind == OOAZA:
         if name not in oazas:
             return _city(entry, machi)
-        same = _starting_with(oazas, name) if len(_fold(name)) >= 2 else []
+        same = _starting_with(oazas, name) if len(fold(name)) >= 2 else []
         if len(same) > 1:
             group = same
 

@@ -3993,7 +3993,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
                 "loc": p["location"] or p["text"],
                 "price": p["price_man"],
                 "area": p["area_sqm"],
-                "tsubo": p.get("tsubo_man"), **fujiview.embed_fields(p["location"] or p["text"], p.get("machi", ""), p.get("area_sqm")),  # 富士山可視度(fujimap連携B。fujiview.py単独所有)
+                "tsubo": p.get("tsubo_man"), **fujiview.embed_fields(p["location"] or p["text"], p.get("machi", ""), fujiview.land_area(p)),  # 富士山可視度(fujimap連携B。fujiview.py単独所有)
                 "chimoku": p.get("chimoku", "—"),
                 "toshi": p.get("toshikeikaku", "—"),
                 "setsudo": p.get("setsudo"),
@@ -5216,8 +5216,8 @@ def write_csv_report(path: Path, results: list, villa_dic=None) -> None:
                     p.get("first_seen") or "",
                     _flag_text(p),
                     p["url"],
-                    p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", ""), p.get("area_sqm")), p.get("as_of") or p.get("last_seen") or "",  # 富士山可視度2列(fujimap連携B)と取得日
-                    villaview.csv_value(villa_dic, p), *fujiview.csv_extra(p["location"] or p["text"], p.get("machi", ""), p.get("area_sqm")), fujiview.csv_lot(p["location"] or p["text"], p.get("machi", ""), p.get("area_sqm")),
+                    p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", ""), fujiview.land_area(p)), p.get("as_of") or p.get("last_seen") or "",  # 富士山可視度2列(fujimap連携B)と取得日
+                    villaview.csv_value(villa_dic, p), *fujiview.csv_extra(p["location"] or p["text"], p.get("machi", ""), fujiview.land_area(p)), fujiview.csv_lot(p["location"] or p["text"], p.get("machi", ""), fujiview.land_area(p)),
                 ])
 
 

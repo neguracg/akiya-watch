@@ -115,9 +115,13 @@ def camp_cities(urls_yaml):
     return list(dict.fromkeys(city for tier in tiers.values() for city in tier))
 
 
+def grid_step(step_m):
+    """全体で共通の格子の (緯度の間隔, 経度の間隔)。格子点は、この0からの整数倍。"""
+    return step_m / _M_PER_DEG, step_m / (_M_PER_DEG * math.cos(math.radians(_GRID_LAT)))
+
+
 def grid_points(geom, step_m):
-    dlat = step_m / _M_PER_DEG
-    dlon = step_m / (_M_PER_DEG * math.cos(math.radians(_GRID_LAT)))
+    dlat, dlon = grid_step(step_m)
     x0, y0, x1, y1 = geom.bounds
     la = np.arange(np.ceil(y0 / dlat), np.floor(y1 / dlat) + 1) * dlat
     lo = np.arange(np.ceil(x0 / dlon), np.floor(x1 / dlon) + 1) * dlon

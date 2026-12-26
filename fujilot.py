@@ -28,8 +28,8 @@ _NUMBER = re.compile(r"(?P<a>[0-9]+)(?:(?P<ji>番地)(?:の?(?P<b1>[0-9]+))?|(?P
 _HEAD = re.compile(r"(?:字[^0-9\s、,・/()]+\s*)?(?:地番\s*:?\s*)?")
 _IN_PARENS = re.compile(r"[0-9]+番(?:[0-9]+号)?\s*\(([^()]*)\)")
 _UNCLEAR = re.compile(r"[0-9]|他|外|ほか|一部|の内|付近|号")
-# 数の直後がこれなら、番地でなく丁目や数量(「1丁目」「100坪」「2筆」)
-_NOT_A_LOT = re.compile(r"\s*(?:丁|坪|区画|筆|棟|m|km)")
+# 番地の直後(空白を挟まない)がこれなら読まない(裁定L-ロ): 数の単位(「1丁目」「100坪」)と、字の枝番(「123番地乙」「123-ロ」)
+_NOT_A_LOT = re.compile(r"(?:丁|坪|区画|筆|棟|m|km|㎡)|(?:の|[-‐‑‒–—―−ー])?(?:甲|乙|丙|丁|イ|ロ|ハ|ニ)")
 _SHORTHAND = re.compile(r"(?<![0-9０-９])[０-９]{1,2}$")
 
 _noticed = False
@@ -75,7 +75,7 @@ def _numbers_by_name(by_city) -> dict:
             continue
         for name, numbers in names.items():
             if isinstance(numbers, list):
-                out.setdefault(city, {}).setdefault(fujiplace._fold(name), set()).update(
+                out.setdefault(city, {}).setdefault(fujiplace.fold(name), set()).update(
                     n for n in numbers if type(n) is int)
     return out
 
@@ -110,10 +110,10 @@ class Lots:
         self._cities = {}   # 市町 -> {(照合の形, 丁目, 番地): 行の残り}
 
     def chomes(self, city, oaza) -> set:
-        return set(self._chomes.get(city, {}).get(fujiplace._fold(oaza), ()))
+        return set(self._chomes.get(city, {}).get(fujiplace.fold(oaza), ()))
 
     def guess(self, city, oaza) -> set:
-        return set(self._guess.get(city, {}).get(fujiplace._fold(oaza), ()))
+        return set(self._guess.get(city, {}).get(fujiplace.fold(oaza), ()))
 
     def _read_city(self, city) -> dict:
         entry = self._files.get(city)
@@ -133,7 +133,7 @@ class Lots:
         for line in lines:
             try:
                 oaza, chome, number, rest = line.split("\t", 3)
-                key = fujiplace._fold(oaza), int(chome), number
+                key = fujiplace.fold(oaza), int(chome), number
             except ValueError:
                 bad += 1
                 continue
@@ -145,7 +145,7 @@ class Lots:
     def find(self, city, oaza, chome, number):
         if city not in self._cities:
             self._cities[city] = self._read_city(city)
-        rest = self._cities[city].get((fujiplace._fold(oaza), chome, number))
+        rest = self._cities[city].get((fujiplace.fold(oaza), chome, number))
         if rest is None:
             return None
         try:
@@ -200,12 +200,12 @@ def _range_of(place):
 
 def _after_name(text: str, machi: str, name: str):
     """選ばれた名前が所在地の先頭(市町名の直後)に在れば、名前の後ろの文字。無ければ None。"""
-    rest = fujiplace._residual(text, machi)
+    rest = fujiplace.residual(text, machi)
     while machi and rest.startswith(machi):   # 市町名の繰り返し
-        rest = fujiplace._residual(rest, machi)
-    target = fujiplace._fold(name)
+        rest = fujiplace.residual(rest, machi)
+    target = fujiplace.fold(name)
     for end in range(1, min(len(rest), len(name) + 8) + 1):
-        if not rest[end - 1].isspace() and fujiplace._fold(rest[:end]) == target:
+        if not rest[end - 1].isspace() and fujiplace.fold(rest[:end]) == target:
             return rest[end:]
     return None
 

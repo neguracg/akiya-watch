@@ -28,3 +28,19 @@ def test_duplicated_row_is_not_used(tmp_path):
     rows = [line("平井", "1", r100=(1, 2)), line("平井", "1", r100=(90, 95)), line("平井", "2", r100=(3, 4))]
     lots = fujilot.load_lots(write_lots(tmp_path, cities={"函南町": rows}))
     assert lots.find("函南町", "平井", 0, "1") is None and lots.find("函南町", "平井", 0, "2") is not None
+
+
+# 裁定L-ロ: 字の枝番が直後に続く番地は、別の筆かもしれないので読まない
+@pytest.mark.parametrize("location", ["函南町平井123番地乙", "函南町平井123-ロ", "函南町平井123甲", "函南町平井123番地の丙",
+                                      "函南町平井123‐イ", "函南町平井123-ﾊ", "函南町平井123㎡"])
+def test_branch_letters_are_not_dropped(location):
+    assert fujilot.read_lot(location, OOAZA) is None
+
+
+# 裁定V-ホ: 賃貸は専有面積なので番地の推定に渡さない
+def test_rent_listing_gives_no_land_area():
+    import fujiview
+
+    assert fujiview.land_area({"tab": "rent", "area_sqm": 50}) is None
+    assert fujiview.land_area({"tab": "camp", "area_sqm": 1500}) == 1500
+    assert fujiview.land_area({"area_sqm": 200}) == 200

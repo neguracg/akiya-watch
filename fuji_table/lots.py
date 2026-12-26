@@ -32,7 +32,7 @@ import shapely
 
 import fujiplace
 from fuji_table import build, regions as region_names, terrain as terrain_reader, viewscore
-from fuji_table.regions import PREF_CODES, camp_cities, load_regions, town_name
+from fuji_table.regions import PREF_CODES, camp_cities, grid_step, load_regions, town_name
 from fuji_table.terrain import DemTerrain
 
 VERSION = 1
@@ -44,8 +44,7 @@ ABR_URL = "https://dataset.address-br.digital.go.jp/"
 ISJ_URL = "https://nlftp.mlit.go.jp/isj/agreement.html"
 
 # 格子は F1 の grid_points と同じ(緯度・経度の0からの整数倍)。点は (緯度の番号, 経度の番号) で1つに決まる
-_DLAT = GRID_M / region_names._M_PER_DEG
-_DLON = GRID_M / (region_names._M_PER_DEG * math.cos(math.radians(region_names._GRID_LAT)))
+_DLAT, _DLON = grid_step(GRID_M)
 _ROW = 10_000_000          # 格子の番号 = 緯度の番号 * _ROW + 経度の番号
 _CIRCLES = 500             # 一度に広げる円の数(親の作業メモリを抑える)
 _JOB = 1000                # 子に一度に渡す点の数
@@ -70,7 +69,7 @@ class Parcel:
 
 def _fold(name):
     """照合の時だけの形。表記ゆれ(竈／竃、ヶ／ケ／ガ／が)の規則は F2 の fujiplace の物を呼ぶ(写さない)。"""
-    return fujiplace._fold(town_name(name))
+    return fujiplace.fold(town_name(name))
 
 
 # ---------------------------------------------------------------- 入力の資料
@@ -181,7 +180,7 @@ def _neighbour_finder(parcels):
 
     相手は、代表点が1つに決まっている番地なら、ほかの条件は問わない。
     """
-    east = viewscore.R * math.cos(math.radians(region_names._GRID_LAT))
+    east = viewscore.R * _DLAT / _DLON   # 経度1ラジアンの長さ(格子の基準の緯度で)
     cell = NEAR_M * 1.1   # 東西の縮尺のずれ(1%未満)があっても、隣の升までで足りる大きさ
     cell_of = lambda p: (int(math.radians(p.lon) * east // cell), int(math.radians(p.lat) * viewscore.R // cell))
     cells = defaultdict(list)
@@ -309,7 +308,7 @@ def _around(lat, lon):
     di, dj = _STENCIL
     i = np.round(lat / _DLAT).astype(np.int64)[:, None] + di
     j = np.round(lon / _DLON).astype(np.int64)[:, None] + dj
-    distance, _ = viewscore._distance_bearing(lat[:, None], lon[:, None], i * _DLAT, j * _DLON)
+    distance, _ = viewscore.distance_bearing(lat[:, None], lon[:, None], i * _DLAT, j * _DLON)
     return i * _ROW + j, distance
 
 
@@ -559,7 +558,7 @@ def _isj_date(path):
 
 
 def _meta(dem, files, isj_files):
-    base = build._meta(dem)   # 標高と境界の出典・計算の定数は F1 と同じ
+    base = build.table_meta(dem)   # 標高と境界の出典・計算の定数は F1 と同じ
     method = {k: v for k, v in base["method"].items() if k not in ("grid_m", "fine_grid_m")}
     method.update(grid_m=GRID_M, radii_m=list(RADII), neighbour_numbers=NEAR_NUMBERS, neighbour_m=NEAR_M)
     listed = min(_member_date(listing) for listing, _ in files)

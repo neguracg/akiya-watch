@@ -105,7 +105,7 @@ def write_table(path, rows, meta):
             temp.unlink()
 
 
-def _meta(terrain):
+def table_meta(terrain):
     day = lambda stamp: datetime.fromtimestamp(stamp).date().isoformat()
     sources = [{"name": "国土地理院 標高タイル(DEM10B)", "url": GSI_URL, "date": day(terrain.meta["dem_mtime"])}]
     for code, pref in (("14", "神奈川県"), ("19", "山梨県"), ("22", "静岡県")):
@@ -199,7 +199,7 @@ def main(argv=None):
     results = _run(dem, regions, args.workers, report)
     rows = table_rows([town for town, _ in results])
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    write_table(args.out, rows, _meta(dem))
+    write_table(args.out, rows, table_meta(dem))
     _save_points(args.work, regions, results)
     _summary(dem, regions, results, report)
     report(f"表: {len(rows)} 行・{Path(args.out).stat().st_size} バイト → {args.out}")
