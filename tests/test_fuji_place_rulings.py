@@ -324,3 +324,59 @@ def test_chou_of_another_oaza_falls_to_city(location):
     place = fujiplace.choose(PAIRS, location, "富士市")
     assert (place.level, place.why) == (CITY, ""), f"{location}: {place.level} {place.name} {place.why}"
     assert place.row["max"] == 98
+
+
+# ---------------------------------------------------------------- P3・P-ル 先頭の名前から次の区切りまでの語が「駅」で終われば駅の名前（e10c0a18 の版）
+STATION = index_of([
+    oaza("三島市", "三島", mx=41), oaza("三島市", "大場", mx=43), city_row("三島市", mx=88),
+    oaza("沼津市", "大岡", mx=42), chou("沼津市", "大岡駅前町", mx=44), city_row("沼津市", mx=86),
+    city_row("大井町", mx=87),
+])
+
+
+@pytest.mark.parametrize("location", [
+    "三島市 三島田町駅 土地販売",
+    "三島市三島田町駅",
+    "三島市 三島田町駅、大場",        # 短い名前へ戻らず、後ろの大字へも狭めない
+])
+def test_station_name_at_the_head_is_not_an_oaza(location):
+    place = fujiplace.choose(STATION, location, "三島市")
+    assert (place.level, place.why) == (CITY, ""), f"{location}: {place.level} {place.name} {place.why}"
+    assert place.row["max"] == 88
+
+
+@pytest.mark.parametrize("location,machi,expected", [
+    ("三島市三島123", "三島市", (OOAZA, "三島", 41)),
+    ("沼津市大岡駅前町1", "沼津市", (CHOU, "大岡駅前町", 44)),     # 語が「駅」で終わらない町名は町丁のまま
+])
+def test_word_not_ending_in_station_is_kept(location, machi, expected):
+    place = fujiplace.choose(STATION, location, machi)
+    assert place.why == "", f"{location}: {place.why}"
+    assert (place.level, place.name, place.row["max"]) == expected
+
+
+# ---------------------------------------------------------------- P5・P-ヲ ほかの「N丁目」は区切りの有無を問わず大字へ
+@pytest.mark.parametrize("location", [
+    "富士市今泉1丁目-2丁目",
+    "富士市今泉1丁目から2丁目",
+    "富士市今泉1丁目2丁目",
+])
+def test_other_chome_without_separator_widens_to_oaza(location):
+    assert _picked(location, "富士市") == (OOAZA, "今泉", 13)
+
+
+@pytest.mark.parametrize("location", [
+    "富士市今泉1丁目2番3号",
+    "富士市今泉1丁目12",
+    "富士市今泉1丁目-1丁目",          # 同じ数の繰り返し
+    "富士市今泉1丁目から1丁目",
+])
+def test_same_or_no_other_chome_keeps_chou(location):
+    assert _picked(location, "富士市") == (CHOU, "今泉1丁目", 11)
+
+
+# ---------------------------------------------------------------- P1・P-ヌ 自分の市町と、別の市町と同じ名の町の間に空白がある
+@pytest.mark.parametrize("location", ["沼津市 大井町", "静岡県沼津市　大井町1-2"])
+def test_space_before_a_town_named_like_another_city_is_undecided(location):
+    place = fujiplace.choose(STATION, location, "沼津市")
+    assert (place.why, place.level, place.row) == ("市町が決まらない", "", None), f"{location}: {place}"
