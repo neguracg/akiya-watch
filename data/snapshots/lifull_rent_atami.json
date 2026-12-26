@@ -2,7 +2,7 @@
   "keys": {
     "https://www.homes.co.jp/chintai/room/d16ace497f9fbae3d4c81dc8a7ca0278e30f2f2e/|熱海市桃山町戸建": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県熱海市桃山町",
       "price_man": 13.8,
       "area_sqm": 123.9,
@@ -29,11 +29,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://www.homes.co.jp/chintai/room/f59bc56cd32a958ad26aaf60ed7c4248bcfcf2fc/|熱海市和田町　戸建": {
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県熱海市和田町16-38",
       "price_man": 8.8,
       "area_sqm": 94.2,
@@ -48,7 +49,7 @@
       "reikin": "1ヶ月",
       "rebuild_mark": "—",
       "rebuild_reason": "賃貸のため対象外",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -60,11 +61,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://www.homes.co.jp/chintai/room/f049c945ec2c6667cb9086da96f9ae9e2da2d889/|JR伊東線 伊豆多賀駅 徒歩10分": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県熱海市上多賀298",
       "price_man": 12.0,
       "area_sqm": 173.1,
@@ -89,11 +91,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://www.homes.co.jp/chintai/room/e72e4bbbab1f5363928bd0a5e5de0dec2ea9d50a/|熱海市紅葉ガ丘町　1棟貸し寮": {
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県熱海市紅葉ガ丘町23-9",
       "price_man": 48.5,
       "area_sqm": 320.3,
@@ -118,11 +121,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://www.homes.co.jp/chintai/room/4bf73ea6eeded06eec4b4f3a3aefc4a09c5d9b81/|プライベートテラスハウス熱海湯河原": {
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県熱海市泉元宮上分",
       "price_man": 80.0,
       "area_sqm": 510.9,
@@ -147,9 +151,10 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     }
   },
-  "hash": "96b7bb9b850bc8a1",
-  "fetched_at": "2026-12-25T12:06:55.407750"
+  "hash": "63a0582b2869c697",
+  "fetched_at": "2026-12-26T11:51:24.216100"
 }

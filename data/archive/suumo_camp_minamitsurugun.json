@@ -318,28 +318,6 @@
     "removed_on": "2026-12-24",
     "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
   },
-  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21008104/|鳴沢 100万円": {
-    "first_seen": "2026-12-09",
-    "last_seen": "2026-12-23",
-    "location": "山梨県南都留郡鳴沢村鳴沢",
-    "price_man": 100,
-    "area_sqm": 382.0,
-    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21008104/",
-    "text": "鳴沢 100万円",
-    "removed_on": "2026-12-24",
-    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
-  },
-  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_77992670/|勝山 756万円": {
-    "first_seen": "2026-12-09",
-    "last_seen": "2026-12-23",
-    "location": "山梨県南都留郡富士河口湖町勝山",
-    "price_man": 756,
-    "area_sqm": 250.0,
-    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_77992670/",
-    "text": "勝山 756万円",
-    "removed_on": "2026-12-24",
-    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
-  },
   "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22312835/|「自然と便利さ、どちらも手に入る」富士の麓に抱かれる心豊かな暮らし。": {
     "first_seen": "2026-12-01",
     "last_seen": "2026-12-23",
@@ -360,6 +338,17 @@
     "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_22127706/",
     "text": "勝山 2100万円",
     "removed_on": "2026-12-24",
+    "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
+  },
+  "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21720821/|57.47坪のゆとりある角地！周辺は交通量が少なめで、落ち着いた住環境。": {
+    "first_seen": "2026-11-05",
+    "last_seen": "2026-12-24",
+    "location": "山梨県南都留郡富士河口湖町勝山",
+    "price_man": 450,
+    "area_sqm": 190.0,
+    "url": "https://suumo.jp/tochi/yamanashi/sc_minamitsurugun/nc_21720821/",
+    "text": "57.47坪のゆとりある角地！周辺は交通量が少なめで、落ち着いた住環境。",
+    "removed_on": "2026-12-26",
     "site_name": "SUUMO 土地 南都留郡（富士河口湖・鳴沢・忍野・山中湖）"
   }
 }

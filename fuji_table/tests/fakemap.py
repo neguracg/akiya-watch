@@ -3,7 +3,8 @@
 形は実物を見て写した(2026-12-26):
 - data/dem/14/{x}/{y}.txt … 256行×256列のカンマ区切り。値の無い画素は "e"。提供の無いタイルは {y}.404(中身 nodata)。
 - data/boundary/estat_{14,19,22}.zip … r2ka{県}.shp/.shx/.dbf/.prj(cp932)。
-  使う項目は PREF_NAME・CITY_NAME・S_NAME・HCODE(8101=町丁・字等、8154=水面調査区)。
+  使う項目は PREF_NAME・CITY_NAME・S_NAME・HCODE(8101=町丁・字等、8154=水面調査区)・
+  KIHON1(町丁コード。文字4)・KIHON2(文字2)。
 """
 import io
 import math
@@ -52,8 +53,9 @@ def write_tile(root, tx, ty, z=None, void=None):
     (folder / f"{ty}.txt").write_text("\n".join(",".join(row) for row in text), encoding="utf-8", newline="\n")
 
 
-def write_boundary(root, records):
-    """records=[dict(pref, city, name, rings=[[(lon,lat),...],...], hcode=8101)]。pref は "14"・"19"・"22"。"""
+def write_boundary(root, records, codes=True):
+    """records=[dict(pref, city, name, rings=[[(lon,lat),...],...], hcode=8101, kihon1="", kihon2="")]。pref は "14"・"19"・"22"。
+    codes=False は KIHON1・KIHON2 の項目そのものを書かない。"""
     names = {"14": "神奈川県", "19": "山梨県", "22": "静岡県"}
     folder = Path(root) / "data" / "boundary"
     folder.mkdir(parents=True, exist_ok=True)
@@ -67,9 +69,13 @@ def write_boundary(root, records):
                             ("CITY_NAME", 20), ("S_NAME", 96)):
             w.field(field, "C", size)
         w.field("HCODE", "N", 4, 0)
+        if codes:
+            w.field("KIHON1", "C", 4)
+            w.field("KIHON2", "C", 2)
         for n, r in enumerate(rows):
             w.poly([clockwise(ring) for ring in r["rings"]])
-            w.record(f"{pref}100{n:06d}", pref, "100", f"{n:06d}", names[pref], r["city"], r["name"], r.get("hcode", 8101))
+            code = [r.get("kihon1", ""), r.get("kihon2", "")] if codes else []
+            w.record(f"{pref}100{n:06d}", pref, "100", f"{n:06d}", names[pref], r["city"], r["name"], r.get("hcode", 8101), *code)
         w.close()
         with zipfile.ZipFile(folder / f"estat_{pref}.zip", "w") as z:
             for ext, data in (("shp", shp), ("shx", shx), ("dbf", dbf)):

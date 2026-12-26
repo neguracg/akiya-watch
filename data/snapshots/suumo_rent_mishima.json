@@ -1,14 +1,46 @@
 {
   "keys": {
-    "https://suumo.jp/chintai/jnc_000105978988/?bc=100542826278|サウスウエスト優": {
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+    "https://suumo.jp/chintai/jnc_000111835754/?bc=100537869347|加茂川町戸建": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "location": "静岡県三島市加茂川町",
+      "price_man": 13.0,
+      "area_sqm": 138.8,
+      "url": "https://suumo.jp/chintai/jnc_000111835754/?bc=100537869347",
+      "text": "加茂川町戸建",
+      "shubetsu": "賃貸戸建",
+      "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
+      "madori": "10DK",
+      "chikunen": "築47年 2階建",
+      "kanrihi": 3000,
+      "shikikin": "26万円",
+      "reikin": "13万円",
+      "rebuild_mark": "—",
+      "rebuild_reason": "賃貸のため対象外",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "適合",
+      "interest": [
+        "戸建"
+      ],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "三島市",
+      "tab": "rent",
+      "area_estimated": false
+    },
+    "https://suumo.jp/chintai/jnc_000105978988/?bc=100528891472|サウスウエスト優Ｅ・Ｆ・Ｇ": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市長伏",
       "price_man": 10.5,
       "area_sqm": 117.6,
-      "url": "https://suumo.jp/chintai/jnc_000105978988/?bc=100542826278",
-      "text": "サウスウエスト優",
-      "shubetsu": "賃貸その他",
+      "url": "https://suumo.jp/chintai/jnc_000105978988/?bc=100528891472",
+      "text": "サウスウエスト優Ｅ・Ｆ・Ｇ",
+      "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
       "madori": "4LDK",
       "chikunen": "築19年 地上3階建",
@@ -27,11 +59,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111652564/?bc=100503911512|グリーンパレス三島": {
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市幸原町１",
       "price_man": 12.9,
       "area_sqm": 107.9,
@@ -56,15 +89,16 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
-    "https://suumo.jp/chintai/jnc_000108742906/?bc=100529370948|グリーンパレス三島": {
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-24",
+    "https://suumo.jp/chintai/jnc_000108742906/?bc=100531710345|グリーンパレス三島": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市幸原町１",
       "price_man": 13.8,
       "area_sqm": 107.8,
-      "url": "https://suumo.jp/chintai/jnc_000108742906/?bc=100529370948",
+      "url": "https://suumo.jp/chintai/jnc_000108742906/?bc=100531710345",
       "text": "グリーンパレス三島",
       "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -85,11 +119,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000110641565/?bc=100533143372|三枝住宅南": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市徳倉",
       "price_man": 7.0,
       "area_sqm": 82.9,
@@ -114,11 +149,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000063767518/?bc=100532822412|ＪＲ東海道本線 三島駅 平屋 築42年": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市芙蓉台２",
       "price_man": 8.0,
       "area_sqm": 79.5,
@@ -145,20 +181,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
-    "https://suumo.jp/chintai/jnc_000110845628/?bc=100534769309|ロイヤルテラス・カモＡ棟": {
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-24",
+    "https://suumo.jp/chintai/jnc_000110845628/?bc=100539014860|ロイヤルテラス・カモ": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市加茂",
       "price_man": 8.5,
       "area_sqm": 86.4,
-      "url": "https://suumo.jp/chintai/jnc_000110845628/?bc=100534769309",
-      "text": "ロイヤルテラス・カモＡ棟",
-      "shubetsu": "賃貸マンション",
+      "url": "https://suumo.jp/chintai/jnc_000110845628/?bc=100539014860",
+      "text": "ロイヤルテラス・カモ",
+      "shubetsu": "賃貸その他",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
       "madori": "4DK",
-      "chikunen": "築30年 2階建",
+      "chikunen": "築30年 地上2階建",
       "kanrihi": null,
       "shikikin": "17万円",
       "reikin": "8.5万円",
@@ -174,11 +211,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111044949/?bc=100536322726|徳倉戸建て": {
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市徳倉",
       "price_man": 10.0,
       "area_sqm": 82.8,
@@ -205,11 +243,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000110231163/?bc=100530133743|若松町K戸建": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市若松町",
       "price_man": 8.2,
       "area_sqm": 65.4,
@@ -236,11 +275,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000108783922/?bc=100539015173|田村邸": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市加茂川町",
       "price_man": 8.0,
       "area_sqm": 74.5,
@@ -255,7 +295,7 @@
       "reikin": "8万円",
       "rebuild_mark": "—",
       "rebuild_reason": "賃貸のため対象外",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -265,11 +305,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111079156/?bc=100539015465|徳倉一戸建": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市徳倉",
       "price_man": 10.0,
       "area_sqm": 82.8,
@@ -296,11 +337,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000109330863/?bc=100523160032|ロイヤルヒルズ加茂": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市加茂",
       "price_man": 8.9,
       "area_sqm": 93.0,
@@ -325,15 +367,16 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
-    "https://suumo.jp/chintai/jnc_000111152944/?bc=100523763682|ロイヤルヒルズ加茂": {
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+    "https://suumo.jp/chintai/jnc_000111152944/?bc=100538723484|ロイヤルヒルズ加茂": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市加茂",
       "price_man": 9.5,
       "area_sqm": 93.0,
-      "url": "https://suumo.jp/chintai/jnc_000111152944/?bc=100523763682",
+      "url": "https://suumo.jp/chintai/jnc_000111152944/?bc=100538723484",
       "text": "ロイヤルヒルズ加茂",
       "shubetsu": "賃貸その他",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -354,15 +397,16 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
-    "https://suumo.jp/chintai/jnc_000110812109/?bc=100524338978|ロイヤルヒルズ加茂": {
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+    "https://suumo.jp/chintai/jnc_000110812109/?bc=100528472855|ロイヤルヒルズ加茂": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市加茂",
       "price_man": 9.5,
       "area_sqm": 93.0,
-      "url": "https://suumo.jp/chintai/jnc_000110812109/?bc=100524338978",
+      "url": "https://suumo.jp/chintai/jnc_000110812109/?bc=100528472855",
       "text": "ロイヤルヒルズ加茂",
       "shubetsu": "賃貸その他",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
@@ -383,11 +427,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000101841429/?bc=100539332305|富士ビレッジP戸建": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市富士ビレッジ",
       "price_man": 9.8,
       "area_sqm": 102.7,
@@ -414,11 +459,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000110604915/?bc=100532668091|ＪＲ東海道本線 三島駅 地上2階建 築35年": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市徳倉５",
       "price_man": 9.5,
       "area_sqm": 81.1,
@@ -443,20 +489,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
-    "https://suumo.jp/chintai/jnc_000105944336/?bc=100497548493|錦が丘戸建": {
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+    "https://suumo.jp/chintai/jnc_000105944336/?bc=100500232815|錦が丘戸建て": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市錦が丘",
       "price_man": 11.0,
       "area_sqm": 113.8,
-      "url": "https://suumo.jp/chintai/jnc_000105944336/?bc=100497548493",
-      "text": "錦が丘戸建",
+      "url": "https://suumo.jp/chintai/jnc_000105944336/?bc=100500232815",
+      "text": "錦が丘戸建て",
       "shubetsu": "賃貸戸建",
       "shubetsu_reason": "賃貸カテゴリ（掲載種別）",
       "madori": "4LDK",
-      "chikunen": "築25年 地上2階建",
+      "chikunen": "築25年 平屋",
       "kanrihi": null,
       "shikikin": "22万円",
       "reikin": "11万円",
@@ -474,11 +521,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111485114/?bc=100540640486|サウスウエスト優Ａ・Ｂ・Ｃ・Ｄ": {
       "first_seen": "2026-12-20",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市長伏",
       "price_man": 11.0,
       "area_sqm": 105.7,
@@ -503,11 +551,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111596689/?bc=100540485582|加藤戸建": {
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市芙蓉台３",
       "price_man": 9.5,
       "area_sqm": 95.2,
@@ -534,11 +583,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111325258/?bc=100541621288|メゾン・ド・スリジェ": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市谷田",
       "price_man": 12.5,
       "area_sqm": 103.0,
@@ -553,7 +603,7 @@
       "reikin": "12.5万円",
       "rebuild_mark": "—",
       "rebuild_reason": "賃貸のため対象外",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -563,11 +613,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000062215866/?bc=100533506546|佐野見晴台戸建": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市佐野見晴台１",
       "price_man": 9.8,
       "area_sqm": 113.0,
@@ -594,11 +645,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111652565/?bc=100496471667|ＪＲ東海道本線 三島駅 地上2階建 築37年": {
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市幸原町１",
       "price_man": 12.9,
       "area_sqm": 107.9,
@@ -623,11 +675,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111283726/?bc=100538195411|ＪＲ東海道本線 三島駅 地上2階建 築30年": {
       "first_seen": "2026-11-22",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市加茂",
       "price_man": 8.5,
       "area_sqm": 86.4,
@@ -652,11 +705,12 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     },
     "https://suumo.jp/chintai/jnc_000111044948/?bc=100539015062|ＪＲ東海道本線 三島駅 2階建 築30年": {
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県三島市加茂",
       "price_man": 9.5,
       "area_sqm": 93.0,
@@ -681,9 +735,10 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "三島市",
-      "tab": "rent"
+      "tab": "rent",
+      "area_estimated": false
     }
   },
-  "hash": "468f326fef5b1be9",
-  "fetched_at": "2026-12-24T11:14:21.359563"
+  "hash": "0a0c66c4d5dc4503",
+  "fetched_at": "2026-12-26T11:03:32.063956"
 }

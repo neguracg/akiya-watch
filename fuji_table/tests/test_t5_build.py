@@ -175,8 +175,9 @@ def test_main_requires_out(tmp_path):
 
 
 def fake_world(root):
-    """剣ヶ峰から南8kmまでの合成タイル。(875,-7000)の周り±100mは値が無い(境界の中=陸の欠損)。"""
-    profile = cone(3700.0, 6000.0)
+    """剣ヶ峰から南8kmまでの合成タイル。(875,-7000)の周り±100mは値が無い(境界の中=陸の欠損)。
+    平地は20m(穴を囲む標高が5m未満だと海とみなすので、内陸の欠損は5m以上の地面に置く。裁定 T-ル)。"""
+    profile = ((0.0, 3700.0), (1000.0, 3700.0), (6000.0, 20.0))
     west, north = fakemap.pixel_of(*synth.place(-1500, 800))
     east, south = fakemap.pixel_of(*synth.place(1600, -8600))
     terrain = Terrain(profile)

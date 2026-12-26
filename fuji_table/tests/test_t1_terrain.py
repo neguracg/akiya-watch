@@ -1,4 +1,4 @@
-"""契約T1: 海と陸の欠損の見分け(classify_void)と、標高の口(DemTerrain)の振る舞い。
+"""契約T1: 海と陸の欠損の見分け(classify_void)と、標高の口(DemTerrain)の振る舞い(裁定 T-ル を含む)。
 
 DemTerrain は合成の小さなタイルで開く(実物は要らない)。画素の値が画素の中央にあるか角にあるかは
 契約に無いので、どちらの読み方でも同じになる点だけを厳密に比べる。
@@ -159,3 +159,89 @@ def test_outside_prepared_tiles_is_missing(dem):
     z, kind = dem.sample(*latlon(u, v))
     assert kind.tolist() == [MISSING] * 4
     assert np.isnan(z).all()
+
+
+# ---------- 裁定 T-ル: 低い所に囲まれた陸の穴は海 ----------
+# 背景は標高100m(全部、境界の中)。穴ごとに、囲む画素の一部だけを低くする。3枚目は提供の無いタイル(本当の海)。
+LOW_X, LOW_Y = 14510 * 256, 6480 * 256
+SEA_HOLES = {          # 名前: 穴の画素(列, 行)の並び
+    "斜め隣が4.99m": [(40, 40)],
+    "隣が0m": [(80, 40)],
+    "斜めにつながる3画素・低いのは片端の隣だけ(2.9m)": [(120, 40), (121, 41), (122, 42)],
+    "1画素おいた隣の穴とは別(こちらは低い)": [(160, 40)],
+    "2枚のタイルにまたがる4画素・低いのは右端の隣だけ(3m)": [(254, 80), (255, 80), (256, 80), (257, 80)],
+}
+MISSING_HOLES = {
+    "隣がちょうど5m": [(60, 40)],
+    "0mの画素は2つ先(囲んでいない)": [(100, 40)],
+    "3×3の穴で、囲む最低は7m": [(u, v) for u in (140, 141, 142) for v in (40, 41, 42)],
+    "1画素おいた隣の穴とは別(こちらは100mに囲まれる)": [(162, 40)],
+}
+LOW_PIXELS = {(41, 41): 4.99, (61, 40): 5.0, (80, 41): 0.0, (102, 40): 0.0, (119, 39): 2.9,
+              (139, 40): 7.0, (159, 40): 1.0, (258, 80): 3.0}
+
+
+def low_latlon(u, v):
+    """画素の値は画素の中央の高さ(裁定 T-ニ)。u, v は範囲の左上の画素の中央が0。"""
+    return fakemap.lonlat_of(LOW_X + np.asarray(u, float) + 0.5, LOW_Y + np.asarray(v, float) + 0.5)
+
+
+@pytest.fixture(scope="module")
+def low_dem(tmp_path_factory):
+    root = tmp_path_factory.mktemp("lowmap")
+    z = np.full((256, 512), 100.0)
+    void = np.zeros((256, 512), bool)
+    z[100:106, 30:36] = 2.0               # 穴の無い低い陸(海にしない)
+    for (u, v), height in LOW_PIXELS.items():
+        z[v, u] = height
+    for cells in list(SEA_HOLES.values()) + list(MISSING_HOLES.values()):
+        for u, v in cells:
+            void[v, u] = True
+    for n in (0, 1):
+        part = slice(256 * n, 256 * (n + 1))
+        fakemap.write_tile(root, LOW_X // 256 + n, LOW_Y // 256, z[:, part], void[:, part])
+    fakemap.write_tile(root, LOW_X // 256 + 2, LOW_Y // 256, None)
+    lat_top, lon_left = fakemap.lonlat_of(LOW_X, LOW_Y)
+    lat_bottom, lon_right = fakemap.lonlat_of(LOW_X + 512, LOW_Y + 256)
+    ring = [(float(lon_left), float(lat_bottom)), (float(lon_left), float(lat_top)),
+            (float(lon_right), float(lat_top)), (float(lon_right), float(lat_bottom))]
+    fakemap.write_boundary(root, [dict(pref="22", city="函南町", name="合成", rings=[ring])])
+    return LazyDem(root, tmp_path_factory.mktemp("lowwork"))
+
+
+def at_pixels(dem, cells):
+    z, kind = dem.sample(*low_latlon([u for u, _ in cells], [v for _, v in cells]))
+    return z, kind
+
+
+# T1・T-ル: 囲む画素(8方向)の最低が5m未満の穴は、かたまり全部が SEA で z は 0.0
+@pytest.mark.parametrize("name", list(SEA_HOLES))
+def test_low_rimmed_hole_is_sea(low_dem, name):
+    z, kind = at_pixels(low_dem, SEA_HOLES[name])
+    assert kind.tolist() == [SEA] * len(SEA_HOLES[name])
+    assert z.tolist() == [0.0] * len(SEA_HOLES[name])
+
+
+# T1・T-ル・要件02: 囲む最低が5m以上の穴は、今までどおり MISSING(0mにしない)
+@pytest.mark.parametrize("name", list(MISSING_HOLES))
+def test_high_rimmed_hole_stays_missing(low_dem, name):
+    z, kind = at_pixels(low_dem, MISSING_HOLES[name])
+    assert kind.tolist() == [MISSING] * len(MISSING_HOLES[name])
+    assert np.isnan(z).all()
+
+
+# T-ル・T-ニ: 海になった穴は、隣の陸を補う時に0mとして使う。種類は最も近い画素
+def test_sea_hole_is_interpolated_as_zero(low_dem):
+    z, kind = low_dem.sample(*low_latlon([39.0, 39.25, 39.75], [40.0, 40.0, 40.0]))
+    assert z.tolist() == pytest.approx([100.0, 75.0, 0.0], abs=0.01)
+    assert kind.tolist() == [LAND, LAND, SEA]
+
+
+# T-ル: 値のある画素は、5m未満でも陸のまま値も同じ。本当の海は、隣が高くても海のまま
+def test_low_rim_rule_changes_nothing_else(low_dem):
+    z, kind = at_pixels(low_dem, list(LOW_PIXELS) + [(32, 102), (200, 200)])
+    assert z.tolist() == pytest.approx(list(LOW_PIXELS.values()) + [2.0, 100.0], abs=0.01)
+    assert (kind == LAND).all()
+    z, kind = low_dem.sample(*low_latlon([511.0, 511.25, 511.75, 600.0], [180.0] * 4))
+    assert z.tolist() == pytest.approx([100.0, 75.0, 0.0, 0.0], abs=0.01)
+    assert kind.tolist() == [LAND, LAND, SEA, SEA]

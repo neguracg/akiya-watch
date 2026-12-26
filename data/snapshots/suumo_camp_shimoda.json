@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21814077/|日当たりの良い平坦地！": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市吉佐美",
       "price_man": 280,
       "area_sqm": 180.0,
@@ -17,7 +17,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 5.1,
@@ -27,11 +27,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782601/|下田市白浜・山林3000坪": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市白浜3011-1",
       "price_man": 500,
       "area_sqm": 9958.0,
@@ -46,7 +50,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.2,
@@ -56,11 +60,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782600/|下田の隠れた温泉場": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市横川",
       "price_man": 550,
       "area_sqm": 220.4,
@@ -75,7 +83,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 8.2,
@@ -87,11 +95,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782598/|下田の隠れた温泉場": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市横川",
       "price_man": 550,
       "area_sqm": 220.4,
@@ -106,7 +118,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 8.2,
@@ -118,11 +130,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782599/|生活便良好・角地": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市東中",
       "price_man": 800,
       "area_sqm": 178.8,
@@ -137,7 +153,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 14.8,
@@ -147,11 +163,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782597/|国道に面した平坦な土地": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市箕作",
       "price_man": 850,
       "area_sqm": 385.0,
@@ -166,7 +186,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 7.3,
@@ -176,11 +196,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_78110858/|須崎御用邸が程近い約2500坪の広大な敷地。": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市須崎",
       "price_man": 4330,
       "area_sqm": 8193.0,
@@ -195,7 +219,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 1.7,
@@ -205,11 +229,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_22329741/|大賀茂 148万円": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市大賀茂",
       "price_man": 148,
       "area_sqm": 1819.0,
@@ -224,7 +252,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.3,
@@ -234,11 +262,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_21782615/|750万円": {
       "first_seen": "2026-09-26",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市",
       "price_man": 750,
       "area_sqm": 514.8,
@@ -253,7 +285,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.8,
@@ -263,11 +295,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_shimoda/nc_78110857/|白浜 880万円": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県下田市白浜",
       "price_man": 880,
       "area_sqm": 232.0,
@@ -282,7 +318,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 12.5,
@@ -292,9 +328,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "下田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "3a066554836f8f82",
-  "fetched_at": "2026-12-24T11:25:46.700147"
+  "hash": "3edebf4c71ebb3f7",
+  "fetched_at": "2026-12-26T11:13:58.646058"
 }

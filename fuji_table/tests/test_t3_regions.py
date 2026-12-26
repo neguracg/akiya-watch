@@ -6,6 +6,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 from fuji_table.regions import camp_cities, grid_points, load_regions, oaza_name, town_name
+from fuji_table.rows import TownPoints, table_rows
 from fuji_table.tests import bcheck, fakemap, synth
 
 
@@ -29,7 +30,7 @@ def test_town_name(raw, expected):
     assert town_name(raw) == expected
 
 
-# T3 oaza_name: town_name から終わりの括弧と「N丁目」を除く。除くと空になる時は town_name のまま(下田市)
+# T3 oaza_name: town_name から終わりの括弧と「N丁目」を除く。「N丁目」を除くと空になる時は「N丁目」を残す(下田市)
 @pytest.mark.parametrize("raw, expected", [
     ("丸の内一丁目", "丸の内"),
     ("大字上多賀", "上多賀"),
@@ -38,6 +39,7 @@ def test_town_name(raw, expected):
     ("本町二丁目（旧村）", "本町"),
     ("一丁目", "1丁目"),
     ("六丁目", "6丁目"),
+    ("六丁目（旧岡方村）", "6丁目"),
     ("三島", "三島"),
 ])
 def test_oaza_name(raw, expected):
@@ -121,3 +123,111 @@ def test_grid_is_shared_between_neighbours():
     hole = box(138.701001, 35.101003, 138.703007, 35.103009)
     holed = Polygon(left.exterior.coords, [hole.exterior.coords])
     assert keys(holed, 50) == a - keys(hole, 50)
+
+
+# ---------- 裁定 T-ワ: 町丁コード(KIHON1)が同じ組は、大字名をそろえる ----------
+def load_coded(root, records, codes=True):
+    """records=[(市, 町丁名, KIHON1, KIHON2)] を合成の境界にして読み、{(市, name): oaza} と Region を返す。"""
+    made = [dict(pref="22", city=city, name=name, kihon1=k1, kihon2=k2,
+                 rings=[fakemap.square(138.50 + 0.02 * i, 35.00, 0.01)])
+            for i, (city, name, k1, k2) in enumerate(records)]
+    fakemap.write_boundary(root, made, codes=codes)
+    regions = load_regions(root / "data" / "boundary", sorted({r[0] for r in records}))
+    assert len(regions) == len(records)
+    return {(r.city, r.name): r.oaza for r in regions}, regions
+
+
+def oaza_of(root, records, codes=True):
+    return {name: oaza for (_, name), oaza in load_coded(root, records, codes)[0].items()}
+
+
+# T-ワ: 00 の無い組は、違う名前が2つ以上あり、全部に共通の頭が2文字以上なら、その頭。name は変えない
+def test_shared_head_without_00(tmp_path):
+    assert oaza_of(tmp_path, [
+        ("富士市", "中之郷かぎあな", "1470", "27"), ("富士市", "中之郷宮町", "1470", "14"),
+        ("富士市", "大岡", "0300", "21"), ("富士市", "大岡駅前町", "0300", "02"),   # 素の名前が 00 でない組
+    ]) == {"中之郷かぎあな": "中之郷", "中之郷宮町": "中之郷", "大岡": "大岡", "大岡駅前町": "大岡"}
+
+
+# T-ワ: 00 の小地域があり、ほかの名前がその名前で始まるなら、始まる物をその名前にする(始まらない物はそのまま)
+def test_names_starting_with_the_00_name(tmp_path):
+    assert oaza_of(tmp_path, [
+        ("富士宮市", "上柚野", "9070", "00"), ("富士宮市", "上柚野上条", "9070", "01"),
+        ("富士宮市", "別の町", "9070", "02"),                       # 組全体の共通の頭は無い
+        ("富士宮市", "今泉", "0530", "00"), ("富士宮市", "原田", "0530", "01"),
+        ("下田市", "六丁目", "0160", "00"), ("下田市", "六丁目（旧岡方村）", "0160", "01"),
+    ]) == {"上柚野": "上柚野", "上柚野上条": "上柚野", "別の町": "別の町", "今泉": "今泉", "原田": "原田",
+           "6丁目": "6丁目", "6丁目(旧岡方村)": "6丁目"}
+
+
+# T-ワ: KIHON1 が違えば、名前の頭が同じでもまとめない
+def test_different_codes_are_not_merged(tmp_path):
+    assert oaza_of(tmp_path, [
+        ("富士市", "平垣町", "0100", "00"), ("富士市", "平垣本町", "0110", "00"),
+        ("富士市", "増川新町", "0120", "00"),
+        ("富士市", "北松野八幡町", "1490", "28"), ("富士市", "北松野清水町", "1491", "30"),
+    ]) == {"平垣町": "平垣町", "平垣本町": "平垣本町", "増川新町": "増川新町",
+           "北松野八幡町": "北松野八幡町", "北松野清水町": "北松野清水町"}
+
+
+# T-ワ: 共通の頭が1文字なら、まとめない
+def test_one_character_head_is_not_merged(tmp_path):
+    assert oaza_of(tmp_path, [
+        ("沼津市", "本字出口町", "0092", "01"), ("沼津市", "本白銀町", "0092", "05"),
+    ]) == {"本字出口町": "本字出口町", "本白銀町": "本白銀町"}
+
+
+# T-ワ: 違う名前が1つだけの組は、今までの oaza_name のまま(丁目や括弧の付いた名前を大字名にしない)
+def test_a_single_distinct_name_is_unchanged(tmp_path):
+    made, regions = load_coded(tmp_path, [
+        ("沼津市", "大宮町一丁目", "0200", "01"), ("沼津市", "西山町（無番地）", "0210", "01"),
+    ])
+    assert made == {("沼津市", "大宮町1丁目"): "大宮町", ("沼津市", "西山町(無番地)"): "西山町"}
+    # 同じ名前の区画が2つある組
+    fakemap.write_boundary(tmp_path / "twice", [
+        dict(pref="22", city="沼津市", name="大宮町一丁目", kihon1="0200", kihon2="01",
+             rings=[fakemap.square(138.80 + 0.02 * i, 35.00, 0.01)]) for i in range(2)])
+    got = load_regions(tmp_path / "twice" / "data" / "boundary", ["沼津市"])
+    assert got and {(r.name, r.oaza) for r in got} == {("大宮町1丁目", "大宮町")}
+
+
+# T-ワ: 丁目の組は今までと同じ(00 が1丁目でも、00 が無くても)
+def test_chome_groups_are_unchanged(tmp_path):
+    assert oaza_of(tmp_path, [
+        ("富士市", "今泉一丁目", "0431", "01"), ("富士市", "今泉二丁目", "0431", "02"),
+        ("富士市", "千本緑町一丁目", "0130", "00"), ("富士市", "千本緑町二丁目", "0130", "02"),
+    ]) == {"今泉1丁目": "今泉", "今泉2丁目": "今泉", "千本緑町1丁目": "千本緑町", "千本緑町2丁目": "千本緑町"}
+
+
+# T-ワ: コードの項目が無い・空の小地域は組にしない
+@pytest.mark.parametrize("codes", [True, False], ids=["項目が空", "項目が無い"])
+def test_missing_codes_are_not_grouped(tmp_path, codes):
+    assert oaza_of(tmp_path, [
+        ("富士市", "中之郷かぎあな", "", ""), ("富士市", "中之郷宮町", "", ""),
+        ("富士市", "今泉一丁目", "", ""),
+    ], codes=codes) == {"中之郷かぎあな": "中之郷かぎあな", "中之郷宮町": "中之郷宮町", "今泉1丁目": "今泉"}
+
+
+# T-ワ: 市町が違えば、同じコードでもまとめない
+def test_same_code_in_another_city_is_not_merged(tmp_path):
+    assert oaza_of(tmp_path, [
+        ("西伊豆町", "田子大田子", "0010", "01"), ("下田市", "田子道西", "0010", "02"),
+    ]) == {"田子大田子": "田子大田子", "田子道西": "田子道西"}
+
+
+# T-ワ・T4・X4: そろえた大字の行は、細分の全部の点から n・na・min・max・med を出す。町丁の行は残る
+def test_grouped_oaza_reaches_the_rows(tmp_path):
+    _, regions = load_coded(tmp_path, [
+        ("富士市", "中之郷かぎあな", "1470", "27"), ("富士市", "中之郷宮町", "1470", "14"),
+        ("富士市", "中之郷小池", "1470", "15"),
+    ])
+    values = {"中之郷かぎあな": ([0, 0, 0], 0), "中之郷宮町": ([90, 70], 2), "中之郷小池": ([], 0)}
+    towns = [TownPoints(r.city, r.name, r.oaza, 50, values[r.name][0], [s > 0 for s in values[r.name][0]],
+                        values[r.name][1]) for r in regions]
+    rows = {(r["kind"], r["name"]): r for r in table_rows(towns)}
+    assert set(rows) == {("町丁", "中之郷かぎあな"), ("町丁", "中之郷宮町"), ("町丁", "中之郷小池"),
+                         ("大字", "中之郷"), ("市町", "")}
+    top = rows[("大字", "中之郷")]
+    # 点は 0,0,0,70,90(中央は0)。未評価は 宮町の2 + 点の無い小池の1
+    assert (top["n"], top["na"], top["min"], top["med"], top["max"], top["n60"], top["parts"]) == (5, 3, 0, 0, 90, 2, 3)
+    assert rows[("町丁", "中之郷宮町")]["max"] == 90 and rows[("町丁", "中之郷かぎあな")]["max"] == 0
