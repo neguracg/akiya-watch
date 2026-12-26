@@ -416,7 +416,7 @@ function fujiTip(d){
   return out.join('。\n')+'。';
 }
 // 欄の文字の折り返してよい所。狭い画面でも、2段のために列を広げて表を横にあふれさせない
-const FUJI_BREAK_RE=/(〜|一部|見えない|山頂は|大字(?=（束)|評価(?=でき|デー)|できた|データを|対象の|市町で(?=ない)|市町が|決まら|場所が)/g;
+const FUJI_BREAK_RE=/(〜|番地の|丁目(?=なら)|一部|見えない|山頂は|大字(?=（束)|評価(?=でき|デー)|できた|データを|対象の|市町で(?=ない)|市町が|決まら|場所が)/g;
 function fujiWrap(s){return esc(s).replace(FUJI_BREAK_RE,'$1<wbr>').replace(/・/g,'<wbr>・').replace(/\d+＋/,'<span class=fujin>$&</span>');}
 function fujiCell(d){
   const color=fujiValue(d)==null?null:d.fuji_max;   // 色は1段目の最大。推定では変えない

@@ -1,4 +1,7 @@
 """実装担当の自己試験(独立試験 test_fujilot.py とは別。独立判定には数えない)。fujilot の、迷う形は読まない側の確かめ。"""
+import json
+import re
+
 import pytest
 
 import fujilot
@@ -44,3 +47,25 @@ def test_rent_listing_gives_no_land_area():
     assert fujiview.land_area({"tab": "rent", "area_sqm": 50}) is None
     assert fujiview.land_area({"tab": "camp", "area_sqm": 1500}) == 1500
     assert fujiview.land_area({"area_sqm": 200}) == 200
+
+
+# 推定の欄が、狭い画面で列を広げない。word-break:keep-all で折り返せないかたまりは、全角4字(36px。「（推定）」)まで。
+# Chrome は <wbr> と空白のほか、「（」の前と「・」の後ろでは折り返す(2026-12-27 の実測)
+def test_estimate_text_does_not_widen_the_column():
+    import shutil
+    import subprocess
+
+    import fujiview
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node が無い")
+    script = "const window={addEventListener(){}},document={},S={cf:{}},esc=s=>s;\n" + fujiview.JS + r"""
+const rows=[[90,91,'100m','part'],[0,95,'50m','ok'],[100,100,'200m','ok'],[0,20,'12丁目','ok'],[0,0,'1丁目','zero']];
+console.log(JSON.stringify(rows.map(([lo,hi,by,st])=>fujiWrap(fujiSub({fuji_st:st,fuji_lv:'大字（束ね）',fuji_nt:0,fuji_p_lo:lo,fuji_p_hi:hi,fuji_p_by:by})))));
+"""
+    out = subprocess.run([node, "-e", script], capture_output=True, check=True, encoding="utf-8").stdout
+    for text in json.loads(out):
+        chunks = [c for c in re.split(r"<[^>]+>| |(?<=・)|(?=（)", text) if c]
+        widths = [sum(0.55 if ord(ch) < 128 else 1 for ch in c) for c in chunks]
+        assert max(widths) <= 4, (text, chunks)
