@@ -6,7 +6,9 @@
   0mの平地だけなら a(d) = -c*d - 2/d。最大は d = sqrt(2/c) = 5,412m(水平線)で a = -7.39e-4
 観測点は剣ヶ峰の真南 D m(座標は (0, -D))。観測点から d m の所は、剣ヶ峰から r = D - d m。
 見え始めの標高は a(d) の直線と斜面の交点(2次式。自己検査は selfcheck.py が円の幾何で解き直す)。
-許す幅は、製品の標本の位置が決まっていない事による1標本分(30m×斜面の傾き)だけ。
+許す幅は、製品の標本の位置が決まっていない事による1標本分(30m×傾き)だけ。見え始めの所だけでなく、
+頂上や肩の「角」にも掛かる: 角は標本に乗るとは限らず、角の先の平らな面の標本は手前の標本に隠れ得るので、
+見える最高の標高は角の値より1標本分まで低くなる(裁定 T-ヲ)。
 """
 import numpy as np
 import pytest
@@ -53,30 +55,30 @@ def test_flat_plain_sees_whole_mountain():
     gain, span, top, state = one(Terrain(HILL), 0, -20000)
     assert state == OK and top is True
     assert span == pytest.approx(3700.0, abs=0.01)
-    assert 3698.0 <= gain <= 3700.0 + 1e-6      # 水平線の下に入る裾は約1m
+    assert 3686.0 <= gain <= 3700.0 + 1e-6      # 水平線の下の裾1.5m + 頂上の角の1標本分12.4m
     assert score(gain, span) == 100
 
 
 # X1 曲率だけ: 60km先の400mの山。z=0.08(d-54000) が a(d)=-7.39e-4 の線を越えるのは z=176m
-#   → gain 224〜226、span 400、56〜57点。屈折なし(K=0)なら約48点、曲率なしなら100点になる
+#   → gain 221〜226(頂上の角の1標本分2.4mを含む)、span 400、55〜57点。屈折なし(K=0)なら約48点、曲率なしなら100点になる
 def test_curvature_and_refraction_only():
     terrain = Terrain(cone(400.0, 6000.0))
     gain, span, top, state = one(terrain, 0, -60000)
     assert state == OK and top is False          # 3000m未満
     assert span == pytest.approx(400.0, abs=0.01)
-    assert 223.5 <= gain <= 226.7
-    assert score(gain, span) in (56, 57)
+    assert 221.4 <= gain <= 226.7
+    assert score(gain, span) in (55, 56, 57)
 
 
 # X1 1つの壁: 手前2,000〜2,100mの高さ202mの壁(最大の仰角0.0989〜0.0999)。斜面 z=0.4111(d-10000) は
-#   d=13,210〜13,253m(z=1,320〜1,337m)から上が見える → gain 2,362〜2,392、64〜65点。壁は山体に数えない
+#   d=13,210〜13,253m(z=1,320〜1,337m)から上が見える。頂上の角の1標本分12.4mを含め gain 2,349〜2,392、63〜65点。壁は山体に数えない
 def test_one_wall_hides_the_lower_part():
     terrain = Terrain(HILL, walls=[(Box(-500, 500, -18000, -17900), 202.0)])
     gain, span, top, state = one(terrain, 0, -20000)
     assert state == OK and top is True
     assert span == pytest.approx(3700.0, abs=0.01)
-    assert 2362.0 <= gain <= 2393.0
-    assert score(gain, span) in (64, 65)
+    assert 2349.0 <= gain <= 2393.0
+    assert score(gain, span) in (63, 64, 65)
 
 
 # X1 1つの壁: 450mの壁(仰角0.222)は山頂(0.193)より高い → 何も見えない
@@ -93,22 +95,23 @@ def col_terrain(col, ridge):
 
 
 # X1 登り返し: 5kmより外で400m登り返すので山体は鞍部500mまで(span 3,200)。尾根900m(仰角0.0910)の
-#   上に見えるのは z=0.4638d-5111.6 の d>=13,751m(z>=1,266m) → gain 2,434〜2,451、76〜77点
+#   上に見えるのは z=0.4638d-5111.6 の d>=13,751m(z>=1,266m) → 頂上の角の1標本分13.9mを含め gain 2,420〜2,451、76〜77点
 def test_rise_beyond_5km_ends_the_mountain_at_the_saddle():
     gain, span, top, state = one(col_terrain(500, 900), 0, -20000)
     assert state == OK and top is True
     assert span == pytest.approx(3200.0, abs=0.01)
-    assert 2433.0 <= gain <= 2452.0
+    assert 2420.0 <= gain <= 2452.0
     assert score(gain, span) in (76, 77)
 
 
-# T2「50m以上の登り返し」: 40mの尾根では切らない(麓0m)。尾根の面(0→540m)と z>=691m より上が見える → 96点
+# T2「50m以上の登り返し」: 40mの尾根では切らない(麓0m)。尾根の面(0→540m)と z>=691m より上が見える。
+#   尾根の角(2.8m)と頂上の角(13.9m)の1標本分を含め gain 3,528〜3,564 → 95〜96点
 def test_small_rise_does_not_cut():
     gain, span, top, state = one(col_terrain(500, 540), 0, -20000)
     assert state == OK
     assert span == pytest.approx(3700.0, abs=0.01)
-    assert 3544.0 <= gain <= 3566.0
-    assert score(gain, span) == 96
+    assert 3528.0 <= gain <= 3566.0
+    assert score(gain, span) in (95, 96)
 
 
 # T2「50m以上」の境目: ちょうど50mは切る、49mは切らない
@@ -120,26 +123,27 @@ def test_rise_threshold_is_inclusive(ridge, span_expected):
 
 # X1 宝永山形・T2「5km以内は登り返しがあっても山体」: r=3000で2500m→r=4000で2700mのこぶ。麓は0mのまま。
 #   こぶ(仰角0.1686)の上に見えるのは z=0.6316d-8300 の d>=17,979m(z>=3,055m)。
-#   こぶの最初の標本(d=15,900〜15,930)で見え始めが約7m下がり得る → gain 3,340〜3,371、90〜91点。こぶの手前で切ってしまうと span は1,200になる
+#   こぶの最初の標本(d=15,900〜15,930)で見え始めが約7m下がり得る → こぶの角13.7mと頂上の角18.9mの1標本分を含め gain 3,307〜3,371、89〜91点。こぶの手前で切ってしまうと span は1,200になる
 def test_bump_within_5km_stays_in_the_mountain():
     terrain = Terrain(((0, 3700), (1000, 3700), (2900, 2500), (3100, 2500), (3900, 2700), (4100, 2700), (10000, 0)))
     gain, span, top, state = one(terrain, 0, -20000)
     assert state == OK and top is True
     assert span == pytest.approx(3700.0, abs=0.01)
-    assert 3338.0 <= gain <= 3373.0
-    assert score(gain, span) in (90, 91)
+    assert 3307.0 <= gain <= 3373.0
+    assert score(gain, span) in (89, 90, 91)
 
 
 SLOPE = ((0, 3700), (1000, 3700), (8000, 900), (30000, 20))  # 下の斜面は傾き0.04
 
 
 # X1 裾野の観測点: r=12000の斜面上(標高740m)。下の斜面も上の斜面も仰角が増え続け、全部見える → 100点。
-#   麓は観測点側の足元(740〜740.4m)で、固定の200mではない
+#   麓は観測点側の足元(740〜740.4m)で、固定の200mではない。d=11,000の台地の角は標本に乗らないと
+#   1標本分(30m×0.4=12m)まで低く止まる(裁定 T-ヲ。10,990m の3,696mが 11,020m の3,700mを隠す)
 def test_observer_on_the_skirt_counts_its_own_slope():
     gain, span, top, state = one(Terrain(SLOPE), 0, -12000)
     assert state == OK and top is True
     assert 2959.5 <= span <= 2960.01
-    assert gain == pytest.approx(span, abs=0.5)
+    assert span - 12.5 <= gain <= span + 0.01
     assert score(gain, span) == 100
 
 
@@ -151,12 +155,12 @@ def shore_terrain(wall=False, coast=0.0, gap=True):
 
 
 # X1 海の対岸・T2「先に海に出たら手前まで。麓は0m」: 対岸が標高100mの台地でも麓は海面(span 3700)。
-#   台地の手前の端(d=8,000、仰角0.0117)が斜面の下(z=100〜127)を隠す → gain=100+3700-(115〜127)=3,673〜3,685
+#   台地の手前の端(d=8,000、仰角0.0117)が斜面の下(z=100〜127)を隠す → 頂上の角の1標本分12mを含め gain 3,661〜3,685
 def test_across_the_sea_foot_is_sea_level():
     gain, span, top, state = one(shore_terrain(coast=100.0), 0, -20000)
     assert state == OK and top is True
     assert span == pytest.approx(3700.0, abs=0.01)
-    assert 3671.0 <= gain <= 3688.0
+    assert 3661.0 <= gain <= 3688.0
     assert score(gain, span) in (99, 100)
 
 
