@@ -106,3 +106,36 @@ def _picked_from(index, location, machi):
     place = fujiplace.choose(index, location, machi)
     assert place.why == "", f"{location}: 決まらないになった ({place.why})"
     return place.level, place.name, place.row["max"]
+
+
+# P-ル: 残りの先頭の名前の後ろの、数字か区切りまでの字の中に「駅」が在れば、駅の名前なので市町
+STATIONS = index_of([oaza("三島市", "三島", mx=5), oaza("三島市", "今泉", mx=13),
+                     chou("三島市", "今泉1丁目", mx=11), city_row("三島市", mx=88)])
+
+
+@pytest.mark.parametrize("location", [
+    "三島市 三島田町駅 土地販売/土地売買", "三島市三島田町駅", "三島市三島広小路駅、徒歩5分", "三島市今泉南駅（北口）",
+    "三島市三島広小路駅徒歩5分", "三島市三島田町駅前の土地",
+])
+def test_station_name_starting_with_an_oaza_is_the_city(location):
+    assert _picked_from(STATIONS, location, "三島市") == (CITY, "三島市", 88)
+
+
+@pytest.mark.parametrize("location", [
+    "三島市三島 (三島田町駅)", "三島市三島123 三島駅", "三島市三島、三島田町駅", "三島市三島123駅近",
+])
+def test_station_written_after_a_separator_does_not_hide_the_oaza(location):
+    assert _picked_from(STATIONS, location, "三島市") == (OOAZA, "三島", 5)
+
+
+# P-ヲ: 町丁を選んだ時の、ほかの「N丁目」は区切りの有無を問わない
+@pytest.mark.parametrize("location", [
+    "三島市今泉1丁目-2丁目", "三島市今泉1丁目から2丁目", "三島市今泉1丁目2丁目", "三島市今泉1丁目及び今泉2丁目",
+])
+def test_another_chome_anywhere_widens_to_the_oaza(location):
+    assert _picked_from(STATIONS, location, "三島市") == (OOAZA, "今泉", 13)
+
+
+@pytest.mark.parametrize("location", ["三島市今泉1丁目1丁目", "三島市今泉1丁目2番3号", "三島市今泉1丁目-2"])
+def test_same_chome_or_bare_number_keeps_the_town(location):
+    assert _picked_from(STATIONS, location, "三島市") == (CHOU, "今泉1丁目", 11)

@@ -82,3 +82,15 @@ def test_typo_list_must_match_the_data(tmp_path):
     with pytest.raises(ValueError, match="TYPOS"):
         rows_of([("西伊豆町", "宇久須浜", "0060", "10")], tmp_path)
     assert rows_of([("甲市", "浜", "0010", "00")], tmp_path) == {"浜": "浜"}
+
+
+# 裁定 T-ナ: 町名の終わりの漢数字を丁目の数に取り込まない(静岡市葵区「与一一丁目」)
+@pytest.mark.parametrize("raw,town,oaza", [
+    ("与一一丁目", "与一1丁目", "与一"), ("与一二丁目", "与一2丁目", "与一"), ("与一六丁目", "与一6丁目", "与一"),
+    ("与一十丁目", "与一10丁目", "与一"),
+    ("今泉十丁目", "今泉10丁目", "今泉"), ("今泉十二丁目", "今泉12丁目", "今泉"),
+    ("今泉二十丁目", "今泉20丁目", "今泉"), ("今泉二十一丁目", "今泉21丁目", "今泉"),
+    ("一丁目", "1丁目", "1丁目"),
+])
+def test_chome_number_is_only_a_proper_numeral_at_the_end(raw, town, oaza):
+    assert (regions.town_name(raw), regions.oaza_name(raw)) == (town, oaza)
