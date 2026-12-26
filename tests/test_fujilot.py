@@ -109,6 +109,22 @@ def test_read_lot_refuses_unclear_places(location):
     assert fujilot.read_lot(location, HIRAI) is None
 
 
+# L1-5（裁定 L-ロ）: 番地の直後（空白なし）が数の単位・字の枝番なら読まない
+@pytest.mark.parametrize("location", [
+    "函南町平井100坪", "函南町平井3区画", "函南町平井2筆", "函南町平井5棟", "函南町平井300m", "函南町平井2km",
+    "函南町平井120㎡", "函南町平井1丁目", "函南町平井123番地乙", "函南町平井123-ロ", "函南町平井123甲",
+])
+def test_read_lot_refuses_a_unit_or_letter_branch_right_after(tmp_path, location):
+    assert fujilot.read_lot(location, HIRAI, lots_of(tmp_path)) is None      # 丁目の無い大字（L1-7 は掛からない）
+
+
+@pytest.mark.parametrize("location,said", [
+    ("函南町平井123富士見荘", False), ("函南町平井123（地番）", True), ("函南町平井123 角地", False),
+])
+def test_read_lot_other_text_after_is_still_ignored(tmp_path, location, said):
+    assert _lot(fujilot.read_lot(location, HIRAI, lots_of(tmp_path))) == ("平井", 0, "123", said)
+
+
 @pytest.mark.parametrize("location,number", [
     ("富士市今泉1丁目37番（808-2）", "808-2"),       # L1-4
     ("富士市今泉1丁目37番2号（808-2）", "808-2"),
