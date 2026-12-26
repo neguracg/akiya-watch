@@ -96,17 +96,37 @@ def real_config():
     return yaml.load((ROOT / "urls.yaml").read_text(encoding="utf-8"), Loader=loader)
 
 
-def test_real_marks_are_exactly_the_ten_approved_sites(real_config):
-    """T4・X3: 印は第1便の承認済み10件だけ。URLは承認した物のまま。"""
+# BB1（T4 の10件＋第2・3便の3件）の承認の表から写した。APPROVED が増えても、ここを再確定しないと通らない
+MARKED = {
+    "kodate_result_ozaki_atami": "https://www.ozakiland.co.jp/sp-kodate/shizuoka/result/atami-city.html",
+    "kodate_result_room_izunokuni": "https://www.room-assist.co.jp/kodate/shizuoka/result/izunokuni-city.html",
+    "kodate_result_room_mishima": "https://www.room-assist.co.jp/kodate/shizuoka/result/mishima-city.html",
+    "kodate_result_room_shimizu": "https://www.room-assist.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html",
+    "kodate_result_nirafu_izunokuni": "https://www.nirafu.co.jp/kodate/shizuoka/result/izunokuni-city.html",
+    "kodate_result_coconest_susono": "https://www.suruga-coconest.jp/kodate/shizuoka/result/susono-city.html?page=1",
+    "kodate_result_very_susono": "https://www.very-e.jp/kodate/shizuoka/result/susono-city.html",
+    "kodate_result_kubota_susono": "https://www.office-kubota.jp/kodate/shizuoka/result/susono-city.html",
+    "kodate_result_fstyle_mishima": "https://www.fudousanstyle.jp/kodate/shizuoka/result/mishima-city.html?page=1",
+    "kodate_result_homepartners_shimizu": "https://www.homepartners-shizuoka.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html",
+    "kodate_result_sanyo_shizuoka": "https://www.sanyo-34.co.jp/kodate/shizuoka/result/",
+    "kodate_result_asunarokan_mishima": "https://www.asunarokan.com/kodate/shizuoka/result/mishima-city.html",
+    "kodate_result_turukame_shizuoka": "https://www.turukame-fudosan.com/kodate/shizuoka/result/",
+}
+
+
+def test_real_marks_are_exactly_the_thirteen_approved_sites(real_config):
+    """T4・BB1・X3: 印は承認済み13件だけ。URLは承認した物のまま（APPROVED と一字一句同じ）。"""
     marks = {s["id"]: (s["url"], s["refresh"]) for s in real_config["sites"] if "refresh" in s}
-    assert marks == {sid: (url, "ok") for sid, url in APPROVED.items()}
+    assert marks == {sid: (url, "ok") for sid, url in MARKED.items()}
+    assert {sid: APPROVED.get(sid) for sid in MARKED} == MARKED
     assert not [e for e in real_config.get("sources_extra", []) if "refresh" in e]
 
 
-def test_real_ok_selects_the_ten_in_yaml_order(real_config):
-    """T3・T4: 本番の設定の ok は10件。"""
-    expected = [s["id"] for s in real_config["sites"] if s["id"] in APPROVED]
-    assert len(expected) == 10
+def test_real_ok_selects_the_thirteen_in_yaml_order(real_config):
+    """T3・BB1: 本番の設定の ok は13件。"""
+    expected = [s["id"] for s in real_config["sites"] if s["id"] in MARKED]
+    assert len(MARKED) == 13
+    assert len(expected) == 13
     assert refresh.choose("ok", real_config["sites"]) == expected
 
 
