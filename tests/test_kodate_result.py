@@ -123,7 +123,7 @@ def test_e1_adapter_registered_by_prefix():
     assert fn is not watch.parse_fudosoken
 
 
-# 2026-12-25 本人承認（SPEC §13・#1356）の第1便。ここに無いURLは承認なしに足さない
+# 第1〜3便は本人承認、第4便以降はテオの採用裁定（SPEC §13 の継続委任。docs/research/20261227_batch4_5_adoption.md）。ここに無いURLは足さない
 APPROVED = {
     "kodate_result_ozaki_atami": "https://www.ozakiland.co.jp/sp-kodate/shizuoka/result/atami-city.html",
     "kodate_result_room_izunokuni": "https://www.room-assist.co.jp/kodate/shizuoka/result/izunokuni-city.html",
@@ -138,11 +138,12 @@ APPROVED = {
     "kodate_result_sanyo_shizuoka": "https://www.sanyo-34.co.jp/kodate/shizuoka/result/",
     "kodate_result_asunarokan_mishima": "https://www.asunarokan.com/kodate/shizuoka/result/mishima-city.html",
     "kodate_result_turukame_shizuoka": "https://www.turukame-fudosan.com/kodate/shizuoka/result/",
+    "kodate_result_fp_kannami": "https://www.fp-housing.com/kodate/shizuoka/result/tagata_kannami-city.html",
 }
 
 
 def test_e1_only_approved_urls_are_registered():
-    # E1・守る物: urls.yaml にあるのは承認された13件だけ（承認前の「足さない」を置き換え）
+    # E1・守る物: urls.yaml にあるのは承認された14件だけ（承認前の「足さない」を置き換え）
     sites = yaml.safe_load((ROOT / "urls.yaml").read_text(encoding="utf-8"))["sites"]
     assert {s["id"]: s["url"] for s in sites if s["id"].startswith("kodate_result_")} == APPROVED
     hosts = {u.split("/")[2] for u in APPROVED.values()}
