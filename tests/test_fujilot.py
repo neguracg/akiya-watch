@@ -1,0 +1,493 @@
+# -*- coding: utf-8 -*-
+"""富士山可視度 F5: 番地・丁目の略の読み取りと推定（fujilot）の独立試験。FUJI-20261227-HO03
+
+根拠は docs/tasks/20261227_fuji_f5_contract.md の L1〜L5（番号は L の項番）と冒頭の「一番の決まり」、
+設計 docs/tasks/20261226_fuji_f5_design.md の §4・§5（Y1・Y2・Y6・Y7）、外部RV01 D1、要件 SPEC §14 AKIYA-FUJI-02。
+場所（fujiplace.Place）は試験が作る。fujiplace.choose の答えはここでは確かめない。
+"""
+import gzip
+import importlib
+from pathlib import Path
+
+import pytest
+
+import fujilot
+import fujiplace
+from fuji_harness import BUNDLE, CHOU, CITY, OOAZA, chou, city_row, index_of, oaza, row
+from fuji_lot_harness import city_file, line, lot_notices, write_lots
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture(autouse=True)
+def _forget_loaded():
+    """読込と知らせの覚えを、試験ごとに捨てる。"""
+    importlib.reload(fujilot)
+    yield
+    importlib.reload(fujilot)
+
+
+def place(level, city, name):
+    return fujiplace.Place(level, name, row(level, city, "" if level == CITY else name), "")
+
+
+HIRAI = place(OOAZA, "函南町", "平井")
+IMAIZUMI = place(OOAZA, "富士市", "今泉")
+CHOME1 = place(CHOU, "富士市", "今泉1丁目")
+BUNDLED = place(BUNDLE, "富士市", "中之郷〜（2地区）")
+NOWHERE = fujiplace.Place("", "", None, "市町が決まらない")
+
+
+def lots_of(folder, **kw):
+    lots = fujilot.load_lots(write_lots(folder, **kw))
+    assert lots.error == "", lots.error
+    return lots
+
+
+def _lot(got):
+    return None if got is None else (got.oaza, got.chome, got.number, got.said)
+
+
+def _est(got):
+    return None if got is None else (got.lo, got.hi, got.by)
+
+
+# ================================================================ L1 番地の読み取り
+@pytest.mark.parametrize("location,number,said", [
+    ("函南町平井123", "123", False),                        # A
+    ("静岡県田方郡函南町平井1689-55", "1689-55", False),      # A-B（郡つき）
+    ("函南町平井123-4-5", "123-4-5", False),                # A-B-C
+    ("函南町平井123番地", "123", True),                     # A番地
+    ("函南町平井123番", "123", False),                      # A番
+    ("函南町平井123番4", "123-4", False),                   # A番B
+    ("函南町平井123番地4", "123-4", True),                  # A番地B
+    ("函南町平井123番地の4", "123-4", True),                # A番地のB
+    ("函南町平井123番4-5", "123-4-5", False),               # A番B-C
+    ("函南町平井１２３－４", "123-4", False),                  # 全角
+    ("函南町平井１２３番地の４", "123-4", True),
+    ("函南町平井0123-004", "123-4", False),                 # 頭の0は取る
+    ("函南町平井字上ノ原123-4", "123-4", False),              # 「字」と書いた小字
+    ("函南町平井地番123", "123", True),                     # L1-6 所在地に「地番」
+    ("函南町平井123（地番）", "123", True),                   # L1-5・6
+    ("函南町平井123富士見荘", "123", False),                  # 建物の名前は無視
+    ("函南町函南町平井123", "123", False),                   # L1-2 市町名の繰り返し
+    ("函南町大字平井123", "123", False),                     # L1-2 「大字」
+])
+def test_read_lot_forms(location, number, said):
+    assert _lot(fujilot.read_lot(location, HIRAI)) == ("平井", 0, number, said)
+
+
+@pytest.mark.parametrize("location", [
+    "函南町平井",                      # 番地が無い
+    "函南町平井約300坪",
+    "函南町平井の土地123",
+    "函南町平井小松ケ原123",             # 「字」と書いていない小字
+    "函南町丹那、平井123",               # 名前が先頭でない
+    "函南町ゆとりの里平井123",
+    "函南町平井123他",                  # L1-5
+    "函南町平井123外",
+    "函南町平井123ほか",
+    "函南町平井123一部",
+    "函南町平井123の一部",
+    "函南町平井123の内",
+    "函南町平井123付近",
+    "函南町平井123号",
+    "函南町平井123番地4号",
+    "函南町平井123(他に畑あり)",
+    "函南町平井123、456",               # 後ろに数字＝複数の番地
+    "函南町平井123・456",
+    "函南町平井123,456",
+    "函南町平井123 456",
+    "函南町平井123〜125",
+    "函南町平井123及び124",
+    "函南町平井123他2筆",
+    "函南町平井123-4-5-6",              # 3段を超える
+    "函南町平井1丁目123",                # 大字の後ろの丁目は番地の形でない
+])
+def test_read_lot_refuses_unclear_places(location):
+    """一番の決まり: 読み方に迷いがあれば読まない。"""
+    assert fujilot.read_lot(location, HIRAI) is None
+
+
+@pytest.mark.parametrize("location,number", [
+    ("富士市今泉1丁目37番（808-2）", "808-2"),       # L1-4
+    ("富士市今泉1丁目37番2号（808-2）", "808-2"),
+])
+def test_read_lot_number_in_parentheses(location, number):
+    assert _lot(fujilot.read_lot(location, CHOME1)) == ("今泉", 1, number, True)
+
+
+@pytest.mark.parametrize("location", [
+    "富士市今泉1丁目37番（808-2、809）",            # かっこの中に番地が2つ
+    "富士市今泉1丁目37番（808-2・809-1）",
+    "富士市今泉1丁目37番2号（808-2他）",
+    "富士市今泉1丁目37番2号",                     # 4の形でない「号」
+])
+def test_read_lot_parentheses_with_more_than_one_number(location):
+    assert fujilot.read_lot(location, CHOME1) is None
+
+
+def test_read_lot_chou_and_bundle_names():
+    """L1-1: 町丁は丁目の数を分ける。束ねの大字は「〜」の前。"""
+    assert _lot(fujilot.read_lot("富士市今泉1丁目123-4", CHOME1)) == ("今泉", 1, "123-4", False)
+    assert _lot(fujilot.read_lot("富士市今泉1丁目2-232", CHOME1)) == ("今泉", 1, "2-232", False)   # 丁目は書いてある
+    assert _lot(fujilot.read_lot("富士市中之郷123-4", BUNDLED)) == ("中之郷", 0, "123-4", False)
+
+
+@pytest.mark.parametrize("location,where", [
+    ("函南町123", place(CITY, "函南町", "函南町")),
+    ("函南町平井123", NOWHERE),
+    ("富士市中之郷宮町123", place(CHOU, "富士市", "中之郷宮町")),      # 「N丁目」で終わらない町丁
+])
+def test_read_lot_only_for_oaza_and_chome(location, where):
+    assert fujilot.read_lot(location, where) is None
+
+
+# ---------------------------------------------------------------- L1-7 読み方が2通り
+@pytest.mark.parametrize("location", ["富士市今泉2-232", "富士市今泉２-232", "富士市今泉1-5"])
+def test_read_lot_hyphen_that_may_be_chome(tmp_path, location):
+    lots = lots_of(tmp_path, chomes={"富士市": {"今泉": [1, 2]}})
+    assert fujilot.read_lot(location, IMAIZUMI, lots) is None
+
+
+@pytest.mark.parametrize("location", ["富士市今泉2-232", "富士市今泉12-3"])
+def test_read_lot_hyphen_without_table_is_refused(location):
+    """lots が無い時は丁目の有無を確かめられないので読まない。"""
+    assert fujilot.read_lot(location, IMAIZUMI) is None
+    assert fujilot.read_lot(location, IMAIZUMI, None) is None
+
+
+@pytest.mark.parametrize("location,number,said", [
+    ("富士市今泉3-232", "3-232", False),       # 3丁目は無い
+    ("富士市今泉2番232", "2-232", False),      # A番B は番地
+    ("富士市今泉2番地232", "2-232", True),
+    ("富士市今泉123-4", "123-4", False),       # 3桁は丁目の略でない
+])
+def test_read_lot_hyphen_that_is_a_lot(tmp_path, location, number, said):
+    lots = lots_of(tmp_path, chomes={"富士市": {"今泉": [1, 2]}})
+    assert _lot(fujilot.read_lot(location, IMAIZUMI, lots)) == ("今泉", 0, number, said)
+
+
+def test_read_lot_chomes_belong_to_city_and_oaza(tmp_path):
+    """別の市町・別の大字の丁目は数えない。"""
+    lots = lots_of(tmp_path, chomes={"沼津市": {"今泉": [2]}, "富士市": {"原": [2]}})
+    assert _lot(fujilot.read_lot("富士市今泉2-232", IMAIZUMI, lots)) == ("今泉", 0, "2-232", False)
+
+
+def test_read_lot_three_digits_needs_no_table():
+    assert _lot(fujilot.read_lot("富士市今泉123-4", IMAIZUMI)) == ("今泉", 0, "123-4", False)
+
+
+# ================================================================ L2 丁目の略
+@pytest.mark.parametrize("location,number", [
+    ("富士市今泉１", 1),
+    ("静岡県富士市今泉１２", 12),
+    ("富士市今泉１ ", 1),          # 終わりの空白は除く
+    ("富士市今泉１　", 1),
+    ("富士市大字今泉１", 1),
+    ("富士市富士市今泉１", 1),
+])
+def test_read_chome(location, number):
+    assert fujilot.read_chome(location, IMAIZUMI) == number
+
+
+def test_read_chome_bundle():
+    assert fujilot.read_chome("富士市中之郷１", BUNDLED) == 1
+
+
+@pytest.mark.parametrize("location", [
+    "富士市今泉1",              # 半角
+    "富士市今泉12",
+    "富士市今泉１２３",           # 3字
+    "富士市今泉０",
+    "富士市今泉１-2",            # 後ろに何か続く
+    "富士市今泉１番地",
+    "富士市今泉１丁目",
+    "富士市今泉１（地番）",
+    "富士市今泉字上１",           # 小字
+    "富士市南今泉１",            # 名前が先頭でない
+    "富士市今泉",
+])
+def test_read_chome_refuses(location):
+    assert fujilot.read_chome(location, IMAIZUMI) is None
+
+
+@pytest.mark.parametrize("where", [CHOME1, place(CITY, "富士市", "富士市"), NOWHERE])
+def test_read_chome_only_for_oaza(where):
+    assert fujilot.read_chome("富士市今泉１", where) is None
+
+
+# ================================================================ L3 表の読込
+def _cities():
+    return {"函南町": [line("平井", "123", r100=(1, 2)), line("竈", "5", r100=(3, 4)),
+                    line("富士ヶ嶺", "6", r100=(3, 4))],
+            "富士市": [line("今泉", "808-2", chome=1, r100=(5, 6))]}
+
+
+def test_lots_location_and_version():
+    assert Path(fujilot.LOTS_DIR) == ROOT / "data" / "fujimap" / "lots"
+    assert fujilot.LOTS_VERSION == 1
+
+
+def test_load_lots_find_chomes_and_guess(tmp_path):
+    lots = lots_of(tmp_path, cities=_cities(), chomes={"富士市": {"今泉": [1, 2, 3]}},
+                   guess={"富士市": {"今泉": [1, 3]}})
+    assert lots.find("函南町", "平井", 0, "123") is not None
+    assert lots.find("富士市", "今泉", 1, "808-2") is not None
+    for city, name, chome, number in (("函南町", "平井", 0, "124"), ("函南町", "平井", 1, "123"),
+                                      ("函南町", "丹那", 0, "123"), ("富士市", "今泉", 0, "808-2"),
+                                      ("三島市", "平井", 0, "123"), ("富士市", "平井", 0, "123")):
+        assert lots.find(city, name, chome, number) is None, (city, name, chome, number)
+    assert set(lots.chomes("富士市", "今泉")) == {1, 2, 3} and set(lots.guess("富士市", "今泉")) == {1, 3}
+    for city, name in (("富士市", "原"), ("函南町", "今泉")):
+        assert set(lots.chomes(city, name)) == set() and set(lots.guess(city, name)) == set()
+
+
+@pytest.mark.parametrize("name", ["竃", "富士ケ嶺", "富士ガ嶺", "富士が嶺", "富士 ヶ嶺"])
+def test_lots_names_allow_the_same_variants_as_fujiplace(tmp_path, name):
+    lots = lots_of(tmp_path, cities=_cities())
+    number = "5" if name == "竃" else "6"
+    assert lots.find("函南町", name, 0, number) is not None
+
+
+def test_city_file_is_read_on_first_use(tmp_path):
+    """市町のファイルは、使う時に初めて読む。"""
+    lots = lots_of(tmp_path, cities=_cities())
+    city_file(tmp_path, "函南町").write_bytes(gzip.compress((line("平井", "999", r100=(1, 2)) + "\n").encode("utf-8")))
+    assert lots.find("函南町", "平井", 0, "999") is not None
+
+
+def test_default_folder_is_read_once(tmp_path, monkeypatch):
+    folder = write_lots(tmp_path / "lots", cities=_cities(), guess={"富士市": {"今泉": [1]}})
+    monkeypatch.setattr(fujilot, "LOTS_DIR", folder)
+    first = fujilot.load_lots()
+    (folder / "index.json").write_text("こわれた", encoding="utf-8")
+    again = fujilot.load_lots()
+    assert (first.error, again.error) == ("", "")
+    assert set(again.guess("富士市", "今泉")) == {1}
+
+
+BROKEN_INDEX = {
+    "JSONでない": b"{\"version\": 1,",
+    "文字コードが壊れている": b"\xff\xfe\x00{",
+    "版違い": b"{\"version\": 2, \"cities\": {}, \"chomes\": {}, \"guess\": {}}",
+    "版が文字": b"{\"version\": \"1\", \"cities\": {}, \"chomes\": {}, \"guess\": {}}",
+    "版が無い": b"{\"cities\": {}, \"chomes\": {}, \"guess\": {}}",
+    "全体が並び": b"[1, 2]",
+}
+
+
+@pytest.mark.parametrize("kind", ["フォルダが無い", "index.jsonが無い", *BROKEN_INDEX])
+def test_unusable_folder_is_reported_without_raising(tmp_path, monkeypatch, capsys, kind):
+    """L3 隔離: 例外を出さず error に理由（絶対パスは入れない）。知らせは1回。"""
+    folder = tmp_path / "secret-lots"
+    if kind != "フォルダが無い":
+        write_lots(folder, cities=_cities(), guess={"富士市": {"今泉": [1]}})
+        if kind == "index.jsonが無い":
+            (folder / "index.json").unlink()
+        else:
+            (folder / "index.json").write_bytes(BROKEN_INDEX[kind])
+    monkeypatch.setattr(fujilot, "LOTS_DIR", folder)
+    capsys.readouterr()
+    lots = fujilot.load_lots()
+    fujilot.load_lots()
+    for _ in range(2):
+        assert lots.find("函南町", "平井", 0, "123") is None
+        assert set(lots.guess("富士市", "今泉")) == set() and set(lots.chomes("富士市", "今泉")) == set()
+    assert isinstance(lots.error, str) and lots.error
+    assert "secret-lots" not in lots.error and tmp_path.name not in lots.error
+    assert len(lot_notices(capsys.readouterr().out)) == 1
+
+
+@pytest.mark.parametrize("kind", ["無い", "gzipでない", "途中で切れている", "UTF-8でない"])
+def test_one_broken_city_file_only_stops_that_city(tmp_path, capsys, kind):
+    lots = lots_of(tmp_path, cities=_cities(), chomes={"函南町": {"平井": [1]}}, guess={"函南町": {"平井": [1]}})
+    path = city_file(tmp_path, "函南町")
+    if kind == "無い":
+        path.unlink()
+    else:
+        path.write_bytes({"gzipでない": b"plain text", "途中で切れている": path.read_bytes()[:-12],
+                          "UTF-8でない": gzip.compress(b"\xff\xfe\x00\t0\t1\n")}[kind])
+    capsys.readouterr()
+    for _ in range(3):
+        assert lots.find("函南町", "平井", 0, "123") is None
+    assert lots.find("富士市", "今泉", 1, "808-2") is not None
+    assert set(lots.guess("函南町", "平井")) == {1} and set(lots.chomes("函南町", "平井")) == {1}
+    assert len(lot_notices(capsys.readouterr().out)) == 1
+
+
+# ---------------------------------------------------------------- L3 壊れた行は、その1件だけ
+BAD_LINES = {
+    "項目が足りない": "平井\t0\t500\t0\t1\t2",
+    "数でない": "平井\t0\t500\t0\t\t\t高\t9\t\t",
+    "loがhiより大きい": line("平井", "500", r100=(50, 40)),
+    "100を超える": line("平井", "500", r100=(0, 101)),
+    "0より小さい": line("平井", "500", r100=(-1, 50)),
+    "丁目が数でない": "平井\t一\t500\t0\t\t\t1\t2\t\t",
+}
+
+
+@pytest.mark.parametrize("kind", list(BAD_LINES))
+def test_bad_line_only_drops_that_lot(tmp_path, capsys, kind):
+    lots = lots_of(tmp_path, cities={"函南町": [line("平井", "123", r100=(1, 2)), BAD_LINES[kind],
+                                              line("平井", "124", r100=(3, 4))]})
+    index = index_of([oaza("函南町", "平井"), city_row("函南町")])
+    capsys.readouterr()
+    assert fujilot.estimate("函南町平井500", "函南町", HIRAI, 1500, index, lots) is None
+    assert _est(fujilot.estimate("函南町平井123", "函南町", HIRAI, 1500, index, lots)) == (1, 2, "100m")
+    assert _est(fujilot.estimate("函南町平井124", "函南町", HIRAI, 1500, index, lots)) == (3, 4, "100m")
+    assert len(lot_notices(capsys.readouterr().out)) <= 1
+
+
+# ================================================================ L4 半径
+@pytest.mark.parametrize("area,expected", [
+    (1, 50), (498, 50), (498.2, 50),            # (50/2.24)^2 = 498.246...
+    (498.3, 100), (499, 100), (1992, 100), (1992.9, 100),   # (100/2.24)^2 = 1992.98...
+    (1993, 200), (1994, 200), (7971, 200), (7971.9, 200),   # (200/2.24)^2 = 7971.93...
+    (7972, None), (100000, None),
+])
+def test_radius_bounds(area, expected):
+    assert fujilot.radius(area) == expected
+
+
+@pytest.mark.parametrize("area", [None, 0, -1, True, False, "500", "", float("nan"), float("inf"), float("-inf")])
+def test_radius_of_unusable_area(area):
+    assert fujilot.radius(area) is None
+
+
+# ================================================================ L5 推定
+INDEX = index_of([
+    oaza("函南町", "平井", mn=12, med=40, mx=95), city_row("函南町"),
+    oaza("富士市", "今泉", mn=0, med=20, mx=95), city_row("富士市"),
+    chou("富士市", "今泉1丁目", mn=0, med=5, mx=20),
+    chou("富士市", "今泉2丁目", mn=0, med=0, mx=0, n60=0, nt=0),      # zero
+    chou("富士市", "今泉3丁目", na=3, mn=0, med=5, mx=20),             # 一部未評価
+    chou("富士市", "今泉4丁目", n=0, na=1, g=12.5),                    # 評価した点が無い
+    chou("富士市", "今泉5丁目", mn=1, med=2, mx=3),                    # 略とみてよい数に無い
+    chou("富士市", "今泉12丁目", mn=30, med=40, mx=50),
+    dict(chou("富士市", "今泉7丁目"), max="高い"),                      # 壊れた行
+    oaza("富士市", "中之郷", mx=40), oaza("富士市", "中之郷下", mx=30),
+    chou("富士市", "中之郷1丁目", mn=7, med=8, mx=9),
+])
+
+LOT_CITIES = {
+    "函南町": [
+        line("平井", "1689-55", r50=(10, 20), r100=(30, 40), r200=(50, 60)),
+        line("平井", "2", r50=(10, 20), r200=(50, 60)),               # 100m の値が無い
+        line("平井", "3", block=1, r100=(30, 40)),                    # 住居表示の町で同じ数の街区が在る
+    ],
+    "富士市": [
+        line("今泉", "808-2", chome=1, r100=(11, 12)),
+        line("今泉", "808-2", r100=(21, 22)),
+        line("今泉", "5", r100=(31, 32)),
+        line("今泉", "2-232", r100=(41, 42)),
+        line("中之郷", "123-4", r100=(51, 52)),
+    ],
+    "三島市": [line("平井", "1689-55", r100=(71, 72))],
+}
+GUESS = {"富士市": {"今泉": [1, 2, 3, 4, 6, 7, 12], "中之郷": [1]}}
+
+
+@pytest.fixture
+def table(tmp_path):
+    return lots_of(tmp_path, cities=LOT_CITIES, guess=GUESS, chomes={"富士市": {"今泉": [1, 2]}})
+
+
+def estimate(lots, location, where, area=1500, machi=None):
+    machi = where.row["city"] if machi is None and where.row else machi or ""
+    return _est(fujilot.estimate(location, machi, where, area, INDEX, lots))
+
+
+@pytest.mark.parametrize("area,expected", [
+    (400, (10, 20, "50m")), (1500, (30, 40, "100m")), (5000, (50, 60, "200m")), (9000, None),
+])
+def test_estimate_lot_by_radius(table, area, expected):
+    assert estimate(table, "函南町平井1689-55", HIRAI, area) == expected
+
+
+@pytest.mark.parametrize("area", [None, True, 0, float("nan")])
+def test_estimate_lot_needs_area(table, area):
+    assert estimate(table, "函南町平井1689-55", HIRAI, area) is None
+
+
+def test_estimate_does_not_borrow_another_radius(table):
+    """L5-4。"""
+    assert estimate(table, "函南町平井2", HIRAI, 1500) is None
+    assert estimate(table, "函南町平井2", HIRAI, 400) == (10, 20, "50m")
+
+
+@pytest.mark.parametrize("location,expected", [
+    ("函南町平井3", None),                              # 住居表示の番号かもしれない
+    ("函南町平井3番", None),
+    ("函南町平井3番地", (30, 40, "100m")),
+    ("函南町平井地番3", (30, 40, "100m")),
+    ("函南町平井3（地番）", (30, 40, "100m")),
+])
+def test_estimate_block_number_needs_to_be_said(table, location, expected):
+    assert estimate(table, location, HIRAI) == expected
+
+
+def test_estimate_lot_uses_chome_and_bundle_name(table):
+    assert estimate(table, "富士市今泉1丁目808-2", CHOME1) == (11, 12, "100m")
+    assert estimate(table, "富士市今泉808-2", IMAIZUMI) == (21, 22, "100m")
+    assert estimate(table, "富士市中之郷123-4", BUNDLED) == (51, 52, "100m")
+
+
+@pytest.mark.parametrize("location,where", [
+    ("函南町平井1689-55", place(CITY, "函南町", "函南町")),
+    ("函南町平井1689-55", NOWHERE),
+    ("函南町平井1689-55他", HIRAI),
+    ("函南町平井9999", HIRAI),                         # 表に無い
+    ("函南町丹那、平井1689-55", HIRAI),
+])
+def test_estimate_is_absent_when_unclear(table, location, where):
+    assert estimate(table, location, where, machi="函南町") is None
+
+
+def test_estimate_lot_of_hyphen_that_may_be_chome(table, tmp_path):
+    assert estimate(table, "富士市今泉2-232", IMAIZUMI) is None
+    other = lots_of(tmp_path / "nochome", cities=LOT_CITIES)
+    assert estimate(other, "富士市今泉2-232", IMAIZUMI) == (41, 42, "100m")
+
+
+# ---------------------------------------------------------------- L5-1・3 丁目の略（Y1）
+@pytest.mark.parametrize("location,expected", [
+    ("富士市今泉１", (0, 20, "1丁目")),          # ok の町丁
+    ("富士市今泉２", (0, 0, "2丁目")),           # zero（全部評価済み）
+    ("富士市今泉１２", (30, 50, "12丁目")),
+    ("富士市今泉３", None),                    # 一部未評価
+    ("富士市今泉４", None),                    # 評価した点が無い
+    ("富士市今泉６", None),                    # 町丁の行が無い
+    ("富士市今泉７", None),                    # 町丁の行が壊れている
+])
+def test_estimate_chome(table, location, expected):
+    assert estimate(table, location, IMAIZUMI) == expected
+
+
+@pytest.mark.parametrize("area", [None, 400, 9000])
+def test_estimate_chome_needs_no_area(table, area):
+    assert estimate(table, "富士市今泉１", IMAIZUMI, area) == (0, 20, "1丁目")
+
+
+def test_estimate_chome_of_bundle(table):
+    assert estimate(table, "富士市中之郷１", BUNDLED) == (7, 9, "1丁目")
+
+
+def test_full_width_number_never_becomes_a_lot(table):
+    """L5-3: 丁目の略と読める所在地は、略とみてよい一覧に無くても番地の推定を出さない。"""
+    assert estimate(table, "富士市今泉５", IMAIZUMI) is None          # 番地「5」の行も、町丁5丁目の行もある
+    assert estimate(table, "富士市今泉番地5", IMAIZUMI) is None        # 形でない
+    assert estimate(table, "富士市今泉5番地", IMAIZUMI) == (31, 32, "100m")   # 対照: 番地の行は引ける
+
+
+@pytest.mark.parametrize("location", ["富士市今泉１-2", "富士市今泉１丁目", "富士市今泉字上１"])
+def test_no_chome_estimate_when_something_follows(table, location):
+    got = estimate(table, location, IMAIZUMI)
+    assert got is None or not got[2].endswith("丁目")
+
+
+def test_estimate_without_usable_table(tmp_path):
+    lots = fujilot.load_lots(tmp_path / "missing")
+    assert lots.error
+    for location, where in (("函南町平井1689-55", HIRAI), ("富士市今泉１", IMAIZUMI)):
+        assert estimate(lots, location, where) is None
