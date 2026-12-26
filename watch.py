@@ -3768,7 +3768,7 @@ def run(dry_run: bool = False, only: str = "", chosen: str | None = None, publis
     bad = sum(1 for r in own if r["state"] in (fetchstate.PARTIAL, fetchstate.FAILED, fetchstate.NOT_RUN))
     good = sum(1 for r in own if fetchstate.saves(r["state"]) or r["state"] == fetchstate.WATCH)
     rc = 0 if not bad else 1 if good else 2
-    if publish and rc == 2: log.warning("選んだサイトが全部失敗のため、本番のページは書かない")
+    if publish and rc == 2 and not plan.denied_again(own): log.warning("選んだサイトが全部失敗のため、本番のページは書かない")
     else: emit_reports(results, config, filters, disappeared, dry_run, preview=preview, sources=plan is None)
     return rc
 

@@ -144,7 +144,8 @@ def _public_page(html: str, *names) -> list:
         if not found:
             raise ValueError(f"公開ページに {name} が無い")
         rows = json.loads(found.group(1))
-        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows) or (
+                name == "SUMMARY" and not all(isinstance(r.get("id"), str) for r in rows)):   # 契約AA10
             raise ValueError(f"公開ページの {name} の形が違う")
         lists.append(rows)
     return lists
@@ -249,6 +250,16 @@ class Plan:
             if row["id"] in self.listed and (got or row["id"] in self.released) and not _robots_row(row):
                 row[RELEASED] = self.stamp
         return rows
+
+    def denied_again(self, rows: list) -> bool:
+        """解除が残るサイトが今回 robots 不可になったか。全部失敗でも本番のページを書いて残す（契約AA9）。
+
+        書かないと解除が公開ページに残り、次の更新が今分かった不可を忘れる。keep_denied の後の行で見る。
+        """
+        found = any(r["id"] in self.released and _robots_row(r) for r in rows)
+        if found:
+            self.w.log.warning("解除していたサイトが robots 不可のため、本番のページを書いて解除を消す")
+        return found
 
     def _records(self) -> dict:
         """選んでいないサイトの保存記録（snapshots・archive）の中身。"""
