@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 """通常巡回の robots 不可を、選んで取れた --publish が解くこと・解かないこと。AW-20261226-HO07
 
-根拠は docs/tasks/20261226_ho06_contract.md の AA1〜AA6（節目RV01 18806630 の R1）。AA は T5・Z4 より優先。
+根拠は docs/tasks/20261226_ho06_contract.md の AA1〜AA6・AA9・AA10（節目RV01 18806630 の R1）。AA は T5・Z4 より優先し、
+AA9 は AA5・T7 の「全部失敗なら本番のページを書かない」より優先する。
 期待値は契約からだけ決めている。解除の持ち方（項目名・関数名）は見ず、入口（w.refresh・w.normal）と
 書かれたページ・ファイルだけを見る。通信はしない。
 """
+import json
+import logging
 import re
 
 import pytest
@@ -499,3 +502,301 @@ def test_aa6_other_modes_write_pages_as_before_after_a_release(world, mode):
     assert world.cli(*MODES[mode], behaviors=_all_ok()) == 0
     page = world.page("index.html" if mode == "通常" else "_preview.html")
     assert _shape(page) == expected
+
+
+# ================================================================ AA9 解除が残るサイトの再拒否は、全部失敗でも書く
+@pytest.fixture
+def released_a(denied_a):
+    """甲社が通常巡回などで不可 → 選んで取れて公開した後。"""
+    _release(denied_a)
+    return denied_a
+
+
+def _dated(w):
+    ymd = w.days_ago(0).replace("-", "")
+    return f"reports/{ymd}.html", f"reports/{ymd}.csv"
+
+
+def _publish_all_failed_and_written(w, spec, deny, **behaviors):
+    """終了値20で本番の index・日付別html・csv を書く。保存記録は変えない（SOURCES.md は _refresh が見る）。"""
+    html, csv_name = _dated(w)
+    for name in (html, csv_name):
+        (w.base / name).unlink(missing_ok=True)
+    before = w.tree()
+    assert _refresh(w, spec, deny=deny, **behaviors) == 20
+    assert w.changed(before) == {"reports/index.html", html, csv_name}
+    assert (w.base / html).read_bytes() == (w.reports / "index.html").read_bytes()
+    text = (w.base / csv_name).read_text(encoding="utf-8-sig")
+    page = w.page()
+    assert all(d["url"] in text for d in page.data)
+    for sid in deny:
+        assert url_of(w, sid, f"{sid}-1") not in text
+        _assert_hidden_in_this_run(page, sid)
+
+
+def _assert_hidden_in_this_run(page, sid, prefix="robots制限"):
+    """不可と分かった回・取れなかった回のページ。理由の後ろは回ごとに違う。"""
+    assert page.items(NAMES[sid]) == [] and page.gone(NAMES[sid]) == []
+    assert page.summary[sid]["reason"].startswith(prefix)
+
+
+def _assert_writes_nothing(w, spec, **kwargs):
+    before = w.tree()
+    assert _refresh(w, spec, **kwargs) == 20
+    assert w.changed(before) == set()
+
+
+def test_aa9_single_denial_after_release_hides_and_persists(released_a):
+    """AA9: 解除 → そのサイトだけを不可（20）→ その回の本番で隠れ、none・別id・反復・確認用でも隠れる → 取れれば解ける。"""
+    w = released_a
+    _publish_all_failed_and_written(w, "s_a", {"s_a"})
+    for _ in range(3):
+        _assert_hidden(_none(w))
+    _assert_hidden(_none(w, publish=False))
+    assert _refresh(w, "s_b", publish=False) == 0
+    _assert_hidden(w.page("_preview.html"))
+    assert _refresh(w, "s_b") == 0
+    _assert_hidden(w.page())
+    _release(w)
+    _assert_shown(w, _none(w))
+
+
+@pytest.mark.parametrize("start", list(STARTS))
+def test_aa9_chain_time_up_after_single_denial_stays_hidden(world, start):
+    """AA9・AA3・Z9: 単独の不可の後は、時間切れでも隠れたまま。解除は消えたので再び単独で不可でも何も書かない。"""
+    w = world
+    STARTS[start](w, "s_b")
+    _assert_hidden(_none(w, publish=False), "s_b")
+    _release(w, "s_b", "s_b")
+    _publish_all_failed_and_written(w, "s_b", {"s_b"})
+    _assert_hidden(_none(w), "s_b")
+    _assert_writes_nothing(w, "s_b", deny={"s_b"})
+
+    _assert_writes_nothing(w, "s_b", s_b=http(0))                    # 時間切れ（単独）
+    _assert_hidden(_none(w), "s_b")
+    assert _refresh(w, "s_a,s_b", s_b=http(0)) == 10                 # 時間切れ（ほかは取れる）
+    _assert_hidden_in_this_run(w.page(), "s_b", HIDDEN)
+    _assert_hidden(_none(w), "s_b")
+    slow = {**_ok("s_a"), "during": lambda: watch.time.sleep(watch.RUN_WALLCLOCK_LIMIT + 1)}
+    assert _refresh(w, "s_a,s_b", s_a=slow) == 10                    # 実行の時間上限で順番が来ない
+    assert "s_b" not in w.fetched, "前提: 乙社は順番が来ない"
+    _assert_hidden_in_this_run(w.page(), "s_b", HIDDEN)
+    _assert_hidden(_none(w), "s_b")
+
+    _release(w, "s_b", "s_b")
+    _assert_shown(w, _none(w), "s_b")
+    _assert_shown(w, _none(w, publish=False), "s_b")
+
+
+@pytest.mark.parametrize("failure", [lambda: http(500), lambda: http(0)], ids=["HTTP500", "接続エラー"])
+@pytest.mark.parametrize("other", ["解除済み", "不可なし", "SOURCESだけ不可"])
+@pytest.mark.parametrize("start", list(STARTS))
+def test_aa9_multiple_all_failed_with_one_released_denial(world, start, other, failure):
+    """AA9・AA4: 解除済みの甲社が不可、乙社は500等で全部失敗 → 書く。乙社の扱いは変わらない（解除も残る）。"""
+    w = world
+    STARTS[start](w, *(["s_a"] if other == "不可なし" else ["s_a", "s_b"]))
+    _release(w)
+    if other == "解除済み":
+        _release(w, "s_b", "s_b")
+    _publish_all_failed_and_written(w, "s_a,s_b", {"s_a"}, s_b=failure())
+    written, later = w.page(), _none(w)
+    _assert_hidden(later)
+    if other == "SOURCESだけ不可":
+        _assert_hidden_in_this_run(written, "s_b", HIDDEN)
+        _assert_hidden(later, "s_b")
+    else:
+        assert _urls(w, written.items("乙社")) == [url_of(w, "s_b", "s_b-1")]
+        assert not written.summary["s_b"]["reason"].startswith("robots制限")
+        _assert_shown(w, later, "s_b")
+
+
+@pytest.mark.parametrize("start", list(STARTS))
+def test_aa9_two_released_sites_both_denied(world, start):
+    """AA9: 解除済みの2サイトが両方不可で全部失敗 → 両方隠し、次の更新でも隠す。"""
+    w = world
+    STARTS[start](w, "s_a", "s_b")
+    _release(w)
+    _release(w, "s_b", "s_b")
+    _publish_all_failed_and_written(w, "s_a,s_b", {"s_a", "s_b"})
+    page = _none(w)
+    _assert_hidden(page, "s_a")
+    _assert_hidden(page, "s_b")
+
+
+def _others(page, sid):
+    """sid 以外の、ページに出ている物。"""
+    name = NAMES[sid]
+    return ([d for d in page.data if d["site"] != name], [d for d in page.disappeared if d["site"] != name],
+            {k: v for k, v in page.summary.items() if k != sid})
+
+
+@pytest.mark.parametrize("start", list(STARTS))
+def test_aa9_written_page_keeps_the_other_sites(world, start):
+    """AA9: 書いた回でも、ほかのサイトの掲載・消滅の欄・行と、ほかのサイトの解除は変わらない。"""
+    w = world
+    w.normal({**_all_ok(), "s_c": ok(item("s_c-old", "静岡県三島市テスト町3-5"))})     # 丙社に消滅の欄を作る
+    STARTS[start](w, "s_a", "s_b")
+    _release(w)
+    _release(w, "s_b", "s_b")
+    before = _others(_none(w), "s_a")
+    assert w.page().gone("丙社"), "前提: 消滅の欄が無い"
+    _publish_all_failed_and_written(w, "s_a", {"s_a"})
+    assert _others(w.page(), "s_a") == before
+    _assert_shown(w, _none(w), "s_b")
+
+
+@pytest.mark.parametrize("kind", list(OTHER_FAILURES))
+def test_aa9_released_site_failing_without_robots_writes_nothing(released_a, kind):
+    """AA9・AA4: 解除済みサイトの robots 以外の失敗だけの全部失敗は、何も書かず解除が残る。"""
+    w = released_a
+    _assert_writes_nothing(w, "s_a", s_a=OTHER_FAILURES[kind]())
+    _assert_shown(w, _none(w))
+
+
+def _never_denied_published(w):
+    _release(w)
+
+
+def _voided_by_new_crawl(w):
+    _crawl(w, "s_a")
+    _release(w)
+    _new_crawl_sources_only(w)
+
+
+def _removed_by_partial_run(w):
+    _crawl(w, "s_a")
+    _release(w)
+    assert _refresh(w, "s_a,s_b", deny={"s_a"}) == 10
+
+
+UNRELEASED = {   # 名前: (準備, その後の none で甲社が隠れるか)
+    "SOURCESで不可（手書き）": (lambda w: _hand(w, "s_a"), True),
+    "SOURCESで不可（通常巡回）": (lambda w: _crawl(w, "s_a"), True),
+    "不可でない": (lambda w: None, False),
+    "不可でないサイトを本番で取った後": (_never_denied_published, False),
+    "通常巡回の新しい不可で解除が無効": (_voided_by_new_crawl, True),
+    "一部成功の回の再拒否で解除が消えた": (_removed_by_partial_run, True),
+}
+
+
+@pytest.mark.parametrize("case", list(UNRELEASED))
+def test_aa9_all_failed_without_a_release_writes_nothing(world, case):
+    """AA9・Z5: 解除の残らないサイトだけの全部失敗は、今までどおり何も書かない。"""
+    w = world
+    prepare, hidden = UNRELEASED[case]
+    prepare(w)
+    _assert_writes_nothing(w, "s_a", deny={"s_a"})
+    if hidden:
+        _assert_hidden(_none(w))
+    else:
+        _assert_shown(w, _none(w))
+
+
+@pytest.mark.parametrize("other_denied", [False, True], ids=["乙社は不可でない", "乙社はSOURCESで不可"])
+@pytest.mark.parametrize("start", list(STARTS))
+def test_aa9_only_the_released_sites_own_denial_forces_the_write(world, start, other_denied):
+    """AA9: 書くのは解除の残るサイト自身が不可の時だけ。乙社の不可や、甲社の500では書かない。"""
+    w = world
+    STARTS[start](w, *(["s_a", "s_b"] if other_denied else ["s_a"]))
+    _release(w)
+    _assert_writes_nothing(w, "s_b", deny={"s_b"})                              # 解除済みは選んでいない
+    _assert_writes_nothing(w, "s_a,s_b", deny={"s_b"}, s_a=http(500))           # 解除済みは robots 以外の失敗
+    page = _none(w)
+    _assert_shown(w, page)
+    if other_denied:
+        _assert_hidden(page, "s_b")
+    else:
+        _assert_shown(w, page, "s_b")
+
+
+@pytest.mark.parametrize("spec, behaviors", [("s_a", {}), ("s_a,s_b", {"s_b": http(500)})], ids=["単独", "複数"])
+def test_aa9_preview_changes_neither_the_public_page_nor_the_release(released_a, spec, behaviors):
+    """AA9: 確認用で不可と分かっただけでは、本番も解除も変わらない。"""
+    w = released_a
+    before = w.tree()
+    assert _refresh(w, spec, publish=False, deny={"s_a"}, **behaviors) == 20
+    assert w.changed(before) == {"reports/_preview.html"}
+    _assert_hidden_in_this_run(w.page("_preview.html"), "s_a")
+    _assert_shown(w, _none(w, publish=False))
+    _assert_shown(w, _none(w))
+
+
+@pytest.mark.parametrize("how", ["単独", "複数"])
+def test_aa9_guard_still_stops_the_write(released_a, monkeypatch, how):
+    """AA9・T9: 全部失敗で書く回でも、書く直前の守りで止まれば何も書かない（終了値2）。"""
+    w = released_a
+    other = w.data / "s_c.json"
+    saved = other.read_bytes()
+
+    def tamper():
+        other.write_bytes(saved + b"\n")
+
+    behaviors = {}
+    if how == "単独":
+        real = w._get
+
+        def get(url):
+            tamper()
+            return real(url)
+
+        monkeypatch.setattr(w, "_get", get)
+        spec = "s_a"
+    else:
+        spec, behaviors = "s_a,s_b", {"s_b": {**failed(), "during": tamper}}
+    before = w.tree()
+    assert _refresh(w, spec, deny={"s_a"}, **behaviors) == 2
+    assert other.read_bytes() != saved, "前提: 対象外の記録を変えていない"
+    other.write_bytes(saved)
+    assert w.changed(before) == set()
+
+
+# ================================================================ AA10 SUMMARY の id が文字列でない
+MISSING = object()
+BAD_IDS = {"list": ["s_a"], "dict": {"s": "a"}, "数": 1, "null": None, "無し": MISSING}
+
+
+def _set_summary_id(w, sid, value):
+    def change(found):
+        rows = json.loads(found.group(1))
+        row = next(r for r in rows if r["id"] == sid)
+        if value is MISSING:
+            del row["id"]
+        else:
+            row["id"] = value
+        return "const SUMMARY=" + json.dumps(rows, ensure_ascii=False) + ";\n"
+
+    path = w.reports / "index.html"
+    text, count = re.subn(r"const SUMMARY=(.*?);\n", change, path.read_text(encoding="utf-8"))
+    assert count == 1
+    path.write_text(text, encoding="utf-8")
+
+
+def _warnings(caplog):
+    return len([r for r in caplog.records if r.levelno >= logging.WARNING])
+
+
+@pytest.mark.parametrize("value", list(BAD_IDS))
+@pytest.mark.parametrize("row", ["s_a", "s_c"], ids=["甲社の行", "丙社の行"])
+@pytest.mark.parametrize("state", ["解除の後", "不可なし"])
+def test_aa10_non_string_id_is_an_unreadable_summary(world, caplog, state, row, value):
+    """AA10・Z4・Z8: id が文字列でなければ「読めない」。--publish は送る前に止め、確認用は警告だけ。"""
+    w = world
+    if state == "解除の後":
+        _crawl(w, "s_a")
+        _release(w)
+    caplog.set_level(logging.WARNING)
+    caplog.clear()
+    assert _refresh(w, "s_b", publish=False) == 0
+    clean = _warnings(caplog)
+    _set_summary_id(w, row, BAD_IDS[value])
+
+    before = w.tree()
+    assert _refresh(w, "s_b") == 2
+    assert w.sent == [] and w.changed(before) == set()
+
+    caplog.clear()
+    assert _refresh(w, "s_b", publish=False) == 0
+    assert _warnings(caplog) > clean
+    assert w.changed(before) <= {"reports/_preview.html"}
+    if state == "解除の後":                          # 読めないので解除を知れず、SOURCES.md どおり
+        _assert_hidden(w.page("_preview.html"))
