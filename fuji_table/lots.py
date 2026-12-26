@@ -29,16 +29,10 @@ from pathlib import Path
 import numpy as np
 import shapely
 
+import fujiplace
 from fuji_table import build, regions as region_names, terrain as terrain_reader, viewscore
 from fuji_table.regions import PREF_CODES, camp_cities, load_regions, town_name
 from fuji_table.terrain import DemTerrain
-
-try:   # 大字の表記ゆれ(竈／竃、ヶ／ケ／ガ／が)の規則は F2 の fujiplace の物を呼ぶ。写さない
-    import fujiplace
-except ModuleNotFoundError as error:
-    if error.name != "fujiplace":
-        raise
-    fujiplace = None   # F2 の合流の前だけ。ゆれを同じとみなさない(載る番地が減る側)
 
 VERSION = 1
 RADII = (50, 100, 200)
@@ -74,9 +68,8 @@ class Parcel:
 
 
 def _fold(name):
-    """照合の時だけの形。"""
-    name = town_name(name)
-    return fujiplace._fold(name) if fujiplace else name
+    """照合の時だけの形。表記ゆれ(竈／竃、ヶ／ケ／ガ／が)の規則は F2 の fujiplace の物を呼ぶ(写さない)。"""
+    return fujiplace._fold(town_name(name))
 
 
 # ---------------------------------------------------------------- 入力の資料
@@ -512,8 +505,7 @@ def _stamp(path):
 def _signature(dem_name, inputs):
     """途中の結果を使い回してよいかの印: 作る側のコード・標高と境界・その市町の入力。"""
     sign = hashlib.sha256(dem_name.encode())
-    code = [__file__, viewscore.__file__, region_names.__file__, terrain_reader.__file__]
-    for module_file in code + ([fujiplace.__file__] if fujiplace else []):
+    for module_file in (__file__, viewscore.__file__, region_names.__file__, terrain_reader.__file__, fujiplace.__file__):
         sign.update(Path(module_file).read_bytes())
     for path in inputs:
         sign.update(_stamp(path).encode())
@@ -592,9 +584,6 @@ def main(argv=None):
     missing = [c for c in cities if c not in files]
     if missing:
         raise FileNotFoundError(f"番地の一覧が無い市町: {','.join(missing)}")
-    if not fujiplace:
-        report("注意: fujiplace.py が無いので、大字の表記ゆれ(ヶ・ケなど)を同じとみなさずに照合する")
-
     dem = DemTerrain.open(args.fujimap, args.work)
     report(f"標高の用意 {time.time() - started:.0f}秒")
     regions = load_regions(Path(args.fujimap) / "data" / "boundary", cities)
