@@ -309,6 +309,20 @@ def test_aa3_failure_after_redenial_stays_hidden(denied_a, failure):
     _assert_hidden(_none(w))
 
 
+def test_aa3_time_limit_after_redenial_stays_hidden(world):
+    """AA3・Z9: 再拒否の後、実行の時間上限で順番が来なくても隠したまま（先の甲社は取れて本番は書かれる）。"""
+    _crawl(world, "s_b")
+    _release(world, "s_b", "s_b")
+    assert _refresh(world, "s_a,s_b", deny={"s_b"}) == 10
+    slow = {**_ok("s_a"), "during": lambda: watch.time.sleep(watch.RUN_WALLCLOCK_LIMIT + 1)}
+    assert _refresh(world, "s_a,s_b", s_a=slow) == 10
+    assert "s_b" not in world.fetched, "前提: 乙社は順番が来ない"
+    page = world.page()
+    assert page.items("乙社") == [] and page.gone("乙社") == []
+    assert page.summary["s_b"]["reason"].startswith(HIDDEN)
+    _assert_hidden(_none(world), "s_b")
+
+
 def test_aa3_success_after_redenial_releases_again(denied_a):
     """AA3: 再拒否の後、取れればまた解ける。"""
     w = denied_a
