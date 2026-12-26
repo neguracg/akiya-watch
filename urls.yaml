@@ -1387,6 +1387,13 @@ sites:
     channel: "③-B"
     kind: 中古戸建
     filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_fp_kannami
+    name: "住宅情報センター 函南町"
+    url: "https://www.fp-housing.com/kodate/shizuoka/result/tagata_kannami-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
 
 # ============================================================================
 # 監視対象外/保留/フェーズ2/未着手（実測済み・SOURCES.md 記録用。巡回はしない）
