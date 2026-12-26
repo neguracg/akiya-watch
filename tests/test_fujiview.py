@@ -3,7 +3,7 @@
 
 元は指示書 docs/tasks/20260919_fujimap_link.md D の lookup()・summarize() の試験。FUJI-20261226-HO02 で
 契約（docs/tasks/20261226_fuji_contract.md の P・V）の関数へ置き換えた。同じ事（郡つき・空白・大字の接頭・
-神山/神山平の境目・束ね・空の市町・表示の文字）を確かめる。細かい反例は test_fuji_place.py・test_fuji_state.py。
+神山/神山平の境目・細分のある大字・空の市町・表示の文字）を確かめる。細かい反例は test_fuji_place.py・test_fuji_state.py。
 
 実行方法: プロジェクトルート(.venv)で `python -m pytest tests/test_fujiview.py -v`
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 import fujiview
-from fuji_harness import BUNDLE, CITY, OOAZA, city_row, oaza, reset, use_table, write_table
+from fuji_harness import CITY, OOAZA, chou, city_row, oaza, reset, use_table, write_table
 
 MISSING_PATH = Path(__file__).resolve().parent / "fixtures" / "does_not_exist_oaza_scores.json"
 
@@ -21,7 +21,8 @@ ROWS = [
     oaza("函南町", "畑毛", mn=0, med=0, mx=0, n60=0, nt=0), city_row("函南町", mx=96),
     oaza("御殿場市", "神山", mx=51), oaza("御殿場市", "神山平", mx=52), city_row("御殿場市", mx=97),
     oaza("伊豆市", "冷川", mx=53), city_row("伊豆市", mx=98),
-    oaza("富士市", "中之郷かぎあな", n=10, mn=0, med=10, mx=90), oaza("富士市", "中之郷宮町", n=30, mn=2, med=30, mx=60),
+    oaza("富士市", "中之郷", n=40, mn=0, med=25, mx=90),          # 町丁コードから作る大字の行（T-ワ）
+    chou("富士市", "中之郷かぎあな", n=10, mn=0, med=10, mx=90), chou("富士市", "中之郷宮町", n=30, mn=2, med=30, mx=60),
     oaza("富士市", "中里", mx=54), city_row("富士市", mx=99),
 ]
 
@@ -46,9 +47,9 @@ def _got(location, machi):
     ("伊豆市大字冷川", "伊豆市", (OOAZA, "冷川", 53)),                    # 「大字」の接頭
     ("御殿場市神山平２丁目2-2", "御殿場市", (OOAZA, "神山平", 52)),        # 神山と神山平の境目
     ("御殿場市XX神山荘", "御殿場市", (CITY, "御殿場市", 97)),             # 途中の語の一部は採らない
-    ("静岡県富士市中之郷1234-5", "富士市", (BUNDLE, "中之郷〜（2地区）", 90)),
+    ("静岡県富士市中之郷1234-5", "富士市", (OOAZA, "中之郷", 90)),        # 細分のある大字
     ("富士市中里99", "富士市", (OOAZA, "中里", 54)),                      # 単独の行は束ねない
-    ("富士市中1", "富士市", (CITY, "富士市", 99)),                        # 2文字未満は束ねない
+    ("富士市中1", "富士市", (CITY, "富士市", 99)),                        # 似た名前で代用しない
 ])
 def test_location_is_matched(location, machi, expected):
     assert _got(location, machi) == expected
