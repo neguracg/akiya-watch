@@ -326,7 +326,7 @@ def test_chou_of_another_oaza_falls_to_city(location):
     assert place.row["max"] == 98
 
 
-# ---------------------------------------------------------------- P3・P-ル 先頭の名前から次の区切りまでの語が「駅」で終われば駅の名前（e10c0a18 の版）
+# ---------------------------------------------------------------- P3・P-ル 先頭の名前の後ろ、数字か区切りまでの字に「駅」が在れば駅の名前（c321a084 の版）
 STATION = index_of([
     oaza("三島市", "三島", mx=41), oaza("三島市", "大場", mx=43), city_row("三島市", mx=88),
     oaza("沼津市", "大岡", mx=42), chou("沼津市", "大岡駅前町", mx=44), city_row("沼津市", mx=86),
@@ -338,6 +338,7 @@ STATION = index_of([
     "三島市 三島田町駅 土地販売",
     "三島市三島田町駅",
     "三島市 三島田町駅、大場",        # 短い名前へ戻らず、後ろの大字へも狭めない
+    "三島市三島広小路駅徒歩5分",      # 駅の後ろに区切り無しで字が続いても同じ
 ])
 def test_station_name_at_the_head_is_not_an_oaza(location):
     place = fujiplace.choose(STATION, location, "三島市")
@@ -347,6 +348,7 @@ def test_station_name_at_the_head_is_not_an_oaza(location):
 
 @pytest.mark.parametrize("location,machi,expected", [
     ("三島市三島123", "三島市", (OOAZA, "三島", 41)),
+    ("三島市三島123駅近", "三島市", (OOAZA, "三島", 41)),          # 番地の前に駅が無ければ大字
     ("沼津市大岡駅前町1", "沼津市", (CHOU, "大岡駅前町", 44)),     # 語が「駅」で終わらない町名は町丁のまま
 ])
 def test_word_not_ending_in_station_is_kept(location, machi, expected):
