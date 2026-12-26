@@ -54,7 +54,8 @@ function saveFav(){saveKV(LS_FAV,FAVOR);}
 function snapOf(d){
   const keys=['url','dk','loc','price','area','tsubo','shubetsu','shubetsu_reason',
     'rb','rbreason','setsudo','machi','chimoku','first_seen','site','interests','cautions','zokujin','tab',
-    'madori','chikunen','kanrihi','shikikin','reikin','fuji','fuji_lo','fuji_med','fuji_max','fuji_n','fuji_oaza'];
+    'madori','chikunen','kanrihi','shikikin','reikin','fuji','fuji_lo','fuji_med','fuji_max','fuji_n','fuji_oaza',
+    'fuji_st','fuji_na','fuji_n60','fuji_nt','fuji_g','fuji_lv','fuji_why'];
   const o={}; keys.forEach(k=>o[k]=d[k]); return o;
 }
 
