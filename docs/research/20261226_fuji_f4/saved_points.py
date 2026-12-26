@@ -46,9 +46,9 @@ host = lambda r: urlsplit(r["url"] or "").netloc
 rows = json.loads((work / "match.json").read_text(encoding="utf-8"))
 al = collections.Counter(map(host, grp.values()))
 a = collections.Counter(map(host, rows))
-c = collections.Counter(host(r) for r in rows if r["class"].startswith("丁目まで"))
+c = collections.Counter(host(r) for r in rows if r["class"] in ("丁目まで（番地が無い）", "丁目か地番か決まらない"))
 b = collections.Counter(host(r) for r in rows if r["class"] == "座標が1つ")
-print("| 掲載サイト | タブの行（1,730） | 地番・番地の行（692） | うち丁目まで | うち座標が1つに決まった |")
+print("| 掲載サイト | タブの行（1,730） | 地番・番地の行（692） | うち番地が無い | うち座標が1つに決まった |")
 print("|---|---|---|---|---|")
 for h, n in al.most_common():
     print(f"| {h} | {n} | {a[h]} | {c[h]} | {b[h]} |")

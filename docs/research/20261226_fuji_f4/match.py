@@ -122,14 +122,17 @@ def main(work, ref):
         cands, why, rest = interpret(d["loc"], d["machi"], db["names"])
         if not cands:
             r["class"] = why
+            n = re.search(r"(\d+)\D*$", unicodedata.normalize("NFKC", d["loc"]))
+            o = max((o for o, _ in db["names"] if norm(rest).startswith(o)), key=len, default=None)
+            if why.startswith("丁目まで") and (o, 0) in db["names"] and any(i.startswith(f"{int(n[1]):05d}") for m, _, _ in db["names"][(o, 0)] for i in db["ids"][m]):
+                r["class"] = "丁目か地番か決まらない"                                # 丁目の無い同名の大字に、同じ数の本番がある
             continue
         looked = [(c, *look(c, db)) for c in cands]
         good = [x for x in looked if x[1]] or looked[:1]                       # 地番マスターに在る読み方だけを残す
         c, hit, pts, pid = good[0]
         rsdt = any(f for _, f, _ in db["names"][(c[0], c[1])])
-        after = c[6]
-        # 「番」「地番」と書いてあれば地番。住居表示の町で「4-9」とだけあれば、街区・住居番号かもしれない
-        said = bool(re.match(r"\d+番(地|の?\d)", c[7])) and not re.match(r"号", after) or "地番" in d["loc"]
+        # 「番地」「地番」と書いてあれば地番。住居表示の町で「4-9」「2番5」とだけあれば、街区・住居番号かもしれない
+        said = bool(re.match(r"\d+番地", c[7])) or "地番" in d["loc"]
         blocks = db["isj"].get((c[0], c[1], str(c[2])), [])
         block_no = any(f for *_, f, _ in blocks)                               # その町に、同じ数字の街区符号がある
         r.update(oaza=c[0], chome=c[1], lot=[c[2], c[3], c[4]], aza=c[5], rsdt=rsdt, more=bool(MORE.search(re.sub(r"\(.*?\)|「.*", "", rest[rest.find(str(c[2])):]))),
