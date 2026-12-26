@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """富士山可視度 F2: 実装担当の自己試験（独立試験に無い分）。FUJI-20261226-HO02
 
-根拠は docs/tasks/20261226_fuji_contract.md の裁定 P-ト の②③と P-チ。
+根拠は docs/tasks/20261226_fuji_contract.md の裁定 P-ト の②③・P-チ・P-リ。
 """
 import pytest
 
 import fujiplace
-from fuji_harness import CITY, OOAZA, city_row, index_of, oaza
+from fuji_harness import CHOU, CITY, OOAZA, chou, city_row, index_of, oaza
 
 INDEX = index_of([
     oaza("富士市", "今泉", mx=13), oaza("富士市", "中之郷かぎあな", mx=40), oaza("富士市", "中之郷宮町", mx=30),
@@ -66,3 +66,43 @@ def test_other_city_uses_the_same_separators(sep):
 ])
 def test_space_right_after_city_name_is_skipped(location, expected):
     assert _picked(location, "富士市") == expected
+
+
+# P-リ: 同じ大字の町丁が2つ並ぶ所在地は大字へ広げる。町丁の大字は、名前の頭に一致する一番長い大字
+TOWNS = index_of([
+    oaza("富士市", "中之郷", mx=35), chou("富士市", "中之郷かぎあな", mx=40), chou("富士市", "中之郷宮町", mx=30),
+    oaza("富士市", "今泉", mx=13), chou("富士市", "今泉1丁目", mx=11), city_row("富士市", mx=98),
+    oaza("函南町", "間宮", mx=50), oaza("函南町", "間宮上", mx=60), chou("函南町", "間宮上南", mx=61),
+    chou("函南町", "間宮上北", mx=62), city_row("函南町", mx=99),
+])
+
+
+@pytest.mark.parametrize("location", [
+    "富士市中之郷かぎあな、中之郷宮町", "富士市中之郷宮町、中之郷かぎあな", "富士市中之郷かぎあな・中之郷宮町",
+    "富士市中之郷かぎあな 中之郷宮町", "富士市中之郷かぎあな12中之郷宮町", "富士市（中之郷宮町）",
+    "富士市中之郷かぎあな（中之郷宮町）",
+])
+def test_two_towns_of_one_oaza_widen_to_that_oaza(location):
+    place = fujiplace.choose(TOWNS, location, "富士市")
+    assert (place.why, place.level, place.name, place.row["max"]) == ("", OOAZA, "中之郷", 35)
+
+
+@pytest.mark.parametrize("location,expected", [
+    ("富士市中之郷かぎあな12", (CHOU, "中之郷かぎあな", 40)),       # 町丁が1つだけなら町丁のまま
+    ("富士市中之郷かぎあな、今泉", (CITY, "富士市", 98)),           # 別の大字が読めたら市町
+    ("富士市中之郷かぎあな、今泉1丁目", (CITY, "富士市", 98)),
+])
+def test_one_town_or_another_oaza_is_not_widened_to_the_oaza(location, expected):
+    assert _picked_from(TOWNS, location, "富士市") == expected
+
+
+def test_town_belongs_to_the_longest_oaza_at_its_head():
+    """「間宮上南」は、短い「間宮」でなく「間宮上」の町丁。"""
+    assert _picked_from(TOWNS, "函南町間宮上南、間宮上北", "函南町") == (OOAZA, "間宮上", 60)
+    assert _picked_from(TOWNS, "函南町（間宮上北）", "函南町") == (OOAZA, "間宮上", 60)
+
+
+def _picked_from(index, location, machi):
+    place = fujiplace.choose(index, location, machi)
+    assert place.why == "", f"{location}: 決まらないになった ({place.why})"
+    return place.level, place.name, place.row["max"]

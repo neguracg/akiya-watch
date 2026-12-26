@@ -72,9 +72,15 @@ def _fold(name: str) -> str:
     return "".join(_normalize(name).split()).translate(_FOLD)
 
 
-@lru_cache(maxsize=None)
-def _oaza_of(name: str) -> str:
-    """町丁の名前が属する大字の名前（終わりの括弧と「N丁目」を除く。空になるなら残す）。"""
+def _oaza_of(name: str, oazas: dict) -> str:
+    """町丁の名前が属する大字: 名前の頭に一致する一番長い大字（§P の5。作る側が必ずそうなる名前を付ける）。"""
+    head = _fold(name)
+    matched = [oaza for oaza in oazas if head.startswith(_fold(oaza))]
+    return max(matched, key=lambda oaza: len(_fold(oaza))) if matched else _without_chome(name)
+
+
+def _without_chome(name: str) -> str:
+    """表に大字の行が無い町丁の、同じ大字どうしを見分ける名前（行が無いので、大字を選ぶと市町になる）。"""
     while True:
         base = re.sub(r"\([^()]*\)$", "", name) or name
         base = re.sub(r"\d+丁目$", "", base) or base
@@ -199,11 +205,12 @@ def _city(entry: dict, machi: str) -> Place:
     return Place(CITY, machi, row, "") if row is not None else Place("", "", None, "対象の市町でない")
 
 
-def _other_chome(scan: _Scan, found: list, chou: str) -> bool:
-    """町丁を選んだ後ろに、ほかの丁目か、大字の名前だけが区切りの後に出るか（大字に広げる）。"""
-    text, oaza = scan.text, _oaza_of(chou)
-    if any(name != chou and _oaza_of(name) == oaza and _after_separator(text, a)
-           for _, _, _, name, a, _ in found):
+def _other_chome(scan: _Scan, found: list, chou: str, oazas: dict) -> bool:
+    """町丁を選んだ時に大字へ広げるか（§P の5）。同じ大字の別の町丁が出るか、
+    ほかの丁目か大字の名前だけが区切りの後に出る。"""
+    text, oaza = scan.text, _oaza_of(chou, oazas)
+    if any(name != chou and _oaza_of(name, oazas) == oaza and (kind == CHOU or _after_separator(text, a))
+           for _, _, kind, name, a, _ in found):
         return True
     number = re.search(r"(\d+)丁目", chou)
     pattern = re.compile(rf"(?:大字)?(?:{re.escape(oaza)})?\s*(\d+)\s*丁目")
@@ -238,11 +245,11 @@ def choose(index, location, machi) -> Place:
             return _city(entry, machi)                      # 短い名前へ戻って探さない
         kind, name = head[2], head[3]
     elif found:
-        kind, name = OOAZA, found[0][3] if found[0][2] == OOAZA else _oaza_of(found[0][3])
+        kind, name = OOAZA, found[0][3] if found[0][2] == OOAZA else _oaza_of(found[0][3], oazas)
     else:
         return _city(entry, machi)
-    if kind == CHOU and _other_chome(scan, found, name):
-        kind, name = OOAZA, _oaza_of(name)
+    if kind == CHOU and _other_chome(scan, found, name, oazas):
+        kind, name = OOAZA, _oaza_of(name, oazas)
     group = []
     if kind == OOAZA:
         if name not in oazas:
@@ -252,8 +259,8 @@ def choose(index, location, machi) -> Place:
             group = same
 
     # ほかの大字が読めたら市町へ広げる
-    allowed = set(group) if group else {name if kind == OOAZA else _oaza_of(name)}
-    if {n if k == OOAZA else _oaza_of(n) for _, _, k, n, _, _ in found} - allowed:
+    allowed = set(group) if group else {name if kind == OOAZA else _oaza_of(name, oazas)}
+    if {n if k == OOAZA else _oaza_of(n, oazas) for _, _, k, n, _, _ in found} - allowed:
         return _city(entry, machi)
     if group:
         return _bundle(oazas, machi, name, sorted(group))
