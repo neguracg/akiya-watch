@@ -93,12 +93,12 @@ def col_terrain(col, ridge):
 
 
 # X1 登り返し: 5kmより外で400m登り返すので山体は鞍部500mまで(span 3,200)。尾根900m(仰角0.0910)の
-#   上に見えるのは z=0.4638d-5111.6 の d>=13,751m(z>=1,266m) → gain 2,434〜2,449、76〜77点
+#   上に見えるのは z=0.4638d-5111.6 の d>=13,751m(z>=1,266m) → gain 2,434〜2,451、76〜77点
 def test_rise_beyond_5km_ends_the_mountain_at_the_saddle():
     gain, span, top, state = one(col_terrain(500, 900), 0, -20000)
     assert state == OK and top is True
     assert span == pytest.approx(3200.0, abs=0.01)
-    assert 2433.0 <= gain <= 2450.0
+    assert 2433.0 <= gain <= 2452.0
     assert score(gain, span) in (76, 77)
 
 
@@ -107,7 +107,7 @@ def test_small_rise_does_not_cut():
     gain, span, top, state = one(col_terrain(500, 540), 0, -20000)
     assert state == OK
     assert span == pytest.approx(3700.0, abs=0.01)
-    assert 3544.0 <= gain <= 3564.0
+    assert 3544.0 <= gain <= 3566.0
     assert score(gain, span) == 96
 
 
@@ -120,13 +120,13 @@ def test_rise_threshold_is_inclusive(ridge, span_expected):
 
 # X1 宝永山形・T2「5km以内は登り返しがあっても山体」: r=3000で2500m→r=4000で2700mのこぶ。麓は0mのまま。
 #   こぶ(仰角0.1686)の上に見えるのは z=0.6316d-8300 の d>=17,979m(z>=3,055m)。
-#   gain=2700+(3700-3,036〜3,055) → 90〜91点。こぶの手前で切ってしまうと span は1,200になる
+#   こぶの最初の標本(d=15,900〜15,930)で見え始めが約7m下がり得る → gain 3,340〜3,371、90〜91点。こぶの手前で切ってしまうと span は1,200になる
 def test_bump_within_5km_stays_in_the_mountain():
     terrain = Terrain(((0, 3700), (1000, 3700), (2900, 2500), (3100, 2500), (3900, 2700), (4100, 2700), (10000, 0)))
     gain, span, top, state = one(terrain, 0, -20000)
     assert state == OK and top is True
     assert span == pytest.approx(3700.0, abs=0.01)
-    assert 3338.0 <= gain <= 3365.0
+    assert 3338.0 <= gain <= 3373.0
     assert score(gain, span) in (90, 91)
 
 
@@ -150,12 +150,14 @@ def shore_terrain(wall=False, coast=0.0, gap=True):
     return Terrain(profile, walls=walls, sea=[Ring(12000, 18000)] if gap else [])
 
 
-# X1 海の対岸・T2「先に海に出たら手前まで。麓は0m」: 対岸が標高100mの台地でも麓は海面(span 3700)
+# X1 海の対岸・T2「先に海に出たら手前まで。麓は0m」: 対岸が標高100mの台地でも麓は海面(span 3700)。
+#   台地の手前の端(d=8,000、仰角0.0117)が斜面の下(z=100〜127)を隠す → gain=100+3700-(115〜127)=3,673〜3,685
 def test_across_the_sea_foot_is_sea_level():
     gain, span, top, state = one(shore_terrain(coast=100.0), 0, -20000)
     assert state == OK and top is True
     assert span == pytest.approx(3700.0, abs=0.01)
-    assert score(gain, span) == 100
+    assert 3671.0 <= gain <= 3688.0
+    assert score(gain, span) in (99, 100)
 
 
 # X12⑦: 足元の岸の45mの土手(仰角0.215以上)が山(0.193)を隠す。見えるのは自分の岸だけ → 0
@@ -212,7 +214,7 @@ def test_sample_spacing():
     plat, plon = rec.points()
     x, y = synth.xy(plat, plon)
     d = y + D
-    on_line = (np.abs(x) < 1.0) & (d > 0.5) & (d < D + 1.0)
+    on_line = (np.abs(x) < 2.0) & (d > 0.5) & (d < D + 1.0)
     ds = np.unique(np.round(d[on_line], 2))
     previous = np.concatenate(([0.0], ds[:-1]))
     allowed = np.where(ds <= 2000.5, 10.0, np.where(ds <= 10000.5, 20.0, 30.0))

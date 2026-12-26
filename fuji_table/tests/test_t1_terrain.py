@@ -8,7 +8,7 @@ import pytest
 
 from fuji_table.terrain import classify_void
 from fuji_table.tests import fakemap
-from fuji_table.tests.conftest import open_dem
+from fuji_table.tests.conftest import LazyDem
 from fuji_table.tests.synth import LAND, MISSING, SEA
 
 
@@ -74,18 +74,6 @@ def latlon(u, v):
     return lat, lon
 
 
-class Lazy:
-    """最初の sample で開く(開けない時は、準備の誤りでなく各試験の失敗にする)。"""
-
-    def __init__(self, root, work):
-        self.args, self.inner = (root, work), None
-
-    def sample(self, lat, lon):
-        if self.inner is None:
-            self.inner = open_dem(*self.args)
-        return self.inner.sample(lat, lon)
-
-
 @pytest.fixture(scope="module")
 def dem(tmp_path_factory):
     root = tmp_path_factory.mktemp("fakemap")
@@ -102,7 +90,7 @@ def dem(tmp_path_factory):
     ring = [(float(lon_left), float(lat_bottom)), (float(lon_left), float(lat_top)),
             (float(lon_right), float(lat_top)), (float(lon_right), float(lat_bottom))]
     fakemap.write_boundary(root, [dict(pref="22", city="函南町", name="合成", rings=[ring])])
-    return Lazy(root, tmp_path_factory.mktemp("fakework"))
+    return LazyDem(root, tmp_path_factory.mktemp("fakework"))
 
 
 def one(dem, u, v):

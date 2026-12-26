@@ -100,9 +100,9 @@ def keys(geom, step):
 # T3 grid_points: 境界の中の点だけ。間隔は step_m(点の数=面積/step²、隣の点まで step_m)
 @pytest.mark.parametrize("step", [50.0, 12.5])
 def test_grid_spacing_and_containment(step):
-    geom = synth.box_lonlat(-400, 400, -20300, -19700)   # 800m×600m
+    geom = synth.box_lonlat(-2000, 2000, -21500, -18500)   # 4km×3km
     lat, lon = grid_points(geom, step)
-    assert len(lat) == pytest.approx(800 * 600 / step ** 2, rel=0.04)
+    assert len(lat) == pytest.approx(4000 * 3000 / step ** 2, rel=0.04)
     assert all(geom.intersects(Point(o, a)) for a, o in zip(lat, lon))
     x, y = synth.xy(lat, lon)
     for i in range(0, len(x), max(1, len(x) // 40)):

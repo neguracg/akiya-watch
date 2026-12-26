@@ -52,14 +52,19 @@ def main():
     good.append(check(f"1つの壁(見え始め {za:.1f}〜{zb:.1f}m)", 3700 - zb, 3700 - za + 3700 / 9000 * 30, 2362.0, 2393.0))
     # 鞍部500m+尾根
     upper = lambda d: 500 + 3200 / 6900 * (d - 12100)
-    z = crossing(upper, 12100, 19000, elevation(9800, 900.0))
-    good.append(check(f"鞍部500・尾根900(見え始め {z:.1f}m)", 3700 - z, 3700 - z + 3200 / 6900 * 30, 2433.0, 2450.0))
-    z = crossing(upper, 12100, 19000, elevation(9800, 540.0))
-    good.append(check(f"鞍部500・尾根540(見え始め {z:.1f}m)", 540 + 3700 - z - 4, 540 + 3700 - z + 3200 / 6900 * 30, 3544.0, 3564.0))
+    # 尾根・こぶの上面も、最初の標本の位置(手前の端から1標本ぶん)で仰角が少し下がる
+    za, zb = sorted(crossing(upper, 12100, 19000, elevation(d, 900.0)) for d in (9800, 9820))
+    good.append(check(f"鞍部500・尾根900(見え始め {za:.1f}〜{zb:.1f}m)", 3700 - zb, 3700 - za + 3200 / 6900 * 30, 2433.0, 2452.0))
+    za, zb = sorted(crossing(upper, 12100, 19000, elevation(d, 540.0)) for d in (9800, 9820))
+    good.append(check(f"鞍部500・尾根540(見え始め {za:.1f}〜{zb:.1f}m)", 540 + 3700 - zb - 4, 540 + 3700 - za + 3200 / 6900 * 30, 3544.0, 3566.0))
     # 宝永山形: こぶ2700(d=15900)の上
     top = lambda d: 2500 + 1200 / 1900 * (d - 17100)
-    z = crossing(top, 17100, 19000, elevation(15900, 2700.0))
-    good.append(check(f"宝永山形(見え始め {z:.1f}m)", 2700 + 3700 - z - 4, 2700 + 3700 - z + 1200 / 1900 * 30, 3338.0, 3365.0))
+    za, zb = sorted(crossing(top, 17100, 19000, elevation(d, 2700.0)) for d in (15900, 15930))
+    good.append(check(f"宝永山形(見え始め {za:.1f}〜{zb:.1f}m)", 2700 + 3700 - zb - 4, 2700 + 3700 - za + 1200 / 1900 * 30, 3338.0, 3373.0))
+    # 海の対岸の台地100m: 手前の端(d=8000〜8020)が斜面の下を隠す
+    face = lambda d: 100 + 3600 / 9000 * (d - 10000)
+    za, zb = sorted(crossing(face, 10000, 19000, elevation(d, 100.0)) for d in (8000, 8020))
+    good.append(check(f"対岸の台地(見え始め {za:.1f}〜{zb:.1f}m)", 100 + 3700 - zb, 100 + 3700 - za + 3600 / 9000 * 30, 3671.0, 3688.0))
     # 隠す/隠さないの余裕(rad)。どれも正なら、試験の「見える/見えない」の前提が成り立つ
     summit = elevation(19000, 3700.0)
     margins = {

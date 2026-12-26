@@ -36,7 +36,7 @@ def land_count(terrain, geom, step):
     return int((terrain.sample(lat, lon)[1] != SEA).sum()) if len(lat) else 0
 
 
-FULL = region("全部", -100, 100, -20100, -19900)
+FULL = region("全部", 19900, 20100, -100, 100)   # 東。線は西へ向かい、下の欠損を通らない
 HALF = region("半分", -100, 100, -16100, -15900)
 OUT = region("範囲外", 30000, 30200, -200, 200)
 SEA_TOWN = region("海だけ", -100, 100, -25100, -24900)

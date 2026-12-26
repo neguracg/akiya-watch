@@ -17,11 +17,23 @@ def open_dem(fujimap_dir, work_dir):
     return DemTerrain.open(fujimap_dir, work_dir)
 
 
+class LazyDem:
+    """最初の sample で開く(開けない時は、準備の誤りでなく各試験の失敗にする)。一度開いたら使い回す。"""
+
+    def __init__(self, fujimap_dir, work_dir):
+        self.args, self.inner = (fujimap_dir, work_dir), None
+
+    def sample(self, lat, lon):
+        if self.inner is None:
+            self.inner = open_dem(*self.args)
+        return self.inner.sample(lat, lon)
+
+
 @pytest.fixture(scope="session")
 def real_dem():
     bcheck.require_real()
     bcheck.WORK.mkdir(parents=True, exist_ok=True)
-    return open_dem(bcheck.FUJIMAP, bcheck.WORK)
+    return LazyDem(bcheck.FUJIMAP, bcheck.WORK)
 
 
 @pytest.fixture(scope="session")
