@@ -12,6 +12,7 @@ import fetchstate
 import watch
 from carryover_harness import (FAILURES, LOC, LOC2, LOC3, World, failed, item, limited, ok, partial,
                                md_forms, raises, site, zero)
+from fuji_harness import city_row, reset, use_table, write_table
 
 
 @pytest.fixture
@@ -339,18 +340,30 @@ def test_data_asof_is_empty_for_todays_items(make_world):
 OLD_HEADER = ["サイト", "市町", "種別", "種別根拠", "所在地", "価格(万円)", "土地面積(㎡)",
               "坪単価(万円/坪)", "種別上限(万円)", "地目", "都市計画", "接道", "建築可否",
               "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定",
-              "富士山可視度(p10-p90)", "富士山可視度(最大)"]
+              "富士山可視度(最小〜最大)", "富士山可視度(最大)"]
+# 右端に足す3列（富士山の契約 docs/tasks/20261226_fuji_contract.md の V5）
+FUJI_TAIL_HEADER = ["富士山可視度(中央)", "富士山の範囲の細かさ", "富士山の評価の状態"]
+FUJI_TAIL = ["40", "市町", "評価済み"]
+
+
+@pytest.fixture
+def fuji_city_table(tmp_path, monkeypatch):
+    """CSVの富士山の欄を、表の実物の有無で変えない（表の場所を差し替える）。LOC は三島市の全体になる。"""
+    use_table(monkeypatch, write_table(tmp_path / "fuji_scores.json",
+                                       [city_row("三島市", n=10, mn=3, med=40, mx=88)]))
+    yield
+    reset()
 
 
 def _old_values(first_seen):
     """変更前の write_csv_report が item("g1") に出す21列。"""
     return ["甲社", "三島市", "更地", "土地カテゴリ（建物表記なし）", LOC, "500", "500", "3.3", "1500",
             "—", "—", "", "不明", "接道・区分情報なし、詳細/役場で要確認", "", first_seen, "",
-            "https://s-a.example/tochi/s_a/g1", "適合", "", ""]
+            "https://s-a.example/tochi/s_a/g1", "適合", "3〜88", "88"]
 
 
 @pytest.mark.parametrize("stale", [None, 7])
-def test_csv_existing_columns_are_unchanged(make_world, stale):
+def test_csv_existing_columns_are_unchanged(make_world, stale, fuji_city_table):
     """D8・受入C6: 全部成功の日は、既存列の名前・順・値が変わらない。"""
     w = make_world([site("s_a", "甲社")], stale)
     r = w.run(s_a=ok(item("g1")))
@@ -359,22 +372,23 @@ def test_csv_existing_columns_are_unchanged(make_world, stale):
 
 
 @pytest.mark.parametrize("stale", [None, 7])
-def test_csv_last_column_is_fetch_date_for_today(make_world, stale):
-    """D8: 列「取得日」を足し、当日分は実行日。後ろは R13 の「別荘地」（契約P7-1）。"""
+def test_csv_last_column_is_fetch_date_for_today(make_world, stale, fuji_city_table):
+    """D8: 列「取得日」を足し、当日分は実行日。後ろは R13 の「別荘地」（契約P7-1）と富士山の3列。"""
     w = make_world([site("s_a", "甲社")], stale)
     r = w.run(s_a=ok(item("g1")))
-    assert r.csv_header == OLD_HEADER + ["取得日", "別荘地"]
-    assert [len(row) for row in r.csv_rows] == [23]
+    assert r.csv_header == OLD_HEADER + ["取得日", "別荘地"] + FUJI_TAIL_HEADER
+    assert [len(row) for row in r.csv_rows] == [26]
     assert _same_day(r.csv_rows[0][21], w.today.isoformat())
+    assert r.csv_rows[0][23:] == FUJI_TAIL
 
 
-def test_csv_carried_row_has_saved_date(make_world):
+def test_csv_carried_row_has_saved_date(make_world, fuji_city_table):
     """D8・D2・D4: 前回分の行の取得日は保存の日。既存列の値（検出日を含む）は保存値。"""
     w = _pair(make_world)
     w.run(s_a=ok(item("g1")), s_b=ok(item("b1", LOC3)))
     w.age("s_a", 4)
     r = w.run(s_a=failed())
-    assert r.csv_header == OLD_HEADER + ["取得日", "別荘地"]
+    assert r.csv_header == OLD_HEADER + ["取得日", "別荘地"] + FUJI_TAIL_HEADER
     by_site = {row[0]: row for row in r.csv_rows}
     assert by_site["甲社"][:21] == _old_values(w.days_ago(24))
     assert _same_day(by_site["甲社"][21], w.days_ago(4))
