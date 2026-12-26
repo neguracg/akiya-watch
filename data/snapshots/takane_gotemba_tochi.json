@@ -2,7 +2,7 @@
   "keys": {
     "http://www.takane-re.jp/tochi_gotenba/niihashi_1289-621/details.html|静岡県御殿場市板妻 板妻売土地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市板妻 板妻売土地",
       "price_man": 1400,
       "area_sqm": 244.9,
@@ -27,11 +27,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "http://www.takane-re.jp/tochi_gotenba/itazuma_233-2/details.html|静岡県御殿場市板妻 板妻売土地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市板妻 板妻売土地",
       "price_man": 2000,
       "area_sqm": 556.9,
@@ -56,11 +60,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "http://www.takane-re.jp/tochi_busines/oozeki/details.html|静岡県御殿場市大堰 大堰売農地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市大堰 大堰売農地",
       "price_man": 472,
       "area_sqm": 1958.0,
@@ -75,7 +83,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "畑",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.8,
@@ -85,11 +93,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "http://www.takane-re.jp/tochi_gotenba/higashitanaka_02/details.html|静岡県御殿場市東田中 東田中売土地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市東田中 東田中売土地",
       "price_man": 3229,
       "area_sqm": 427.1,
@@ -104,7 +116,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 25.0,
@@ -116,9 +128,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
   "hash": "16546f79d0335340",
-  "fetched_at": "2026-12-24T11:24:00.466728"
+  "fetched_at": "2026-12-26T11:10:50.557849"
 }

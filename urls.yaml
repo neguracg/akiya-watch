@@ -1366,6 +1366,27 @@ sites:
     channel: "③-B"
     kind: 中古戸建
     filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_sanyo_shizuoka
+    name: "三陽住宅 静岡県"
+    url: "https://www.sanyo-34.co.jp/kodate/shizuoka/result/"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_asunarokan_mishima
+    name: "アスナロカン 三島市"
+    url: "https://www.asunarokan.com/kodate/shizuoka/result/mishima-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_turukame_shizuoka
+    name: "鶴亀不動産 静岡県"
+    url: "https://www.turukame-fudosan.com/kodate/shizuoka/result/"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
 
 # ============================================================================
 # 監視対象外/保留/フェーズ2/未着手（実測済み・SOURCES.md 記録用。巡回はしない）

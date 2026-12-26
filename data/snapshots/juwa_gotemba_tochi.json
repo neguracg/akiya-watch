@@ -2,7 +2,7 @@
   "keys": {
     "https://10wa.co.jp/baibai/syousai/0/1457dat.html|御殿場市深沢": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市深沢",
       "price_man": 340,
       "area_sqm": 253.0,
@@ -30,11 +30,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://10wa.co.jp/baibai/syousai/0/1484dat.html|御殿場市保土沢": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市保土沢",
       "price_man": 811,
       "area_sqm": 167.6,
@@ -61,11 +65,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://10wa.co.jp/baibai/syousai/0/1501dat.html|御殿場市印野": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市印野",
       "price_man": 960,
       "area_sqm": 269.0,
@@ -92,11 +100,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://10wa.co.jp/baibai/syousai/0/1504dat.html|御殿場市深沢": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市深沢",
       "price_man": 1080,
       "area_sqm": 360.3,
@@ -124,11 +136,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://10wa.co.jp/baibai/syousai/0/1393dat.html|御殿場市中山": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市中山",
       "price_man": 1100,
       "area_sqm": 162.7,
@@ -153,11 +169,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://10wa.co.jp/baibai/syousai/0/1516dat.html|御殿場市深沢": {
       "first_seen": "2026-11-29",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市深沢",
       "price_man": 1170,
       "area_sqm": 216.7,
@@ -185,11 +205,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://10wa.co.jp/baibai/syousai/0/1502dat.html|御殿場市御殿場": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市御殿場",
       "price_man": 1250,
       "area_sqm": 330.4,
@@ -214,11 +238,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://10wa.co.jp/baibai/syousai/0/1508dat.html|御殿場市保土沢": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市保土沢",
       "price_man": 1565,
       "area_sqm": 298.2,
@@ -245,11 +273,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://10wa.co.jp/baibai/syousai/0/91dat.html|御殿場市川島田★": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "御殿場市川島田★",
       "price_man": 1570,
       "area_sqm": 209.7,
@@ -276,9 +308,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "26f0f7588beef031",
-  "fetched_at": "2026-12-25T11:11:05.575785"
+  "hash": "f31afd3b9845bdd5",
+  "fetched_at": "2026-12-26T11:04:18.116028"
 }

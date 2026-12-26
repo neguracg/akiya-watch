@@ -2,7 +2,7 @@
   "keys": {
     "https://www.e-z.co.jp/sale/1tc/1tc-0004671.html|南箱根ダイヤランド　管理体制良好な別荘地内...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町丹那",
       "price_man": 20,
       "area_sqm": 335.0,
@@ -17,7 +17,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.2,
@@ -32,11 +32,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004250.html|富士見ニュータウン　閑静な別荘地　2区画約2...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山多田",
       "price_man": 20,
       "area_sqm": 725.0,
@@ -51,7 +61,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.1,
@@ -66,11 +76,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V003",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004800.html|富士見ニュータウン　自然豊かな別荘地内　約...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山多田",
       "price_man": 30,
       "area_sqm": 331.0,
@@ -85,7 +105,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.3,
@@ -101,11 +121,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V003",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005403.html|南箱根ダイヤランド　緑豊かな環境　約65坪の...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井字谷下",
       "price_man": 40,
       "area_sqm": 218.0,
@@ -120,7 +150,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.6,
@@ -134,11 +164,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003213.html|南箱根ダイヤランド　桜公園近くの区画": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井字南谷下",
       "price_man": 50,
       "area_sqm": 191.0,
@@ -153,7 +193,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.9,
@@ -167,11 +207,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003697.html|南箱根ダイヤランド　約75坪": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井",
       "price_man": 50,
       "area_sqm": 248.0,
@@ -186,7 +236,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.7,
@@ -200,11 +250,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003104.html|富士見ニュータウン　閑静な別荘地　約55坪の...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山多田",
       "price_man": 50,
       "area_sqm": 182.0,
@@ -219,7 +279,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.9,
@@ -234,11 +294,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V003",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003206.html|南箱根ダイヤランド　89坪土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井字南谷下",
       "price_man": 60,
       "area_sqm": 295.0,
@@ -253,7 +323,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.7,
@@ -267,11 +337,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002654.html|南箱根ダイヤランド　森林浴、温泉引込可　90...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町畑字小切草",
       "price_man": 70,
       "area_sqm": 300.0,
@@ -286,7 +366,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "畑",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.8,
@@ -300,11 +380,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002584.html|南箱根ダイヤランド　209坪2区画": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井字南谷下",
       "price_man": 80,
       "area_sqm": 694.0,
@@ -319,7 +409,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.4,
@@ -333,11 +423,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002853.html|南箱根ダイヤランド　温泉引込み可　売地約50坪": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井字南谷下",
       "price_man": 80,
       "area_sqm": 167.0,
@@ -352,7 +452,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 1.6,
@@ -366,11 +466,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004746.html|小松ケ原別荘地　四季を感じる自然豊かな環境...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷字中峠",
       "price_man": 80,
       "area_sqm": 495.0,
@@ -398,11 +508,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V004",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003014.html|南箱根ダイヤランド　温泉可　172坪の売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井字谷下",
       "price_man": 90,
       "area_sqm": 569.0,
@@ -417,7 +537,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.5,
@@ -431,11 +551,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002518.html|南箱根ダイヤランド　110坪土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町畑字向山",
       "price_man": 100,
       "area_sqm": 366.0,
@@ -450,7 +580,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "畑",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.9,
@@ -464,11 +594,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004957.html|富士見ニュータウン　閑静で長閑な別荘地内　...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山多田",
       "price_man": 100,
       "area_sqm": 239.0,
@@ -483,7 +623,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 1.4,
@@ -498,11 +638,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V003",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002528.html|小松ケ原別荘地　富士山正面　分割可能": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷字中峠",
       "price_man": 100,
       "area_sqm": 1032.0,
@@ -530,11 +680,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V004",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0001816.html|富士見ニュータウン　平坦地・温泉引込可能": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山山木字荒...",
       "price_man": 120,
       "area_sqm": 203.0,
@@ -564,11 +724,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V003",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002442.html|南箱根ダイヤランド　施設充実の別荘地内　11...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井1733-653",
       "price_man": 150,
       "area_sqm": 441.0,
@@ -583,7 +753,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 1.1,
@@ -598,11 +768,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004953.html|熱海市相の原町　自然と共に暮らす　高台の約...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市相の原町",
       "price_man": 150,
       "area_sqm": 317.0,
@@ -617,7 +797,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 1.6,
@@ -629,11 +809,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005357.html|熱海市相の原町　緑豊かな山並みを望む　約47...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市相の原町",
       "price_man": 150,
       "area_sqm": 158.0,
@@ -648,7 +832,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 3.1,
@@ -660,11 +844,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005587.html|熱海市紅葉ガ丘町　閑静な住宅街　古家付売地...": {
       "first_seen": "2026-10-12",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市紅葉ガ丘町",
       "price_man": 150,
       "area_sqm": 80.6,
@@ -679,7 +867,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 6.2,
@@ -691,11 +879,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004519.html|小松ヶ原別荘地　湖のほとりの３区画分の売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷",
       "price_man": 180,
       "area_sqm": 378.0,
@@ -723,11 +915,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V004",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005364.html|富士見ニュータウン　富士山眺望　自然豊かな...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山多田",
       "price_man": 200,
       "area_sqm": 326.0,
@@ -742,7 +944,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 2.0,
@@ -757,11 +959,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V003",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004896.html|熱海市西山町　駅徒歩圏　高台で陽当たり良好...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西山町",
       "price_man": 200,
       "area_sqm": 296.6,
@@ -776,7 +988,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 2.2,
@@ -788,11 +1000,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0000875.html|熱海市下多賀・高台＆平坦地の閑静な住宅街の...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀字焼野",
       "price_man": 200,
       "area_sqm": 248.2,
@@ -819,11 +1035,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005513.html|熱海市下多賀　網代駅徒歩圏　解放感ある海眺...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 200,
       "area_sqm": 102.8,
@@ -850,11 +1070,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002896.html|熱海市上多賀　山間に海を望む　約185坪の売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市上多賀字大渡戸",
       "price_man": 220,
       "area_sqm": 612.8,
@@ -881,11 +1105,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005182.html|熱海市桜木町　自然豊かな定住向けエリアの約...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市桜木町",
       "price_man": 230,
       "area_sqm": 199.2,
@@ -900,7 +1128,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 3.8,
@@ -912,11 +1140,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005401.html|富士見ニュータウン　富士山眺望　自然豊かな...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山山木",
       "price_man": 250,
       "area_sqm": 616.0,
@@ -946,11 +1178,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V003",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002458.html|西熱海町２丁目　造成宅地約63坪": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西熱海町二丁目",
       "price_man": 250,
       "area_sqm": 211.0,
@@ -965,7 +1207,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 3.9,
@@ -977,11 +1219,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002942.html|南熱海グリーンヒル　温泉可　雄大な相模湾と...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊東市宇佐美",
       "price_man": 250,
       "area_sqm": 181.0,
@@ -1009,11 +1255,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊東市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005124.html|熱海市青葉町　閑静な住宅地エリア　約1049坪...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市青葉町",
       "price_man": 280,
       "area_sqm": 3469.0,
@@ -1028,7 +1278,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.3,
@@ -1040,11 +1290,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005610.html|西熱海別荘地　閑静な別荘地内　南側道路で陽...": {
       "first_seen": "2026-11-06",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西熱海町２丁目",
       "price_man": 280,
       "area_sqm": 395.8,
@@ -1059,7 +1313,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 2.3,
@@ -1072,11 +1326,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V011",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002720.html|あじろ南熱海ヶ丘　売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀1702",
       "price_man": 280,
       "area_sqm": 277.0,
@@ -1104,11 +1368,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003543.html|小松ヶ原別荘地　富士山～駿河湾の眺望を楽し...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷",
       "price_man": 300,
       "area_sqm": 301.0,
@@ -1136,11 +1404,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V004",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003890.html|西熱海分譲地　西方面に広がる山並みを望む高...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西熱海町2丁目",
       "price_man": 300,
       "area_sqm": 685.8,
@@ -1155,7 +1433,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 1.4,
@@ -1167,11 +1445,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004670.html|熱海市西山町　247㎡　更地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西山町",
       "price_man": 300,
       "area_sqm": 247.0,
@@ -1186,7 +1468,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.0,
@@ -1198,11 +1480,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005390.html|熱海市梅園町　事業用地に適した閑静な住宅地...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市梅園町",
       "price_man": 300,
       "area_sqm": 189.3,
@@ -1217,7 +1503,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 5.2,
@@ -1229,11 +1515,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002939.html|あじろ南熱海ヶ丘　温泉権利付　約68坪の売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 300,
       "area_sqm": 228.0,
@@ -1261,11 +1551,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002994.html|熱海市下多賀　海望む　見晴らしのよい高台　...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 300,
       "area_sqm": 854.0,
@@ -1292,11 +1586,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005272.html|熱海市緑ガ丘町　緑多い山手の住宅地　約68坪...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市緑ガ丘町",
       "price_man": 320,
       "area_sqm": 226.7,
@@ -1311,7 +1609,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.7,
@@ -1323,11 +1621,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002135.html|熱海市下多賀　山手の住宅地29坪土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀1636-20",
       "price_man": 350,
       "area_sqm": 97.0,
@@ -1342,7 +1644,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 11.9,
@@ -1354,11 +1656,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002851.html|あじろ南熱海が丘　角地　約106坪　住宅用地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀字湯ヶ洞",
       "price_man": 350,
       "area_sqm": 352.0,
@@ -1386,11 +1692,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V014",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003190.html|熱海市網代　朝日山近く　プライベートを思い...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市網代",
       "price_man": 380,
       "area_sqm": 265.0,
@@ -1417,11 +1733,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004997.html|熱海自然郷　自然豊かな別荘地内　約134坪平坦地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市上多賀",
       "price_man": 380,
       "area_sqm": 467.6,
@@ -1449,11 +1769,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V008",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004503.html|熱海市網代　温泉引込可能・海眺望　約81坪更地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市網代",
       "price_man": 400,
       "area_sqm": 269.0,
@@ -1480,11 +1810,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005578.html|湯河原町宮上　車の出入りもスムーズ、フラッ...": {
       "first_seen": "2026-10-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "足柄下郡湯河原町宮上",
       "price_man": 462,
       "area_sqm": 50.9,
@@ -1512,43 +1846,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "湯河原町",
-      "tab": "camp"
-    },
-    "https://www.e-z.co.jp/sale/1tc/1tc-0005443.html|あじろ南熱海が丘　大自然を見渡しながら菜園...": {
-      "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
-      "location": "熱海市下多賀",
-      "price_man": 470,
-      "area_sqm": 778.0,
-      "url": "https://www.e-z.co.jp/sale/1tc/1tc-0005443.html",
-      "text": "あじろ南熱海が丘　大自然を見渡しながら菜園...",
-      "shubetsu": "更地",
-      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 2.0,
-      "verdict": "不適合",
-      "interest": [],
-      "caution": [
-        "調査中",
-        "温泉"
-      ],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005643.html|西熱海別荘地内　月極駐車場オーナーチェンジ": {
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西熱海町二丁目",
       "price_man": 498,
       "area_sqm": 406.0,
@@ -1563,7 +1869,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.1,
@@ -1576,11 +1882,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V011",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005479.html|熱海市伊豆山　閑静な住宅地にある約50坪の平...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市伊豆山",
       "price_man": 500,
       "area_sqm": 165.1,
@@ -1595,7 +1911,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 10.0,
@@ -1607,11 +1923,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002364.html|熱海市下多賀　真鶴半島・相模湾を望む　中野...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 500,
       "area_sqm": 242.7,
@@ -1639,11 +1959,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003421.html|熱海市下多賀　小山海浜公園に近い住宅地　33...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 500,
       "area_sqm": 111.0,
@@ -1658,7 +1982,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 14.9,
@@ -1670,11 +1994,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005467.html|熱海市下多賀　網代駅徒歩8分　古家付売地約58坪": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 630,
       "area_sqm": 192.4,
@@ -1701,11 +2029,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005493.html|熱海市網代　駅・海徒歩圏の平坦地　生活便利...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市網代",
       "price_man": 630,
       "area_sqm": 112.4,
@@ -1732,11 +2064,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002638.html|西熱海町二丁目　熱函道路近く　売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西熱海町二丁目",
       "price_man": 680,
       "area_sqm": 477.0,
@@ -1751,7 +2087,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.7,
@@ -1763,11 +2099,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0001863.html|湯河原町鍛冶屋・森下公園前バス停至近売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "足柄下郡湯河原町鍛冶屋...",
       "price_man": 690,
       "area_sqm": 111.5,
@@ -1782,7 +2122,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 20.5,
@@ -1794,11 +2134,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "湯河原町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004353.html|熱海市林ヶ丘　相模湾と豊かな緑を望む売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市林ガ丘町",
       "price_man": 700,
       "area_sqm": 367.6,
@@ -1825,11 +2169,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005213.html|熱海市下多賀　南熱海エリア　陽当たり良好・...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 700,
       "area_sqm": 165.0,
@@ -1856,11 +2204,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004201.html|南熱海グリーンヒル別荘地　古家付き土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊東市宇佐美",
       "price_man": 780,
       "area_sqm": 729.0,
@@ -1888,11 +2240,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊東市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004632.html|熱海市西熱海町二丁目　閑静な住宅街の高台の...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西熱海町二丁目",
       "price_man": 780,
       "area_sqm": 323.3,
@@ -1907,7 +2263,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 8.0,
@@ -1919,11 +2275,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004857.html|エンゼルフォレスト伊豆山別荘地　高台から海...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市伊豆山",
       "price_man": 800,
       "area_sqm": 1022.0,
@@ -1951,11 +2311,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0000582.html|熱海市上多賀・住環境良好な売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市上多賀字八幡",
       "price_man": 800,
       "area_sqm": 445.5,
@@ -1970,7 +2334,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 5.9,
@@ -1983,11 +2347,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003332.html|網代山分譲地　温泉と緑のある温暖で静かな環...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市網代字網代山",
       "price_man": 800,
       "area_sqm": 323.0,
@@ -2014,11 +2382,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004470.html|熱海市熱海　1160㎡（約350坪）土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市熱海",
       "price_man": 830,
       "area_sqm": 1160.0,
@@ -2045,11 +2417,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005296.html|熱海市下多賀　生活利便性良好の閑静な住宅地...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 850,
       "area_sqm": 165.5,
@@ -2064,7 +2440,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 17.0,
@@ -2076,11 +2452,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003442.html|あじろ南熱海が丘　魅力的なロケーション広が...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 860,
       "area_sqm": 315.0,
@@ -2107,11 +2487,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V014",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004924.html|熱海市上多賀　海・花火遠望　約83坪売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市上多賀",
       "price_man": 900,
       "area_sqm": 177.4,
@@ -2138,11 +2528,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005540.html|湯河原町吉浜　駅・スーパー・コンビニ・海岸...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "足柄下郡湯河原町吉浜",
       "price_man": 980,
       "area_sqm": 332.0,
@@ -2157,7 +2551,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 9.8,
@@ -2169,11 +2563,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "湯河原町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0001065.html|エンゼルフォレスト伊豆山別荘地　売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市伊豆山",
       "price_man": 980,
       "area_sqm": 1037.0,
@@ -2201,11 +2599,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002277.html|熱海市相の原町　高台の住宅エリア195坪の土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市相の原町",
       "price_man": 980,
       "area_sqm": 647.5,
@@ -2220,7 +2622,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 5.0,
@@ -2232,11 +2634,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003978.html|熱海市網代　相模湾を望む　自然に包まれた土...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市網代",
       "price_man": 980,
       "area_sqm": 331.9,
@@ -2263,11 +2669,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004717.html|熱海市青葉町　熱海の街並みと海を望む　約90...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市青葉町",
       "price_man": 1000,
       "area_sqm": 300.0,
@@ -2282,7 +2692,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 11.0,
@@ -2294,11 +2704,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003552.html|熱海市和田町　温泉権付　海＆花火を望む売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市和田町",
       "price_man": 1000,
       "area_sqm": 145.0,
@@ -2313,7 +2727,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 22.8,
@@ -2325,11 +2739,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003814.html|熱海市紅葉ヶ丘町　山並み望む高台の住宅地　...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市紅葉ヶ丘町",
       "price_man": 1200,
       "area_sqm": 265.0,
@@ -2344,7 +2762,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 15.0,
@@ -2356,11 +2774,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005452.html|伊東市宇佐美　250坪を超える高台平坦地　山...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊東市宇佐美字洞ノ入",
       "price_man": 1250,
       "area_sqm": 845.0,
@@ -2388,11 +2810,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊東市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005633.html|熱海市下多賀　網代駅徒歩2分　駅前エリアの...": {
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 1250,
       "area_sqm": 149.7,
@@ -2419,11 +2845,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004603.html|熱海市上多賀　生活便利　駅徒歩圏内　約100...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市上多賀",
       "price_man": 1300,
       "area_sqm": 331.1,
@@ -2450,11 +2880,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005502.html|熱海市下多賀　生活便利・南側道路の整形地　...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 1365,
       "area_sqm": 169.4,
@@ -2481,11 +2915,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005377.html|熱海市下多賀　135号線までアクセス良好　B区画": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 1380,
       "area_sqm": 223.5,
@@ -2512,11 +2950,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005351.html|熱海市下多賀　135号線までアクセス良好　C区画": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 1480,
       "area_sqm": 385.3,
@@ -2543,11 +2985,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004617.html|熱海市伊豆山　135号国道沿いでアクセス良好...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市伊豆山",
       "price_man": 1500,
       "area_sqm": 97.8,
@@ -2574,11 +3020,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005220.html|熱海市上多賀　南熱海エリア　海望む高台の売...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市上多賀",
       "price_man": 1580,
       "area_sqm": 2964.0,
@@ -2605,11 +3055,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005612.html|湯河原町宮下　陽光あふれる南向き約196坪の...": {
       "first_seen": "2026-11-08",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "足柄下郡湯河原町宮下",
       "price_man": 1680,
       "area_sqm": 648.0,
@@ -2624,7 +3078,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 8.6,
@@ -2636,11 +3090,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "湯河原町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002032.html|真鶴上釈迦堂　全7区画　No,3": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "足柄下郡真鶴町真鶴",
       "price_man": 1860,
       "area_sqm": 217.5,
@@ -2667,11 +3125,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "真鶴町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003011.html|熱海市水口町　駅徒歩圏　海・夜景一望する売...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市水口町2丁目",
       "price_man": 1880,
       "area_sqm": 643.0,
@@ -2686,7 +3148,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 9.7,
@@ -2698,11 +3160,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004047.html|熱海市伊豆山　分譲地【No・1】": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市伊豆山",
       "price_man": 1960,
       "area_sqm": 334.6,
@@ -2729,11 +3195,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005285.html|熱海市桃山町　駅徒歩5分・高台から海を望む...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市桃山町",
       "price_man": 1990,
       "area_sqm": 214.6,
@@ -2760,11 +3230,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004749.html|熱海市桜町　生活便利な定住地　約61坪更地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市桜町",
       "price_man": 2000,
       "area_sqm": 202.6,
@@ -2779,7 +3253,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 32.6,
@@ -2791,11 +3265,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005333.html|熱海市網代　網代山エリア　温泉引込可の高台...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市網代",
       "price_man": 2000,
       "area_sqm": 452.0,
@@ -2822,11 +3300,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005189.html|南箱根ダイヤランド　温泉権利付き　海・富士...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井",
       "price_man": 2200,
       "area_sqm": 860.0,
@@ -2841,7 +3323,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 8.5,
@@ -2855,11 +3337,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005434.html|熱海市下多賀　海徒歩圏・駅前商業エリアの角...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀",
       "price_man": 2500,
       "area_sqm": 328.3,
@@ -2886,11 +3378,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005518.html|熱海市網代　　約157坪の売土地　山と海が一...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市網代",
       "price_man": 2500,
       "area_sqm": 519.8,
@@ -2917,11 +3413,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004259.html|熱海市泉　自然に囲まれた土地　約628坪": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市泉元宮上分字奥西山",
       "price_man": 3000,
       "area_sqm": 2078.0,
@@ -2948,11 +3448,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004187.html|熱海市下多賀　海眺望の広大な売地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀340-1",
       "price_man": 3000,
       "area_sqm": 1170.0,
@@ -2979,11 +3483,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004999.html|熱海市中央町　2駅利用可・駅徒歩圏　賑わう...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市中央町",
       "price_man": 3120,
       "area_sqm": 86.0,
@@ -3010,11 +3518,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005639.html|熱海市桜町　上物付き土地　約325.40坪　温泉...": {
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市桜町",
       "price_man": 3500,
       "area_sqm": 1075.7,
@@ -3029,7 +3541,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 10.8,
@@ -3041,11 +3553,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005384.html|熱海市伊豆山　296坪の広い敷地　海を一望す...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市伊豆山",
       "price_man": 3900,
       "area_sqm": 980.0,
@@ -3072,11 +3588,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005151.html|熱海市熱海　熱海梅園分譲地　海と花火を眺望...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市熱海",
       "price_man": 3980,
       "area_sqm": 4893.8,
@@ -3091,7 +3611,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 2.7,
@@ -3103,11 +3623,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003387.html|熱海市水口町　熱海の町を一望する高台の土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市水口町",
       "price_man": 4480,
       "area_sqm": 905.4,
@@ -3122,7 +3646,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 16.4,
@@ -3134,11 +3658,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004174.html|南箱根ダイヤランド　富士山の見える高台": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井南谷下",
       "price_man": 4500,
       "area_sqm": 3522.0,
@@ -3153,7 +3681,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.2,
@@ -3167,11 +3695,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005565.html|熱海市梅園町　熱海梅園に寄り添い暮らす　20...": {
       "first_seen": "2026-09-19",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市梅園町",
       "price_man": 4950,
       "area_sqm": 674.0,
@@ -3186,7 +3724,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 24.3,
@@ -3198,11 +3736,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004657.html|湯河原町宮下　海・山並み眺望　1209坪　広大...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "足柄下郡湯河原町宮下",
       "price_man": 4980,
       "area_sqm": 3999.8,
@@ -3217,7 +3759,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.1,
@@ -3229,11 +3771,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "湯河原町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005645.html|熱海市春日町　駅まで徒歩約5分の好立地　建...": {
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市春日町",
       "price_man": 5000,
       "area_sqm": 82.0,
@@ -3260,11 +3806,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002677.html|熱海市下多賀　1809坪土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市下多賀1567-4",
       "price_man": 5000,
       "area_sqm": 5983.2,
@@ -3291,11 +3841,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003914.html|熱海市西山町　緑豊かな住宅地にある広い土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西山町",
       "price_man": 5800,
       "area_sqm": 1405.9,
@@ -3310,7 +3864,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 13.6,
@@ -3322,11 +3876,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003912.html|駅徒歩圏内　温泉引込み可能　約182坪　土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市上宿町",
       "price_man": 6500,
       "area_sqm": 600.8,
@@ -3341,7 +3899,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 35.8,
@@ -3353,11 +3911,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002545.html|熱海市西山町　温泉引込み可　バス通り沿い約...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市西山町",
       "price_man": 6800,
       "area_sqm": 1669.4,
@@ -3372,7 +3934,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 13.5,
@@ -3384,11 +3946,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005180.html|南箱根ダイヤランド　管理体制良好な別荘地内...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井",
       "price_man": 6817,
       "area_sqm": 2260.4,
@@ -3403,7 +3969,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 10.0,
@@ -3418,11 +3984,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005625.html|熱海市小嵐町　生活便利　高台から相模湾を一...": {
       "first_seen": "2026-11-24",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市小嵐町",
       "price_man": 11500,
       "area_sqm": 744.2,
@@ -3437,7 +4013,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 51.1,
@@ -3449,11 +4025,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005338.html|湯河原町中央　駅徒歩圏内で生活便利　事業用...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "足柄下郡湯河原町中央町...",
       "price_man": 11800,
       "area_sqm": 779.4,
@@ -3480,11 +4060,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "湯河原町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005430.html|熱海市東海岸町　高台にある広大な敷地で別荘...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市東海岸町",
       "price_man": 17200,
       "area_sqm": 569.1,
@@ -3511,11 +4095,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005475.html|熱海市上多賀　観光スポットが点在する曾我浦...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市上多賀",
       "price_man": 20000,
       "area_sqm": 704.6,
@@ -3542,11 +4130,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005563.html|熱海市福道町　来宮駅徒歩4分　ホテル等事業...": {
       "first_seen": "2026-09-18",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "熱海市福道町",
       "price_man": 38000,
       "area_sqm": 3395.0,
@@ -3573,9 +4165,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "熱海市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "2077ad61bb820415",
-  "fetched_at": "2026-12-25T11:23:04.787155"
+  "hash": "0af5d02f631b4fd0",
+  "fetched_at": "2026-12-26T11:16:28.762250"
 }

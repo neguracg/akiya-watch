@@ -135,11 +135,14 @@ APPROVED = {
     "kodate_result_kubota_susono": "https://www.office-kubota.jp/kodate/shizuoka/result/susono-city.html",
     "kodate_result_fstyle_mishima": "https://www.fudousanstyle.jp/kodate/shizuoka/result/mishima-city.html?page=1",
     "kodate_result_homepartners_shimizu": "https://www.homepartners-shizuoka.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html",
+    "kodate_result_sanyo_shizuoka": "https://www.sanyo-34.co.jp/kodate/shizuoka/result/",
+    "kodate_result_asunarokan_mishima": "https://www.asunarokan.com/kodate/shizuoka/result/mishima-city.html",
+    "kodate_result_turukame_shizuoka": "https://www.turukame-fudosan.com/kodate/shizuoka/result/",
 }
 
 
 def test_e1_only_approved_urls_are_registered():
-    # E1・守る物: urls.yaml にあるのは承認された10件だけ（承認前の「足さない」を置き換え）
+    # E1・守る物: urls.yaml にあるのは承認された13件だけ（承認前の「足さない」を置き換え）
     sites = yaml.safe_load((ROOT / "urls.yaml").read_text(encoding="utf-8"))["sites"]
     assert {s["id"]: s["url"] for s in sites if s["id"].startswith("kodate_result_")} == APPROVED
     hosts = {u.split("/")[2] for u in APPROVED.values()}

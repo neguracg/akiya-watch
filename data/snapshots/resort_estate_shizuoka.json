@@ -2,7 +2,7 @@
   "keys": {
     "https://resort-estate.com/detail/10058|静岡県裾野市「十里木高原別荘地・芙蓉の森林」": {
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県裾野市「十里木高原別荘地・芙蓉の森林」",
       "price_man": 1400,
       "area_sqm": null,
@@ -29,11 +29,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V017",
+          "basis": "名前だけ",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/1820|静岡県裾野市須山「愛鷹つつじの咲く別荘地": {
       "first_seen": "2026-07-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県裾野市須山「愛鷹つつじの咲く別荘地",
       "price_man": 800,
       "area_sqm": null,
@@ -60,11 +70,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "説明"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/1449|静岡県裾野市": {
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県裾野市",
       "price_man": 1080,
       "area_sqm": null,
@@ -91,11 +111,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "説明"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/10088|静岡県裾野市須山「十里木南富士別荘地」": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県裾野市須山「十里木南富士別荘地」",
       "price_man": 700,
       "area_sqm": null,
@@ -122,11 +152,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/1892|静岡県裾野市「十里木高原別荘地」": {
       "first_seen": "2026-07-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県裾野市「十里木高原別荘地」",
       "price_man": null,
       "area_sqm": null,
@@ -153,11 +193,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V017",
+          "basis": "名前だけ",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/10043|静岡県伊豆の国市田京": {
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆の国市田京",
       "price_man": 3680,
       "area_sqm": null,
@@ -172,7 +222,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -182,11 +232,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/1744|静岡県裾野市「愛鷹つつじの咲く別荘地": {
       "first_seen": "2026-07-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県裾野市「愛鷹つつじの咲く別荘地",
       "price_man": 5980,
       "area_sqm": null,
@@ -213,11 +267,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "説明"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/10000|静岡県裾野市": {
       "first_seen": "2026-09-01",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県裾野市",
       "price_man": 1470,
       "area_sqm": null,
@@ -244,11 +308,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "説明"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/3354|静岡県伊東市八幡野": {
       "first_seen": "2026-07-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊東市八幡野",
       "price_man": 180,
       "area_sqm": null,
@@ -275,11 +349,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊東市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/3505|静岡県伊東市富戸「大室高原別荘地」": {
       "first_seen": "2026-07-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊東市富戸「大室高原別荘地」",
       "price_man": 60,
       "area_sqm": null,
@@ -306,11 +384,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊東市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-estate.com/detail/3501|静岡県伊豆の国市「富士見ニュータウン」": {
       "first_seen": "2026-07-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆の国市「富士見ニュータウン」",
       "price_man": 250,
       "area_sqm": null,
@@ -340,8 +422,227 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V003",
+          "basis": "名前だけ",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
+    "https://resort-estate.com/detail/1811|静岡県伊東市玖須美元和田": {
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
+      "location": "静岡県伊東市玖須美元和田",
+      "price_man": 8580,
+      "area_sqm": null,
+      "url": "https://resort-estate.com/detail/1811",
+      "text": "静岡県伊東市玖須美元和田",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "数値不明",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "伊東市",
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
+    },
+    "https://resort-estate.com/detail/1857|静岡県伊東市赤沢「あかざわ恒陽台別荘地」": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "location": "静岡県伊東市赤沢「あかざわ恒陽台別荘地」",
+      "price_man": 1850,
+      "area_sqm": null,
+      "url": "https://resort-estate.com/detail/1857",
+      "text": "静岡県伊東市赤沢「あかざわ恒陽台別荘地」",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "数値不明",
+      "interest": [],
+      "caution": [
+        "別荘地",
+        "温泉"
+      ],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "伊東市",
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
+    },
+    "https://resort-estate.com/detail/1790|静岡県伊東市「": {
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-26",
+      "location": "静岡県伊東市「",
+      "price_man": 1500,
+      "area_sqm": null,
+      "url": "https://resort-estate.com/detail/1790",
+      "text": "静岡県伊東市「",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "数値不明",
+      "interest": [],
+      "caution": [
+        "別荘地"
+      ],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "伊東市",
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
+    },
+    "https://resort-estate.com/detail/1878|静岡県伊東市「Villike大室高原Koti～コティ～」": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "location": "静岡県伊東市「Villike大室高原Koti～コティ～」",
+      "price_man": 7800,
+      "area_sqm": null,
+      "url": "https://resort-estate.com/detail/1878",
+      "text": "静岡県伊東市「Villike大室高原Koti～コティ～」",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "数値不明",
+      "interest": [],
+      "caution": [
+        "温泉"
+      ],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "伊東市",
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
+    },
+    "https://resort-estate.com/detail/10052|静岡県熱海市泉": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "location": "静岡県熱海市泉",
+      "price_man": 3980,
+      "area_sqm": null,
+      "url": "https://resort-estate.com/detail/10052",
+      "text": "静岡県熱海市泉",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "数値不明",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "熱海市",
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
+    },
+    "https://resort-estate.com/detail/1812|静岡県熱海市泉": {
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "location": "静岡県熱海市泉",
+      "price_man": 7500,
+      "area_sqm": null,
+      "url": "https://resort-estate.com/detail/1812",
+      "text": "静岡県熱海市泉",
+      "shubetsu": "中古戸建",
+      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": null,
+      "verdict": "数値不明",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "熱海市",
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
+    }
+  },
+  "hash": "af5c405e57e5dea4",
+  "fetched_at": "2026-12-26T11:04:09.852822",
+  "unseen": {
     "https://resort-estate.com/detail/1641|静岡県裾野市「十里木南富士別荘地」": {
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-25",
@@ -1135,37 +1436,6 @@
       "machi": "函南町",
       "tab": "camp"
     },
-    "https://resort-estate.com/detail/1790|静岡県伊東市「": {
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-12-25",
-      "location": "静岡県伊東市「",
-      "price_man": 1500,
-      "area_sqm": null,
-      "url": "https://resort-estate.com/detail/1790",
-      "text": "静岡県伊東市「",
-      "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": null,
-      "verdict": "数値不明",
-      "interest": [],
-      "caution": [
-        "別荘地"
-      ],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "伊東市",
-      "tab": "camp"
-    },
     "https://resort-estate.com/detail/1943|静岡県熱海市上多賀": {
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-25",
@@ -1442,35 +1712,6 @@
       "machi": "伊東市",
       "tab": "camp"
     },
-    "https://resort-estate.com/detail/1811|静岡県伊東市玖須美元和田": {
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-25",
-      "location": "静岡県伊東市玖須美元和田",
-      "price_man": 8580,
-      "area_sqm": null,
-      "url": "https://resort-estate.com/detail/1811",
-      "text": "静岡県伊東市玖須美元和田",
-      "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": null,
-      "verdict": "数値不明",
-      "interest": [],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "伊東市",
-      "tab": "camp"
-    },
     "https://resort-estate.com/detail/1057|静岡県伊豆市堀切": {
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-25",
@@ -1566,7 +1807,5 @@
       "machi": "",
       "tab": "camp"
     }
-  },
-  "hash": "85b4c4992db5e751",
-  "fetched_at": "2026-12-25T11:10:58.803894"
+  }
 }

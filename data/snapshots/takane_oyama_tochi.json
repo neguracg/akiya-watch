@@ -2,7 +2,7 @@
   "keys": {
     "http://www.takane-re.jp/tochi_oyama/subashiri_300-15/details.html|静岡県駿東郡小山町須走 須走売土地300-15": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県駿東郡小山町須走 須走売土地300-15",
       "price_man": 920,
       "area_sqm": 1120.0,
@@ -27,11 +27,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "小山町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "http://www.takane-re.jp/tochi_oyama/yousawa_880/details.html|静岡県駿東郡小山町用沢 用沢売土地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県駿東郡小山町用沢 用沢売土地",
       "price_man": 1450,
       "area_sqm": 403.2,
@@ -56,9 +60,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "小山町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
   "hash": "a288f3505a20af7d",
-  "fetched_at": "2026-12-24T11:31:23.209524"
+  "fetched_at": "2026-12-26T11:19:15.901790"
 }
