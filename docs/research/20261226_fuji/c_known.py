@@ -31,7 +31,7 @@ if __name__ == "__main__":
             z = E.sample(dem, *ll2px(a, b))[0]; i = (z * peak).argmax(); la, lo = a[i], b[i]
         g = np.arange(-10, 11) * 10.0; Y, X = np.meshgrid(g, g); k = np.hypot(X, Y).ravel() <= 100
         a = la + Y.ravel()[k] / 111000; b = lo + X.ravel()[k] / 91000
-        r = E.score(dem, [la], [lo], detail=True, sched=((200000, 10),)); s, _ = E.score(dem, a, b)
+        r = E.score(dem, [la], [lo], detail=True, sched=((200000, 10),), top_min=3000.0); s, _ = E.score(dem, a, b, top_min=3000.0)
         o = pole(np.array([la]), np.array([lo]), ())[0]; side = lateral(np.array([la]), np.array([lo]))[0]
         print(f"{n} ({la:.4f},{lo:.4f}) | {ele} | {r['ground'][0]:.0f} | {r['part'][0]:.1f} | {s.min():.0f}〜{s.max():.0f} | {o:.0f} | "
               f"{r['block_d'][0] / 1000:.1f}km {r['block_z'][0]:.0f}m | {want} | 左右2kmまでで見える最高標高 {side.max():.0f}")

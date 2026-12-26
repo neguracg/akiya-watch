@@ -1,10 +1,13 @@
-"""E・F・G. 公開中のページ（reports/index.html の埋め込み）のキャンプ場土地タブの物件で測る。
+"""E・F・G. 公開したページ（reports/index.html の埋め込み）のキャンプ場土地タブの物件で測る。
+
+引数: ページのコミット（既定 53afd87d＝2026-12-23。SUUMO を含む最後の全件の日）。12-25(48611a16) は SUUMO が取れなかった日。
 
 所在地の生の一覧は WORK に書く（リポジトリへは件数だけ）。
 """
 import collections
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 
@@ -16,7 +19,9 @@ from fujilib import *
 sys.path.insert(0, str(REPO))
 import fujiview
 
-s = (REPO / "reports/index.html").read_text(encoding="utf-8")
+REV = sys.argv[1] if len(sys.argv) > 1 else "53afd87d"
+s = subprocess.run(["git", "-C", str(REPO), "show", f"{REV}:reports/index.html"], capture_output=True, check=True,
+                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.decode("utf-8").replace("\r\n", "\n")
 def emb(n):
     return json.JSONDecoder().raw_decode(s[s.index(f"\nconst {n}=") + len(n) + 8:])[0]
 data, cfg = emb("DATA"), emb("CONFIG")
@@ -79,7 +84,7 @@ def level(d, h, names):
 out = []
 for d in rows:
     h, names, how = hit(d); out.append((d, h, names, how, level(d, h, names)))
-with open(WORK / "f_rows.tsv", "w", encoding="utf-8") as f:
+with open(WORK / f"f_rows_{REV}.tsv", "w", encoding="utf-8") as f:
     for d, h, n, how, lv in sorted(out, key=lambda x: (x[4], x[3])): f.write(f"{lv}\t{how}\t{d['machi']}\t{(d['loc'] or '')[:60]!r}\t{h and h['oaza']}\n")
 print("F: 位置の細かさ × 今の照合")
 c = collections.Counter((lv, how) for *_, how, lv in out)
@@ -101,6 +106,7 @@ for d, h, names, how, lv in out:
     if not h or lv.startswith("名前の取り違え"): W.append(None); continue
     w = wide(d, h, names); W.append((rng_of(d["machi"], names), rng_of(d["machi"], w), len(w) - len(names)))
 k = [x for x in W if x and x[2] > 0]; print("F: 単独の行に決めたが、同じ名で始まる別の小地域がある行", len(k), "うち広げると最大が5点以上増える", sum(1 for x in k if x[0] is None or x[1][2] - x[0][2] >= 5), "最大の増え", max([x[1][2] - x[0][2] for x in k if x[0]], default=0))
+print("F:   その内訳", collections.Counter((d["machi"] + h["oaza"], round(x[0][2]), round(x[1][2])) for (d, h, *_), x in zip(out, W) if x and x[2] > 0 and x[0] and x[1][2] - x[0][2] >= 5))
 print("F: 50mの点が1つも入らない", sum(1 for x in W if x and x[1] is None))
 print("F: 丁目だけの町（下田市など）で名前が空になり表に無い小地域", collections.Counter(r["city"] for r in recs if r["name"] and not r["oaza"]))
 import csv, io, zipfile
@@ -123,6 +129,16 @@ for t in (1, 10, 30, 60): print(f"| {t}未満（{(hi < t).sum()}行） | {((hi <
 print("  見逃し(60未満→60以上)のうち、今の表の最大(max)でも60以上だった＝p90で落ちていた", ((hi < 60) & (nr[:, 2] >= 60) & (om >= 60)).sum())
 print("  今0と出ている行(max=0)", (om == 0).sum(), "うち新の最大が正", ((om == 0) & (nr[:, 2] >= .5)).sum())
 for t in (60, 80): print(f"  甘かった: 今{t}以上（{(hi >= t).sum()}行）→新の最大が{t}未満 {((hi >= t) & (nr[:, 2] < t)).sum()} / 新の中央が30未満 {((hi >= t) & (nr[:, 1] < 30)).sum()} / 新の最大が30未満 {((hi >= t) & (nr[:, 2] < 30)).sum()}")
+# 同じ条件どうし: 今の表の max・p50（200m格子）と、新の同じ200m格子の最大・中央
+dla = 50 / 111320; dlo = 50 / (111320 * np.cos(np.radians(35.085)))
+on200 = (np.rint(la_ / dla).astype(int) % 4 == 0) & (np.rint(lo_ / dlo).astype(int) % 4 == 0); v200 = [vv[at[i]:at[i + 1]][on200[at[i]:at[i + 1]]] for i in range(len(recs))]
+L = []
+for d, h, w in P:
+    x = np.concatenate([v200[i] for n in hit(d)[1] for i in byo[(d["machi"], n)]]); x = x[~np.isnan(x)]
+    if len(x) and h["n"]: L.append((h["max"], x.max(), h["med"], np.median(x), h["hi"], np.percentile(x, 90)))
+L = np.array(L); print(f"  200m格子どうし（{len(L)}行）")
+for n, a, b in (("最大", 0, 1), ("中央", 2, 3), ("p90", 4, 5)):
+    e = L[:, b] - L[:, a]; print(f"    {n}: 平均{e.mean():+.1f} 10点以上下がる{(e <= -10).sum()} 10点以上上がる{(e >= 10).sum()} 60以上→60未満 {((L[:, a] >= 60) & (L[:, b] < 60)).sum()} 60未満→60以上 {((L[:, a] < 60) & (L[:, b] >= 60)).sum()} 正→0 {((L[:, a] >= .5) & (L[:, b] < .5)).sum()}")
 print("  今100・100（下限も100）", (lo >= 100).sum(), "うち新の最小が50未満", ((lo >= 100) & (nr[:, 0] < 50)).sum(), "新の最大が95未満", ((lo >= 100) & (nr[:, 2] < 95)).sum())
 print("  今も新も0", ((om == 0) & (nr[:, 2] < .5)).sum(), " 新の最大が0", (nr[:, 2] < .5).sum(), " 新の最大60以上", (nr[:, 2] >= 60).sum(), "/", len(P))
 no = [x for x, w in zip(out, W) if not (w and w[1])]; print("  値が付かない行（今も新も位置が決まらない・取り違え）", len(no), collections.Counter(x[4] for x in no))
