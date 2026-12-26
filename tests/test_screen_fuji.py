@@ -11,7 +11,7 @@ import re
 import pytest
 
 from carryover_harness import item, ok, site
-from fuji_harness import (KEYS13, NEW7, chou, city_row, oaza, reset, use_table, write_table)
+from fuji_harness import (KEYS16, NEW7, chou, city_row, oaza, reset, use_table, write_table)
 from fuji_screen_harness import browse
 from screen_harness import CAMP, FAV, HIDDEN, IE, NODE, RENT, SARACHI, ScreenWorld, plain_marks, stored
 
@@ -353,7 +353,7 @@ def test_favorite_snapshot_keeps_all_fuji_fields(main_report, starred):
     snaps = _snaps(starred)
     assert len(snaps) == len(LISTINGS)
     for key, snap in snaps.items():
-        for field in KEYS13:
+        for field in KEYS16:
             assert field in snap, f"保存に {field} が無い"
             assert snap[field] == data[key][field], field
 
