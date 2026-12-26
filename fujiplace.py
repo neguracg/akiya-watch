@@ -23,7 +23,7 @@ SEPARATORS = ("・", "、", "，", ",", "/", "／", "と", "〜", "～", "~", "�
 
 _KANJI_RE = re.compile(r"[㐀-䶿一-鿿豈-﫿々\U00020000-\U0003ffff]")
 _HEAD_PREF_RE = re.compile(r"^\s*(?:(?:[^\s県]{2,3}県|東京都|北海道|(?:京都|大阪)府)\s*)?(?:[^\s郡市県]{1,5}郡)?\s*")
-_KANJI_CHOME_RE = re.compile(r"([一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九])丁目")
+_KANJI_CHOME_RE = re.compile(r"([二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九])丁目")
 _DIGITS = {c: i for i, c in enumerate("一二三四五六七八九", 1)}
 _FOLD = str.maketrans({"竃": "竈", "ケ": "ヶ", "ガ": "ヶ", "が": "ヶ"})
 _NUMBERS = ("n", "na", "n60", "nt", "g", "parts")
@@ -62,8 +62,14 @@ def _chome(match) -> str:
     return f"{_DIGITS.get(tens, 1) * 10 + _DIGITS.get(ones, 0)}丁目"
 
 
+def chome_digits(text: str) -> str:
+    """「○丁目」の漢数字を数字にする。丁目の数と読むのは、1〜99の正しい形で一番後ろにある物だけ
+    （「与一一丁目」は「与一1丁目」。裁定 T-ナ）。表を作る側（fuji_table.regions）もこれを使う。"""
+    return _KANJI_CHOME_RE.sub(_chome, text)
+
+
 def _normalize(text) -> str:
-    return _KANJI_CHOME_RE.sub(_chome, unicodedata.normalize("NFKC", text or ""))
+    return chome_digits(unicodedata.normalize("NFKC", text or ""))
 
 
 @lru_cache(maxsize=None)
@@ -102,6 +108,12 @@ def _before_separator(text: str, at: int) -> bool:
 def _ends_as_name(text: str, at: int) -> bool:
     """名前の直後（空白は飛ばす）が、駅・別荘地などの語でないか。"""
     return not text[at:].lstrip().startswith(END_WORDS)
+
+
+def _station_after(text: str, at: int) -> bool:
+    """残りの先頭の名前（終わりが at）の後ろの、数字か区切りまでの字の中に「駅」が在るか（§P の3、裁定 P-ル）。"""
+    stop = next((i for i in range(at, len(text)) if text[i].isdigit() or _before_separator(text, i)), len(text))
+    return "駅" in text[at:stop]
 
 
 # ---------------------------------------------------------------- 市町と残り
@@ -206,19 +218,15 @@ def _city(entry: dict, machi: str) -> Place:
 
 
 def _other_chome(scan: _Scan, found: list, chou: str, oazas: dict) -> bool:
-    """町丁を選んだ時に大字へ広げるか（§P の5）。同じ大字の別の町丁が出るか、
-    ほかの丁目か大字の名前だけが区切りの後に出る。"""
+    """町丁を選んだ時に大字へ広げるか（§P の5）。同じ大字の別の町丁かほかの丁目が出るか、
+    大字の名前だけが区切りの後に出る。"""
     text, oaza = scan.text, _oaza_of(chou, oazas)
     if any(name != chou and _oaza_of(name, oazas) == oaza and (kind == CHOU or _after_separator(text, a))
            for _, _, kind, name, a, _ in found):
         return True
     number = re.search(r"(\d+)丁目", chou)
-    pattern = re.compile(rf"(?:大字)?(?:{re.escape(oaza)})?\s*(\d+)\s*丁目")
-    for at in range(1, len(text)):
-        other = pattern.match(text, at) if _after_separator(text, at) else None
-        if other and (not number or int(other.group(1)) != int(number.group(1))):
-            return True
-    return False
+    own = int(number.group(1)) if number else None
+    return any(int(other) != own for other in re.findall(r"(\d+)\s*丁目", text))
 
 
 def choose(index, location, machi) -> Place:
@@ -241,7 +249,7 @@ def choose(index, location, machi) -> Place:
     # 選ぶ順: ①先頭の名前 ②途中の大字 ③市町。表に無い大字は、似た名前で代用しない（裁定 P-チ）
     head, found = scan.head(), scan.all()
     if head:
-        if not _ends_as_name(scan.text, head[5]):
+        if not _ends_as_name(scan.text, head[5]) or _station_after(scan.text, head[5]):
             return _city(entry, machi)                      # 短い名前へ戻って探さない
         kind, name = head[2], head[3]
     elif found:
