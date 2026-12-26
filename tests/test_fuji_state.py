@@ -250,6 +250,8 @@ BROKEN_VALUES = {
     "nがnull": ("n", None), "n60がnull": ("n60", None), "ntがnull": ("nt", None), "gがnull": ("g", None),
     "minがnull（点はある）": ("min", None),
     "medが文字": ("med", "40"), "medが真偽値": ("med", True),
+    "medが無い": ("med", DELETE), "partsが無い": ("parts", DELETE), "partsが文字": ("parts", "1"),
+    "partsが真偽値": ("parts", True), "partsがnull": ("parts", None),
 }
 
 
@@ -311,7 +313,8 @@ def test_null_median_is_a_normal_row(scores, capsys):
     assert notices(capsys.readouterr().out) == []
 
 
-@pytest.mark.parametrize("field,value", [("n60", DELETE), ("min", None), ("g", "50")])
+@pytest.mark.parametrize("field,value", [("n60", DELETE), ("min", None), ("g", "50"),
+                                         ("med", DELETE), ("parts", DELETE)])
 def test_broken_city_row_only_affects_city_range(scores, field, value):
     """V-イ: 市町の行が壊れたら、市町の範囲になる物件だけ不明。"""
     rows = _rows()
@@ -326,7 +329,8 @@ def test_broken_city_row_only_affects_city_range(scores, field, value):
     assert {k: v for k, v in got.items() if k != "市町"} == {k: CASES[k][2] for k in CASES if k != "市町"}
 
 
-@pytest.mark.parametrize("field,value", [("n60", DELETE), ("min", None), ("nt", True), ("med", "12")])
+@pytest.mark.parametrize("field,value", [("n60", DELETE), ("min", None), ("nt", True), ("med", "12"),
+                                         ("med", DELETE), ("parts", "1")])
 def test_broken_member_breaks_the_bundle(scores, field, value):
     """V-イ: 束ねの1行が壊れたら、残りの行だけで値を出さない。"""
     rows = _rows()
@@ -338,6 +342,32 @@ def test_broken_member_breaks_the_bundle(scores, field, value):
     scores(rows)
     got = fujiview.embed_fields("富士市中之郷1234", "富士市")
     assert (got["fuji_st"], got["fuji_why"], got["fuji"]) == ("none", UNREADABLE, None)
+
+
+@pytest.mark.parametrize("field", ["min", "med", "max", "parts"])
+def test_missing_key_on_row_without_points_is_broken(scores, field):
+    """V-イ: n=0 の行は min・med・max が null で正常。キーそのものが無ければ壊れた行。"""
+    rows = _rows()
+    del next(r for r in rows if r["name"] == "柏谷")[field]
+    scores(rows)
+    got = fujiview.embed_fields("函南町柏谷1", "函南町")
+    assert (got["fuji_st"], got["fuji_why"], got["fuji"]) == ("none", UNREADABLE, None)
+
+
+@pytest.mark.parametrize("field", ["kind", "city", "name"])
+def test_row_without_identity_is_left_out_and_range_widens(scores, field):
+    """V-イ: kind・city・name の欠けた行は索引に入れない。大字の物件は市町の範囲になる。"""
+    scores(_broken("平井", field, DELETE))
+    got = _all_fields()
+    assert got["ok大字"] == CASES["市町"][2]
+    assert {k: v for k, v in got.items() if k != "ok大字"} == {k: CASES[k][2] for k in CASES if k != "ok大字"}
+
+
+@pytest.mark.parametrize("field", ["kind", "city", "name"])
+def test_chou_row_without_identity_widens_to_oaza(scores, field):
+    scores(_broken("今泉1丁目", field, DELETE))
+    assert fujiview.embed_fields("富士市今泉1丁目", "富士市") == \
+        _expect("ok", 75, 0, 20, 200, 0, 9, 150, 50, "今泉", OOAZA)
 
 
 def test_bundle_range_name_counts_rows(scores):

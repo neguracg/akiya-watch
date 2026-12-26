@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """富士山可視度 F2: 所在地の文字から範囲を選ぶ規則（fujiplace.choose）の独立試験。FUJI-20261226-HO02
 
-根拠は docs/tasks/20261226_fuji_contract.md の P（番号は P の項番）、設計§4・§7 の X4・X6、
+根拠は docs/tasks/20261226_fuji_contract.md の P（番号は daaa8fe9 で書き直した §P の項番）、設計§4・§7 の X4・X6、
 要件 SPEC §14 AKIYA-FUJI-02。所在地の型は docs/research/20261226_fuji/README.md の検証F。
 行は max の値を全部変えてあり、選ばれた行は (細かさ, 名前, max) で見分ける。
 """
@@ -57,7 +57,7 @@ def _assert_undecided(location, machi, why, index=INDEX):
     assert (place.why, place.level, place.row) == (why, "", None), f"{location} / {machi}: {place}"
 
 
-# ---------------------------------------------------------------- P3 町丁・大字の先頭一致（X6 細かさ・丁目・郡つき）
+# ---------------------------------------------------------------- P4① 町丁・大字の先頭一致（X6 細かさ・丁目・郡つき）
 @pytest.mark.parametrize("location,machi,expected", [
     ("静岡県富士市今泉1丁目2-3", "富士市", (CHOU, "今泉1丁目", 11)),
     ("静岡県富士市今泉一丁目", "富士市", (CHOU, "今泉1丁目", 11)),        # P2 漢数字の丁目
@@ -83,7 +83,7 @@ def test_same_length_chou_and_oaza_prefers_oaza():
     assert _picked("函南町本町1", "函南町", index) == (OOAZA, "本町", 80)
 
 
-# ---------------------------------------------------------------- P3 表記ゆれ（name は表の名前のまま）
+# ---------------------------------------------------------------- P2 表記ゆれ（name は表の名前のまま）
 @pytest.mark.parametrize("location,machi,expected", [
     ("御殿場市竃123", "御殿場市", (OOAZA, "竈", 53)),
     ("御殿場市竈123", "御殿場市", (OOAZA, "竈", 53)),
@@ -120,7 +120,7 @@ def test_shimoda_does_not_invent_chome(location):
     _assert_city(location, "下田市", 91)
 
 
-# ---------------------------------------------------------------- P4 途中の一致
+# ---------------------------------------------------------------- P3・P4③ 途中の一致
 @pytest.mark.parametrize("location,expected", [
     ("函南町「丹那」", (OOAZA, "丹那", 60)),
     ("函南町(丹那)", (OOAZA, "丹那", 60)),
@@ -141,7 +141,7 @@ def test_middle_match_is_rejected(location, machi, city_max):
     _assert_city(location, machi, city_max)
 
 
-# ---------------------------------------------------------------- P5 駅・別荘地・分譲地の名前（短い名前へ戻らない）
+# ---------------------------------------------------------------- P3・P4① 駅・別荘地・分譲地の名前（短い名前へ戻らない）
 @pytest.mark.parametrize("location,machi,city_max", [
     ("御殿場市御殿場駅徒歩10分", "御殿場市", 96),
     ("静岡県御殿場市JR御殿場線 御殿場駅", "御殿場市", 96),
@@ -161,11 +161,11 @@ def test_station_and_resort_names_are_not_oaza(location, machi, city_max):
 
 
 def test_other_name_between_keeps_oaza():
-    """P5: 間に別の名前が入る物は大字を採る。"""
+    """P3: 間に別の名前が入る物は大字を採る。"""
     assert _picked("函南町丹那南箱根ダイヤランド", "函南町") == (OOAZA, "丹那", 60)
 
 
-# ---------------------------------------------------------------- P6 大字が2つ並ぶ
+# ---------------------------------------------------------------- P5 大字が2つ並ぶ
 @pytest.mark.parametrize("sep", ["・", "、", "，", ",", "/", "／", "と"])
 def test_two_oaza_fall_to_city(sep):
     _assert_city(f"函南町平井{sep}丹那", "函南町", 99)
@@ -195,7 +195,7 @@ def test_longest_name_is_not_bundled(location, machi, expected):
 
 
 def test_prefix_without_longer_name_has_no_kanji_guard():
-    """P3: 表に「神山平」が無い市町なら「神山平…」は大字 神山（先頭一致は直後の漢字で落とさない）。"""
+    """P3: 表に「神山平」が無い市町なら「神山平…」は大字 神山（残りの先頭の名前は何が続いてもよい）。"""
     index = index_of([oaza("御殿場市", "神山", mx=51), city_row("御殿場市", mx=96)])
     assert _picked("御殿場市神山平2丁目2-2", "御殿場市", index) == (OOAZA, "神山", 51)
 
@@ -207,7 +207,7 @@ def test_chou_match_is_not_bundled():
     assert _picked("静岡市葵区松富1丁目", "静岡市葵区", index) == (CHOU, "松富1丁目", 5)
 
 
-# ---------------------------------------------------------------- P8 大字の行が無く細分だけ
+# ---------------------------------------------------------------- P4② 大字の行が無く細分だけ
 @pytest.mark.parametrize("location", [
     "静岡県富士市中之郷1234-5", "富士市中之郷", "富士市中之郷字宮下", "富士市中之郷（宮下）",
     "富士市中之郷、ほか", "富士市中之郷-3",
@@ -221,14 +221,14 @@ def test_head_bundles_subdivisions(location):
     ("富士市富士ヶ嶺", "富士市", 98),        # 先頭を縮めて「富士見○○」を拾わない
     ("富士市天間1", "富士市", 98),           # 表に無い大字は似た名前で代用しない
     ("函南町字向山", "函南町", 99),
-    ("静岡県田方郡函南町", "函南町", 99),     # P9 市町だけ
+    ("静岡県田方郡函南町", "函南町", 99),     # P4④ 市町だけ
     ("函南町", "函南町", 99),
 ])
 def test_unmatched_falls_to_city(location, machi, city_max):
     _assert_city(location, machi, city_max)
 
 
-# ---------------------------------------------------------------- P7・P8 束ねた行の中身（X4 合計と最大）
+# ---------------------------------------------------------------- P7・P4② 束ねた行の中身（X4 合計と最大）
 def _bundle(*members):
     index = index_of([*members, city_row("函南町")])
     place = _place("函南町中島5", "函南町", index)
@@ -267,7 +267,7 @@ def test_machi_not_in_index():
 
 
 def test_city_without_city_row_is_not_target_when_unmatched():
-    """P9: 大字が合わず市町の行も無い。"""
+    """P4④: 大字が合わず市町の行も無い。"""
     _assert_undecided("静岡県駿東郡長泉町架空1", "長泉町", "対象の市町でない")
 
 
