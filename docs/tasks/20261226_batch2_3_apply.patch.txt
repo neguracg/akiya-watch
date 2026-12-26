@@ -1,0 +1,86 @@
+diff --git a/urls.yaml b/urls.yaml
+index a799f31..ee0dd5c 100644
+--- a/urls.yaml
++++ b/urls.yaml
+@@ -1366,6 +1366,27 @@ sites:
+     channel: "③-B"
+     kind: 中古戸建
+     filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
++  - id: kodate_result_sanyo_shizuoka
++    name: "三陽住宅 静岡県"
++    url: "https://www.sanyo-34.co.jp/kodate/shizuoka/result/"
++    status: verified
++    channel: "③-B"
++    kind: 中古戸建
++    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
++  - id: kodate_result_asunarokan_mishima
++    name: "アスナロカン 三島市"
++    url: "https://www.asunarokan.com/kodate/shizuoka/result/mishima-city.html"
++    status: verified
++    channel: "③-B"
++    kind: 中古戸建
++    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
++  - id: kodate_result_turukame_shizuoka
++    name: "鶴亀不動産 静岡県"
++    url: "https://www.turukame-fudosan.com/kodate/shizuoka/result/"
++    status: verified
++    channel: "③-B"
++    kind: 中古戸建
++    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+ 
+ # ============================================================================
+ # 監視対象外/保留/フェーズ2/未着手（実測済み・SOURCES.md 記録用。巡回はしない）
+diff --git a/tests/test_kodate_result.py b/tests/test_kodate_result.py
+index 5c1a1cc..65262ef 100644
+--- a/tests/test_kodate_result.py
++++ b/tests/test_kodate_result.py
+@@ -135,11 +135,14 @@ APPROVED = {
+     "kodate_result_kubota_susono": "https://www.office-kubota.jp/kodate/shizuoka/result/susono-city.html",
+     "kodate_result_fstyle_mishima": "https://www.fudousanstyle.jp/kodate/shizuoka/result/mishima-city.html?page=1",
+     "kodate_result_homepartners_shimizu": "https://www.homepartners-shizuoka.co.jp/kodate/shizuoka/result/sunto_shimizu-city.html",
++    "kodate_result_sanyo_shizuoka": "https://www.sanyo-34.co.jp/kodate/shizuoka/result/",
++    "kodate_result_asunarokan_mishima": "https://www.asunarokan.com/kodate/shizuoka/result/mishima-city.html",
++    "kodate_result_turukame_shizuoka": "https://www.turukame-fudosan.com/kodate/shizuoka/result/",
+ }
+ 
+ 
+ def test_e1_only_approved_urls_are_registered():
+-    # E1・守る物: urls.yaml にあるのは承認された10件だけ（承認前の「足さない」を置き換え）
++    # E1・守る物: urls.yaml にあるのは承認された13件だけ（承認前の「足さない」を置き換え）
+     sites = yaml.safe_load((ROOT / "urls.yaml").read_text(encoding="utf-8"))["sites"]
+     assert {s["id"]: s["url"] for s in sites if s["id"].startswith("kodate_result_")} == APPROVED
+     hosts = {u.split("/")[2] for u in APPROVED.values()}
+diff --git a/docs/SPEC.md b/docs/SPEC.md
+index 43be8ae..bbfe8a6 100644
+--- a/docs/SPEC.md
++++ b/docs/SPEC.md
+@@ -63,25 +63,25 @@
+ | `filter_keywords` | 県・郡単位の一覧URLから対象市町だけを絞るキーワード。値 `"@camp_tiers"` は実行時に `filters.camp.tiers`（§3.5）へ展開される（市町別URLでは省略。153件中24件が文字列 `"@camp_tiers"` を使用。スマイミー売土地・しずなびは市町別URLのため不要） |
+ | `note` | 実装上の注意（robots実測結果・DOM構造・実測件数等） |
+ 
+-channel別サイト数（2026-12-25時点・154件。12-25 #1356で地元業者の中古戸建 第1便8社10件を追加し144→154。11-10 #954でLIFULL熱海/伊豆市の中古戸建・賃貸4LDK以上の4件を追加。沼津IC圏拡大バッチ2＝消込表#472で118→140、W3でKSI官公庁オークション追加により140→141、W4（箱根外輪山西麓・消込表#479）で12件追加により141→153、消込表#474でizu_sougou_shizuoka（robots禁止・代替なし）をsources_extraへ移動し153→152、消込表#954で賃貸の激安専用・停止中の14サイトをsources_extraへ移動し（-14）SUUMO中古戸建の熱海市・伊豆市を追加（+2）して152→140）:
++channel別サイト数（2026-12-25時点・157件。12-26に地元業者の中古戸建 第2・3便3件を追加し154→157。12-25 #1356で地元業者の中古戸建 第1便8社10件を追加し144→154。11-10 #954でLIFULL熱海/伊豆市の中古戸建・賃貸4LDK以上の4件を追加。沼津IC圏拡大バッチ2＝消込表#472で118→140、W3でKSI官公庁オークション追加により140→141、W4（箱根外輪山西麓・消込表#479）で12件追加により141→153、消込表#474でizu_sougou_shizuoka（robots禁止・代替なし）をsources_extraへ移動し153→152、消込表#954で賃貸の激安専用・停止中の14サイトをsources_extraへ移動し（-14）SUUMO中古戸建の熱海市・伊豆市を追加（+2）して152→140）:
+ 
+ | channel | 分類 | サイト数 |
+ |---|---|---|
+ | ① | 公開ポータル型（SUUMO・LIFULL・スマイミー売土地・しずなび等） | 68 |
+ | ② | 公的誘導型（空き家バンク等） | 13 |
+-| ③-B | 業者内流通型（地場業者自社HP・実装済） | 29 |
++| ③-B | 業者内流通型（地場業者自社HP・実装済） | 32 |
+ | ④ | 個人掲示板型（ジモティー・家いちば） | 5 |
+ | ⑤ | 強制換価型（競売・公売） | 3 |
+ | ⑥ | 公有財産売却型 | 4 |
+ | ⑦ | キャンプ場土地専門（山林・田舎暮らし系） | 16 |
+ | ⑧ | 賃貸 | 16 |
+-| 計 | | 154 |
++| 計 | | 157 |
+ 
+ tab別サイト数（2026-12-25時点）:
+ 
+ | tab | サイト数 | 内訳 |
+ |---|---|---|
+-| 未指定（home） | 68 | channel①30（#954でSUUMO中古戸建の熱海市・伊豆市を追加、11-10にLIFULL中古戸建の熱海市・伊豆市も追加）／②11（W4で裾野市の空き家バンク1件追加）／③-B19（#474でizu_sougou_shizuoka除外、#1356で地元業者の中古戸建10件を追加）／④2／⑤3／⑥3 |
++| 未指定（home） | 71 | channel①30（#954でSUUMO中古戸建の熱海市・伊豆市を追加、11-10にLIFULL中古戸建の熱海市・伊豆市も追加）／②11（W4で裾野市の空き家バンク1件追加）／③-B22（#474でizu_sougou_shizuoka除外、#1356で地元業者の中古戸建10件を追加、12-26に第2・3便3件を追加）／④2／⑤3／⑥3 |
+ | `camp` | 70 | channel①38（SUUMO camp圏21・スマイミー売土地9・しずなび8）／②2（W4・空き家バンク御殿場市/小山町）／③-B10（W2の熱海不動産イーズ2＋W4の高根不動産3・住和2・ハウスドゥ.com1・アットハウス2）／④3（ジモティー・家いちば camp圏2＋W4のジモティー御殿場市1）／⑥1（KSI官公庁オークション。W3で有効化）／⑦16 |
+ | `rent` | 16 | channel⑧のみ（SUUMO賃貸8＝間取り4K以上の条件付き一覧URL／LIFULL賃貸5＝三島・伊豆の国・熱海・伊豆市は「4LDK以上」特集・函南は全間取りの一覧／いい部屋ネット2／CHINTAI1。#954で激安専用・停止中の14サイトをsources_extraへ移動） |
+ 
