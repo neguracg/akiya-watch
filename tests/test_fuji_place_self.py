@@ -1,22 +1,22 @@
 # -*- coding: utf-8 -*-
 """富士山可視度 F2: 実装担当の自己試験（独立試験に無い分）。FUJI-20261226-HO02
 
-根拠は docs/tasks/20261226_fuji_contract.md の裁定 P-ト の①〜③。
+根拠は docs/tasks/20261226_fuji_contract.md の裁定 P-ト の②③と P-チ。
 """
 import pytest
 
 import fujiplace
-from fuji_harness import BUNDLE, CITY, OOAZA, city_row, index_of, oaza
+from fuji_harness import CITY, OOAZA, city_row, index_of, oaza
 
 INDEX = index_of([
     oaza("富士市", "今泉", mx=13), oaza("富士市", "中之郷かぎあな", mx=40), oaza("富士市", "中之郷宮町", mx=30),
+    oaza("富士市", "増川新町", mx=21), oaza("富士市", "平垣町", mx=22), oaza("富士市", "平垣本町", mx=23),
     city_row("富士市", mx=98),
     oaza("函南町", "平井", mx=95), city_row("函南町", mx=99),
     city_row("三島市", mx=88),
 ])
 SEPARATORS = ["・", "、", "，", ",", "/", "／", "と", "〜", "～", " ", "　", "(", "（", "「", "『", "【", "[", "〔",
               "ほか", "他", "及び", "および", "又は", "または"]
-BUNDLED = (BUNDLE, "中之郷〜（2地区）", 40)
 
 
 def _picked(location, machi):
@@ -25,24 +25,19 @@ def _picked(location, machi):
     return place.level, place.name, place.row["max"]
 
 
-# ① 細分しか無い大字も、別の大字と数える
+# 裁定 P-チ: 表に無い大字は、その名前で始まる別の町を束ねて代わりにせず、市町にする
 @pytest.mark.parametrize("location", [
-    "富士市今泉、中之郷",                 # 契約の例
-    "富士市今泉 中之郷123",
-    "富士市今泉ほか中之郷",
-    "富士市今泉、大字中之郷",
-    "富士市中之郷かぎあな、中之郷",        # 束ねていない時の、同じ頭の細分
+    "富士市増川123", "富士市増川", "富士市大字増川字上", "富士市平垣1-2", "富士市中之郷", "富士市中之郷123、ほか",
 ])
-def test_subdivision_only_name_after_separator_widens(location):
+def test_name_missing_from_table_is_not_replaced_by_longer_names(location):
     assert _picked(location, "富士市") == (CITY, "富士市", 98)
 
 
-@pytest.mark.parametrize("location", ["富士市今泉、中之郷駅", "富士市今泉、中之郷 駅", "富士市今泉、中之郷ニュータウン"])
-def test_station_after_subdivision_word_is_not_another_oaza(location):
-    assert _picked(location, "富士市") == (OOAZA, "今泉", 13)
+def test_listed_longer_name_is_still_read():
+    assert _picked("富士市増川新町1", "富士市") == (OOAZA, "増川新町", 21)
 
 
-# 駅の名前は、その字で始まる大字（大岡駅前町）の書き出しと読まない。保存記録の「神田町 (大岡駅)」
+# 駅の名前は、その字で始まる大字（大岡駅前町）と読まない。保存記録の「神田町 (大岡駅)」
 @pytest.mark.parametrize("location,expected", [
     ("沼津市神田町 (大岡駅)", (OOAZA, "神田町", 53)),
     ("沼津市大岡駅", (CITY, "沼津市", 86)),
@@ -55,26 +50,19 @@ def test_station_name_is_not_the_start_of_a_longer_oaza(location, expected):
     assert (place.level, place.name, place.row["max"]) == expected
 
 
-# ① 先頭の語は、全部の区切りで止まる
-@pytest.mark.parametrize("sep", SEPARATORS)
-def test_head_word_stops_at_every_separator(sep):
-    assert _picked(f"富士市中之郷{sep}", "富士市") == BUNDLED
-
-
-# ② 市町の区切りも同じ一覧
+# P-ト②: 市町の区切りも同じ一覧
 @pytest.mark.parametrize("sep", SEPARATORS)
 def test_other_city_uses_the_same_separators(sep):
     place = fujiplace.choose(INDEX, f"函南町平井{sep}三島市", "函南町")
     assert (place.why, place.level, place.row) == ("市町が決まらない", "", None)
 
 
-# ③ 市町名の直後の空白は飛ばす
+# P-ト③: 市町名の直後の空白は飛ばす
 @pytest.mark.parametrize("location,expected", [
-    ("富士市 中之郷123", BUNDLED),
-    ("富士市　　中之郷", BUNDLED),
     ("富士市 今泉", (OOAZA, "今泉", 13)),
+    ("富士市　　今泉123", (OOAZA, "今泉", 13)),
     ("富士市　大字今泉", (OOAZA, "今泉", 13)),
-    ("静岡県 富士市 大字 中之郷", BUNDLED),
+    ("静岡県 富士市 大字 中之郷宮町", (OOAZA, "中之郷宮町", 30)),
 ])
 def test_space_right_after_city_name_is_skipped(location, expected):
     assert _picked(location, "富士市") == expected

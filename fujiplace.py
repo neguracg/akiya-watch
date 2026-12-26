@@ -21,8 +21,6 @@ END_WORDS = ("駅", "ニュータウン", "グリーンヒル", "別荘地", "�
 SEPARATORS = ("・", "、", "，", ",", "/", "／", "と", "〜", "～", "~", "（", "(", "「", "『", "【", "[", "〔",
               "）", ")", "」", "』", "】", "]", "〕", "ほか", "他", "及び", "および", "又は", "または")
 
-# 先頭の語の終わり（§P の4②）: 数字・ハイフン・「字」・区切り
-_WORD_END_RE = re.compile(r"[\d\-‐‑‒–—―−字\s]|" + "|".join(map(re.escape, SEPARATORS)))
 _KANJI_RE = re.compile(r"[㐀-䶿一-鿿豈-﫿々\U00020000-\U0003ffff]")
 _HEAD_PREF_RE = re.compile(r"^\s*(?:(?:[^\s県]{2,3}県|東京都|北海道|(?:京都|大阪)府)\s*)?(?:[^\s郡市県]{1,5}郡)?\s*")
 _KANJI_CHOME_RE = re.compile(r"([一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九])丁目")
@@ -98,16 +96,6 @@ def _before_separator(text: str, at: int) -> bool:
 def _ends_as_name(text: str, at: int) -> bool:
     """名前の直後（空白は飛ばす）が、駅・別荘地などの語でないか。"""
     return not text[at:].lstrip().startswith(END_WORDS)
-
-
-def _head_word(text: str) -> str:
-    found = _WORD_END_RE.search(text)
-    return text[:found.start()] if found else text
-
-
-def _word_as_name(text: str, word: str) -> bool:
-    """頭の word が地名の書き出しか（「大岡駅」は、大岡駅前町の書き出しでなく駅の名前）。"""
-    return not word.endswith(END_WORDS) and _ends_as_name(text, len(word))
 
 
 # ---------------------------------------------------------------- 市町と残り
@@ -186,18 +174,19 @@ class _Scan:
 
 # ---------------------------------------------------------------- 選ぶ
 
-def _starting_with(oazas: dict, word: str) -> list:
-    head = _fold(word)
+def _starting_with(oazas: dict, chosen: str) -> list:
+    """選んだ大字と、その名前で始まるもっと長い名前の大字（§P の7）。"""
+    head = _fold(chosen)
     return [name for name in oazas if _fold(name).startswith(head)]
 
 
-def _bundle(oazas: dict, machi: str, head: str, names: list) -> Place:
+def _bundle(oazas: dict, machi: str, chosen: str, names: list) -> Place:
     rows = [oazas[name] for name in names]
     for row in rows:
         check_row(row)                                      # 1行でも壊れていれば、残りだけで値を出さない
     total = {key: sum(row[key] for row in rows) for key in ("n", "na", "n60", "nt", "parts")}
     valued = [row for row in rows if row["n"]]
-    label = f"{names[0][:len(head)]}〜（{len(rows)}地区）"
+    label = f"{chosen}〜（{len(rows)}地区）"
     merged = {"kind": OOAZA, "city": machi, "name": label, "med": None,
               "min": min((row["min"] for row in valued), default=None),
               "max": max((row["max"] for row in valued), default=None),
@@ -225,22 +214,6 @@ def _other_chome(scan: _Scan, found: list, chou: str) -> bool:
     return False
 
 
-def _unlisted_oaza(scan: _Scan, found: list, oazas: dict, allowed: set) -> bool:
-    """区切りの後の語が表の名前そのものでなくても、それで始まる別の大字があるか（細分しか無い大字）。"""
-    text = scan.text
-    inside = [(a, b) for *_, a, b in found]
-    for at in range(1, len(text)):
-        if not _after_separator(text, at) or text[at].isspace() or any(a < at < b for a, b in inside):
-            continue
-        rest = text[at:].removeprefix("大字")
-        word = _head_word(rest)
-        if len(word) < 2 or _fold(word) in scan.names or not _word_as_name(rest, word):
-            continue
-        if not set(_starting_with(oazas, word)) <= allowed:
-            return True
-    return False
-
-
 def choose(index, location, machi) -> Place:
     """所在地と市町から、使う範囲を1つ選ぶ。決まらなければ why に理由。"""
     if not machi:
@@ -258,36 +231,30 @@ def choose(index, location, machi) -> Place:
             names.setdefault(_fold(name), []).append((kind, name))
     scan = _Scan(_residual(text, machi), names)
 
-    # 選ぶ順: ①先頭の名前 ②先頭の語で始まる大字の束ね ③途中の大字 ④市町
-    kind, name, group, group_head = None, "", [], ""
-    head, word = scan.head(), _head_word(scan.text)
+    # 選ぶ順: ①先頭の名前 ②途中の大字 ③市町。表に無い大字は、似た名前で代用しない（裁定 P-チ）
+    head, found = scan.head(), scan.all()
     if head:
         if not _ends_as_name(scan.text, head[5]):
             return _city(entry, machi)                      # 短い名前へ戻って探さない
         kind, name = head[2], head[3]
-    elif len(word) >= 2 and (group := _starting_with(oazas, word)):
-        if not _word_as_name(scan.text, word):
-            return _city(entry, machi)
-        group_head = word
-    found = scan.all()
-    if not head and not group:
-        if not found:
-            return _city(entry, machi)
+    elif found:
         kind, name = OOAZA, found[0][3] if found[0][2] == OOAZA else _oaza_of(found[0][3])
+    else:
+        return _city(entry, machi)
     if kind == CHOU and _other_chome(scan, found, name):
         kind, name = OOAZA, _oaza_of(name)
+    group = []
     if kind == OOAZA:
         if name not in oazas:
             return _city(entry, machi)
         same = _starting_with(oazas, name) if len(_fold(name)) >= 2 else []
         if len(same) > 1:
-            group, group_head = same, name
+            group = same
 
     # ほかの大字が読めたら市町へ広げる
     allowed = set(group) if group else {name if kind == OOAZA else _oaza_of(name)}
-    others = {n if k == OOAZA else _oaza_of(n) for _, _, k, n, _, _ in found}
-    if others - allowed or _unlisted_oaza(scan, found, oazas, allowed):
+    if {n if k == OOAZA else _oaza_of(n) for _, _, k, n, _, _ in found} - allowed:
         return _city(entry, machi)
     if group:
-        return _bundle(oazas, machi, group_head, sorted(group))
+        return _bundle(oazas, machi, name, sorted(group))
     return Place(kind, name, (oazas if kind == OOAZA else chous)[name], "")
