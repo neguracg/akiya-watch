@@ -2880,5 +2880,71 @@
     "text": "三島市青木 (三島二日町駅)",
     "removed_on": "2026-12-23",
     "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050002602/|三島市大場 (大場駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "三島市大場 (大場駅)",
+    "price_man": 1200,
+    "area_sqm": 84.3,
+    "url": "https://www.homes.co.jp/tochi/b-1265050002602/",
+    "text": "三島市大場 (大場駅)",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050002213/|三島市山中新田 (函南駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "三島市山中新田 (函南駅)",
+    "price_man": 1900,
+    "area_sqm": 472.6,
+    "url": "https://www.homes.co.jp/tochi/b-1265050002213/",
+    "text": "三島市山中新田 (函南駅)",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050002212/|三島市谷田 (三島二日町駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "三島市谷田 (三島二日町駅)",
+    "price_man": 1080,
+    "area_sqm": 136.1,
+    "url": "https://www.homes.co.jp/tochi/b-1265050002212/",
+    "text": "三島市谷田 (三島二日町駅)",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050002698/|三島市多呂 (大場駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "三島市多呂 (大場駅)",
+    "price_man": 1980,
+    "area_sqm": 231.5,
+    "url": "https://www.homes.co.jp/tochi/b-1265050002698/",
+    "text": "三島市多呂 (大場駅)",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050001740/|三島市若松町 (三島駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "三島市若松町 (三島駅)",
+    "price_man": 1200,
+    "area_sqm": 242.1,
+    "url": "https://www.homes.co.jp/tochi/b-1265050001740/",
+    "text": "三島市若松町 (三島駅)",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 土地 三島市"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050001629/|三島市徳倉3丁目 (三島駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "三島市徳倉3丁目 (三島駅)",
+    "price_man": 999,
+    "area_sqm": 155.1,
+    "url": "https://www.homes.co.jp/tochi/b-1265050001629/",
+    "text": "三島市徳倉3丁目 (三島駅)",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 土地 三島市"
   }
 }

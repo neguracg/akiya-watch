@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_22421466/|☆　建築条件なし！→お好きなハウスメーカーでお家が建てられます。": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県駿東郡小山町中島",
       "price_man": 870,
       "area_sqm": 389.0,
@@ -29,11 +29,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "小山町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_77183215/|田園風景の長閑な環境！約175坪の広くて平坦な土地！古家有！菜園可能！": {
       "first_seen": "2026-11-06",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県駿東郡小山町大胡田",
       "price_man": 2000,
       "area_sqm": 580.1,
@@ -48,7 +52,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 11.4,
@@ -58,11 +62,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "小山町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_22306093/|広々土地99.82坪！資材置き場に最適です☆建築条件はございません♪": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県駿東郡小山町菅沼",
       "price_man": 800,
       "area_sqm": 330.0,
@@ -87,11 +95,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "小山町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_suntogun/nc_21705458/|藤曲（駿河小山駅） 880万円": {
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県駿東郡小山町藤曲",
       "price_man": 880,
       "area_sqm": 272.4,
@@ -116,9 +128,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "小山町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "a40ad2e522253af1",
-  "fetched_at": "2026-12-24T11:26:41.080264"
+  "hash": "1cbb8cf78f71bae0",
+  "fetched_at": "2026-12-26T11:14:45.484156"
 }

@@ -2,7 +2,7 @@
   "keys": {
     "https://buy.s-est.co.jp/land/318207/|伊豆市佐野　（修善寺駅）住宅用地92坪": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市佐野317-4",
       "price_man": 450,
       "area_sqm": 305.6,
@@ -17,7 +17,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.9,
@@ -27,11 +27,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/85601/|伊豆市八幡　日当たり良好な約93坪の住宅用地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市八幡670-1",
       "price_man": 630,
       "area_sqm": 307.0,
@@ -56,11 +60,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/131169/|伊豆市佐野　約39坪の整形地　建築条件はありません": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市佐野435-5",
       "price_man": 200,
       "area_sqm": 131.2,
@@ -85,11 +93,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/143247/|伊豆市佐野　緑あふれる別荘地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市佐野869-369",
       "price_man": 30,
       "area_sqm": 268.0,
@@ -116,9 +128,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "b4e5e752dbff4d25",
-  "fetched_at": "2026-12-25T11:19:26.297293"
+  "hash": "785beb1cf595a3c0",
+  "fetched_at": "2026-12-26T11:12:54.914245"
 }

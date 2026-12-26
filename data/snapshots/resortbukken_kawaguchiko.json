@@ -2,14 +2,14 @@
   "keys": {
     "https://resort-bukken.com/detail/5304|裾野市 須山 中古別荘 2LDK+S（納戸） 1,400万円 和風モダンの洗練されたデザイン（土間・吹抜け・デッキなど）": {
       "first_seen": "2026-11-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 1400,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5304",
       "text": "裾野市 須山 中古別荘 2LDK+S（納戸） 1,400万円 和風モダンの洗練されたデザイン（土間・吹抜け・デッキなど）",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -27,18 +27,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5301|南都留郡鳴沢村  「丸紅・富士桜別荘地」 中古別荘 2LDK 2,000万円 広々とした２区画の角地に建つ別荘です。化粧": {
       "first_seen": "2026-11-02",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡鳴沢村 ",
       "price_man": 2000,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5301",
       "text": "南都留郡鳴沢村  「丸紅・富士桜別荘地」 中古別荘 2LDK 2,000万円 広々とした２区画の角地に建つ別荘です。化粧",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -59,18 +63,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "鳴沢村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5130|南都留郡富士河口湖町 長浜 中古住宅 3LDK 商談中 標高約860m、豊かな森に包まれた涼しさを感じられる環境 木の温": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡富士河口湖町 長浜",
       "price_man": null,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5130",
       "text": "南都留郡富士河口湖町 長浜 中古住宅 3LDK 商談中 標高約860m、豊かな森に包まれた涼しさを感じられる環境 木の温",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -88,18 +96,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "富士河口湖町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4757|裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 3LDK 800万円 標高940m付近に位置し、高原ら": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 800,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4757",
       "text": "裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 3LDK 800万円 標高940m付近に位置し、高原ら",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -119,11 +131,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4844|南都留郡山中湖村 平野 旅館 1K 6,200万円 ■許認可 旅館業取得済みなので、すぐに宿泊施設として運営可能。 ■キ": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 平野",
       "price_man": 6200,
       "area_sqm": null,
@@ -148,18 +170,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4819|富士宮市 大岩 中古住宅 4DK 270万円 富士山を望む住宅地 複合商業施設までアクセス良好 富士山 株式会社TSUK": {
       "first_seen": "2026-09-26",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "富士宮市 大岩",
       "price_man": 270,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4819",
       "text": "富士宮市 大岩 中古住宅 4DK 270万円 富士山を望む住宅地 複合商業施設までアクセス良好 富士山 株式会社TSUK",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -167,7 +193,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -177,11 +203,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "富士宮市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4615|南都留郡忍野村 忍草 売地 7,000万円 〇富士吉田忍野スマートICより車で約16分の立地・7,400㎡を超える広大な": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡忍野村 忍草",
       "price_man": 7000,
       "area_sqm": null,
@@ -196,7 +226,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -208,18 +238,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "忍野村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4367|裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 3LDK 480万円 「愛鷹つつじの咲く別荘地 十里木": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 480,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4367",
       "text": "裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 3LDK 480万円 「愛鷹つつじの咲く別荘地 十里木",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -239,11 +273,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/2500|南都留郡鳴沢村  「鳴沢村　紅葉台センチュリーヴィラ」 売地 60万円 道の駅「なるさわ」・眺望の湯「ゆらり」まで2㎞・": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡鳴沢村 ",
       "price_man": 60,
       "area_sqm": null,
@@ -268,18 +312,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "鳴沢村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5371|裾野市 須山 「十里木南富士別荘地」 中古別荘 2LDK+S（納戸） 700万円 〇アプローチしやすいアクセス道路で、別": {
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 700,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5371",
       "text": "裾野市 須山 「十里木南富士別荘地」 中古別荘 2LDK+S（納戸） 700万円 〇アプローチしやすいアクセス道路で、別",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -299,11 +347,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5245|南都留郡山中湖村 平野 「「芙蓉台別荘地」」 売地 200万円 〇約690㎡（約208坪）のゆとりある敷地 〇富士山・山": {
       "first_seen": "2026-10-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 平野",
       "price_man": 200,
       "area_sqm": null,
@@ -330,18 +388,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": true
     },
     "https://resort-bukken.com/detail/5165|裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 3LDK 1,470万円 標高約1,000m、豊かな森": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 1470,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5165",
       "text": "裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 3LDK 1,470万円 標高約1,000m、豊かな森",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -361,18 +423,28 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4889|裾野市 須山 「十里木高原別荘地」 中古別荘 2LDK 商談中 〇人気のスウェーデンハウス施工の平家 〇広々お庭＋小屋付": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": null,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4889",
       "text": "裾野市 須山 「十里木高原別荘地」 中古別荘 2LDK 商談中 〇人気のスウェーデンハウス施工の平家 〇広々お庭＋小屋付",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -392,18 +464,28 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V017",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5041|裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 3LDK 800万円 〇3LDK・2階建てでゆとりのあ": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 800,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5041",
       "text": "裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 3LDK 800万円 〇3LDK・2階建てでゆとりのあ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -423,18 +505,28 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4891|南都留郡富士河口湖町 富士ケ嶺 「富士ドクタービレッジ」 中古別荘 2LDK 730万円 〇広々としたウッドデッキ 〇リ": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡富士河口湖町 富士ケ嶺",
       "price_man": 730,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4891",
       "text": "南都留郡富士河口湖町 富士ケ嶺 「富士ドクタービレッジ」 中古別荘 2LDK 730万円 〇広々としたウッドデッキ 〇リ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -452,18 +544,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "富士河口湖町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4610|裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 4LDK 5,980万円 〇自然豊かな広大な敷地でゆっ": {
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 5980,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4610",
       "text": "裾野市 須山 「愛鷹つつじの咲く別荘地 十里木南富士」 中古別荘 4LDK 5,980万円 〇自然豊かな広大な敷地でゆっ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -471,7 +567,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -483,18 +579,28 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4717|南都留郡山中湖村 平野 「芙蓉台別荘地」 中古別荘 3LDK 1,470万円 建築士設計のユニークな建物 屋根、外壁等2": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 平野",
       "price_man": 1470,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4717",
       "text": "南都留郡山中湖村 平野 「芙蓉台別荘地」 中古別荘 3LDK 1,470万円 建築士設計のユニークな建物 屋根、外壁等2",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -514,11 +620,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4634|南都留郡鳴沢村  「富士桜高原別荘地」 売地 540万円 〇人気の富士桜高原別荘地の土地物件 〇平地、正方形に近い長方形": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡鳴沢村 ",
       "price_man": 540,
       "area_sqm": null,
@@ -545,18 +655,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "鳴沢村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4196|南都留郡富士河口湖町 富士ケ嶺 「富士ドクタービレッジ」 中古別荘 3LDK 2,200万円 2025年４月にリノベーシ": {
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡富士河口湖町 富士ケ嶺",
       "price_man": 2200,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4196",
       "text": "南都留郡富士河口湖町 富士ケ嶺 「富士ドクタービレッジ」 中古別荘 3LDK 2,200万円 2025年４月にリノベーシ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -574,11 +688,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "富士河口湖町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4161|南都留郡富士河口湖町 富士ケ嶺 「富士ドクタービレッジ」 売地 100万円 日当たり良好。 やや傾斜はございますが概ね平": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡富士河口湖町 富士ケ嶺",
       "price_man": 100,
       "area_sqm": null,
@@ -603,18 +721,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "富士河口湖町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/3281|裾野市 須山 「十里木南富士別荘地」 中古別荘 2LDK＋ロフト 1,080万円 北・西側道路２面に隣接する角地の別荘で": {
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 1080,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/3281",
       "text": "裾野市 須山 「十里木南富士別荘地」 中古別荘 2LDK＋ロフト 1,080万円 北・西側道路２面に隣接する角地の別荘で",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -634,11 +756,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/2830|裾野市 須山 「十里木南富士」 売地 300万円 十里木南別荘地のメイン通りにある土地です。 道路接道は東側。 ほぼ整形": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 300,
       "area_sqm": null,
@@ -665,18 +797,28 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/2587|裾野市 須山 中古別荘 3LDK+S（納戸） 1,480万円 ２階窓から富士山頂上付近が望めます！ 2022年、屋根・外": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 1480,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/2587",
       "text": "裾野市 須山 中古別荘 3LDK+S（納戸） 1,480万円 ２階窓から富士山頂上付近が望めます！ 2022年、屋根・外",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -684,7 +826,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -694,11 +836,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/2292|裾野市 須山 売地 300万円 人気の十里木南富士別荘地！ 車で都心から現地までは100㎞以内・約90分！ 隣には十里木": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 300,
       "area_sqm": null,
@@ -725,11 +871,21 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5202|南都留郡富士河口湖町 大石 貸別荘 2LDK 5,050万円 河口湖の自然に囲まれた高台に佇む、一棟貸しのプライベートな": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡富士河口湖町 大石",
       "price_man": 5050,
       "area_sqm": null,
@@ -754,18 +910,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "富士河口湖町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5168|富士吉田市 上吉田東 中古住宅 続きを見たい 富士山ビュー 富士山 500m 民泊可 日本マウント株式会社": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "富士吉田市 上吉田東",
       "price_man": null,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5168",
       "text": "富士吉田市 上吉田東 中古住宅 続きを見たい 富士山ビュー 富士山 500m 民泊可 日本マウント株式会社",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -773,7 +933,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -783,18 +943,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "富士吉田市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5144|南都留郡山中湖村 山中 中古別荘 3LDK 3,800万円 〇2017年4月にリフォーム済 〇民泊等の営業行為が可能 〇": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 山中",
       "price_man": 3800,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5144",
       "text": "南都留郡山中湖村 山中 中古別荘 3LDK 3,800万円 〇2017年4月にリフォーム済 〇民泊等の営業行為が可能 〇",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -812,18 +976,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5139|南都留郡山中湖村 山中 中古別荘 3LDK 4,000万円 〇富士山を望む客室 〇静かな別荘地 〇民泊、投資にもおすすめ": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 山中",
       "price_man": 4000,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5139",
       "text": "南都留郡山中湖村 山中 中古別荘 3LDK 4,000万円 〇富士山を望む客室 〇静かな別荘地 〇民泊、投資にもおすすめ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -843,18 +1011,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5138|南都留郡山中湖村 平野 「讃美ヶ丘別荘地」 中古別荘 2LDK＋ロフト 12,000万円 〇富士山の眺望が最高なログハウ": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 平野",
       "price_man": 12000,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5138",
       "text": "南都留郡山中湖村 平野 「讃美ヶ丘別荘地」 中古別荘 2LDK＋ロフト 12,000万円 〇富士山の眺望が最高なログハウ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -874,18 +1046,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/5038|南都留郡山中湖村 山中 中古別荘 5LDK 4,300万円 〇自然豊かな山中湖エリア 〇富士急行「富士山」駅まで約8.7": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 山中",
       "price_man": 4300,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/5038",
       "text": "南都留郡山中湖村 山中 中古別荘 5LDK 4,300万円 〇自然豊かな山中湖エリア 〇富士急行「富士山」駅まで約8.7",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -903,18 +1079,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4871|南都留郡山中湖村 平野 中古別荘 3LDK 8,000万円 〇富士山麓・山中湖エリア 〇敷地面積約1,631㎡の広大な土": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 平野",
       "price_man": 8000,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4871",
       "text": "南都留郡山中湖村 平野 中古別荘 3LDK 8,000万円 〇富士山麓・山中湖エリア 〇敷地面積約1,631㎡の広大な土",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -932,18 +1112,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4600|南都留郡山中湖村 山中 中古別荘 2LDK 4,200万円 1,400平米越えの広大な敷地・平屋建ての2LDK お庭より": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 山中",
       "price_man": 4200,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4600",
       "text": "南都留郡山中湖村 山中 中古別荘 2LDK 4,200万円 1,400平米越えの広大な敷地・平屋建ての2LDK お庭より",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -951,7 +1135,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -961,18 +1145,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4476|裾野市 須山 中古別荘 2LDK 1,950万円 〇「十里木南富士別荘地内」 〇3台以上駐車可能なスペース 平屋 100": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 1950,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4476",
       "text": "裾野市 須山 中古別荘 2LDK 1,950万円 〇「十里木南富士別荘地内」 〇3台以上駐車可能なスペース 平屋 100",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -992,18 +1180,28 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V018",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4220|裾野市 須山 「十里木別荘地」 中古別荘 3LDK 2,980万円 物件から富士山が望めます。 うれしい薪ストーブ付き。": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 2980,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/4220",
       "text": "裾野市 須山 「十里木別荘地」 中古別荘 3LDK 2,980万円 物件から富士山が望めます。 うれしい薪ストーブ付き。",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -1023,11 +1221,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/4164|南都留郡山中湖村 山中 売地 1,180万円 〇自然豊かな環境・都市の喧騒から離れ、富士山の美しい景観を日常的に楽しむこ": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡山中湖村 山中",
       "price_man": 1180,
       "area_sqm": null,
@@ -1052,18 +1254,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "山中湖村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/3642|裾野市 須山 中古別荘 2LDK +アトリエ+作業部屋 3,800万円 人気の十里木高原別荘地♪ 四季折々楽しめます♪ ": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 3800,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/3642",
       "text": "裾野市 須山 中古別荘 2LDK +アトリエ+作業部屋 3,800万円 人気の十里木高原別荘地♪ 四季折々楽しめます♪ ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -1071,7 +1277,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": null,
@@ -1083,18 +1289,28 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V017",
+          "basis": "名前だけ",
+          "where": "見出し"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/3226|南都留郡鳴沢村  中古別荘 2LDK 980万円 通年型のリゾート地 ふじてんスノーリゾート (車で10分) 東4m・北": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡鳴沢村 ",
       "price_man": 980,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/3226",
       "text": "南都留郡鳴沢村  中古別荘 2LDK 980万円 通年型のリゾート地 ふじてんスノーリゾート (車で10分) 東4m・北",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -1112,18 +1328,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "鳴沢村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/3139|裾野市 須山 中古別荘 1LDK 1,080万円 自然豊かな十里木別荘地、高速道路のアクセス良好。 平屋 隠れ家 週末 ": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "裾野市 須山",
       "price_man": 1080,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/3139",
       "text": "裾野市 須山 中古別荘 1LDK 1,080万円 自然豊かな十里木別荘地、高速道路のアクセス良好。 平屋 隠れ家 週末 ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -1143,18 +1363,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "裾野市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/2825|南都留郡鳴沢村  中古別荘 6LDK 20,000万円 ショートゴルフコース、BBQなど大人数で楽しめる別荘です♪ ジャ": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡鳴沢村 ",
       "price_man": 20000,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/2825",
       "text": "南都留郡鳴沢村  中古別荘 6LDK 20,000万円 ショートゴルフコース、BBQなど大人数で楽しめる別荘です♪ ジャ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -1172,18 +1396,22 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "鳴沢村",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://resort-bukken.com/detail/2168|南都留郡富士河口湖町 富士ケ嶺 「富士ドクタービレッジ」 中古住宅 3LDK 580万円 標高1000Ｍ避暑地に最適！ ": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "南都留郡富士河口湖町 富士ケ嶺",
       "price_man": 580,
       "area_sqm": null,
       "url": "https://resort-bukken.com/detail/2168",
       "text": "南都留郡富士河口湖町 富士ケ嶺 「富士ドクタービレッジ」 中古住宅 3LDK 580万円 標高1000Ｍ避暑地に最適！ ",
       "shubetsu": "中古戸建",
-      "shubetsu_reason": "中古戸建/住宅カテゴリ",
+      "shubetsu_reason": "掲載名・種別欄に中古住宅/中古別荘",
       "madori": null,
       "chikunen": null,
       "kanrihi": null,
@@ -1201,9 +1429,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "富士河口湖町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "a9917a2c405709f7",
-  "fetched_at": "2026-12-25T11:24:44.815197"
+  "hash": "e647fd2cbacb99d7",
+  "fetched_at": "2026-12-26T11:18:56.942511"
 }

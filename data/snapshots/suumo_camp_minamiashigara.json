@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_79064792/|南足柄市関本に新規開発分譲地が誕生します。広々とした区画が魅力です。": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市関本226-4",
       "price_man": 1480,
       "area_sqm": 201.6,
@@ -27,11 +27,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_20093810/|開発分譲地、南ひな壇造成　広い敷地につき、陽当り 通風良好": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市沼田字上ノ山517-3ほか",
       "price_man": 1580,
       "area_sqm": 376.6,
@@ -46,7 +50,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 13.9,
@@ -56,11 +60,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_92754020/|自然豊かな藤和グリーンヒル、建築条件はございません。居宅・別荘と様々な生活": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 350,
       "area_sqm": 1221.0,
@@ -75,7 +83,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.9,
@@ -85,11 +93,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_77513659/|三竹（相模沼田駅） 780万円": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市三竹",
       "price_man": 780,
       "area_sqm": 158.9,
@@ -104,7 +116,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 16.2,
@@ -114,11 +126,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_77718928/|約100坪の大きな敷地です！ひな壇の整形地で陽当たりも良好！": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 780,
       "area_sqm": 332.4,
@@ -143,11 +159,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22233674/|「大雄山」駅徒歩9分！土地面積広々約103坪！陽当たり・通風良好！": {
       "first_seen": "2026-12-13",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市関本",
       "price_man": 790,
       "area_sqm": 342.9,
@@ -172,11 +192,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22081732/|大雄山線「塚原」駅徒歩9分建物プランもご相談ください！！": {
       "first_seen": "2026-11-03",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 880,
       "area_sqm": 137.6,
@@ -191,7 +215,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 21.1,
@@ -201,11 +225,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_76420112/|塚原（塚原駅） 880万円": {
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 880,
       "area_sqm": 135.2,
@@ -230,11 +258,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_20894368/|「大雄山」駅徒歩7分♪建築条件なし♪55.67坪の土地♪": {
       "first_seen": "2026-11-24",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市関本120-1",
       "price_man": 890,
       "area_sqm": 184.1,
@@ -259,11 +291,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21096844/|関本（富士フイルム前駅） 990万円": {
       "first_seen": "2026-10-14",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市関本",
       "price_man": 990,
       "area_sqm": 210.1,
@@ -288,11 +324,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_77757933/|・大雄山線塚原駅徒歩12分": {
       "first_seen": "2026-09-12",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原3286-3",
       "price_man": 1000,
       "area_sqm": 317.0,
@@ -317,11 +357,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22385076/|塚原（塚原駅） 1000万円": {
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 1000,
       "area_sqm": 317.0,
@@ -346,11 +390,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21998420/|狩野（大雄山駅） 1000万円": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市狩野",
       "price_man": 1000,
       "area_sqm": 368.4,
@@ -375,11 +423,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21860007/|◆大雄山駅から徒歩約8分◆広々60坪以上": {
       "first_seen": "2026-10-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市飯沢397-1、399-5",
       "price_man": 1080,
       "area_sqm": 208.4,
@@ -394,7 +446,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 17.1,
@@ -404,11 +456,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_20907745/|怒田（大雄山駅） 1100万円": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市怒田",
       "price_man": 1100,
       "area_sqm": 158.9,
@@ -423,7 +479,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 22.9,
@@ -433,11 +489,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21860895/|◆駅徒歩圏内◆敷地55坪以上": {
       "first_seen": "2026-10-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市狩野363-6",
       "price_man": 1140,
       "area_sqm": 188.1,
@@ -452,7 +512,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 20.0,
@@ -462,11 +522,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21096047/|☆全4区画の開発分譲地☆敷地面積52坪～68坪、建築条件なし": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市関本",
       "price_man": 1150,
       "area_sqm": 184.6,
@@ -491,11 +555,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21408447/|関本（富士フイルム前駅） 1150万円～1380万円": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市関本807－1",
       "price_man": 1150,
       "area_sqm": 173.4,
@@ -520,11 +588,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_20199134/|お好きなハウスメーカーで建築できます！": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市狩野799",
       "price_man": 1280,
       "area_sqm": 402.5,
@@ -539,7 +611,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 10.5,
@@ -549,11 +621,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22343768/|＼敷地約50坪×建築条件なし／家族の理想を叶える住まいづくり♪": {
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市岩原",
       "price_man": 1280,
       "area_sqm": 165.0,
@@ -568,7 +644,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 25.6,
@@ -578,11 +654,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21895864/|塚原（岩原駅） 1280万円": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 1280,
       "area_sqm": 333.8,
@@ -607,11 +687,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21887131/|◇「岩原」駅徒歩11分◇84坪の雄大な敷地◇陽当たり良好": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市沼田343-1",
       "price_man": 1300,
       "area_sqm": 279.7,
@@ -626,7 +710,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 15.4,
@@ -636,11 +720,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_20849364/|土地50坪以上、駅まで平坦、平坦地、周辺交通量少なめ、建築条件なし、山が見え": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原2334-12　他",
       "price_man": 1380,
       "area_sqm": 201.1,
@@ -665,11 +753,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22385157/|☆各区画200㎡超えのゆとりある分譲地☆建物も合わせてご相談ください！": {
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市雨坪",
       "price_man": 1460,
       "area_sqm": 225.6,
@@ -684,7 +776,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 21.4,
@@ -694,11 +786,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22250354/|【敷地約70坪】駅・学校・商業施設が徒歩6分圏内の好立地◎": {
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市飯沢",
       "price_man": 1580,
       "area_sqm": 229.2,
@@ -723,11 +819,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21732193/|関本（富士フイルム前駅） 1650万円": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市関本",
       "price_man": 1650,
       "area_sqm": 368.6,
@@ -742,7 +842,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 14.8,
@@ -752,11 +852,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21862613/|☆約280㎡の広々とした整形地☆南道路で日当たり良好！！": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 1680,
       "area_sqm": 280.2,
@@ -771,7 +875,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 19.8,
@@ -781,11 +885,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_21181465/|岩原（岩原駅） 1980万円": {
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市岩原",
       "price_man": 1980,
       "area_sqm": 216.0,
@@ -810,11 +918,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_22072214/|塚原（塚原駅） 3780万円": {
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 3780,
       "area_sqm": 624.0,
@@ -839,11 +951,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/kanagawa/sc_minamiashigara/nc_20162441/|塚原（塚原駅） 3980万円": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "神奈川県南足柄市塚原",
       "price_man": 3980,
       "area_sqm": 1164.4,
@@ -868,9 +984,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "南足柄市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "21586a2d9b4beb64",
-  "fetched_at": "2026-12-25T11:25:55.872247"
+  "hash": "8a9654254ec7f3ae",
+  "fetched_at": "2026-12-26T11:19:35.682422"
 }

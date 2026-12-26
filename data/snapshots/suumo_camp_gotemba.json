@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_73016982/|【ミサワホーム】御殿場市二の岡・残り１区画！": {
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市二の岡１",
       "price_man": 1750,
       "area_sqm": 182.1,
@@ -29,11 +29,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_21687363/|☆現況更地！お好きなハウスメーカーで建築可能です！子育てに安心の周辺環境！": {
       "first_seen": "2026-09-11",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市中山",
       "price_man": 600,
       "area_sqm": 147.3,
@@ -58,11 +62,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_76207702/|緑豊かな住宅地、避暑地、土地50坪以上、陽当り良好、前道６ｍ以上、平坦地": {
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市中畑1384-34",
       "price_man": 680,
       "area_sqm": 240.0,
@@ -77,7 +85,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 9.4,
@@ -87,11 +95,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_73371293/|緑豊かな住宅地、避暑地、土地50坪以上、陽当り良好、前道６ｍ以上、平坦地": {
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市中畑1384番33",
       "price_man": 800,
       "area_sqm": 254.0,
@@ -106,7 +118,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 10.4,
@@ -116,11 +128,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_21224497/|御殿場小学校３００ｍ以内。当社売主物件。": {
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市萩原３３９－１",
       "price_man": 990,
       "area_sqm": 254.4,
@@ -145,11 +161,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_21899075/|御殿場市中心部の利便性と、穏やかな住環境を兼ね備えた住みやすい立地です♪": {
       "first_seen": "2026-11-04",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市西田中",
       "price_man": 1000,
       "area_sqm": 231.5,
@@ -164,7 +184,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 14.3,
@@ -174,11 +194,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_22053661/|閑静な住宅地、陽当り良好、避暑地、周辺交通量少なめ、土地50坪以上": {
       "first_seen": "2026-11-14",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市中畑1513-31",
       "price_man": 1080,
       "area_sqm": 230.2,
@@ -193,7 +217,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 15.5,
@@ -203,11 +227,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_21872736/|東小学校まで徒歩4分！建築条件なし・約48坪の平坦な整形地です。": {
       "first_seen": "2026-11-28",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市二枚橋",
       "price_man": 1183,
       "area_sqm": 157.9,
@@ -222,7 +250,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 24.8,
@@ -232,11 +260,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_22427316/|◇敷地面積広々７０坪ございます♪◇小中学校まで徒歩１０分圏内！": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市萩原",
       "price_man": 1280,
       "area_sqm": 232.1,
@@ -261,11 +293,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_20745623/|☆広々とした第２東名高速道路の側道沿い": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市川島田",
       "price_man": 1300,
       "area_sqm": 254.8,
@@ -280,7 +316,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 16.9,
@@ -290,11 +326,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_21666293/|敷地面積約８８坪、北西角地、建築条件なし": {
       "first_seen": "2026-11-04",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市二の岡１",
       "price_man": 2750,
       "area_sqm": 291.3,
@@ -321,11 +361,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_77793448/|中畑（御殿場駅） 480万円": {
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市中畑",
       "price_man": 480,
       "area_sqm": 1156.4,
@@ -340,7 +384,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "畑",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 1.4,
@@ -350,11 +394,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_22226576/|西田中 1490万円": {
       "first_seen": "2026-11-22",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市西田中",
       "price_man": 1490,
       "area_sqm": 200.4,
@@ -369,7 +417,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 24.6,
@@ -379,11 +427,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_21859273/|西田中（御殿場駅） 1550万円～1930万円": {
       "first_seen": "2026-10-09",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市西田中102-9外",
       "price_man": 1550,
       "area_sqm": 181.4,
@@ -398,7 +450,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 28.2,
@@ -408,11 +460,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_21923956/|東田中（御殿場駅） 1690万円～2090万円": {
       "first_seen": "2026-10-13",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市東田中1962-11",
       "price_man": 1690,
       "area_sqm": 201.3,
@@ -427,7 +483,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 27.8,
@@ -439,11 +495,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_gotemba/nc_20594958/|川島田（御殿場駅） 1800万円": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県御殿場市川島田",
       "price_man": 1800,
       "area_sqm": 206.0,
@@ -458,7 +518,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 28.9,
@@ -468,9 +528,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "御殿場市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "c1b6352d49b0624e",
-  "fetched_at": "2026-12-24T11:25:11.630011"
+  "hash": "3113d5d4118f9f4a",
+  "fetched_at": "2026-12-26T11:13:22.783790"
 }
