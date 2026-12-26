@@ -2,7 +2,7 @@
   "keys": {
     "https://www.fudosansoken.jp/uri-tochi/detail-6233bee51b57e903824460dd/|伊豆の国市韮山山木": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山山木",
       "price_man": 90,
       "area_sqm": 339.0,
@@ -27,11 +27,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/uri-tochi/detail-6233bee51b57e903824460dc/|伊豆の国市韮山山木": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山山木",
       "price_man": 110,
       "area_sqm": 374.0,
@@ -56,11 +60,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-672eafa323916c6482a8553f/|伊豆の国市奈古谷": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷",
       "price_man": 115,
       "area_sqm": 195.0,
@@ -85,11 +93,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/uri-tochi/detail-6233bee51b57e903824460db/|伊豆の国市韮山山木": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山山木",
       "price_man": 120,
       "area_sqm": 203.0,
@@ -114,11 +126,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-6a507cd2c06239fcb9fa2323/|伊豆の国市奈古谷エメラルドタウン": {
       "first_seen": "2026-07-10",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷エメラルドタウン",
       "price_man": 190,
       "area_sqm": 168.0,
@@ -145,11 +161,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V002",
+          "basis": "A",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-6ae00b4886003474be85b30b/|伊豆の国市奈古谷エメラルドタウン": {
       "first_seen": "2026-10-28",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷エメラルドタウン",
       "price_man": 198,
       "area_sqm": 282.0,
@@ -176,11 +202,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V002",
+          "basis": "A",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-69db14925e630b7accb47649/|田方郡函南町畑毛": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町畑毛",
       "price_man": 200,
       "area_sqm": 220.0,
@@ -195,7 +231,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "畑",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 3.0,
@@ -205,11 +241,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-69683e1590b1d2e134522240/|伊豆の国市韮山多田": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市韮山多田",
       "price_man": 280,
       "area_sqm": 147.0,
@@ -224,7 +264,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 6.3,
@@ -234,11 +274,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-686226968c963c2e85c9119d/|田方郡函南町平井": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井",
       "price_man": 320,
       "area_sqm": 310.0,
@@ -253,7 +297,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 3.4,
@@ -263,11 +307,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-68560d3bc8b7813681514b68/|田方郡函南町平井南箱根ダイヤランド": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井南箱根ダイヤランド",
       "price_man": 350,
       "area_sqm": 206.0,
@@ -282,7 +330,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 5.6,
@@ -294,11 +342,21 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "A",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-685607148f3ce24db3d5023e/|田方郡函南町畑毛": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町畑毛",
       "price_man": 398,
       "area_sqm": 271.0,
@@ -313,7 +371,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "畑",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 4.9,
@@ -323,11 +381,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-692f94f9c02b3fa25712b93e/|伊豆の国市奈古谷エメラルドタウン": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷エメラルドタウン",
       "price_man": 460,
       "area_sqm": 75.9,
@@ -354,11 +416,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V002",
+          "basis": "A",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-691aa98a492cd4a232324960/|伊豆の国市奈古谷": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷",
       "price_man": 480,
       "area_sqm": 267.6,
@@ -383,11 +455,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-6233bef9300542747cbd190f/|伊豆の国市奈古谷エメラルドタウン": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷エメラルドタウン",
       "price_man": 580,
       "area_sqm": 344.0,
@@ -414,11 +490,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V002",
+          "basis": "A",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-69ae502ad9568222ef4b71bc/|田方郡函南町平井": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井",
       "price_man": 645,
       "area_sqm": 248.1,
@@ -433,7 +519,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 8.6,
@@ -443,11 +529,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-688eaa90335cca3658207e7b/|田方郡函南町平井": {
       "first_seen": "2026-10-28",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井",
       "price_man": 680,
       "area_sqm": 707.0,
@@ -462,7 +552,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 3.2,
@@ -472,11 +562,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-6642e3099c3cd83807cfc7e8/|伊豆の国市奈古谷エメラルドタウン": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "伊豆の国市奈古谷エメラルドタウン",
       "price_man": 980,
       "area_sqm": 250.0,
@@ -503,11 +597,21 @@
       ],
       "zokujinsei": false,
       "machi": "伊豆の国市",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V002",
+          "basis": "A",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://www.fudosansoken.jp/kodate/detail-6233bee51b57e903824460e0/|田方郡函南町平井南箱根ダイヤランド": {
       "first_seen": "2026-06-22",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "田方郡函南町平井南箱根ダイヤランド",
       "price_man": 2250,
       "area_sqm": 448.0,
@@ -522,7 +626,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 16.6,
@@ -534,9 +638,19 @@
       ],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "home"
+      "tab": "home",
+      "area_estimated": false,
+      "villa": [
+        {
+          "id": "V001",
+          "basis": "A",
+          "where": "所在地"
+        }
+      ],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "3b8dbf422aaffb4c",
-  "fetched_at": "2026-12-25T11:15:08.154299"
+  "hash": "ce26440700399c90",
+  "fetched_at": "2026-12-26T11:07:33.682084"
 }

@@ -16,6 +16,7 @@ import test_kodate_result as kr
 import watch
 
 NINE = ["伊豆の国市", "函南町", "三島市", "沼津市", "裾野市", "清水町", "長泉町", "熱海市", "伊豆市"]
+# 未実装: 決定 2026-12-26 #1373 → docs/tasks/20261226_batch2_3_plan.md
 CANDIDATES = [
     ("kodate_result_sanyo_shizuoka", "https://www.sanyo-34.co.jp/kodate/shizuoka/result/"),
     ("kodate_result_asunarokan_mishima", "https://www.asunarokan.com/kodate/shizuoka/result/mishima-city.html"),

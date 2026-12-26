@@ -2,7 +2,7 @@
   "keys": {
     "https://buy.s-est.co.jp/land/251594/|函南町仁田売り土地　大場駅徒歩10分約60坪　売主負担の解体更地渡し相談可　大場・函南IC近く(約600ｍ）": {
       "first_seen": "2026-10-05",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町仁田4-1",
       "price_man": 790,
       "area_sqm": 200.6,
@@ -17,7 +17,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 13.0,
@@ -27,11 +27,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/366955/|函南町間宮売り土地　約59.37坪の整形地　函南西小・函南中学校区": {
       "first_seen": "2026-09-17",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町間宮797-9",
       "price_man": 2180,
       "area_sqm": 196.3,
@@ -46,7 +50,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 36.7,
@@ -56,11 +60,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/158884/|【仲介手数料不要】函南町間宮　分譲地 【2号地】　建築条件なし": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町間宮124-2",
       "price_man": 1850,
       "area_sqm": 179.6,
@@ -75,7 +83,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 34.1,
@@ -85,11 +93,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/136026/|函南町畑毛　函南東小・函南東中学校区": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町畑毛660-3",
       "price_man": 300,
       "area_sqm": 351.0,
@@ -104,7 +116,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "畑",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 2.8,
@@ -114,11 +126,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/270193/|函南町塚本解体更地渡可　実測183.44平米【約55.4坪】公簿183.83平米【約55.6坪】北西角地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町塚本190-7",
       "price_man": 1661,
       "area_sqm": 183.8,
@@ -133,7 +149,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 29.9,
@@ -143,11 +159,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/240147/|【土地】函南町柏谷　更地　東小・中学区": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町柏谷1198-3",
       "price_man": 50,
       "area_sqm": 232.2,
@@ -162,7 +182,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 0.7,
@@ -172,11 +192,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/219011/|【土地】函南町柏谷　50坪以上　陽当り良好": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町柏谷1017-15",
       "price_man": 450,
       "area_sqm": 198.0,
@@ -191,7 +215,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 7.5,
@@ -201,11 +225,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/147435/|函南町平井　函南東小、東中学区": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町平井1264-284",
       "price_man": 720,
       "area_sqm": 126.8,
@@ -220,7 +248,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 18.8,
@@ -230,11 +258,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://buy.s-est.co.jp/land/92735/|函南町柏谷　建築条件なし": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "location": "静岡県田方郡函南町柏谷1229-4",
       "price_man": 930,
       "area_sqm": 311.0,
@@ -249,7 +281,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 9.9,
@@ -259,9 +291,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "函南町",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "9e850cad401cdca5",
-  "fetched_at": "2026-12-25T11:13:29.657122"
+  "hash": "d173619194878a13",
+  "fetched_at": "2026-12-26T11:06:06.817896"
 }

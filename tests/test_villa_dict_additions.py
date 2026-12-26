@@ -14,6 +14,7 @@ import pytest
 
 import villa
 
+# 未実装: 決定 2026-12-26 #1370 → docs/tasks/20261226_ho06_contract.md の契約S
 ALIASES = {"V019": "伊豆天城別荘地", "V017": "富士急十里木別荘地"}
 EVIDENCE = {
     "V019": "https://amagi-resort.jp/about | https://www.wakuwakufudousan.com/bkndetail/2020900543/ (2026-12-26 Web確認)",

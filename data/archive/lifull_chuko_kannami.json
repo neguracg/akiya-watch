@@ -362,17 +362,6 @@
     "removed_on": "2026-12-23",
     "site_name": "LIFULL 中古戸建 函南町"
   },
-  "https://www.homes.co.jp/kodate/b-1500050000489/|売中古戸建　田方郡函南町丹那": {
-    "first_seen": "2026-12-22",
-    "last_seen": "2026-12-24",
-    "location": "売中古戸建　田方郡函南町丹那",
-    "price_man": 2650,
-    "area_sqm": 370.5,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000489/",
-    "text": "売中古戸建　田方郡函南町丹那",
-    "removed_on": "2026-12-25",
-    "site_name": "LIFULL 中古戸建 函南町"
-  },
   "https://www.homes.co.jp/kodate/b-1436870001941/|函南町柏谷　中古戸建": {
     "first_seen": "2026-12-23",
     "last_seen": "2026-12-24",
@@ -384,15 +373,59 @@
     "removed_on": "2026-12-25",
     "site_name": "LIFULL 中古戸建 函南町"
   },
-  "https://www.homes.co.jp/kodate/b-89380000648/|南箱根ダイヤランド": {
+  "https://www.homes.co.jp/kodate/b-1265050002583/|函南町上沢中古住宅": {
     "first_seen": "2026-11-10",
-    "last_seen": "2026-12-24",
-    "location": "南箱根ダイヤランド",
-    "price_man": 390,
-    "area_sqm": 300.0,
-    "url": "https://www.homes.co.jp/kodate/b-89380000648/",
-    "text": "南箱根ダイヤランド",
-    "removed_on": "2026-12-25",
+    "last_seen": "2026-12-25",
+    "location": "函南町上沢中古住宅",
+    "price_man": 954,
+    "area_sqm": 258.0,
+    "url": "https://www.homes.co.jp/kodate/b-1265050002583/",
+    "text": "函南町上沢中古住宅",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 函南町"
+  },
+  "https://www.homes.co.jp/kodate/b-33303660000992/|JR東海道本線 熱海駅 13km": {
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25",
+    "location": "JR東海道本線 熱海駅 13km",
+    "price_man": 2650,
+    "area_sqm": 370.5,
+    "url": "https://www.homes.co.jp/kodate/b-33303660000992/",
+    "text": "JR東海道本線 熱海駅 13km",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 函南町"
+  },
+  "https://www.homes.co.jp/kodate/b-1265050002544/|函南町柏谷中古住宅": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "函南町柏谷中古住宅",
+    "price_man": 2500,
+    "area_sqm": 317.1,
+    "url": "https://www.homes.co.jp/kodate/b-1265050002544/",
+    "text": "函南町柏谷中古住宅",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 函南町"
+  },
+  "https://www.homes.co.jp/kodate/b-89420000427/|函南町上沢中古戸建": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "函南町上沢中古戸建",
+    "price_man": 900,
+    "area_sqm": 291.0,
+    "url": "https://www.homes.co.jp/kodate/b-89420000427/",
+    "text": "函南町上沢中古戸建",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 函南町"
+  },
+  "https://www.homes.co.jp/kodate/b-1265050001876/|函南町平井中古住宅": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "函南町平井中古住宅",
+    "price_man": 990,
+    "area_sqm": 199.9,
+    "url": "https://www.homes.co.jp/kodate/b-1265050001876/",
+    "text": "函南町平井中古住宅",
+    "removed_on": "2026-12-26",
     "site_name": "LIFULL 中古戸建 函南町"
   }
 }

@@ -1352,15 +1352,26 @@
     "removed_on": "2026-12-22",
     "site_name": "SUUMO 中古戸建 裾野市"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_susono/nc_78155321/|須山 1198万円": {
-    "first_seen": "2026-11-27",
-    "last_seen": "2026-12-23",
-    "location": "静岡県裾野市須山",
-    "price_man": 1198,
-    "area_sqm": 466.0,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_susono/nc_78155321/",
-    "text": "須山 1198万円",
-    "removed_on": "2026-12-24",
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_susono/nc_21845833/|内外装は築年数相応のため、リフォームを前提にご検討くださいませ。": {
+    "first_seen": "2026-10-03",
+    "last_seen": "2026-12-24",
+    "location": "静岡県裾野市千福",
+    "price_man": 280,
+    "area_sqm": 211.1,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_susono/nc_21845833/",
+    "text": "内外装は築年数相応のため、リフォームを前提にご検討くださいませ。",
+    "removed_on": "2026-12-26",
+    "site_name": "SUUMO 中古戸建 裾野市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_susono/nc_20069910/|■積水ハウス施工■オール電化住宅": {
+    "first_seen": "2026-10-30",
+    "last_seen": "2026-12-24",
+    "location": "静岡県裾野市伊豆島田",
+    "price_man": 4100,
+    "area_sqm": 165.0,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_susono/nc_20069910/",
+    "text": "■積水ハウス施工■オール電化住宅",
+    "removed_on": "2026-12-26",
     "site_name": "SUUMO 中古戸建 裾野市"
   }
 }

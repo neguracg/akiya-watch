@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_20839983/|８／３０価格改定！": {
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市湯ケ島",
       "price_man": 250,
       "area_sqm": 414.5,
@@ -27,11 +27,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_22065949/|日当たりの良い１３０坪超の土地です。古い小屋はDIYで修繕できそうです。": {
       "first_seen": "2026-11-01",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市佐野",
       "price_man": 600,
       "area_sqm": 438.0,
@@ -56,11 +60,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_22278633/|渓流釣り好きにはたまらない、渓流に面した日あたりのいい平坦地です": {
       "first_seen": "2026-11-28",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市宮上",
       "price_man": 600,
       "area_sqm": 493.6,
@@ -85,11 +93,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_78841131/|修善寺駅徒歩7分、電車利用の通勤・通学にも便利です。小中学校徒歩で通えます": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市柏久保",
       "price_man": 680,
       "area_sqm": 196.5,
@@ -114,11 +126,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_79002295/|◇伊豆箱根鉄道駿豆線「修善寺」駅徒歩８分！": {
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市柏久保",
       "price_man": 730,
       "area_sqm": 153.4,
@@ -143,11 +159,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_21558548/|■三方角地": {
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市柏久保",
       "price_man": 800,
       "area_sqm": 257.2,
@@ -172,11 +192,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_76312170/|修善寺駅徒歩４分の更地！前面道路国道": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市修善寺",
       "price_man": 900,
       "area_sqm": 217.0,
@@ -201,11 +225,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_76850124/|JA中伊豆温泉病院まで車で2分、アパートでも建てたくなる200坪の宅地です。ここ": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市下白岩",
       "price_man": 1200,
       "area_sqm": 670.4,
@@ -220,7 +248,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "宅地",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 5.9,
@@ -232,11 +260,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_22097580/|海近くの開放的なロケーション！豊かな眺望と広々とした敷地が魅力の土地です！": {
       "first_seen": "2026-11-07",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市八木沢",
       "price_man": 2200,
       "area_sqm": 420.5,
@@ -251,7 +283,7 @@
       "reikin": null,
       "rebuild_mark": "不明",
       "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "田",
+      "chimoku": "—",
       "toshikeikaku": "—",
       "setsudo": null,
       "tsubo_man": 17.3,
@@ -261,11 +293,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_21966145/|建築条件なし/海岸まで徒歩1分/別荘やセカンドハウス・リゾート利用にも": {
       "first_seen": "2026-11-06",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市八木沢296-2",
       "price_man": 2200,
       "area_sqm": 420.5,
@@ -290,11 +326,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_21208604/|土地面積の相談可能！": {
       "first_seen": "2026-12-05",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市熊坂",
       "price_man": 3685,
       "area_sqm": 1015.1,
@@ -319,11 +359,15 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_izu/nc_21634429/|☆国道136号バイパスや大平IC・修善寺IC等へのアクセス良好！": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
       "location": "静岡県伊豆市熊坂",
       "price_man": 4630,
       "area_sqm": 1095.7,
@@ -348,9 +392,13 @@
       "ng_areas": [],
       "zokujinsei": false,
       "machi": "伊豆市",
-      "tab": "camp"
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "e8a0a22d3d43",
+      "villa_unnamed": false
     }
   },
-  "hash": "c588e069c7565ef5",
-  "fetched_at": "2026-12-24T11:18:29.700060"
+  "hash": "148c68d9eece48c5",
+  "fetched_at": "2026-12-26T11:06:00.465023"
 }

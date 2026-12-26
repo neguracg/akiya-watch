@@ -2705,17 +2705,6 @@
     "removed_on": "2026-12-01",
     "site_name": "SUUMO 中古戸建 三島市"
   },
-  "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_79161567/|10.6価格改定！２０２５年リフォーム済み！駅まで徒歩圏内の好立地！": {
-    "first_seen": "2026-11-06",
-    "last_seen": "2026-11-30",
-    "location": "静岡県三島市松が丘",
-    "price_man": 3580,
-    "area_sqm": 587.1,
-    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_79161567/",
-    "text": "10.6価格改定！２０２５年リフォーム済み！駅まで徒歩圏内の好立地！",
-    "removed_on": "2026-12-01",
-    "site_name": "SUUMO 中古戸建 三島市"
-  },
   "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22081781/|☆閑静な住宅街☆延べ床面積広々４０坪以上☆２世帯住宅や大家族のおすすめ☆": {
     "first_seen": "2026-11-04",
     "last_seen": "2026-12-01",
@@ -2989,6 +2978,28 @@
     "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22129479/",
     "text": "大場駅徒歩12分。ゆとりある5SLDKで、穏やかな毎日を。",
     "removed_on": "2026-12-22",
+    "site_name": "SUUMO 中古戸建 三島市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22423819/|【見学会開催】【現況販売　12月28日以降はリフォーム予定】": {
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-24",
+    "location": "静岡県三島市栄町9-14",
+    "price_man": 3099,
+    "area_sqm": 282.2,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22423819/",
+    "text": "【見学会開催】【現況販売　12月28日以降はリフォーム予定】",
+    "removed_on": "2026-12-26",
+    "site_name": "SUUMO 中古戸建 三島市"
+  },
+  "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22483274/|錦が丘（三島二日町駅） 2299万円": {
+    "first_seen": "2026-12-23",
+    "last_seen": "2026-12-24",
+    "location": "静岡県三島市錦が丘",
+    "price_man": 2299,
+    "area_sqm": 182.2,
+    "url": "https://suumo.jp/chukoikkodate/shizuoka/sc_mishima/nc_22483274/",
+    "text": "錦が丘（三島二日町駅） 2299万円",
+    "removed_on": "2026-12-26",
     "site_name": "SUUMO 中古戸建 三島市"
   }
 }

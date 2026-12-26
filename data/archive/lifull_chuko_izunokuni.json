@@ -472,15 +472,70 @@
     "removed_on": "2026-12-17",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001953/|伊豆の国市奈古谷　中古戸建": {
-    "first_seen": "2026-12-22",
-    "last_seen": "2026-12-23",
-    "location": "伊豆の国市奈古谷　中古戸建",
+  "https://www.homes.co.jp/kodate/b-1265050002093/|伊豆の国市長岡中古住宅": {
+    "first_seen": "2026-06-21",
+    "last_seen": "2026-12-25",
+    "location": "伊豆の国市長岡中古住宅",
+    "price_man": 2980,
+    "area_sqm": 157.3,
+    "url": "https://www.homes.co.jp/kodate/b-1265050002093/",
+    "text": "伊豆の国市長岡中古住宅",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-1265050002720/|伊豆の国市墹之上中古住宅": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-12-25",
+    "location": "伊豆の国市墹之上中古住宅",
+    "price_man": 3180,
+    "area_sqm": 330.2,
+    "url": "https://www.homes.co.jp/kodate/b-1265050002720/",
+    "text": "伊豆の国市墹之上中古住宅",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-33310640001151/|伊豆富士見高原小松ヶ原": {
+    "first_seen": "2026-12-24",
+    "last_seen": "2026-12-25",
+    "location": "伊豆富士見高原小松ヶ原",
     "price_man": 880,
     "area_sqm": 209.0,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001953/",
-    "text": "伊豆の国市奈古谷　中古戸建",
-    "removed_on": "2026-12-24",
+    "url": "https://www.homes.co.jp/kodate/b-33310640001151/",
+    "text": "伊豆富士見高原小松ヶ原",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-1265050001281/|伊豆の国市三福中古住宅": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "伊豆の国市三福中古住宅",
+    "price_man": 900,
+    "area_sqm": 201.8,
+    "url": "https://www.homes.co.jp/kodate/b-1265050001281/",
+    "text": "伊豆の国市三福中古住宅",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-1265050002599/|伊豆の国市原木中古住宅": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "伊豆の国市原木中古住宅",
+    "price_man": 750,
+    "area_sqm": 117.3,
+    "url": "https://www.homes.co.jp/kodate/b-1265050002599/",
+    "text": "伊豆の国市原木中古住宅",
+    "removed_on": "2026-12-26",
+    "site_name": "LIFULL 中古戸建 伊豆の国市"
+  },
+  "https://www.homes.co.jp/kodate/b-1265050002702/|伊豆の国市大仁事務所付中古住宅": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "伊豆の国市大仁事務所付中古住宅",
+    "price_man": 8200,
+    "area_sqm": 556.0,
+    "url": "https://www.homes.co.jp/kodate/b-1265050002702/",
+    "text": "伊豆の国市大仁事務所付中古住宅",
+    "removed_on": "2026-12-26",
     "site_name": "LIFULL 中古戸建 伊豆の国市"
   }
 }
