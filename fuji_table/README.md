@@ -13,7 +13,7 @@ python -m fuji_table.build --fujimap C:\Claude\31_fujimap --work C:\Claude\tmp\a
 - 環境: `fuji_table/requirements.txt`（この PC では `C:\Claude\tmp\akiya-fuji-verify\.venv`）。`PYTHONUTF8=1`。リポジトリの根で流す。
 - `--out` は必須（既定の場所は持たない）。本番の読み先 `data/fujimap/fuji_scores.json` へは、この道具からは書かない（契約 T7）。
 - `--workers N`: 並列の数（既定6、上限10）。子1本の作業メモリは約100MB（標高の1枚は共有）。
-- 通信しない。窓を出さない（子は親のコンソールを引き継ぐ）。
+- 通信しない。窓を出さない（Git Bash から流した時に、親も子も見える窓が無い事を確かめた。ほかの起動のしかたは未確認）。
 
 ## 入力（読むだけ）
 | 物 | 中身 |
