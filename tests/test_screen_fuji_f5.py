@@ -104,11 +104,44 @@ FILTERS = [   # (下限, 上限, 「評価できていない所がある物件�
 ]
 
 
-def test_filter_uses_the_larger_of_wide_and_estimate(main_report):
+def test_lower_bound_uses_fuji(main_report):
     result, urls = main_report
     pages = browse(result, *[("apply", lo, hi, unk) for lo, hi, unk, _ in FILTERS])
     for page, (lo, hi, unk, expected) in zip(pages[1:], FILTERS):
         assert set(_ids(page, urls)) == expected, f"下限{lo!r} 出す={unk}"
+
+
+# 裁定 V-ニ: 下限は fuji、上限は fuji_max（1段目の最大）。推定だけを理由に行が落ちない
+EDGE = {
+    "far": (f"{K}丹那950", "0〜40", "番地の周り 90〜95（推定）・大字"),        # 広い方40・推定95
+    "lo": (f"{K}平井1689-55", "12〜95", "番地の周り 0〜3（推定）・大字"),      # 広い方95・推定0〜3
+    "zu": (f"{K}上沢5", "0〜30", "番地の周り 10〜30（推定）・大字"),          # V10: 1段目が 0〜30 になる
+}
+EDGE_FILTERS = [
+    ("", "50", True, {"far", "zu"}),        # far は推定95でも残る。lo は広い方95で消える
+    ("", "50", False, {"far", "zu"}),
+    ("60", "", True, {"far", "lo"}),        # far は推定で、lo は広い方で残る
+    ("60", "", False, {"far", "lo"}),
+    ("60", "50", True, {"far"}),
+    ("", "30", True, {"zu"}),               # V10 の例外は 0〜30 の30で比べる
+    ("", "29", True, set()),
+]
+
+
+@pytest.fixture(scope="module")
+def edge_report(tmp_path_factory):
+    camp = [item(slug, v[0], price=100 + i * 10, area=1500) for i, (slug, v) in enumerate(EDGE.items())]
+    return _world(tmp_path_factory, "f5-edge", camp)
+
+
+def test_upper_bound_uses_the_wide_maximum(edge_report):
+    result, urls = edge_report
+    pages = browse(result, *[("apply", lo, hi, unk) for lo, hi, unk, _ in EDGE_FILTERS])
+    for slug, (_, first, second) in EDGE.items():
+        cell = pages[0].cell(urls[slug])
+        assert (cell["fujiv"], cell["fujis"]) == (first, second), slug
+    for page, (lo, hi, unk, expected) in zip(pages[1:], EDGE_FILTERS):
+        assert set(_ids(page, urls)) == expected, f"下限{lo!r} 上限{hi!r} 出す={unk}"
 
 
 # ---------------------------------------------------------------- V11 説明

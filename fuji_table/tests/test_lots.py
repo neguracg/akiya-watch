@@ -239,13 +239,27 @@ def test_eligible_chome_must_match_the_boundary(north, expected):
     assert ("10" in got) is expected and ("11" in got) is expected
 
 
-# B eligible: 残した物の oaza は Region の文字
+# B eligible④(裁定): 相手は代表点が1つに決まっていれば、ほかの条件は問わない
+@pytest.mark.parametrize("north,neighbour", [
+    (0, parcel(11, 30, scale="")),               # 相手の縮尺が空
+    (-480, parcel(11, 0, north=-520)),           # 相手がどの境界にも無い
+])
+def test_eligible_partner_only_needs_one_point(north, neighbour):
+    assert "10" in kept(parcel(10, 0, north), neighbour)
+
+
+# B eligible③(裁定): 丁目の無い番地は、同じ大字の丁目の境界の中に在ってもよい
+def test_eligible_lot_without_chome_may_sit_in_a_chome_boundary():
+    assert kept(parcel(10, 0, 2000, "今泉"), parcel(11, 30, 2000, "今泉")) == {"10", "11"}
+
+
+# B eligible: 大字の一致は fujiplace と同じゆれ(ヶ／ケ)を同じとみなし、残した物の oaza は Region の文字
 def test_eligible_keeps_the_region_spelling():
     lat0, lon0 = at(-500, -500)
     lat1, lon1 = at(500, 500)
     regions = [Region("静岡県", "函南町", "原ケ山", "原ケ山", box(lon0, lat0, lon1, lat1))]
     got = eligible([parcel(10, 0, oaza="原ヶ山"), parcel(11, 30, oaza="原ヶ山")], regions)
-    assert all(p.oaza == "原ケ山" for p in got)
+    assert sorted(p.number for p in got) == ["10", "11"] and {p.oaza for p in got} == {"原ケ山"}
     exact = eligible([parcel(10, 0, oaza="原ケ山"), parcel(11, 30, oaza="原ケ山")], regions)
     assert sorted(p.number for p in exact) == ["10", "11"] and {p.oaza for p in exact} == {"原ケ山"}
 

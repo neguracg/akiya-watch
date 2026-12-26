@@ -78,7 +78,7 @@ def _csv(case):
     location, machi, area = CASES[case][:3]
     main = tuple(str(v) for v in fujiview.csv_fields(location, machi, area))
     extra = tuple(str(v) for v in fujiview.csv_extra(location, machi, area))
-    return main, extra[:3]          # 4列目の渡し方は契約に無い（CSVの右端は巡回を通して確かめる）
+    return main, extra              # V13: csv_extra は3列のまま（推定の列は csv_lot）
 
 
 @pytest.fixture
@@ -145,6 +145,18 @@ def test_label_and_csv_use_the_state_after_the_estimate(world, case):
     main, extra = CSV_VALUES[case]
     assert fujiview.label(fujiview.embed_fields(*CASES[case][:3])) == main[0]
     assert _csv(case) == (main, extra)
+
+
+@pytest.mark.parametrize("location,machi,text", [
+    (f"{K}丹那9", "函南町", "番地の周り100m 60〜80"),
+    ("静岡県富士市今泉１", "富士市", "1丁目なら 0〜20"),
+    (f"{K}平井200", "函南町", "番地の周り100m 90"),          # 最小＝最大は1つの数字
+    (f"{K}平井3000", "函南町", ""),                        # 推定なし（番地の行が無い）
+    (f"{K}日守8", "函南町", ""),                          # 推定なし（広い範囲が不明）
+])
+def test_csv_lot(world, location, machi, text):
+    world()
+    assert fujiview.csv_lot(location, machi, 1500) == text
 
 
 # ---------------------------------------------------------------- V15 説明
