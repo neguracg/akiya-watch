@@ -278,9 +278,9 @@ def help_html() -> str:
 # ---------------------------------------------------------------- 画面の列（S）。watch.py は連結して呼ぶだけ
 
 CSS = (
-    ".listtbl td[data-k=fuji]{cursor:pointer;line-height:1.25;}"
+    ".listtbl td[data-k=fuji]{cursor:pointer;line-height:1.1;}"
     # 欄の2段は、区切りのよい所（fujiWrap の <wbr>）でだけ折り返す。幅があれば1行のまま
-    ".fujiv,.fujis{white-space:normal;word-break:keep-all;}.fujin{white-space:nowrap;}.fujis{font-size:10px;line-height:1.2;}"
+    ".fujiv,.fujis{white-space:normal;word-break:keep-all;}.fujin{white-space:nowrap;}.fujis{font-size:10px;line-height:1.1;}"
     ".fujitip{position:fixed;z-index:60;box-sizing:border-box;width:260px;max-width:calc(100vw - 8px);"
     "max-height:calc(100vh - 8px);overflow:auto;background:#333;color:#fff;padding:6px 9px;border-radius:5px;"
     "font-size:12px;line-height:1.5;text-align:left;white-space:pre-line;font-weight:normal;cursor:auto;}"
