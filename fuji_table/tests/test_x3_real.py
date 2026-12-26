@@ -54,9 +54,9 @@ def test_x3_known_places(real_dem, oracle, name, lat, lon, peak, visible):
     ("函南町平井の高台", 35.1020, 138.9900, True),
 ])
 def test_x3_hoei(real_dem, oracle, name, lat, lon, visible):
-    top_lat, top_lon = highest_near(oracle, *HOEI, 200)
-    assert 2670 <= oracle.height(top_lat, top_lon) <= 2700   # 出典の山頂を指している事
-    # 「宝永山が見える」は山頂の1画素でなく山頂部(最高点から100m以内の地表のどこか)が見える事
-    around = [(top_lat + dy / 111000, top_lon + dx / 91000)
-              for dy in range(-100, 101, 25) for dx in range(-100, 101, 25) if dx * dx + dy * dy <= 10000]
+    assert abs(oracle.height(*HOEI) - 2693) <= 5   # 出典の座標は、出典の標高の地点を指している(実物2,690.8m)
+    # 「宝永山が見える」は1画素でなく山頂部(出典の地点から50m以内の地表のどこか)が見える事。
+    # 北へ広げると富士山本体への登りになるので、半径は50mまで(最高点へは寄せない)
+    around = [(HOEI[0] + dy / 111000, HOEI[1] + dx / 91000)
+              for dy in range(-50, 51, 25) for dx in range(-50, 51, 25) if dx * dx + dy * dy <= 2500]
     assert any(sees(real_dem, lat, lon, a, o) for a, o in around) is visible
