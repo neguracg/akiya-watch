@@ -48,6 +48,20 @@ python -m fuji_table.build --fujimap C:\Claude\31_fujimap --work C:\Claude\tmp\a
 - 2026-12-26 の実測: 248万点で全体1,243秒（うち点の計算1,138秒）。ほかの作業が動いている状態で、空いていれば短くなる見込み（未測定）。
 - 標高の1枚を作るのは初回だけ約110秒（上の1,243秒には含まない）。
 
+## 番地の周りの表（F5）
+
+番地ごとの「周り50・100・200mの点数の最小〜最大」と、丁目の略とみてよい数の一覧を作る。約束は [F5 の契約](../docs/tasks/20261227_fuji_f5_contract.md) の B と L3。
+
+```
+python -m fuji_table.lots --fujimap C:\Claude\31_fujimap --parcels <番地の資料> --isj <街区の資料> --work <作業フォルダ> --out <出力フォルダ> [--workers N] [--cities 市町,…]
+```
+
+- **出力はリポジトリの外に置く**（登記所備付地図データの規約の本文が確かめられるまで。今は `C:\Claude\tmp\akiya-fuji-lots\` だけ）。`--out` に既定は無い。
+- 入力: `mt_parcel_city*.csv.zip`・`mt_parcel_pos_city*.csv.zip`（アドレス・ベース・レジストリ）と `<県>000-24.0a.zip`（街区レベル位置参照情報）。
+- `--work` に市町ごとの途中の結果（`lots/<市町>.json.gz`）を残す。同じ入力・同じコードなら続きから始める。
+- `--cities` を指定すると、`--out` の表はその市町だけになる（前の表は置き換わる）。
+- 2026-12-27 の試し（函南町・並列2・標高の1枚は作成済み）: 番地 64,848・載せる番地 40,179・点 121,138・214秒・167KB。作業メモリの山は親 168MB、子 約100MB。
+
 ## 試験
 自己試験（契約 T-ル・T-ワ・T-カ の確かめ。独立試験とは別）は `python -m pytest fuji_table/test_own.py`。
 リポジトリの根で `python -m pytest fuji_table/tests -m "not realdem"` と `python -m pytest fuji_table/tests -m realdem`（実物の標高が要る）。
