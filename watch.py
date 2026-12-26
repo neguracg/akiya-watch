@@ -643,7 +643,7 @@ def ceiling_for(shubetsu: str, filters: dict) -> int:
     return by_type.get(shubetsu, filters.get("price_max_man", 1000))
 
 
-_KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fujiview._prefix_hit等でも使う定数
+_KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）
 
 # fujimap連携（大字→富士山可視度）の読込・照合ロジックは fujiview.py が単独所有
 # （# @owns 宣言。指示書 docs/tasks/20260919_fujimap_link.md カイシュウ5問#5）。
@@ -651,7 +651,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # 場所で、移設後もこの位置でimportする（1000行ラチェット規約により行数純増の編集が
 # 遮断されるため、削除した定義の跡地に置く）。従来名のまま参照できるよう別名import
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
-# write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
+# write_csv_report からは fujiview.csv_fields()/csv_extra() をモジュール経由で呼ぶ。
 import fujiview
 from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate, syncstate, villaview  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
@@ -5194,7 +5194,7 @@ def write_csv_report(path: Path, results: list, villa_dic=None) -> None:
         w = csv.writer(f)
         w.writerow(["サイト", "市町", "種別", "種別根拠", "所在地", "価格(万円)", "土地面積(㎡)",
                     "坪単価(万円/坪)", "種別上限(万円)", "地目", "都市計画", "接道",
-                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(p10-p90)", "富士山可視度(最大)", "取得日", "別荘地"])
+                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(最小〜最大)", "富士山可視度(最大)", "取得日", "別荘地", "富士山可視度(中央)", "富士山の範囲の細かさ", "富士山の評価の状態"])
         for r in results:
             for p in r["props"]:
                 w.writerow([
@@ -5217,7 +5217,7 @@ def write_csv_report(path: Path, results: list, villa_dic=None) -> None:
                     _flag_text(p),
                     p["url"],
                     p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", "")), p.get("as_of") or p.get("last_seen") or "",  # 富士山可視度2列(fujimap連携B)と取得日
-                    villaview.csv_value(villa_dic, p),
+                    villaview.csv_value(villa_dic, p), *fujiview.csv_extra(p["location"] or p["text"], p.get("machi", "")),
                 ])
 
 
