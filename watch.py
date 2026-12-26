@@ -4045,7 +4045,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         "fitCnt": r["fit_cnt"], "addedCnt": r["added_cnt"], "ngCnt": r["ng_cnt"],
         "status": r["yaml_status"], "note": r["note"], "tab": r.get("tab", "home"),
         "state": r.get("state", ""), "reason": r.get("reason", ""), "declared": r.get("declared"),
-        "fetched": r.get("fetched", ""), "lastSuccess": r.get("last_success", ""), "carried": r.get("carried", 0), **({"skipped": True} if r.get("skipped") else {}),
+        "fetched": r.get("fetched", ""), "lastSuccess": r.get("last_success", ""), "carried": r.get("carried", 0), **refresh.embed(r),
     } for r in results]
     summary_json = json.dumps(summary_data, ensure_ascii=False).replace("</", "<\\/")
 
