@@ -20,7 +20,8 @@ LAND, SEA, MISSING = 0, 1, 2
 
 ZOOM = 14
 WORLD = 2 ** ZOOM * 256          # 全世界の画素数
-_FORMAT = 1                      # 1枚の表の作り方を変えたら上げる
+_FORMAT = 2                      # 1枚の表の作り方を変えたら上げる
+SHORE_M = 5.0                    # 囲む画素の最低の標高がこれ未満の穴は、海岸の低い水面とみなして海(裁定T-ル)
 _SEA, _HOLE, _ABSENT = 65535, 65534, 65533   # 値でない画素の印(海・陸の穴・用意の無いタイル)
 _SCALE, _OFFSET = 10.0, 500.0    # 符号 = (標高 + _OFFSET) * _SCALE
 _AROUND = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
@@ -45,6 +46,32 @@ def classify_void(void, land):
         kind[rows[near], cols[near]] = SEA
         rows, cols = rows[~near], cols[~near]
     return kind
+
+
+def shore_holes(kind, height_at):
+    """MISSING の穴(8方向でつながる一かたまり)のうち、囲む画素の最低の標高が SHORE_M 未満の物の画素 [(行, 列)]。
+
+    height_at(行, 列) は標高m(値の無い所は None)。囲む画素に値が1つも無い穴は、欠損のまま。
+    """
+    height, width = kind.shape
+    left = set(zip(*(axis.tolist() for axis in np.nonzero(kind == MISSING))))
+    out = []
+    while left:
+        hole = [left.pop()]
+        lowest = math.inf
+        for r, c in hole:           # 見つけた画素を足しながらたどる
+            for dr, dc in _AROUND:
+                near = r + dr, c + dc
+                if near in left:
+                    left.remove(near)
+                    hole.append(near)
+                elif 0 <= near[0] < height and 0 <= near[1] < width and kind[near] == LAND:
+                    z = height_at(*near)
+                    if z is not None:
+                        lowest = min(lowest, z)
+        if lowest < SHORE_M:
+            out.extend(hole)
+    return out
 
 
 def _pixel_lonlat(px, py):
@@ -143,6 +170,21 @@ def _prepare(fujimap_dir, work_dir):
         kind = classify_void(void, land)
         in_boundary = int(np.count_nonzero(land))
         del void, land
+        read = {}
+
+        def height_at(r, c):  # 穴を囲む画素は少ないので、丸める前の値をタイルから読み直す
+            key = x0 + c // 256, y0 + r // 256
+            f = tiles.get(key)
+            if f is None or f.suffix != ".txt":
+                return None
+            if key not in read:
+                read[key] = _read_tile(f)
+            z = read[key][r % 256, c % 256]
+            return None if np.isnan(z) else float(z)
+
+        shore = shore_holes(kind, height_at)
+        for at in shore:
+            kind[at] = SEA
         holes = 0
         for r in range(0, shape_[0], 1024):
             block, k = mosaic[r:r + 1024], kind[r:r + 1024]
@@ -159,7 +201,7 @@ def _prepare(fujimap_dir, work_dir):
             temp.unlink()
 
     meta = {"name": name, "x0": x0, "y0": y0, "shape": shape_, "tiles": len(tiles),
-            "void_in_boundary": in_boundary, "holes": holes,
+            "void_in_boundary": in_boundary, "holes": holes, "shore_hole_pixels": len(shore),
             "dem_mtime": max(f.stat().st_mtime for f in tiles.values()),
             "boundary_mtime": max(f.stat().st_mtime for f in zips)}
     temp_meta = work / f"{name}.{os.getpid()}.tmp.json"

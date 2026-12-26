@@ -19,7 +19,7 @@ import numpy as np
 from fuji_table import viewscore
 from fuji_table.regions import camp_cities, grid_points, load_regions
 from fuji_table.rows import TownPoints, table_rows
-from fuji_table.terrain import LAND, MISSING, DemTerrain
+from fuji_table.terrain import LAND, MISSING, SHORE_M, DemTerrain
 
 VERSION = 1
 GRID_M, FINE_GRID_M = 50, 12.5
@@ -114,7 +114,7 @@ def _meta(terrain):
     method = {"peak": list(viewscore.PEAK), "radius_m": viewscore.R, "refraction_k": viewscore.K,
               "eye_m": viewscore.EYE, "rise_m": viewscore.RISE, "core_m": viewscore.CORE, "top_m": viewscore.TOP,
               "steps_m": [list(step) for step in viewscore.STEPS], "side_m": list(viewscore.SIDES),
-              "grid_m": GRID_M, "fine_grid_m": FINE_GRID_M}
+              "grid_m": GRID_M, "fine_grid_m": FINE_GRID_M, "shore_hole_below_m": SHORE_M}
     return {"generated": datetime.now().astimezone().isoformat(timespec="seconds"),
             "method": method, "sources": sources}
 
@@ -168,7 +168,7 @@ def _summary(dem, regions, results, report):
         report(f"  {region.city} {region.name or '(名前なし)'}: 評価 {len(town.scores)}・未評価 {town.unknown}"
                f"(用意の無い範囲 {int(outside.sum())}・陸の穴 {int(hole.sum())})")
     report(f"理由の付かない未評価の点: {unexplained}")
-    report(f"陸の穴の画素: {dem.meta['holes']}")
+    report(f"陸の穴の画素: {dem.meta['holes']}(ほかに、海とした海岸の低い穴 {dem.meta['shore_hole_pixels']})")
 
 
 def _save_points(work, regions, results):
