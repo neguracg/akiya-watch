@@ -203,4 +203,5 @@ def test_snapshot_without_estimate_items_is_not_unknown(main_report, gone_report
     for slug, expected in wanted.items():
         cell = page.cell(urls[slug], "fav")
         assert (cell["fujiv"], cell["fujis"]) == expected, slug
-        assert not any("推定の" in t or "広い方" in t for t in cell["titles"]), slug
+        for absent in ("番地の周り", "丁目の略", "番地かもしれない", "広い方"):
+            assert not any(absent in t for t in cell["titles"]), f"{slug}: {absent}"

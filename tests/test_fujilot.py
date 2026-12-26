@@ -253,7 +253,8 @@ def test_lots_names_allow_the_same_variants_as_fujiplace(tmp_path, name):
 def test_city_file_is_read_on_first_use(tmp_path):
     """市町のファイルは、使う時に初めて読む。"""
     lots = lots_of(tmp_path, cities=_cities())
-    city_file(tmp_path, "函南町").write_bytes(gzip.compress((line("平井", "999", r100=(1, 2)) + "\n").encode("utf-8")))
+    changed = [line("平井", number, r100=(1, 2)) for number in ("997", "998", "999")]   # 行の数は index のまま
+    city_file(tmp_path, "函南町").write_bytes(gzip.compress("".join(x + "\n" for x in changed).encode("utf-8")))
     assert lots.find("函南町", "平井", 0, "999") is not None
 
 
