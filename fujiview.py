@@ -273,3 +273,110 @@ def help_html() -> str:
         f"<div class='note'>地図と考え方の説明は、前の計算方法のものです: {links}</div>"
         "</details>"
     )
+
+
+# ---------------------------------------------------------------- 画面の列（S）。watch.py は連結して呼ぶだけ
+
+CSS = (
+    ".listtbl td[data-k=fuji]{cursor:pointer;line-height:1.25;}"
+    ".fujis{font-size:10px;line-height:1.2;}"
+    ".fujitip{position:fixed;z-index:60;box-sizing:border-box;width:260px;max-width:calc(100vw - 8px);"
+    "max-height:calc(100vh - 8px);overflow:auto;background:#333;color:#fff;padding:6px 9px;border-radius:5px;"
+    "font-size:12px;line-height:1.5;text-align:left;white-space:pre-line;font-weight:normal;cursor:auto;}"
+    # 狭い画面: 2段目は折り返して列を広げない
+    "@media(max-width:700px){.fujiv{font-size:11px;}.fujis{width:48px;font-size:9px;white-space:normal;}}"
+)
+
+# 状態（fuji_st）は Python（state_of）が決めた物を読むだけで、数から決め直さない。
+# fuji_st の無い保存（前の計算の★・非表示）は「不明（旧い計算）」で、並べ替えの値も無しにする。
+JS = r"""
+// ---- 富士山の列(fujiview.py所有) ----
+const FUJI_HEAT=[[80,'#1a7d36','#a9d3b4'],[60,'#66bb6a','#cde8ce'],[40,'#ffe082','#fff2c6'],[20,'#ffb74d','#ffe0b5'],[0,'#ef9a9a','#f9d9d9']];
+function fujiValue(d){return d.fuji_st&&d.fuji_st!=='none'?d.fuji:null;}
+function hFuji(v,lv){  // 色は最大で決める。市町の全体は薄い色
+  if(v==null)return'';
+  const h=FUJI_HEAT.find(x=>v>=x[0]), pale=lv==='市町';
+  return 'background:'+h[pale?2:1]+(v>=80&&!pale?';color:#fff':'');
+}
+function fujiLabel(d){
+  if(d.fuji_st==='zero')return'0';
+  if(d.fuji_st!=='ok'&&d.fuji_st!=='part')return'不明';
+  const s=d.fuji_lo===d.fuji_max?String(d.fuji_max):d.fuji_lo+'〜'+d.fuji_max;
+  return d.fuji_st==='part'?s+'＋':s;
+}
+function fujiSub(d){
+  if(!d.fuji_st)return'旧い計算';
+  if(d.fuji_st==='none')return d.fuji_why||'';
+  if(d.fuji_st==='zero')return'見えない（推定）・'+d.fuji_lv;
+  const head=d.fuji_st==='part'?'一部未評価・':(d.fuji_med!=null?'中央'+d.fuji_med+'・':'');
+  return head+d.fuji_lv+(d.fuji_nt===0?'・山頂は隠れる':'');
+}
+function fujiShare(k,n){  // 1点でもあれば0%と書かず、全部でなければ100%と書かない
+  if(k===0)return'0%'; if(k===n)return'100%';
+  const p=100*k/n; return p<1?'1%未満':(p>99?'99%以上':Math.round(p)+'%');
+}
+// 説明の文。行は「。」で終える（空白を詰めて読んでも数字がつながらない）
+function fujiTip(d){
+  if(!d.fuji_st)return'不明。前の計算で保存した内容なので、今の数字はありません（旧い計算）。';
+  const out=[], n=d.fuji_n, na=d.fuji_na;
+  if(d.fuji_lv)out.push('範囲: '+(d.fuji_lv==='市町'?d.fuji_oaza+'の全体／市町':d.fuji_oaza+'／'+d.fuji_lv));
+  if(d.fuji_st==='zero'){
+    out.push(d.fuji_g+'mおきの'+n+'点のどこからも、地形に隠れて見えないという計算です。点の間は確かめていません');
+  } else if(d.fuji_st==='none'){
+    out.push('不明の理由: '+d.fuji_why);
+    if(n>0&&na>0)out.push('評価した'+n+'点は見えません。残り'+na+'点は評価できていません');
+    else if(na>0)out.push('評価できなかった点: '+na);
+  } else {
+    out.push('最小'+d.fuji_lo+(d.fuji_med!=null?'・中央'+d.fuji_med:'')+'・最大'+d.fuji_max);
+    out.push('60点以上の点: '+fujiShare(d.fuji_n60,n));
+    out.push('山頂部が見える点: '+fujiShare(d.fuji_nt,n));
+    out.push('評価した点: '+n+'／評価できなかった点: '+na);
+  }
+  return out.join('。\n')+'。';
+}
+function fujiCell(d){
+  return "<td style='"+hFuji(fujiValue(d),d.fuji_lv)+"' title=\""+esc(fujiTip(d))+"\"><div class=fujiv>"+esc(fujiLabel(d))
+    +"</div><div class=fujis>"+esc(fujiSub(d))+"</div></td>";
+}
+// ---- 説明の開閉。欄を押すとその欄の中に開き、もう一度押すか別の所を押すと閉じる ----
+function fujiPlaceTip(td,tip){  // 画面の外へ切れない位置に置く（表の横スクロール枠にも切られない fixed）
+  const r=td.getBoundingClientRect(), w=document.documentElement.clientWidth||0, h=window.innerHeight||0;
+  if(r.bottom<0||r.top>h){tip.remove();return;}
+  const below=r.bottom+2, tall=tip.offsetHeight||0;
+  tip.style.left=Math.max(4,Math.min(r.left,w-(tip.offsetWidth||0)-4))+'px';
+  tip.style.top=(below+tall<=h-4?below:Math.max(4,r.top-tall-2))+'px';
+}
+function fujiClick(e){
+  const td=e.target&&e.target.closest?e.target.closest('td[data-k=fuji]'):null;
+  const was=td&&td.querySelector('.fujitip');
+  document.querySelectorAll('.fujitip').forEach(x=>x.remove());
+  if(!td)return false;
+  closePopup(); const ap=document.getElementById('areaPop'); if(ap)ap.style.display='none';
+  if(!was){
+    const tip=document.createElement('div'); tip.className='tip fujitip'; tip.textContent=td.getAttribute('title');
+    td.appendChild(tip); fujiPlaceTip(td,tip);
+  }
+  return true;
+}
+function fujiFollow(){const tip=document.querySelector('.fujitip'); if(tip)fujiPlaceTip(tip.parentNode,tip);}
+window.addEventListener('scroll',fujiFollow,true);
+window.addEventListener('resize',fujiFollow);
+// ---- 絞り込み（設計§4の表） ----
+function fujiPasses(cf,d){
+  const unk=cf.unk!==false, v=fujiValue(d);
+  if(v==null)return unk;
+  if(d.fuji_st==='part'&&unk)return true;
+  return (cf.min==null||v>=cf.min)&&(cf.max==null||v<=cf.max);
+}
+function fujiUnkBox(cf){
+  return "<div class=pr style='white-space:normal;max-width:200px'><label><input type=checkbox id=fujiUnk"
+    +(cf.unk===false?'':' checked')+"> 評価できていない所がある物件も出す</label><span class=muted>下限・上限は最大の数字で比べます</span></div>";
+}
+function fujiApply(min,max){  // 上下限が両方空でも、オフなら「不明を消す」条件として残す
+  const unk=document.getElementById('fujiUnk').checked;
+  if(min==null&&max==null&&unk)delete S.cf.fuji; else S.cf.fuji={t:'range',min:min,max:max,unk:unk};
+}
+function fujiLegend(){
+  return "<span class=lgline>富士山: 地形だけで見た見え度合い0〜100（大きいほどよく見える。色は一番大きい数字。不明は評価できていない。見方は↑参考情報）</span>";
+}
+"""

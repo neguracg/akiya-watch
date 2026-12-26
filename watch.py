@@ -4054,7 +4054,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
         })
     disappeared_json = json.dumps(disappeared_data, ensure_ascii=False).replace("</", "<\\/")
 
-    css = _REPORT_CSS + carryover.CSS + villaview.CSS
+    css = _REPORT_CSS + carryover.CSS + villaview.CSS + fujiview.CSS
 
     # 日付ドロップダウン（過去14日）
     opts = []
@@ -4234,7 +4234,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
     H.append("const CONFIG=" + config_js + ";")
     H.append("const SUMMARY=" + summary_json + ";")
     H.append("const DISAPPEARED=" + disappeared_json + ";")
-    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + listrows.JS + tabstate.JS + syncstate.JS + villaview.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
+    H.append(ROOMS_JS + ROWMARK_JS + carryover.JS + listrows.JS + tabstate.JS + syncstate.JS + villaview.JS + fujiview.JS + _FILTER_JS)  # ROWMARK_JS=行の赤枠マーク(rowmark.py所有)。ROOMS_JS=賃貸の部屋数絞り込み(madori.py所有)。carryover.JS=前回分の表示。const/letを使うため必ず_FILTER_JSより前（末尾の初回render()が先に走る＝TDZ）
     H.append("</script>")
     H.append("</body></html>")
     return "\n".join(H)
@@ -4599,7 +4599,7 @@ function esc(s){s=(s==null?'':String(s));return s.replace(/[&<>"]/g,c=>({'&':'&a
 function numOrNull(v){v=(''+(v==null?'':v)).trim();return v===''?null:parseFloat(v);}
 function hPrice(v){if(v==null)return'';if(v<=300)return'background:#1a7d36;color:#fff';if(v<=600)return'background:#66bb6a';if(v<=1000)return'background:#ffe082';if(v<=2000)return'background:#ffb74d';return'background:#ef9a9a';}
 function hArea(v){if(v==null)return'';if(v>=990)return'background:#1a7d36;color:#fff';if(v>=660)return'background:#66bb6a';if(v>=495)return'background:#ffe082';if(v>=330)return'background:#ffb74d';return'background:#ef9a9a';}
-function hTsubo(v){if(v==null)return'';if(v<=2)return'background:#1a7d36;color:#fff';if(v<=5)return'background:#66bb6a';if(v<=10)return'background:#ffe082';if(v<=20)return'background:#ffb74d';return'background:#ef9a9a';} /* 富士山:高いほど濃い緑(fujimap連携B) */ function hFuji(v){if(v==null)return'';if(v>=80)return'background:#1a7d36;color:#fff';if(v>=60)return'background:#66bb6a';if(v>=40)return'background:#ffe082';if(v>=20)return'background:#ffb74d';return'background:#ef9a9a';}
+function hTsubo(v){if(v==null)return'';if(v<=2)return'background:#1a7d36;color:#fff';if(v<=5)return'background:#66bb6a';if(v<=10)return'background:#ffe082';if(v<=20)return'background:#ffb74d';return'background:#ef9a9a';}
 const HEAT_RENT=[10,13,16,20],HEAT_AREA_RENT=[130,110,90,75]; // 賃貸専用ヒートマップの閾値(広い家探し帯。表示色でありフィルタ定義ではない)。家賃=万円/月・面積=建物専有㎡で売買と尺度が違う。凡例(legendRow)も同じ配列から作る
 function hRent(v){if(v==null)return'';const t=HEAT_RENT;if(v<=t[0])return'background:#1a7d36;color:#fff';if(v<=t[1])return'background:#66bb6a';if(v<=t[2])return'background:#ffe082';if(v<=t[3])return'background:#ffb74d';return'background:#ef9a9a';}
 function hAreaRent(v){if(v==null)return'';const t=HEAT_AREA_RENT;if(v>=t[0])return'background:#1a7d36;color:#fff';if(v>=t[1])return'background:#66bb6a';if(v>=t[2])return'background:#ffe082';if(v>=t[3])return'background:#ffb74d';return'background:#ef9a9a';}
@@ -4687,7 +4687,7 @@ function passFilters(d){
   }
   if(excludedByArea(d))return false;  // 除外エリアの照合(tabstate.py)
   for(const k in S.cf){const cf=S.cf[k],v=filterValue(k,d);
-    if(cf.t==='range'){if(v==null)return false;if(cf.min!=null&&v<cf.min)return false;if(cf.max!=null&&v>cf.max)return false;}
+    if(k==='fuji'){if(!fujiPasses(cf,d))return false;}else if(cf.t==='range'){if(v==null)return false;if(cf.min!=null&&v<cf.min)return false;if(cf.max!=null&&v>cf.max)return false;}
     else if(cf.t==='check'){if(cf.set&&!cf.set.includes(String(v==null?'—':v)))return false;}
   }
   const pmax=S.tab==='sarachi'?S.priceMaxSarachi:(S.tab==='camp'?S.priceMaxCamp:(S.tab==='rent'?S.priceMaxRent:S.priceMaxIe));
@@ -4728,7 +4728,7 @@ function cellHtmlInner(k,d,g){
     }
     case 'tsubo':
       return "<td style='"+hTsubo(d.tsubo)+"'>"+(d.tsubo==null?'—':d.tsubo)+"</td>";
-    case 'fuji':return d.fuji==null?"<td style='"+hFuji(d.fuji)+"'>—</td>":"<td style='"+hFuji(d.fuji)+"' title='"+esc("大字:"+(d.fuji_oaza||'')+" 最小/中央/最大="+d.fuji_lo+"/"+d.fuji_med+"/"+d.fuji_max+"（200mメッシュ"+(d.fuji_n||0)+"個）")+"'>"+(d.fuji_max===0?'0':(d.fuji-d.fuji_lo<=5?String(d.fuji_med):(d.fuji_lo+'〜'+d.fuji)))+"</td>";case 'shubetsu':
+    case 'fuji':return fujiCell(d);case 'shubetsu':
       return "<td title='"+esc(d.shubetsu_reason)+"'>"+esc(d.shubetsu)+"</td>";
     case 'rb':{
       const rbTitle=d.rbreason+(d.setsudo?(' / 接道:'+d.setsudo):'');
@@ -4819,14 +4819,14 @@ function legendRow(ncol,tab){
   return "<tfoot><tr class=legendrow><td colspan="+ncol+">"
     +"<span class=lgline>価格(安いほど濃い緑):<b style='background:#1a7d36;color:#fff'>≤300</b><b style='background:#66bb6a'>≤600</b><b style='background:#ffe082'>≤1000</b><b style='background:#ffb74d'>≤2000</b><b style='background:#ef9a9a'>&gt;2000</b> 万円</span>"
     +"<span class=lgline>面積(広いほど濃い緑):<b style='background:#1a7d36;color:#fff'>≥990</b><b style='background:#66bb6a'>≥660</b><b style='background:#ffe082'>≥495</b><b style='background:#ffb74d'>≥330</b> ㎡</span>"
-    +"<span class=lgline>坪単価(安いほど濃い緑):<b style='background:#1a7d36;color:#fff'>≤2</b><b style='background:#66bb6a'>≤5</b><b style='background:#ffe082'>≤10</b><b style='background:#ffb74d'>≤20</b><b style='background:#ef9a9a'>&gt;20</b> 万円/坪</span>"+(tab==='camp'?"<span class=lgline>富士山: 大字ごとの可視度0〜100（数字2つはレンジ・地形のみの機械判定。見方は↑参考情報）</span>":"")
+    +"<span class=lgline>坪単価(安いほど濃い緑):<b style='background:#1a7d36;color:#fff'>≤2</b><b style='background:#66bb6a'>≤5</b><b style='background:#ffe082'>≤10</b><b style='background:#ffb74d'>≤20</b><b style='background:#ef9a9a'>&gt;20</b> 万円/坪</span>"+(tab==='camp'?fujiLegend():"")
     +"<span class=lgline>検出日(新しいほど濃い緑):<b style='background:#1a7d36;color:#fff'>1週間以内</b><b style='background:#66bb6a'>2週間以内</b><b style='background:#ffe082'>3週間以内</b><b style='background:#ffb74d'>4週間以内</b><b>それ以前</b></span>"
     +"<span class=lgline>参考情報: <span class=bi>緑=好材料</span> <span class=bc>赤=注意点</span> <span class=bz>属人性</span></span>"
     +"</td></tr></tfoot>";
 }
 function sortGroups(list){
   if(S.sort.k){const k=S.sort.k,dir=S.sort.d;
-    list.sort((A,B)=>{let av=A.rep[k],bv=B.rep[k];if(av==null&&bv==null)return 0;if(av==null)return 1;if(bv==null)return -1;
+    list.sort((A,B)=>{let av=k==='fuji'?fujiValue(A.rep):A.rep[k],bv=k==='fuji'?fujiValue(B.rep):B.rep[k];if(av==null&&bv==null)return 0;if(av==null)return 1;if(bv==null)return -1;
       if(typeof av==='number'&&typeof bv==='number')return(av-bv)*dir;return String(av).localeCompare(String(bv),'ja')*dir;});
   } else list.sort((A,B)=>(((A.rep.price==null)?1e12:A.rep.price)-((B.rep.price==null)?1e12:B.rep.price)));
   return list;
@@ -5028,7 +5028,7 @@ function openPopup(k,anchorEl){
   if(col.f==='range'){const cf=S.cf[k]||{};
     h+="<div class=pr>下限 <input id=fmin type=number style='width:80px' value='"+(cf.min==null?'':cf.min)+"'></div>";
     h+="<div class=pr>上限 <input id=fmax type=number style='width:80px' value='"+(cf.max==null?'':cf.max)+"'></div>";
-    h+="<div class='pr muted' style='white-space:normal;max-width:180px'>※その場の範囲絞り込み。価格・面積パネルフィルタとは別に効きます。</div>";
+    h+="<div class='pr muted' style='white-space:normal;max-width:180px'>※その場の範囲絞り込み。価格・面積パネルフィルタとは別に効きます。</div>"+(k==='fuji'?fujiUnkBox(cf):'');
   } else if(col.f==='check'){const cf=S.cf[k]; const set=(cf&&cf.set)?cf.set:col.opts.slice();
     h+=col.opts.map(o=>"<label><input type=checkbox class=fchk value='"+esc(o)+"' "+(set.includes(o)?'checked':'')+"> "+esc(o)+"</label>").join('');
   }
@@ -5053,7 +5053,7 @@ document.getElementById('popup').addEventListener('click',e=>{
   else if(act==='sd')S.sort={k:k,d:-1};
   else if(act==='apply'){
     if(f==='range'){const mn=numOrNull(document.getElementById('fmin').value),mx=numOrNull(document.getElementById('fmax').value);
-      if(mn==null&&mx==null)delete S.cf[k]; else S.cf[k]={t:'range',min:mn,max:mx};}
+      if(k==='fuji')fujiApply(mn,mx); else if(mn==null&&mx==null)delete S.cf[k]; else S.cf[k]={t:'range',min:mn,max:mx};}
     else if(f==='check'){const set=[...document.querySelectorAll('#popup .fchk:checked')].map(c=>c.value);
       const all=currentCols().find(c=>c.k===k).opts; if(set.length===all.length)delete S.cf[k]; else S.cf[k]={t:'check',set:set};}
     closePopup();
@@ -5129,7 +5129,7 @@ if(window.ResizeObserver){
     const chk=e.target.closest('.areachk'); if(chk){const a=curExareas().find(a=>a.name===chk.dataset.name);if(a){a.on=chk.checked;saveAreas();render();}}});
 
   document.addEventListener('click',e=>{
-    if(markClick(e)||villaClick(e))return;  // ★・非表示・戻す(listrows.py)・別荘地の目印(villaview.py)
+    if(fujiClick(e)||markClick(e)||villaClick(e))return;  // 富士山の説明(fujiview.py)・★・非表示・戻す(listrows.py)・別荘地の目印(villaview.py)
     const th=e.target.closest('th.col'); if(th){e.stopPropagation();openPopup(th.dataset.k,th);return;}
     const chip=e.target.closest('.colchip'); if(chip){e.stopPropagation();openPopup(chip.dataset.k,chip);return;}
     const sec=e.target.closest('h2.sec'); if(sec){const t=document.getElementById(sec.dataset.target);sec.classList.toggle('open');t.classList.toggle('open');return;}

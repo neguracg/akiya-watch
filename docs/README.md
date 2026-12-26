@@ -41,5 +41,5 @@ IT初心者向けの配布用マニュアルは `docs/manual/物件さがしツ�
 | 監視サイトの稼働状況 | `SOURCES.md`（自動生成） |
 | 初期の要件定義（2026-06・経緯として保存） | `docs/requirements.md`（封印済み） |
 | ★/非表示の同期API | `state-api/README.md` |
-| 富士山可視度データ（fujimap連携）の出所・更新手順 | `data/fujimap/README.md` |
-| 富士山の見え度合い（0〜100）の説明・読み方の正本 | fujimap `docs/score.html`（一覧側は要約のみ＝`fujiview.help_html()`） |
+| 富士山の点数の表の作り方・出典（大字名の一覧 `oaza_scores.json` は `data/fujimap/README.md`） | `fuji_table/README.md` |
+| 富士山の見え度合い（0〜100）の説明・読み方の正本 | 一覧の説明欄（`fujiview.help_html()`。要件は `docs/SPEC.md` §14） |
