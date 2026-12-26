@@ -3993,7 +3993,7 @@ def build_html_report(results: list, filters: dict, disappeared: list, dry_run: 
                 "loc": p["location"] or p["text"],
                 "price": p["price_man"],
                 "area": p["area_sqm"],
-                "tsubo": p.get("tsubo_man"), **fujiview.embed_fields(p["location"] or p["text"], p.get("machi", "")),  # 富士山可視度(fujimap連携B。fujiview.py単独所有)
+                "tsubo": p.get("tsubo_man"), **fujiview.embed_fields(p["location"] or p["text"], p.get("machi", ""), p.get("area_sqm")),  # 富士山可視度(fujimap連携B。fujiview.py単独所有)
                 "chimoku": p.get("chimoku", "—"),
                 "toshi": p.get("toshikeikaku", "—"),
                 "setsudo": p.get("setsudo"),
@@ -4827,7 +4827,7 @@ function legendRow(ncol,tab){
 function sortGroups(list){
   if(S.sort.k){const k=S.sort.k,dir=S.sort.d;
     list.sort((A,B)=>{let av=k==='fuji'?fujiValue(A.rep):A.rep[k],bv=k==='fuji'?fujiValue(B.rep):B.rep[k];if(av==null&&bv==null)return 0;if(av==null)return 1;if(bv==null)return -1;
-      if(typeof av==='number'&&typeof bv==='number')return(av-bv)*dir;return String(av).localeCompare(String(bv),'ja')*dir;});
+      if(typeof av==='number'&&typeof bv==='number')return(av-bv)*dir||(k==='fuji'?fujiTie(B.rep)-fujiTie(A.rep):0);return String(av).localeCompare(String(bv),'ja')*dir;});
   } else list.sort((A,B)=>(((A.rep.price==null)?1e12:A.rep.price)-((B.rep.price==null)?1e12:B.rep.price)));
   return list;
 }
@@ -5194,7 +5194,7 @@ def write_csv_report(path: Path, results: list, villa_dic=None) -> None:
         w = csv.writer(f)
         w.writerow(["サイト", "市町", "種別", "種別根拠", "所在地", "価格(万円)", "土地面積(㎡)",
                     "坪単価(万円/坪)", "種別上限(万円)", "地目", "都市計画", "接道",
-                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(最小〜最大)", "富士山可視度(最大)", "取得日", "別荘地", "富士山可視度(中央)", "富士山の範囲の細かさ", "富士山の評価の状態"])
+                    "建築可否", "建築可否理由", "属人性", "検出日", "フラグ", "詳細URL", "判定", "富士山可視度(最小〜最大)", "富士山可視度(最大)", "取得日", "別荘地", "富士山可視度(中央)", "富士山の範囲の細かさ", "富士山の評価の状態", "富士山の推定の範囲"])
         for r in results:
             for p in r["props"]:
                 w.writerow([
@@ -5216,8 +5216,8 @@ def write_csv_report(path: Path, results: list, villa_dic=None) -> None:
                     p.get("first_seen") or "",
                     _flag_text(p),
                     p["url"],
-                    p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", "")), p.get("as_of") or p.get("last_seen") or "",  # 富士山可視度2列(fujimap連携B)と取得日
-                    villaview.csv_value(villa_dic, p), *fujiview.csv_extra(p["location"] or p["text"], p.get("machi", "")),
+                    p["verdict"], *fujiview.csv_fields(p["location"] or p["text"], p.get("machi", ""), p.get("area_sqm")), p.get("as_of") or p.get("last_seen") or "",  # 富士山可視度2列(fujimap連携B)と取得日
+                    villaview.csv_value(villa_dic, p), *fujiview.csv_extra(p["location"] or p["text"], p.get("machi", ""), p.get("area_sqm")), fujiview.csv_lot(p["location"] or p["text"], p.get("machi", ""), p.get("area_sqm")),
                 ])
 
 

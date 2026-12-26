@@ -1,9 +1,9 @@
-"""富士山可視度: 表の読込・状態・画面とCSVの文字。所在地→範囲の規則は fujiplace.py。
+"""富士山可視度: 表の読込・状態・画面とCSVの文字。所在地→範囲の規則は fujiplace.py、番地・丁目の推定は fujilot.py。
 
 # @owns 富士山可視度の表（fuji_scores.json）の読込、状態の決定、画面とCSVへ渡す項目と文字
 # @owns 大字名の一覧（fujimap oaza_scores.json）の読込と大字の一致（load_table・oaza_hit）
 
-契約の正本: docs/tasks/20261226_fuji_contract.md の V・S。要件は docs/SPEC.md §14。
+契約の正本: docs/tasks/20261226_fuji_contract.md の V・S と、20261227_fuji_f5_contract.md の V(推定)。要件は docs/SPEC.md §14。
 
 表は2つある。点数の表 data/fujimap/fuji_scores.json（fuji_table/ が作る。画面とCSVの値）と、
 旧い表 data/fujimap/oaza_scores.json（今は大字名の辞書。地区の目印・別荘地の判定・tools/net_gain.py が使う）。
@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
+import fujilot
 import fujiplace
 
 DEFAULT_TABLE_PATH = Path(__file__).resolve().parent / "data" / "fujimap" / "oaza_scores.json"
@@ -173,7 +174,8 @@ def state_of(n, na, mx) -> str:
 def _none_fields(why: str) -> dict:
     return {"fuji": None, "fuji_max": None, "fuji_lo": None, "fuji_med": None, "fuji_n": None,
             "fuji_na": None, "fuji_n60": None, "fuji_nt": None, "fuji_g": None, "fuji_oaza": None,
-            "fuji_lv": "", "fuji_st": "none", "fuji_why": why}
+            "fuji_lv": "", "fuji_st": "none", "fuji_why": why,
+            "fuji_p_lo": None, "fuji_p_hi": None, "fuji_p_by": None}
 
 
 def _place_fields(place) -> dict:
@@ -190,14 +192,42 @@ def _place_fields(place) -> dict:
     return fields
 
 
-def embed_fields(location: str, machi: str) -> dict:
-    """画面の DATA へ埋め込む13項目。例外は外へ出さず、その物件だけ不明にする。"""
+def _add_estimate(fields: dict, location, machi, place, area, index) -> None:
+    """番地・丁目の推定を横に添える(F5 の V9・V10)。広い範囲の状態が不明なら添えない。
+
+    推定の例外は、推定が消えるだけ(V16)。
+    """
+    if fields["fuji_st"] == "none":
+        return
+    try:
+        got = fujilot.estimate(location, machi, place, area, index, fujilot.load_lots())
+        if got is None:
+            return
+        added = {"fuji_p_lo": got.lo, "fuji_p_hi": got.hi, "fuji_p_by": got.by}
+        if fields["fuji_st"] == "zero" and got.hi > 0:   # 「見えない」と「見える」を並べない
+            added.update(fuji_st="ok", fuji_lo=0, fuji_max=got.hi, fuji_med=None, fuji_n60=None, fuji_nt=None)
+        added["fuji"] = max(added.get("fuji_max", fields["fuji_max"]), got.hi)
+    except Exception as e:  # noqa: BLE001 推定の失敗を、広い範囲の値と巡回へ波及させない
+        _notice(f"番地・丁目の推定を出せない掲載があります（{type(e).__name__}: {str(e)[:80]}）。その掲載は推定なしにします")
+        return
+    fields.update(added)
+
+
+def embed_fields(location: str, machi: str, area=None) -> dict:
+    """画面の DATA へ埋め込む16項目。area(土地面積㎡)が無ければ番地の推定は付かない。
+
+    例外は外へ出さず、その物件だけ不明にする。
+    """
     try:
         scores = load_scores()
         if scores.error:
             return _none_fields(UNREADABLE)
         place = fujiplace.choose(scores.index, location, machi)
-        return _none_fields(place.why) if place.why else _place_fields(place)
+        if place.why:
+            return _none_fields(place.why)
+        fields = _place_fields(place)
+        _add_estimate(fields, location, machi, place, area, scores.index)
+        return fields
     except Exception as e:  # noqa: BLE001 1件の照合の失敗で巡回・ページ・CSVを止めない（V4）
         _notice(f"富士山の可視度を出せない掲載があります（{type(e).__name__}: {str(e)[:80]}）。その掲載だけ「不明」にします")
         return _none_fields(UNREADABLE)
@@ -215,17 +245,27 @@ def label(fields: dict) -> str:
     return text + "＋" if state == "part" else text
 
 
-def csv_fields(location: str, machi: str):
-    """CSVの (表示, 最大) の2列。"""
-    fields = embed_fields(location, machi)
+def csv_fields(location: str, machi: str, area=None):
+    """CSVの (表示, 最大) の2列。最大は広い範囲(1段目)の最大。"""
+    fields = embed_fields(location, machi, area)
     return label(fields), "" if fields["fuji_max"] is None else fields["fuji_max"]
 
 
-def csv_extra(location: str, machi: str):
-    """CSVの右端の (中央, 細かさ, 状態) の3列。"""
-    fields = embed_fields(location, machi)
+def csv_extra(location: str, machi: str, area=None):
+    """CSVの (中央, 細かさ, 状態) の3列。"""
+    fields = embed_fields(location, machi, area)
     state = {"ok": "評価済み", "zero": "評価済み", "part": "一部未評価"}.get(fields["fuji_st"], "不明")
     return "" if fields["fuji_med"] is None else fields["fuji_med"], fields["fuji_lv"], state
+
+
+def csv_lot(location: str, machi: str, area=None) -> str:
+    """CSVの右端の「推定の範囲」の列。推定が無ければ空。JS の fujiPart と同じ規則。"""
+    fields = embed_fields(location, machi, area)
+    by, lo, hi = fields["fuji_p_by"], fields["fuji_p_lo"], fields["fuji_p_hi"]
+    if not by:
+        return ""
+    span = str(hi) if lo == hi else f"{lo}〜{hi}"
+    return f"{by}なら {span}" if by.endswith("丁目") else f"番地の周り{by} {span}"
 
 
 # ---------------------------------------------------------------- 説明欄（V7）
@@ -253,6 +293,13 @@ def help_html() -> str:
         error = UNREADABLE
     failed = ("<div class='note'><b>今回は評価できていません</b>（評価のデータを読めないため、"
               "富士山の欄は全部「不明」です。ほかの欄はいつもどおりです）</div>") if error else ""
+    try:
+        lots_error = fujilot.load_lots().error
+    except Exception as e:  # noqa: BLE001 推定の失敗でページを止めない(F5 の V16)
+        _notice(f"番地の表を読めません（{type(e).__name__}）")
+        lots_error = UNREADABLE
+    lots_failed = ("<div class='note'><b>番地・丁目の推定は今回出していません</b>"
+                   "（推定のデータを読めないため。広い範囲の数字はいつもどおりです）</div>") if lots_error else ""
     return (
         "<details class='refbox cond fujihelp'>"
         "<summary>富士山の見え度合いとは（0〜100）</summary>"
@@ -270,6 +317,14 @@ def help_html() -> str:
         "<div class='note'>地形だけの判定で、木・建物・天気は見ていません。最後は現地で確かめてください。"
         "近くの小さな起伏で数字が変わるので、細かい点差に意味はありません。</div>"
         "<div class='note'>出典: 国土地理院 標高タイル／e-Stat 国勢調査2020 小地域境界 を加工して作成。</div>"
+        "<div><b>番地・丁目の推定</b>: 欄の「番地の周り…（推定）」は、公開資料の番地の目安の点の周り（半径50・100・200m）の数字、"
+        "「1丁目なら…（推定）」は所在地の数字を丁目の略と読んだ場合の数字です。どちらも目安で、敷地の位置ではなく、"
+        "外れる事があります。</div>"
+        "<div>推定で並べ替えと絞り込みを狭める事はしません（並べ替えと下限は広い範囲と推定の大きい方、"
+        "上限は広い範囲の最大で比べます）。敷地の位置が確実に特定できた物件はありません。</div>"
+        "<div class='note'>推定の出典: デジタル庁 アドレス・ベース・レジストリ（地番マスター・地番マスター位置参照拡張）／"
+        "法務省 登記所備付地図データ／国土交通省 街区レベル位置参照情報 を加工して作成。</div>"
+        + lots_failed +
         f"<div class='note'>地図と考え方の説明は、前の計算方法のものです: {links}</div>"
         "</details>"
     )
@@ -304,12 +359,20 @@ function fujiLabel(d){
   const s=d.fuji_lo===d.fuji_max?String(d.fuji_max):d.fuji_lo+'〜'+d.fuji_max;
   return d.fuji_st==='part'?s+'＋':s;
 }
+// 番地・丁目の推定(fujilot.py)。fuji_p_by の無い保存は、推定が無い物として出す
+function fujiSpan(lo,hi){return lo===hi?String(hi):lo+'〜'+hi;}
+function fujiPart(d){
+  if(!d.fuji_p_by)return'';
+  const by=d.fuji_p_by.endsWith('丁目')?d.fuji_p_by+'なら ':'番地の周り ';
+  return by+fujiSpan(d.fuji_p_lo,d.fuji_p_hi)+'（推定）';
+}
 function fujiSub(d){
   if(!d.fuji_st)return'旧い計算';
   if(d.fuji_st==='none')return d.fuji_why||'';
-  if(d.fuji_st==='zero')return'見えない（推定）・'+d.fuji_lv;
-  const head=d.fuji_st==='part'?'一部未評価・':(d.fuji_med!=null?'中央'+d.fuji_med+'・':'');
-  return head+d.fuji_lv+(d.fuji_nt===0?'・山頂は隠れる':'');
+  const part=fujiPart(d), est=part?part+'・':'';
+  if(d.fuji_st==='zero')return est+'見えない（推定）・'+d.fuji_lv;
+  const head=d.fuji_st==='part'?'一部未評価・':(!part&&d.fuji_med!=null?'中央'+d.fuji_med+'・':'');
+  return est+head+d.fuji_lv+(d.fuji_nt===0?'・山頂は隠れる':'');
 }
 function fujiShare(k,n){  // 1点でもあれば0%と書かず、全部でなければ100%と書かない
   if(k===0)return'0%'; if(k===n)return'100%';
@@ -328,9 +391,22 @@ function fujiTip(d){
     else if(na>0)out.push('評価できなかった点: '+na);
   } else {
     out.push('最小'+d.fuji_lo+(d.fuji_med!=null?'・中央'+d.fuji_med:'')+'・最大'+d.fuji_max);
-    out.push('60点以上の点: '+fujiShare(d.fuji_n60,n));
-    out.push('山頂部が見える点: '+fujiShare(d.fuji_nt,n));
+    if(d.fuji_n60!=null)out.push('60点以上の点: '+fujiShare(d.fuji_n60,n));
+    else if(d.fuji_p_by)out.push('範囲全体の点では見えない計算で、最大は下の推定の数字です');
+    if(d.fuji_nt!=null)out.push('山頂部が見える点: '+fujiShare(d.fuji_nt,n));
     out.push('評価した点: '+n+'／評価できなかった点: '+na);
+  }
+  if(d.fuji_p_by){
+    const span=fujiSpan(d.fuji_p_lo,d.fuji_p_hi);
+    if(d.fuji_p_by.endsWith('丁目')){
+      out.push(d.fuji_p_by+'なら '+span+'（推定）: 所在地の数字を丁目の略と読んだ推定です');
+      out.push('番地かもしれないので、目安です');
+    } else {
+      out.push('番地の周り（半径'+d.fuji_p_by+'）の推定: '+span);
+      out.push('公開資料の目安の点の周りで、敷地の形や正確な位置ではありません');
+      out.push('番地の誤りや資料のずれで外れる事があります');
+    }
+    out.push('並べ替えと絞り込みは広い方の数字で効きます（上限の絞り込みは範囲全体の最大）');
   }
   return out.join('。\n')+'。';
 }
@@ -338,7 +414,8 @@ function fujiTip(d){
 const FUJI_BREAK_RE=/(〜|一部|見えない|山頂は|大字(?=（束)|評価(?=でき|デー)|できた|データを|対象の|市町で(?=ない)|市町が|決まら|場所が)/g;
 function fujiWrap(s){return esc(s).replace(FUJI_BREAK_RE,'$1<wbr>').replace(/・/g,'<wbr>・').replace(/\d+＋/,'<span class=fujin>$&</span>');}
 function fujiCell(d){
-  return "<td style='"+hFuji(fujiValue(d),d.fuji_lv)+"' title=\""+esc(fujiTip(d))+"\"><div class=fujiv>"+fujiWrap(fujiLabel(d))
+  const color=fujiValue(d)==null?null:d.fuji_max;   // 色は1段目の最大。推定では変えない
+  return "<td style='"+hFuji(color,d.fuji_lv)+"' title=\""+esc(fujiTip(d))+"\"><div class=fujiv>"+fujiWrap(fujiLabel(d))
     +"</div><div class=fujis>"+fujiWrap(fujiSub(d))+"</div></td>";
 }
 // ---- 説明の開閉。欄を押すとその欄の中に開き、もう一度押すか別の所を押すと閉じる ----
@@ -364,16 +441,18 @@ function fujiClick(e){
 function fujiFollow(){const tip=document.querySelector('.fujitip'); if(tip)fujiPlaceTip(tip.parentNode,tip);}
 window.addEventListener('scroll',fujiFollow,true);
 window.addEventListener('resize',fujiFollow);
-// ---- 絞り込み（設計§4の表） ----
+// 並べ替えで fuji が同じ行どうしの順(推定の最大。無ければ1段目の最大。昇順・降順とも高い順)
+function fujiTie(d){return d.fuji_p_hi!=null?d.fuji_p_hi:d.fuji_max;}
+// ---- 絞り込み（設計§4の表）。下限は fuji、上限は1段目の最大で比べる(推定だけを理由に行が落ちない) ----
 function fujiPasses(cf,d){
   const unk=cf.unk!==false, v=fujiValue(d);
   if(v==null)return unk;
   if(d.fuji_st==='part'&&unk)return true;
-  return (cf.min==null||v>=cf.min)&&(cf.max==null||v<=cf.max);
+  return (cf.min==null||v>=cf.min)&&(cf.max==null||d.fuji_max<=cf.max);
 }
 function fujiUnkBox(cf){
   return "<div class=pr style='white-space:normal;max-width:200px'><label><input type=checkbox id=fujiUnk"
-    +(cf.unk===false?'':' checked')+"> 評価できていない所がある物件も出す</label><span class=muted>下限・上限は最大の数字で比べます</span></div>";
+    +(cf.unk===false?'':' checked')+"> 評価できていない所がある物件も出す</label><span class=muted>下限・上限は最大の数字で比べます（下限は番地・丁目の推定も含めた大きい方）</span></div>";
 }
 function fujiApply(min,max){  // 上下限が両方空でも、オフなら「不明を消す」条件として残す
   const unk=document.getElementById('fujiUnk').checked;
