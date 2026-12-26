@@ -63,7 +63,7 @@ python -m fuji_table.lots --fujimap C:\Claude\31_fujimap --parcels <番地の資
 - 2026-12-27 の試し（函南町・並列2・標高の1枚は作成済み）: 番地 64,848・載せる番地 40,179・点 121,138・214秒・167KB。作業メモリの山は親 168MB、子 約100MB。
 
 ## 試験
-自己試験（契約 T-ル・T-ワ・T-カ の確かめ。独立試験とは別）は `python -m pytest fuji_table/test_own.py`。
+自己試験（契約 T-ル・T-ワ・T-カ の確かめ。独立試験とは別）は `python -m pytest fuji_table/test_own.py`。番地の周りの表（F5）の自己試験は `fuji_table/test_own_lots.py`。
 リポジトリの根で `python -m pytest fuji_table/tests -m "not realdem"` と `python -m pytest fuji_table/tests -m realdem`（実物の標高が要る）。
 
 ## 出典
