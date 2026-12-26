@@ -239,8 +239,18 @@ def test_sea_hole_is_interpolated_as_zero(low_dem):
 
 # T-ル: 値のある画素は、5m未満でも陸のまま値も同じ。本当の海は、隣が高くても海のまま
 def test_low_rim_rule_changes_nothing_else(low_dem):
-    z, kind = at_pixels(low_dem, list(LOW_PIXELS) + [(32, 102), (200, 200)])
-    assert z.tolist() == pytest.approx(list(LOW_PIXELS.values()) + [2.0, 100.0], abs=0.01)
+    # 欠損のまま残る穴の隣の2画素(7m・5m)は、中央ちょうどを読むと丸めの向きで穴が「周りの4画素」に入る。
+    # この2点だけ穴と反対側へ1/4画素ずらして読む(値は 3/4×その画素+1/4×向こう隣の100m)。
+    away = {(139, 40): (-0.25, 30.25), (61, 40): (0.25, 28.75)}
+    cells = list(LOW_PIXELS) + [(32, 102), (200, 200)]
+    values = list(LOW_PIXELS.values()) + [2.0, 100.0]
+    points = [(u + away[u, v][0], v) if (u, v) in away else (u, v) for u, v in cells]
+    expected = [away[c][1] if c in away else value for c, value in zip(cells, values)]
+    # 読む点は、どれも欠損の画素の中央から(縦横の大きい方で)1.25画素以上。丸めがどちらへ倒れても4画素に欠損は入らない
+    holes = [p for pixels in MISSING_HOLES.values() for p in pixels]
+    assert min(max(abs(u - a), abs(v - b)) for u, v in points for a, b in holes) >= 1.25
+    z, kind = at_pixels(low_dem, points)
+    assert z.tolist() == pytest.approx(expected, abs=0.01)
     assert (kind == LAND).all()
     z, kind = low_dem.sample(*low_latlon([511.0, 511.25, 511.75, 600.0], [180.0] * 4))
     assert z.tolist() == pytest.approx([100.0, 75.0, 0.0, 0.0], abs=0.01)

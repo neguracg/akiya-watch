@@ -247,7 +247,7 @@ def test_tip_opens_and_closes(main_report):
                    ("hit", "main", a), ("hit", "main", b), ("outside",), ("hit", "new", a))
     assert [_open(p, urls, "a95") for p in pages[:8]] == [0, 1, 0, 1, 0, 1, 0, 0]
     assert [_open(p, urls, "a60") for p in pages[:8]] == [0, 0, 0, 0, 0, 0, 1, 0]
-    assert _open(pages[9], urls, "a95", "new") == 1
+    assert _open(pages[8], urls, "a95", "new") == 1             # 手は8つ。browse は開いた直後＋1手ごとに1頁
     shown = _plain(pages[1].cell(a)["tips"][0])
     assert shown in [_plain(t) for t in pages[0].cell(a)["titles"]], "title が説明と同じ文でない"
 
