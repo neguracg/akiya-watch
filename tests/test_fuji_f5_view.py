@@ -20,6 +20,7 @@ from carryover_harness import World, item, ok, site
 from fuji_f5_cases import install, lot_cities
 from fuji_harness import BUNDLE, CITY, KEYS16, OOAZA, PKEYS, notices, reset
 from fuji_lot_harness import city_file, lot_notices
+from screen_harness import ScreenWorld, land, rent
 
 ROOT = Path(__file__).resolve().parent.parent
 NO_LOTS_LINE = "番地・丁目の推定は今回出していません"
@@ -399,3 +400,25 @@ def test_run_with_failing_estimate_is_as_without(runs, tmp_path):
     without = runs["without"]
     for key in ("rc", "data", "header", "csv", "saved", "sources"):
         assert found[key] == without[key], key
+
+
+# ---------------------------------------------------------------- V8・裁定 V-ホ: 賃貸の面積は土地の面積でないので、番地の推定を付けない
+def test_run_gives_rent_listings_no_lot_estimate(tmp_path):
+    """同じ番地・同じ面積の更地・キャンプ場土地には付く。賃貸にも丁目の略の推定は付く。"""
+    with pytest.MonkeyPatch.context() as mp:
+        install(mp, tmp_path)
+        crawl = ScreenWorld(tmp_path, mp, [site("s_c", "丙社", tab="camp"), site("s_a", "甲社"),
+                                           site("s_r", "丁社", tab="rent", path="chintai")])
+        result = crawl.run({
+            "s_c": ok(land("cl", f"{K}丹那9", price=600, area=1500)),
+            "s_a": ok(land("hl", f"{K}丹那9", price=700, area=1500)),
+            "s_r": ok(rent("rl", f"{K}丹那9", price=9, area=1500),
+                      rent("rc", "静岡県富士市今泉１", price=10, area=1500))})
+        data = {d["url"].rsplit("/", 1)[1]: d for d in result.data}
+        header, table = result.csv_header, result.csv_rows
+    reset()
+    column = {r[header.index("詳細URL")].rsplit("/", 1)[1]: r[header.index("富士山の推定の範囲")] for r in table}
+    got = {slug: (tuple(data[slug][k] for k in PKEYS), data[slug]["fuji"], column[slug]) for slug in data}
+    lot = ((60, 80, "100m"), 80, "番地の周り100m 60〜80")
+    assert got == {"cl": lot, "hl": lot, "rl": ((None, None, None), 40, ""),
+                   "rc": ((0, 20, "1丁目"), 95, "1丁目なら 0〜20")}
