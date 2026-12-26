@@ -168,7 +168,8 @@ def test_unusable_table_changes_only_fuji(normal, tmp_path, kind):
     for slug in found["data"]:
         assert _state(found, slug)[:2] == ("none", None), slug
         assert _fuji_cols(found, slug) == ["不明", "", "", "", "不明"], slug
-    assert _state(found, "p1")[3] == UNREADABLE
+    for slug in found["data"]:                                      # V-ロ: 場所が読めない物件も同じ理由
+        assert _state(found, slug)[3] == UNREADABLE, slug
     assert len(found["notices"]) == 1, found["notices"]
     assert _failure_line(found)
     assert "broken-world" not in found["html"]                    # 端末の絶対パスを画面へ出さない

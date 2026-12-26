@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """富士山可視度 F2: 表の読込・状態・項目・CSVの値・説明（fujiview）の独立試験。FUJI-20261226-HO02
 
-根拠は docs/tasks/20261226_fuji_contract.md の V1〜V7（番号は V の項番）、設計§4の状態の表、§7 の X4・X5・X7、
+根拠は docs/tasks/20261226_fuji_contract.md の V1〜V7（番号は V の項番）と末尾の裁定 V-イ・V-ロ・P-ホ、
+設計§4の状態の表、§7 の X4・X5・X7、
 要件 SPEC §14 AKIYA-FUJI-02・03。表は試験が作る物だけを読む（実物の有無で結果は変わらない）。
 """
 import re
@@ -144,7 +145,8 @@ def test_broken_table_is_reported_without_raising(scores, tmp_path, capsys, kind
     assert loaded.error and isinstance(loaded.error, str)
     assert not loaded.index
     assert len(notices(capsys.readouterr().out)) == 1
-    for location, machi in (("函南町平井1", "函南町"), ("静岡県田方郡函南町", "函南町")):
+    for location, machi in (("函南町平井1", "函南町"), ("静岡県田方郡函南町", "函南町"),
+                            ("伊豆高原の山林", ""), ("神奈川県足柄下郡箱根町仙石原", "箱根町")):   # V-ロ
         assert fujiview.embed_fields(location, machi) == _expect("none", why=UNREADABLE)
         assert _text(fujiview.csv_fields(location, machi)) == ("不明", "")
         assert _text(fujiview.csv_extra(location, machi)) == ("", "", "不明")
@@ -237,6 +239,17 @@ BROKEN_VALUES = {
     "nが無い": ("n", DELETE), "naが無い": ("na", DELETE), "maxが無い": ("max", DELETE),
     "nが文字": ("n", "百"), "naが文字": ("na", "無し"), "maxが文字": ("max", "高い"),
     "naがnull": ("na", None), "maxがnull（点はある）": ("max", None),
+    # 裁定 V-イ: n・na・min・max・n60・nt・g の欠け・数でない・真偽値、med の数でも null でもない物
+    "minが無い": ("min", DELETE), "n60が無い": ("n60", DELETE), "ntが無い": ("nt", DELETE),
+    "gが無い": ("g", DELETE),
+    "nが数の文字": ("n", "100"), "maxが数の文字": ("max", "95"), "minが文字": ("min", "低い"),
+    "n60が文字": ("n60", "20"), "ntが文字": ("nt", "90"), "gが文字": ("g", "50"),
+    "nが真偽値": ("n", True), "naが真偽値": ("na", False), "minが真偽値": ("min", False),
+    "maxが真偽値": ("max", True), "n60が真偽値": ("n60", True), "ntが真偽値": ("nt", False),
+    "gが真偽値": ("g", True),
+    "nがnull": ("n", None), "n60がnull": ("n60", None), "ntがnull": ("nt", None), "gがnull": ("g", None),
+    "minがnull（点はある）": ("min", None),
+    "medが文字": ("med", "40"), "medが真偽値": ("med", True),
 }
 
 
@@ -282,6 +295,55 @@ def test_broken_row_is_not_replaced_by_another_range(scores, name, location, mac
     scores(_broken(name, "max", "高い"))
     got = fujiview.embed_fields(location, machi)
     assert (got["fuji_st"], got["fuji_why"], got["fuji"]) == ("none", UNREADABLE, None)
+
+
+def test_null_median_is_a_normal_row(scores, capsys):
+    """V-イ: med の null は正常。中央だけが無しになる。"""
+    rows = _rows()
+    rows[0]["med"] = None                                              # 平井
+    scores(rows)
+    capsys.readouterr()
+    location, machi, fields = CASES["ok大字"][:3]
+    got = fujiview.embed_fields(location, machi)
+    assert got == {**fields, "fuji_med": None}
+    assert fujiview.label(got) == "12〜95"
+    assert _text(fujiview.csv_extra(location, machi)) == ("", OOAZA, "評価済み")
+    assert notices(capsys.readouterr().out) == []
+
+
+@pytest.mark.parametrize("field,value", [("n60", DELETE), ("min", None), ("g", "50")])
+def test_broken_city_row_only_affects_city_range(scores, field, value):
+    """V-イ: 市町の行が壊れたら、市町の範囲になる物件だけ不明。"""
+    rows = _rows()
+    city = next(r for r in rows if r["kind"] == CITY and r["city"] == "函南町")
+    if value is DELETE:
+        del city[field]
+    else:
+        city[field] = value
+    scores(rows)
+    got = _all_fields()
+    assert (got["市町"]["fuji_st"], got["市町"]["fuji_why"], got["市町"]["fuji"]) == ("none", UNREADABLE, None)
+    assert {k: v for k, v in got.items() if k != "市町"} == {k: CASES[k][2] for k in CASES if k != "市町"}
+
+
+@pytest.mark.parametrize("field,value", [("n60", DELETE), ("min", None), ("nt", True), ("med", "12")])
+def test_broken_member_breaks_the_bundle(scores, field, value):
+    """V-イ: 束ねの1行が壊れたら、残りの行だけで値を出さない。"""
+    rows = _rows()
+    member = next(r for r in rows if r["name"] == "中之郷宮町")
+    if value is DELETE:
+        del member[field]
+    else:
+        member[field] = value
+    scores(rows)
+    got = fujiview.embed_fields("富士市中之郷1234", "富士市")
+    assert (got["fuji_st"], got["fuji_why"], got["fuji"]) == ("none", UNREADABLE, None)
+
+
+def test_bundle_range_name_counts_rows(scores):
+    """P-ホ: 画面とCSVへ渡る範囲の名前の N は、束ねた大字の行の数（parts の合計ではない）。"""
+    scores([oaza("函南町", "中島上", parts=2), oaza("函南町", "中島下", parts=3), city_row("函南町")])
+    assert fujiview.embed_fields("函南町中島5", "函南町")["fuji_oaza"] == "中島〜（2地区）"
 
 
 @pytest.mark.parametrize("junk", ["文字", None, 7, [], {}, {"kind": "大字"}])
