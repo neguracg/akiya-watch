@@ -20,6 +20,12 @@ HCODE_WATER = 8154  # 水面調査区
 # 格子は全体で共通(緯度・経度の0からの整数倍)。経度の間隔はこの緯度の値に固定する
 _M_PER_DEG, _GRID_LAT = 111320.0, 35.085
 _KANJI = {c: i for i, c in enumerate("〇一二三四五六七八九")}
+# 境界データの誤字の訂正 (市町, 元の名前, 正しい名前)。load_regions だけで当てる(裁定T-カ)。
+# 足す時は、根拠を2つ注釈に書く: 町丁コードが正しい名前の細分と同じ事と、地番マスターの大字に正しい名前だけが在る事。
+TYPOS = (
+    # 町丁コード0060がほかの宇久須の細分と同じ。地番マスターの西伊豆町の大字8つに「宇久須」は在り「宇九須」は無い
+    ("西伊豆町", "宇九須月原", "宇久須月原"),
+)
 
 
 @dataclass
@@ -90,15 +96,25 @@ def _align_oaza(members):
 def load_regions(boundary_dir, cities):
     wanted = set(cities)
     out, groups = [], {}
+    fixes = {(city, wrong): right for city, wrong, right in TYPOS}
+    seen, cities_seen = set(), set()
     for record, geom in iter_areas(boundary_dir):
         if record["CITY_NAME"] not in wanted:
             continue
         raw = (record["S_NAME"] or "").strip()
+        key = record["CITY_NAME"], raw
+        cities_seen.add(key[0])
+        if key in fixes:
+            seen.add(key)
+            raw = fixes[key]
         region = Region(record["PREF_NAME"], record["CITY_NAME"], town_name(raw), oaza_name(raw), geom)
         out.append(region)
         code = str(record.get("KIHON1") or "").strip()
         if code and region.name:  # コードや名前の無い小地域は組にしない
             groups.setdefault((region.city, code), []).append((str(record.get("KIHON2") or "").strip(), region))
+    gone = [key for key in fixes if key[0] in cities_seen and key not in seen]
+    if gone:  # 境界データが直った・名前が変わった時に、訂正が黙って効かなくならないようにする
+        raise ValueError(f"誤字の訂正の一覧(regions.TYPOS)の名前が境界データに無い。一覧を見直す: {gone}")
     for members in groups.values():
         _align_oaza(members)
     return out

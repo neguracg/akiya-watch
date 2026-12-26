@@ -29,6 +29,7 @@ python -m fuji_table.build --fujimap C:\Claude\31_fujimap --work C:\Claude\tmp\a
 
 ## 大字の名前
 町丁・字等の名前から「N丁目」と終わりの括弧を除いた物。同じ市町で町丁コード（`KIHON1`）が同じ組は、枝番00の名前（00が無ければ共通の頭2文字以上）にそろえる（契約 T-ワ）。名前の頭が同じでもコードが違う別の町は、まとめない。
+境界データの誤字は `regions.py` の `TYPOS`（市町・元の名前・正しい名前）で直す（契約 T-カ）。今は西伊豆町の1件。元の名前が見つからなくなったら、表を作る処理が止まる。
 
 ## 計算の要点
 - 点数 = 100 × 見えている標高差の合計 ÷（山体の頂上 − 麓）。曲率と屈折（k=0.13）を地形と山の両方に入れる。見える所が少しでもあれば最低1点。
@@ -44,6 +45,7 @@ python -m fuji_table.build --fujimap C:\Claude\31_fujimap --work C:\Claude\tmp\a
 - 標高の1枚を作るのは初回だけ約110秒（上の1,243秒には含まない）。
 
 ## 試験
+自己試験（契約 T-ル・T-ワ・T-カ の確かめ。独立試験とは別）は `python -m pytest fuji_table/test_own.py`。
 リポジトリの根で `python -m pytest fuji_table/tests -m "not realdem"` と `python -m pytest fuji_table/tests -m realdem`（実物の標高が要る）。
 
 ## 出典
