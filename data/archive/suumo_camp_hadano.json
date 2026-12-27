@@ -1308,17 +1308,6 @@
     "removed_on": "2026-12-23",
     "site_name": "SUUMO 土地 秦野市"
   },
-  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22360241/|秦野駅より徒歩13分！東南角地につき陽当り良好です。": {
-    "first_seen": "2026-12-08",
-    "last_seen": "2026-12-23",
-    "location": "神奈川県秦野市今泉",
-    "price_man": 1250,
-    "area_sqm": 104.0,
-    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22360241/",
-    "text": "秦野駅より徒歩13分！東南角地につき陽当り良好です。",
-    "removed_on": "2026-12-26",
-    "site_name": "SUUMO 土地 秦野市"
-  },
   "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_21398805/|曲松２（渋沢駅） 1780万円": {
     "first_seen": "2026-10-25",
     "last_seen": "2026-12-23",
@@ -1339,6 +1328,28 @@
     "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20069343/",
     "text": "今泉（秦野駅） 2080万円",
     "removed_on": "2026-12-26",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20293884/|◎商業施設フォルテ秦野近く買物便利な住環境◎南道路に面する区画で陽当良好◎": {
+    "first_seen": "2026-09-12",
+    "last_seen": "2026-12-26",
+    "location": "神奈川県秦野市曽屋",
+    "price_man": 880,
+    "area_sqm": 137.8,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20293884/",
+    "text": "◎商業施設フォルテ秦野近く買物便利な住環境◎南道路に面する区画で陽当良好◎",
+    "removed_on": "2026-12-27",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20289921/|◎商業施設フォルテ秦野近く買物便利な住環境◎南道路に面する区画で陽当良好◎": {
+    "first_seen": "2026-09-04",
+    "last_seen": "2026-12-26",
+    "location": "神奈川県秦野市曽屋",
+    "price_man": 1370,
+    "area_sqm": 120.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20289921/",
+    "text": "◎商業施設フォルテ秦野近く買物便利な住環境◎南道路に面する区画で陽当良好◎",
+    "removed_on": "2026-12-27",
     "site_name": "SUUMO 土地 秦野市"
   }
 }

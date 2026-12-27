@@ -2,7 +2,7 @@
   "keys": {
     "https://www.e-z.co.jp/sale/1tc/1tc-0004746.html|小松ケ原別荘地　四季を感じる自然豊かな環境...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市奈古谷字中峠",
       "price_man": 80,
       "area_sqm": 495.0,
@@ -35,16 +35,16 @@
       "villa": [
         {
           "id": "V004",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002518.html|南箱根ダイヤランド　110坪土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町畑字向山",
       "price_man": 100,
       "area_sqm": 366.0,
@@ -82,12 +82,12 @@
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0002528.html|小松ケ原別荘地　富士山正面　分割可能": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市奈古谷字中峠",
       "price_man": 100,
       "area_sqm": 1032.0,
@@ -120,16 +120,16 @@
       "villa": [
         {
           "id": "V004",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005364.html|富士見ニュータウン　富士山眺望　自然豊かな...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市韮山多田",
       "price_man": 200,
       "area_sqm": 326.0,
@@ -164,16 +164,16 @@
       "villa": [
         {
           "id": "V003",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005401.html|富士見ニュータウン　富士山眺望　自然豊かな...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市韮山山木",
       "price_man": 250,
       "area_sqm": 616.0,
@@ -208,16 +208,16 @@
       "villa": [
         {
           "id": "V003",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0003543.html|小松ヶ原別荘地　富士山～駿河湾の眺望を楽し...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市奈古谷",
       "price_man": 300,
       "area_sqm": 301.0,
@@ -250,16 +250,16 @@
       "villa": [
         {
           "id": "V004",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0004692.html|南箱根ダイヤランド　富士山眺望　温泉付き3L...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町丹那",
       "price_man": 370,
       "area_sqm": 413.7,
@@ -297,12 +297,12 @@
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0005021.html|南箱根ダイヤランド　富士山望む　温泉引き込...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町平井",
       "price_man": 480,
       "area_sqm": 379.0,
@@ -336,16 +336,16 @@
       "villa": [
         {
           "id": "V001",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0004808.html|南箱根ダイヤランド　温泉引込可・風光明媚な...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町平井",
       "price_man": 580,
       "area_sqm": 246.0,
@@ -379,16 +379,16 @@
       "villa": [
         {
           "id": "V001",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0005491.html|南箱根ダイヤランド　大自然の緑と花々に囲ま...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町畑",
       "price_man": 950,
       "area_sqm": 295.4,
@@ -426,12 +426,12 @@
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0005118.html|小松ヶ原別荘地　富士山眺望・家庭菜園を楽し...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市奈古谷",
       "price_man": 1200,
       "area_sqm": 416.0,
@@ -464,16 +464,16 @@
       "villa": [
         {
           "id": "V004",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0005511.html|南箱根ダイヤランド　富士山眺望・温泉付　広...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町畑",
       "price_man": 1280,
       "area_sqm": 277.0,
@@ -511,12 +511,12 @@
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/4ms/4ms-0005379.html|南箱根グラン・ビュー　富士山・海望む　最上...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市奈古谷2219-60",
       "price_man": 1580,
       "area_sqm": 80.5,
@@ -554,12 +554,12 @@
           "where": "説明"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0005457.html|南箱根ダイヤランド　富士山眺望　ホームEV付...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町畑",
       "price_man": 1580,
       "area_sqm": 266.0,
@@ -597,12 +597,12 @@
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0005189.html|南箱根ダイヤランド　温泉権利付き　海・富士...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町平井",
       "price_man": 2200,
       "area_sqm": 860.0,
@@ -636,16 +636,16 @@
       "villa": [
         {
           "id": "V001",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0002613.html|南箱根ダイヤランド　富士山・駿河湾の180°パ...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町平井",
       "price_man": 2250,
       "area_sqm": 448.0,
@@ -679,16 +679,16 @@
       "villa": [
         {
           "id": "V001",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0004825.html|小松ヶ原別荘地　令和4年リフォーム済み　富...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市奈古谷",
       "price_man": 2480,
       "area_sqm": 218.0,
@@ -721,16 +721,16 @@
       "villa": [
         {
           "id": "V004",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0005116.html|南箱根ダイヤランド　富士山眺望　保養所・二...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町丹那",
       "price_man": 2650,
       "area_sqm": 370.5,
@@ -768,12 +768,12 @@
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0005416.html|南箱根ダイヤランド　富士山と箱根連山を望む...": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "伊豆の国市奈古谷",
       "price_man": 2980,
       "area_sqm": 393.0,
@@ -811,12 +811,12 @@
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/1tc/1tc-0004174.html|南箱根ダイヤランド　富士山の見える高台": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町平井南谷下",
       "price_man": 4500,
       "area_sqm": 3522.0,
@@ -850,16 +850,16 @@
       "villa": [
         {
           "id": "V001",
-          "basis": "名前だけ",
+          "basis": "T",
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.e-z.co.jp/sale/2kd/2kd-0005588.html|南箱根ダイヤランド　富士山眺望　優雅なリゾ...": {
       "first_seen": "2026-10-12",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "田方郡函南町丹那",
       "price_man": 4600,
       "area_sqm": 393.0,
@@ -897,10 +897,10 @@
           "where": "見出し"
         }
       ],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     }
   },
   "hash": "794a91b0bd0be896",
-  "fetched_at": "2026-12-26T11:04:14.337379"
+  "fetched_at": "2026-12-27T10:13:34.606505"
 }
