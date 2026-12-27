@@ -2,7 +2,7 @@
   "keys": {
     "https://www.ieichiba.com/project/P202601110伊豆の国奈古谷I|静岡県伊豆の国市": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "静岡県伊豆の国市",
       "price_man": 1200,
       "area_sqm": null,
@@ -30,12 +30,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.ieichiba.com/project/P202500812伊東宇佐美H|静岡県伊東市": {
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "静岡県伊東市",
       "price_man": 2200,
       "area_sqm": null,
@@ -63,12 +63,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.ieichiba.com/project/P202601076伊東富戸先原|静岡県伊東市": {
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "静岡県伊東市",
       "price_man": 60,
       "area_sqm": null,
@@ -99,12 +99,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.ieichiba.com/project/P202601054熱海上多賀O|静岡県熱海市": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "静岡県熱海市",
       "price_man": 1980,
       "area_sqm": null,
@@ -135,12 +135,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.ieichiba.com/project/P202500691函南町平井A2|静岡県函南町": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "静岡県函南町",
       "price_man": 99,
       "area_sqm": null,
@@ -174,12 +174,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.ieichiba.com/project/P202500508南伊豆町入間|静岡県南伊豆町": {
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "静岡県南伊豆町",
       "price_man": 380,
       "area_sqm": null,
@@ -207,10 +207,10 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     }
   },
-  "hash": "99c852c7ac0d3688",
-  "fetched_at": "2026-12-26T11:18:44.051121"
+  "hash": "b444762b331868cf",
+  "fetched_at": "2026-12-27T10:30:03.239105"
 }

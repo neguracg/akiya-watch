@@ -2,7 +2,7 @@
   "keys": {
     "https://www.at-house.jp/uri-tochi/detail-6a505e1e5fafe31e804a5a8a/|御殿場市竈": {
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "御殿場市竈",
       "price_man": 1080,
       "area_sqm": 275.9,
@@ -30,12 +30,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.at-house.jp/uri-tochi/detail-6323c530ce03c249fa43532d/|御殿場市西田中": {
       "first_seen": "2026-09-22",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "御殿場市西田中",
       "price_man": 1230,
       "area_sqm": 175.0,
@@ -63,12 +63,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.at-house.jp/uri-tochi/detail-6aed6087b8d4db315cc7897b/|御殿場市川島田": {
       "first_seen": "2026-11-07",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "御殿場市川島田",
       "price_man": 1280,
       "area_sqm": 353.9,
@@ -96,12 +96,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.at-house.jp/uri-tochi/detail-6473f11c83588c13d54fe09b/|御殿場市川島田": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "御殿場市川島田",
       "price_man": 1300,
       "area_sqm": 188.2,
@@ -129,12 +129,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.at-house.jp/uri-tochi/detail-693a198bf8a8a4e1d7e9bc59/|御殿場市塚原": {
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "御殿場市塚原",
       "price_man": 1585,
       "area_sqm": 338.1,
@@ -162,10 +162,10 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     }
   },
-  "hash": "09922f9ea678fec2",
-  "fetched_at": "2026-12-26T11:04:24.732123"
+  "hash": "8f2716a15016fdd5",
+  "fetched_at": "2026-12-27T10:13:43.201805"
 }
