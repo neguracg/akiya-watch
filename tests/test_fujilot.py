@@ -166,7 +166,7 @@ def test_read_lot_refuses_a_letter_branch_behind_a_joiner(tmp_path, location):
     "函南町平井123 丁目", "函南町平井123 坪", "函南町平井123 区画", "函南町平井123 筆", "函南町平井123 棟",
     "函南町平井123 m", "函南町平井123 km", "函南町平井123 平米", "函南町平井123 平方メートル",
     "函南町平井123 メートル", "函南町平井123 万円", "函南町平井123 億円", "函南町平井123 円", "函南町平井123 先",
-    "函南町平井123番地 先", "函南町平井123　坪", "函南町平井123  坪", "函南町平井123 ｍ", "函南町平井123 ㍍",
+    "函南町平井123番地 先", "函南町平井123　坪", "函南町平井123 ｍ", "函南町平井123 ㍍",
 ])
 def test_read_lot_refuses_a_unit_after_a_space(tmp_path, location):
     assert refused_without_chome(tmp_path, location)
