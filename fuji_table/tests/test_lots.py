@@ -32,13 +32,14 @@ ISJ_HEAD = ("都道府県名 市区町村名 大字・丁目名 小字・通称�
 KANJI = {0: "", 1: "一丁目", 2: "二丁目"}
 
 
-def zipped(path, member, header, records, encoding, quoting=csv.QUOTE_MINIMAL):
+def zipped(path, member, header, records, encoding, quoting=csv.QUOTE_MINIMAL, date=None):
     text = io.StringIO(newline="")
     writer = csv.writer(text, quoting=quoting, lineterminator="\r\n")
     writer.writerow(header)
     writer.writerows([[r.get(h, "") for h in header] for r in records])
     with zipfile.ZipFile(path, "w") as z:
-        z.writestr(member, text.getvalue().encode(encoding))
+        name = member if date is None else zipfile.ZipInfo(member, date_time=(*date, 12, 0, 0))
+        z.writestr(name, text.getvalue().encode(encoding))
 
 
 def lot_id(number):
@@ -47,8 +48,9 @@ def lot_id(number):
     return nums, "".join(f"{n:05d}" for n in nums)
 
 
-def write_city(folder, code, city, ward, lots, positions=True):
-    """lots=[dict(oaza, chome, number, rsdt, pos=[(lat, lon, scale), ...])]。"""
+def write_city(folder, code, city, ward, lots, positions=True, listed=None, positioned=None):
+    """lots=[dict(oaza, chome, number, rsdt, pos=[(lat, lon, scale), ...])]。
+    listed・positioned は、番地の一覧と代表点の zip の中の CSV の日付 (年, 月, 日)。"""
     listing, located = [], []
     towns = {}
     for lot in lots:
@@ -65,10 +67,10 @@ def write_city(folder, code, city, ward, lots, positions=True):
             located.append(dict(base, rep_lon=f"{lon:.9f}", rep_lat=f"{lat:.9f}", rep_srid="EPSG:6668",
                                 rep_scale=scale, rep_src_code="1"))
     name = f"mt_parcel_city{code}"
-    zipped(folder / f"{name}.csv.zip", f"{name}.csv", PARCEL_HEAD, listing, "utf-8-sig")
+    zipped(folder / f"{name}.csv.zip", f"{name}.csv", PARCEL_HEAD, listing, "utf-8-sig", date=listed)
     if positions:
         name = f"mt_parcel_pos_city{code}"
-        zipped(folder / f"{name}.csv.zip", f"{name}.csv", POS_HEAD, located, "utf-8-sig")
+        zipped(folder / f"{name}.csv.zip", f"{name}.csv", POS_HEAD, located, "utf-8-sig", date=positioned)
 
 
 def write_isj(folder, blocks=()):
@@ -193,6 +195,28 @@ def test_parcels_block_does_not_look_at_rsdt(block_sources):
     }
     ward = by_key(parcels(*block_sources, "静岡市葵区"))
     assert {key: bool(p.block) for key, p in ward.items()} == {("平井", 0, "100"): True, ("平井", 0, "200"): False}
+
+
+# B parcels（裁定 B-ハ）: 街区と番地の一覧の大字名は、eligible と同じゆれ（竈／竃、ヶ／ケ／ガ／が、空白）を同じとみなす
+def test_parcels_block_matches_name_variants(tmp_path):
+    folder, isj = tmp_path / "parcels", tmp_path / "isj"
+    folder.mkdir()
+    isj.mkdir()
+    pairs = [  # (番地の一覧の大字, 丁目, 番地, 街区の大字・丁目名, 印)
+        ("原ヶ山", 0, "1", "原ケ山", True),
+        ("原ケ原", 0, "2", "原ヶ原", True),
+        ("千福が丘", 0, "3", "千福ヶ丘", True),
+        ("富士ヶ嶺", 0, "4", "富士ガ嶺", True),
+        ("竈", 0, "5", "竃", True),
+        ("中里", 0, "6", "中 里", True),
+        ("富士ヶ丘", 1, "7", "富士ケ丘一丁目", True),
+        ("神山", 0, "8", "神ヶ山", False),                 # 字の有無はゆれでない（対照）
+    ]
+    write_city(folder, "223255", "函南町", "",
+               [dict(oaza=oaza, chome=chome, number=number, pos=[A]) for oaza, chome, number, _, _ in pairs])
+    write_isj(isj, [("田方郡函南町", town, int(number), 1) for _, _, number, town, _ in pairs])
+    got = {p.number: bool(p.block) for p in parcels(folder, isj, "函南町")}
+    assert got == {number: flag for _, _, number, _, flag in pairs}
 
 
 # B「1つの市町の」: 同じ市の別の区・別の市町を混ぜない
@@ -570,3 +594,46 @@ def test_main_end_to_end(tmp_path, monkeypatch, capsys):
         assert word in names, word
     assert all(s.get("date") for s in index["sources"])
     assert not (bcheck.REPO / "data" / "fujimap" / "lots").exists()
+
+
+# B sources の版の日付（裁定 B-ニ）: 対象の市町の zip の中の CSV の日付（zip の記録の日付）。地番マスターは番地の一覧、
+# 位置参照拡張と登記所備付地図は代表点のファイルから取り、市町で違う時は「古い日付〜新しい日付」。
+# 2つ目の市町には載る番地が無い。CSV の efct_date とファイルの更新時刻は、期待と違う日付のまま
+@pytest.mark.parametrize("listed,positioned,listed_date,positioned_date", [
+    (((2026, 2, 25), (2024, 4, 27)), ((2025, 3, 10), (2026, 6, 23)),
+     "2024-04-27〜2026-02-25", "2025-03-10〜2026-06-23"),
+    (((2026, 2, 25), (2026, 2, 25)), ((2026, 6, 23), (2026, 6, 23)), "2026-02-25", "2026-06-23"),
+], ids=["市町で違う", "市町で同じ"])
+def test_main_source_dates(tmp_path, monkeypatch, listed, positioned, listed_date, positioned_date):
+    fake_world(tmp_path / "fujimap")
+    ring = lambda x0, x1: [list(box_lonlat(x0, x1, -8300, -7700).exterior.coords)]
+    fakemap.write_boundary(tmp_path / "fujimap", [dict(pref="22", city="函南町", name="平井", rings=ring(-300, 300)),
+                                                  dict(pref="22", city="清水町", name="堂庭", rings=ring(400, 900))])
+    folder, isj = tmp_path / "parcels", tmp_path / "isj"
+    folder.mkdir()
+    isj.mkdir()
+    spot = lambda x, y: [(*synth.place(x, y), "500")]
+    write_city(folder, "223255", "函南町", "", [
+        dict(oaza="平井", number="10", pos=spot(0, -8000)),
+        dict(oaza="平井", number="11", pos=spot(30, -8000)),
+    ], listed=listed[0], positioned=positioned[0])
+    write_city(folder, "223417", "清水町", "", [dict(oaza="堂庭", number="1", pos=spot(600, -8000))],
+               listed=listed[1], positioned=positioned[1])
+    write_isj(isj)
+    monkeypatch.chdir(bcheck.REPO)
+    out = tmp_path / "out"
+    code = main(["--fujimap", str(tmp_path / "fujimap"), "--parcels", str(folder), "--isj", str(isj),
+                 "--work", str(tmp_path / "work"), "--out", str(out), "--workers", "1", "--cities", "函南町,清水町"])
+    assert code in (0, None)
+    index, rows = read_table(out)
+    assert {key[0] for key in rows} == {"函南町"}            # 前提: 2つ目の市町は載る番地が無い
+
+    def dates(word, without=None):
+        found = {s["date"] for s in index["sources"]
+                 if word in s["name"] and (without is None or without not in s["name"])}
+        assert found, word
+        return found
+
+    assert dates("地番マスター", without="位置参照拡張") == {listed_date}
+    assert dates("位置参照拡張") == {positioned_date}
+    assert dates("登記所備付地図") == {positioned_date}
