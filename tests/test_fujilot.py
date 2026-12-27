@@ -69,7 +69,7 @@ def _est(got):
     ("函南町平井字上ノ原123-4", "123-4", False),              # 「字」と書いた小字
     ("函南町平井地番123", "123", True),                     # L1-6 所在地に「地番」
     ("函南町平井123（地番）", "123", True),                   # L1-5・6
-    ("函南町平井123富士見荘", "123", False),                  # 建物の名前は無視
+    ("函南町平井123 富士見荘", "123", False),                 # 空白の後ろの建物の名前は無視（L-ニ）
     ("函南町函南町平井123", "123", False),                   # L1-2 市町名の繰り返し
     ("函南町大字平井123", "123", False),                     # L1-2 「大字」
 ])
@@ -119,10 +119,126 @@ def test_read_lot_refuses_a_unit_or_letter_branch_right_after(tmp_path, location
 
 
 @pytest.mark.parametrize("location,said", [
-    ("函南町平井123富士見荘", False), ("函南町平井123（地番）", True), ("函南町平井123 角地", False),
+    ("函南町平井123 富士見荘", False), ("函南町平井123（地番）", True), ("函南町平井123 角地", False),
 ])
 def test_read_lot_other_text_after_is_still_ignored(tmp_path, location, said):
     assert _lot(fujilot.read_lot(location, HIRAI, lots_of(tmp_path))) == ("平井", 0, "123", said)
+
+
+# ---------------------------------------------------------------- L1-5（裁定 L-ニ）: 直後に続いてよい物の方を決める
+def refused_without_chome(tmp_path, location):
+    """丁目の無い表を渡す（L1-7 で None になって、L1-5 を確かめ損ねないように）。"""
+    return fujilot.read_lot(location, HIRAI, lots_of(tmp_path)) is None
+
+
+# L1-5: 契約が名指しする8例
+@pytest.mark.parametrize("location", [
+    "函南町平井100坪", "函南町平井1丁目", "函南町平井123番地乙", "函南町平井123-ロ",
+    "函南町平井500万円", "函南町平井3LDK", "函南町平井123番地先", "函南町平井123番地コーポ",
+])
+def test_read_lot_refuses_the_ruling_examples(tmp_path, location):
+    assert refused_without_chome(tmp_path, location)
+
+
+# L1-5: 直後は、終わり・空白・かっこ・区切りだけ。空白なしでほかの文字が続く時は読まない
+@pytest.mark.parametrize("location", [
+    "函南町平井123富士見荘", "函南町平井123番地富士見荘", "函南町平井123番富士見荘", "函南町平井123番地ハイツ",
+    "函南町平井123の土地", "函南町平井123円", "函南町平井123億", "函南町平井123先",
+    "函南町平井3DK", "函南町平井5分", "函南町平井10台", "函南町平井30年", "函南町平井2階建",
+    "函南町平井123帖", "函南町平井123ha", "函南町平井123反",
+    "函南町平井123〜", "函南町平井123-", "函南町平井123:角地", "函南町平井123『角地』",
+])
+def test_read_lot_refuses_any_other_character_right_after(tmp_path, location):
+    assert refused_without_chome(tmp_path, location)
+
+
+# L1-5（裁定 L-ハ の例。L-ニ に含まれる）: 字の枝番は「の」やハイフンの仲間を挟んでも読まない
+@pytest.mark.parametrize("location", [
+    "函南町平井123番地の丙", "函南町平井123‐イ", "函南町平井123の丙", "函南町平井123−甲",
+    "函南町平井123番地のハイツ富士",
+])
+def test_read_lot_refuses_a_letter_branch_behind_a_joiner(tmp_path, location):
+    assert refused_without_chome(tmp_path, location)
+
+
+# L1-5: 空白の後ろが、数の単位・「先」で始まる時は読まない（対照は test_read_lot_allowed_after の「123 角地」など）
+@pytest.mark.parametrize("location", [
+    "函南町平井123 丁目", "函南町平井123 坪", "函南町平井123 区画", "函南町平井123 筆", "函南町平井123 棟",
+    "函南町平井123 m", "函南町平井123 km", "函南町平井123 平米", "函南町平井123 平方メートル",
+    "函南町平井123 メートル", "函南町平井123 万円", "函南町平井123 億円", "函南町平井123 円", "函南町平井123 先",
+    "函南町平井123番地 先", "函南町平井123　坪", "函南町平井123  坪", "函南町平井123 ｍ", "函南町平井123 ㍍",
+])
+def test_read_lot_refuses_a_unit_after_a_space(tmp_path, location):
+    assert refused_without_chome(tmp_path, location)
+
+
+# L1-5（裁定 L-ニ で足した語）: 周辺・近く・近隣・隣・及び・および は、番地の後ろのどこに在っても読まない
+@pytest.mark.parametrize("location", [
+    "函南町平井123 周辺", "函南町平井123（周辺）", "函南町平井123 近く", "函南町平井123、近く",
+    "函南町平井123 駅の近く", "函南町平井123 近隣", "函南町平井123（近隣）", "函南町平井123 隣",
+    "函南町平井123・隣地あり", "函南町平井123 及び山林", "函南町平井123 および山林", "函南町平井123周辺",
+])
+def test_read_lot_refuses_the_added_words_anywhere_after(tmp_path, location):
+    assert refused_without_chome(tmp_path, location)
+
+
+# L1-5: 直後が空白・かっこ・区切りなら読み、その後ろの文字（建物の名前・「（地番）」）は無視する
+@pytest.mark.parametrize("location,number,said", [
+    ("函南町平井123 ", "123", False),
+    ("函南町平井123　富士見荘", "123", False),                 # 全角の空白
+    ("函南町平井123番地 富士見荘", "123", True),
+    ("函南町平井123番地 コーポ富士", "123", True),
+    ("函南町平井123番4 角地", "123-4", False),
+    ("函南町平井1689-55 売地", "1689-55", False),
+    ("函南町平井123（富士見荘）", "123", False),
+    ("函南町平井123［角地］", "123", False),
+    ("函南町平井123[地番]", "123", True),
+    ("函南町平井123「富士見荘」", "123", False),
+    ("函南町平井123【売地】", "123", False),
+    ("函南町平井123)角地", "123", False),
+    ("函南町平井123]角地", "123", False),
+    ("函南町平井123」角地", "123", False),
+    ("函南町平井123】角地", "123", False),
+    ("函南町平井123、角地", "123", False),
+    ("函南町平井123。角地", "123", False),
+    ("函南町平井123番地。", "123", True),
+    ("函南町平井123番地の4、角地", "123-4", True),
+    ("函南町平井123,角地", "123", False),
+    ("函南町平井123，角地", "123", False),
+    ("函南町平井123・角地", "123", False),
+    ("函南町平井123/角地", "123", False),
+    ("函南町平井123／角地", "123", False),
+    ("函南町平井123､角地", "123", False),
+    ("函南町平井123･角地", "123", False),
+])
+def test_read_lot_allowed_after(tmp_path, location, number, said):
+    assert _lot(fujilot.read_lot(location, HIRAI, lots_of(tmp_path))) == ("平井", 0, number, said)
+
+
+# L1-4・5: かっこの中の番地にも、直後の決まりが掛かる
+def test_read_lot_number_in_parentheses_followed_by_other_text():
+    assert fujilot.read_lot("富士市今泉1丁目37番（808-2先）", CHOME1) is None
+
+
+# L1-5（裁定 L-ニ の理由）: 所在地の無い掲載のカードの本文（価格・間取り・面積・道のり）で番地を読まない。
+# 同じ数の番地の行が表に在っても推定を出さない
+CARD_TEXTS = [
+    "函南町平井500万円", "函南町平井 500万円", "函南町平井５００万円", "函南町平井 1,980万円",
+    "函南町平井3LDK", "函南町平井３ＬＤＫ", "函南町平井3LDK 土地200㎡",
+    "函南町平井100坪", "函南町平井 100坪", "函南町平井200㎡", "函南町平井 200 m2", "函南町平井 100 万円",
+    "函南町平井5分", "函南町平井 徒歩5分", "函南町平井80m先", "函南町平井 2km", "函南町平井 300 m",
+]
+CARD_NUMBERS = ["1", "2", "3", "5", "80", "100", "200", "300", "500", "1980"]
+
+
+@pytest.mark.parametrize("location", CARD_TEXTS)
+def test_card_text_never_becomes_a_lot(tmp_path, location):
+    lots = lots_of(tmp_path, cities={"函南町": [line("平井", n, r100=(30, 40)) for n in CARD_NUMBERS]})
+    index = index_of([oaza("函南町", "平井"), city_row("函南町")])
+    assert fujilot.read_lot(location, HIRAI, lots) is None
+    assert fujilot.estimate(location, "函南町", HIRAI, 1500, index, lots) is None
+    # 対照: 同じ表・同じ大字で、番地と書いた所在地は引ける
+    assert _est(fujilot.estimate("函南町平井500番地", "函南町", HIRAI, 1500, index, lots)) == (30, 40, "100m")
 
 
 @pytest.mark.parametrize("location,number", [

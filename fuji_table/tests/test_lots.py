@@ -148,6 +148,53 @@ def test_parcels_residence_flags(sources):
     assert flags["平井", 0, "100"] == (False, False)
 
 
+# B parcels（裁定 B-ハ）: block は、同じ市町・大字・丁目の、住居表示フラグ1の、本番と同じ数の街区で決まる。
+# 番地の一覧の rsdt は見ない
+@pytest.fixture(scope="module")
+def block_sources(tmp_path_factory):
+    folder, isj = tmp_path_factory.mktemp("block-parcels"), tmp_path_factory.mktemp("block-isj")
+    write_city(folder, "223255", "函南町", "", [
+        dict(oaza="今泉", chome=1, number="4", pos=[A]),               # rsdt 偽・街区在り
+        dict(oaza="今泉", chome=1, number="4-1", pos=[A]),             # 枝番。本番4の街区
+        dict(oaza="今泉", chome=1, number="7-4", pos=[A]),             # 枝番だけが街区の数と同じ
+        dict(oaza="今泉", chome=1, number="8", rsdt=True, pos=[A]),    # rsdt 真・街区無し
+        dict(oaza="今泉", chome=1, number="9", pos=[A]),               # フラグ0の街区
+        dict(oaza="今泉", number="4", pos=[A]),                        # 丁目の無い番地。街区は一丁目
+        dict(oaza="今泉", chome=2, number="4", pos=[A]),               # 別の丁目
+        dict(oaza="原", number="3", pos=[A]),                          # 丁目の無い大字の街区
+        dict(oaza="原", chome=1, number="3", pos=[A]),                 # 丁目の在る番地。街区は丁目なし
+        dict(oaza="丹那", number="3", pos=[A]),                        # 別の大字の同じ数
+        dict(oaza="平井", number="100", pos=[A]),                      # 別の市町の同じ大字・数
+    ])
+    write_city(folder, "221015", "静岡市", "葵区", [dict(oaza="平井", number="100", pos=[B]),
+                                                dict(oaza="平井", number="200", pos=[B])])
+    write_isj(isj, [("田方郡函南町", "今泉一丁目", 4, 1),
+                    ("田方郡函南町", "今泉一丁目", 9, 0),
+                    ("田方郡函南町", "原", 3, 1),
+                    ("静岡市葵区", "平井", 100, 1),
+                    ("静岡市清水区", "平井", 200, 1)])      # 同じ市の別の区の街区
+    return folder, isj
+
+
+def test_parcels_block_does_not_look_at_rsdt(block_sources):
+    got = by_key(parcels(*block_sources, "函南町"))
+    assert {key: (bool(p.rsdt), bool(p.block)) for key, p in got.items()} == {
+        ("今泉", 1, "4"): (False, True),
+        ("今泉", 1, "4-1"): (False, True),
+        ("今泉", 1, "7-4"): (False, False),
+        ("今泉", 1, "8"): (True, False),
+        ("今泉", 1, "9"): (False, False),
+        ("今泉", 0, "4"): (False, False),
+        ("今泉", 2, "4"): (False, False),
+        ("原", 0, "3"): (False, True),
+        ("原", 1, "3"): (False, False),
+        ("丹那", 0, "3"): (False, False),
+        ("平井", 0, "100"): (False, False),
+    }
+    ward = by_key(parcels(*block_sources, "静岡市葵区"))
+    assert {key: bool(p.block) for key, p in ward.items()} == {("平井", 0, "100"): True, ("平井", 0, "200"): False}
+
+
 # B「1つの市町の」: 同じ市の別の区・別の市町を混ぜない
 def test_parcels_takes_one_city_only(sources):
     got = by_key(parcels(*sources, "静岡市葵区"))
@@ -394,6 +441,7 @@ CITY_ROWS = {
         (row_parcel("今泉", "4", chome=1, rsdt=True, block=True), {50: (88, 92), 100: (80, 92), 200: (80, 100)}),
         (row_parcel("平井", "11", rsdt=True), {50: None, 100: (7, 9), 200: None}),
         (row_parcel("平井", "12-1"), NONE_ALL),
+        (row_parcel("平井", "13", block=True), {50: (1, 2), 100: (1, 2), 200: (1, 2)}),
     ],
     "静岡市葵区": [(row_parcel("平井", "10"), {50: (100, 100), 100: (100, 100), 200: (100, 100)})],
 }
@@ -438,6 +486,7 @@ def test_write_lots_shape(tmp_path):
         ("函南町", "今泉", "1", "4"): ["1", "88", "92", "80", "92", "80", "100"],
         ("函南町", "平井", "0", "11"): ["0", "", "", "7", "9", "", ""],
         ("静岡市葵区", "平井", "0", "10"): ["0", "100", "100", "100", "100", "100", "100"],
+        ("函南町", "平井", "0", "13"): ["1", "1", "2", "1", "2", "1", "2"],      # 街区の印は rsdt に依らない
     }
 
 
@@ -502,11 +551,11 @@ def test_main_end_to_end(tmp_path, monkeypatch, capsys):
     spot = lambda x, y: [(*synth.place(x, y), "500")]
     write_city(folder, "223255", "函南町", "", [
         dict(oaza="平井", number="10", pos=spot(0, -8000)),
-        dict(oaza="平井", number="11", pos=spot(30, -8000)),
+        dict(oaza="平井", number="11", rsdt=True, pos=spot(30, -8000)),
         dict(oaza="平井", number="500", pos=spot(0, -7900)),       # 前後の番号が近くに無い
         dict(oaza="平井", number="12", pos=[]),                    # 座標が無い
     ])
-    write_isj(isj)
+    write_isj(isj, [("田方郡函南町", "平井", 10, 1)])      # 裁定 B-ハ: 10 は rsdt 偽・街区在り。11 は rsdt 真・街区無し
     monkeypatch.chdir(bcheck.REPO)
     out = tmp_path / "out"
     code = main(["--fujimap", str(tmp_path / "fujimap"), "--parcels", str(folder), "--isj", str(isj),
@@ -514,8 +563,8 @@ def test_main_end_to_end(tmp_path, monkeypatch, capsys):
     assert code in (0, None)
     assert capsys.readouterr().out.strip()                       # 終わりに件数と所要を出す
     index, rows = read_table(out)
-    full = ["0", "100", "100", "100", "100", "100", "100"]
-    assert rows == {("函南町", "平井", "0", "10"): full, ("函南町", "平井", "0", "11"): full}
+    values = ["100", "100", "100", "100", "100", "100"]
+    assert rows == {("函南町", "平井", "0", "10"): ["1", *values], ("函南町", "平井", "0", "11"): ["0", *values]}
     names = " ".join(s["name"] for s in index["sources"])
     for word in ("地番マスター", "位置参照拡張", "登記所備付地図", "街区レベル位置参照情報", "標高タイル", "e-Stat"):
         assert word in names, word
