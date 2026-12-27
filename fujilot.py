@@ -27,9 +27,12 @@ _NUMBER = re.compile(r"(?P<a>[0-9]+)(?:(?P<ji>番地)(?:の?(?P<b1>[0-9]+))?|(?P
                      r"|-(?P<b3>[0-9]+)(?:-(?P<c2>[0-9]+))?)?")
 _HEAD = re.compile(r"(?:字[^0-9\s、,・/()]+\s*)?(?:地番\s*:?\s*)?")
 _IN_PARENS = re.compile(r"[0-9]+番(?:[0-9]+号)?\s*\(([^()]*)\)")
-_UNCLEAR = re.compile(r"[0-9]|他|外|ほか|一部|の内|付近|号")
-# 番地の直後(空白を挟まない)がこれなら読まない(裁定L-ロ): 数の単位(「1丁目」「100坪」)と、字の枝番(「123番地乙」「123-ロ」)
-_NOT_A_LOT = re.compile(r"(?:丁|坪|区画|筆|棟|m|km|㎡)|(?:の|[-‐‑‒–—―−ー])?(?:甲|乙|丙|丁|イ|ロ|ハ|ニ)")
+# 番地の後ろのどこかに在れば、番地が1つと決まらないので読まない
+_UNCLEAR = re.compile(r"[0-9]|他|外|ほか|一部|の内|付近|周辺|近く|近隣|隣|及び|および|号")
+# 番地の直後に続いてよいのは、終わり・空白と、このかっこ・区切りだけ(裁定L-ニ。NFKC の後の形)
+_BREAKS = frozenset("()[]「」【】、。,・/")
+# 空白の後ろがこれで始まれば、番地ではなく数量(「123番地 坪」)
+_UNIT = re.compile(r"丁|坪|区画|筆|棟|[kK]?[mM]|平米|平方|メートル|万|億|円|先")
 _SHORTHAND = re.compile(r"(?<![0-9０-９])[０-９]{1,2}$")
 
 _noticed = False
@@ -215,6 +218,16 @@ def _number_of(matched) -> str:
     return "-".join(str(int(p)) for p in parts if p is not None)
 
 
+def _ends_here(suffix: str, bare: bool) -> bool:
+    """番号の後ろの文字 suffix が、番地の終わり方として読める形か。bare は、番地らしい印の無い数だけの形。"""
+    rest = suffix.lstrip()
+    if not rest or rest[0] in _BREAKS:
+        return True
+    if rest == suffix or bare:   # 空白なしで文字が続く。数だけの形は、空白の後ろに文字が続いても読まない(裁定L-ホ)
+        return False
+    return not _UNIT.match(rest)
+
+
 def read_lot(location, place, lots=None):
     where = _range_of(place)
     if where is None:
@@ -240,9 +253,10 @@ def read_lot(location, place, lots=None):
     if not matched:
         return None
     suffix = after[matched.end():]
-    if _UNCLEAR.search(suffix) or _NOT_A_LOT.match(suffix):
-        return None
     said = bool(matched["ji"]) or "地番" in text
+    bare = not said and matched[0] == matched["a"]   # 番地・番・枝番・「地番」のどれも無い
+    if _UNCLEAR.search(suffix) or not _ends_here(suffix, bare):
+        return None
     # 「今泉2」「今泉2-232」は、2丁目が在る大字では丁目の番号かもしれない
     if (not chome and not said and not matched["ban"] and int(matched["a"]) < 100
             and (lots is None or int(matched["a"]) in lots.chomes(city, oaza))):

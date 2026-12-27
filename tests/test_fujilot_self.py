@@ -69,3 +69,10 @@ console.log(JSON.stringify(rows.map(([lo,hi,by,st])=>fujiWrap(fujiSub({fuji_st:s
         chunks = [c for c in re.split(r"<[^>]+>| |(?<=・)|(?=（)", text) if c]
         widths = [sum(0.55 if ord(ch) < 128 else 1 for ch in c) for c in chunks]
         assert max(widths) <= 4, (text, chunks)
+
+
+# 裁定L-ニ・L-ホ: 番地の直後に続いてよい物の方で決める。空白の後ろの単位は Km・kM も同じ
+@pytest.mark.parametrize("location", ["函南町平井500万円", "函南町平井123番地先", "函南町平井123 ha", "函南町平井123 番地",
+                                      "函南町平井123番地 Km", "函南町平井123番地 kM", "函南町平井123番地 及び山林"])
+def test_only_breaks_may_follow_the_number(location):
+    assert fujilot.read_lot(location, OOAZA) is None

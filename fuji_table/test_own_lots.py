@@ -79,3 +79,20 @@ def test_lot_build_resumes_from_the_saved_parts(tmp_path, monkeypatch, capsys):
     listing = folder / "mt_parcel_city223255.csv.zip"
     os.utime(listing, ns=(1, 1))
     assert "途中の結果を使用" not in run()[0]
+
+
+# 代表点のファイルが1つも無い時の出典の日付は、地番マスターの幅と同じ(裁定B-ニ)
+def test_source_dates_without_positions(tmp_path, monkeypatch):
+    import zipfile
+
+    from fuji_table import build, lots
+
+    monkeypatch.setattr(build, "table_meta", lambda dem: {"generated": "g", "method": {}, "sources": []})
+    monkeypatch.setattr(lots, "_isj_date", lambda path: "2025-01-01")
+    files = []
+    for name, date in (("a", (2026, 2, 25)), ("b", (2024, 4, 27))):
+        with zipfile.ZipFile(tmp_path / f"{name}.zip", "w") as z:
+            z.writestr(zipfile.ZipInfo(f"{name}.csv", date_time=(*date, 0, 0, 0)), "")
+        files.append((tmp_path / f"{name}.zip", tmp_path / f"{name}_pos.zip"))
+    dates = [s["date"] for s in lots._meta(None, files, [tmp_path])["sources"][:3]]
+    assert dates == ["2024-04-27〜2026-02-25"] * 3

@@ -155,8 +155,9 @@ def parcels(folder, isj_folder, city):
             entry = found.setdefault((town_name(r[oaza_at]), chome, number), [False, False, set(), set()])
             if r[rsdt] == "1":
                 entry[0] = True
-                if parts and parts[0].isdecimal():
-                    entry[1] |= int(parts[0]) in blocks.get((city, _fold(r[oaza_at] + r[chome_at])), ())
+            # 街区の印は rsdt を見ない(裁定B-ハ): 住居表示の町でも rsdt が町ごと0の所がある
+            if parts and parts[0].isdecimal():
+                entry[1] |= int(parts[0]) in blocks.get((city, _fold(r[oaza_at] + r[chome_at])), ())
             for lat, lon, scale in positions.get((r[town], r[lot]), ()):
                 entry[2].add((lat, lon))
                 entry[3].add(scale)
@@ -557,12 +558,19 @@ def _isj_date(path):
     return _member_date(path)
 
 
+def _span(dates):
+    """版の日付の幅。同じ日付なら1つ。"""
+    first, last = min(dates), max(dates)
+    return first if first == last else f"{first}〜{last}"
+
+
 def _meta(dem, files, isj_files):
     base = build.table_meta(dem)   # 標高と境界の出典・計算の定数は F1 と同じ
     method = {k: v for k, v in base["method"].items() if k not in ("grid_m", "fine_grid_m")}
     method.update(grid_m=GRID_M, radii_m=list(RADII), neighbour_numbers=NEAR_NUMBERS, neighbour_m=NEAR_M)
-    listed = min(_member_date(listing) for listing, _ in files)
-    located = max((_member_date(pos) for _, pos in files if pos.exists()), default=listed)
+    listed = _span([_member_date(listing) for listing, _ in files])
+    dates = [_member_date(pos) for _, pos in files if pos.exists()]
+    located = _span(dates) if dates else listed
     sources = [
         {"name": "デジタル庁 アドレス・ベース・レジストリ 地番マスター", "url": ABR_URL, "date": listed},
         {"name": "デジタル庁 アドレス・ベース・レジストリ 地番マスター位置参照拡張", "url": ABR_URL, "date": located},
