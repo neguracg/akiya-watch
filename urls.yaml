@@ -1394,6 +1394,13 @@ sites:
     channel: "③-B"
     kind: 中古戸建
     filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
+  - id: kodate_result_homepartners_izu
+    name: "ホームパートナーズ 伊豆市"
+    url: "https://www.homepartners-shizuoka.co.jp/kodate/shizuoka/result/izu-city.html"
+    status: verified
+    channel: "③-B"
+    kind: 中古戸建
+    filter_keywords: [伊豆の国市, 函南町, 三島市, 沼津市, 裾野市, 清水町, 長泉町, 熱海市, 伊豆市]
 
 # ============================================================================
 # 監視対象外/保留/フェーズ2/未着手（実測済み・SOURCES.md 記録用。巡回はしない）
