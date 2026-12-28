@@ -657,7 +657,7 @@ _KANJI_RE = re.compile(r"[一-鿿々]")  # CJK統合漢字（々含む）。fuji
 # する（既存テストは watch._oaza_hit のまま変更不要）。build_html_report/
 # write_csv_report からは fujiview.lookup()/fujiview.summarize() をモジュール経由で呼ぶ。
 import fujiview
-from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate, syncstate, villaview  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
+from fujiview import oaza_hit as _oaza_hit; from madori import rooms_of, ROOMS_JS; from rowmark import CSS as ROWMARK_CSS, JS as ROWMARK_JS; import fetchstate, history, pacing, redirect, carryover, municipality; from kodate_result import parse_kodate_result, declared_count; from onestop import parse_onestop; from shubetsu import classify_shubetsu, card_headline, HOUSE_SHUBETSU as _HOUSE_SHUBETSU; from detail_id import detail_id; import listrows, tabstate, syncstate, villaview  # 取得ペース(202待機・ページ継続・間隔。pacing.py所有)・行の赤枠マーク(rowmark.py所有)・間取り→部屋数(賃貸rooms_min判定。ROOMS_JSは表示側の写し)
 
 
 def _make_record(url, text, price, area, area_est, flag_text, filters,
@@ -3436,6 +3436,7 @@ SITE_ADAPTERS = [
     (lambda sid: sid.startswith("lifull_rent_"), parse_lifull_rent),
     # athome は bot対策で継続ブロック中＝urls.yaml で sources_extra へ退避（parse_athome は将来用に残置）。
     (lambda sid: sid.startswith("kodate_result_"), parse_kodate_result),   # 地場業者の同型一覧（urls.yaml には未登録）
+    (lambda sid: sid.startswith("onestop_"), parse_onestop),   # ワンストップ（熱海）の売買一覧（urls.yaml には未登録）
     (lambda sid: sid.startswith("lifull_") and sid != "lifull_akiyabank", parse_lifull),
     (lambda sid: sid.startswith("ieichiba"), parse_ieichiba),
     (lambda sid: sid.startswith("mano_"), parse_mano),

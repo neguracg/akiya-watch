@@ -453,6 +453,7 @@ urls.yaml(sites)
 | `housedo_` | `parse_housedo` | ページャ（`ul.pager`の実リンク`?pageNum=N`を追従。生成しない）・最大10頁 | 1 |
 | `athouse_` | `parse_athouse` | ページャ（`ul.article-pager`の実リンクを追従。最終頁の「次へ」は今の頁とみなす）・最大10頁 | 2 |
 | `kodate_result_` | `parse_kodate_result`（`kodate_result.py`） | 地場業者の同型一覧`/kodate/…/result/<市町>.html`。`li.pager-next`の実リンク・最大10頁・30件/頁・「N件中」。種別欄が「新築」で始まる行は対象外。所在地は`td.cell1`の行のうち沿線・駅・バス停・徒歩の行を除き、市町村名（`municipality.py`）を含む最後の行（無ければ「読めない」）。土地面積は見出し行の語順で決めた枠が「面積1つと但し書き（公簿・実測・登記・登記簿・台帳）」だけの時に読み（全角の数字も読む）、読めなければ不明（全件不明は警告ログ）。1枠に面積が2つあれば不明 | 10（#1356 第1便。利用条件と試走の結果=`docs/research/20261225_batch1_terms_check.md`） |
+| `onestop_` | `parse_onestop`（`onestop.py`） | 1頁目だけ（「物件数：A件／B件」のAが終端の根拠。A＞カード数・A＞B・B=0・文が無い時は失敗。A＜カード数・詳細URLの重複・頁送りは上限・範囲制限）。成約・売約・会員限定・非公開だけの表示があるカードは「読めない」、種別が「新築」で始まる物は対象外。市町は住所の先頭の市町 | 0（設定は未登録） |
 | `kankocho_ksi` | `parse_kankocho_ksi` | 単一ページのみ（物件があれば上限・範囲制限。0件は根拠が未登録で「失敗」。W3で有効化。`robots_allowed()`のAllow範囲がクエリ無し・1頁目のみのためページャ追従・pageSize付与はしない）。Next.js RSCペイロードの `\"` エスケープ済みJSONを正規表現で抽出 | 1 |
 | `chintai_net_` | `parse_chintai_net` | ページャ（「次へ」`?p=N`・最大30頁）。1カード=1部屋（`article.c-cassette-list`）。建物種別の表示が無く種別は「賃貸その他」 | 1 |
 | `eheya_` | `parse_eheya` | ページャ（「次へ」リンク）・最大20頁。部屋が0の建物は、建物名か所在地があれば「読めない」1枚 | 2 |
