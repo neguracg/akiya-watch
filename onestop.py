@@ -20,7 +20,7 @@ _USED_KIND = "中古戸建"
 # 件数の文「物件数：A件／B件」。A＝この一覧の件数、B＝会社全体
 _COUNT_RE = re.compile(r"物件数\s*[:：]\s*([\d,]+)\s*件\s*[／/]\s*([\d,]+)\s*件")
 # それだけが書かれた部品があれば形が未知の掲載（題名や説明の文の中の語は当てない）
-_CLOSED_RE = re.compile(r"ご?(?:成約|売約)(?:済み?|御礼)?|会員様?限定(?:物件)?|非公開(?:物件)?")
+_CLOSED_RE = re.compile(r"【?(?:ご?(?:成約|売約)(?:済み?|御礼)?|会員様?限定(?:物件)?|非公開(?:物件)?|SOLD(?:\s*OUT)?)】?", re.I)
 _PAGER = '[rel~="next"][href], [class*="pagination"] a[href], [class*="pager"] a[href]'
 
 
@@ -64,8 +64,8 @@ def _price_man(card):
     if el is None:
         return None
     text = el.get_text(strip=True)
-    # 「480-580万円」のように単位が1つの範囲は、数の個数で落とす（億と万の併記は2個で1つの金額）
-    if len(re.findall(r"\d[\d,.]*", text)) > 1 + ("億" in text):
+    # 数が2個で1つの金額なのは「1億2,000万円」だけ。「480-580万円」「9,800万円-1億円」は範囲
+    if len(re.findall(r"\d[\d,.]*", text)) > 1 + bool(re.search(r"億円?\s*\d", text)):
         return None
     return kodate_result._price_man(el)
 
@@ -81,13 +81,15 @@ def _scan(html, page_url, filter_keywords, filters):
     page = fetchstate.Page.of(soup)
     cards = soup.select(_CARD)
     count = _count(soup)
+    page.declared = count[0] if count else None
+    page.next_url = _next_url(soup, page_url)
     if not page.error:
         if count is None:
             page.error = f"件数の文が読めない（遮断・構造の変化の疑い・カード{len(cards)}枚）"
-        elif count[1] == 0 or count[0] > count[1] or count[0] > len(cards):
+        elif not cards and page.next_url:   # 続きがあるのに空＝明示の0件とみなさない
+            page.error = f"カード0枚なのに頁送りがある（{count[0]}件／{count[1]}件）"
+        elif count[1] == 0 or count[0] > count[1] or (count[0] > len(cards) and not (cards and page.next_url)):
             page.error = f"件数の文が一覧と合わない（{count[0]}件／{count[1]}件・カード{len(cards)}枚）"
-    page.declared = count[0] if count else None
-    page.next_url = _next_url(soup, page_url)
 
     urls, new_builds, unknown_kind = [], 0, 0
     for card in cards:
