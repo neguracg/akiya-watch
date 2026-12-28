@@ -939,3 +939,54 @@ def test_chome_shorthand_with_a_detached_word_gives_nothing(tmp_path, location):
     assert estimate(lots, location, IMAIZUMI) is None
     assert estimate(lots, "富士市今泉１", IMAIZUMI) == (0, 20, "1丁目")             # 対照: 丁目の略の正常
     assert estimate(lots, "富士市今泉１（地番）", IMAIZUMI) == (63, 64, "100m")       # 対照: 番地1の行は引ける
+
+
+# ---------------------------------------------------------------- L-ヘ の細かい形（裁定 787e7b26。FUJI-20261228-HO05）
+# ②③の空白はタブ・改行も。③の後ろに別のかっこが続いても、初めのかっこで真
+@pytest.mark.parametrize("location,number", [
+    ("函南町平井地番\t123", "123"),
+    ("函南町平井地番\n123", "123"),
+    ("函南町平井123\t（地番）", "123"),
+    ("函南町平井123-4\r\n（地番）", "123-4"),
+    ("函南町平井123（\t地番\n）", "123"),
+    ("函南町平井123（地番）（宅地）", "123"),
+])
+def test_said_with_tab_newline_and_a_following_bracket(tmp_path, location, number):
+    lots = lots_of(tmp_path, cities=BLOCK_CITIES)
+    assert _lot(fujilot.read_lot(location, HIRAI, lots)) == ("平井", 0, number, True)
+    assert estimate(lots, location, HIRAI) == BLOCK_EST[number]
+
+
+# ④のかっこの中の「地番」つきの番地は真（N丁目A番の形）
+def test_said_for_a_lot_with_the_word_inside_the_chome_brackets(tmp_path):
+    lots = lots_of(tmp_path, cities=BLOCK_CITIES)
+    location = "富士市今泉1丁目37番（地番808-2）"
+    assert _lot(fujilot.read_lot(location, CHOME1, lots)) == ("今泉", 1, "808-2", True)
+    assert estimate(lots, location, CHOME1) == (15, 16, "100m")
+
+
+# ③のかっこは () [] 「」【】だけ。二重のかっこ・〔〕・『』は数えない（番地は読めるが said は偽）
+@pytest.mark.parametrize("location", [
+    "函南町平井123((地番))", "函南町平井123（（地番））", "函南町平井123番 〔地番〕", "函南町平井123番 『地番』",
+])
+def test_other_or_double_brackets_do_not_count(tmp_path, location):
+    lots = lots_of(tmp_path, cities=BLOCK_CITIES)
+    assert _lot(fujilot.read_lot(location, HIRAI, lots)) == ("平井", 0, "123", False)
+    assert estimate(lots, location, HIRAI) is None
+    assert estimate(lots, "函南町平井地番123", HIRAI) == BLOCK_EST["123"]             # 対照: 同じ行は引ける
+
+
+# 読まない形: 〔〕『』は L1-5 のかっこでないので、番号の直後でも、数だけの番地の空白の後ろでも読まない。
+# 「A-B番地」は L1-3 に無い形
+@pytest.mark.parametrize("location,number", [
+    ("函南町平井123〔地番〕", "123"),
+    ("函南町平井123『地番』", "123"),
+    ("函南町平井123 〔地番〕", "123"),
+    ("函南町平井123 『地番』", "123"),
+    ("函南町平井123-4番地", "123-4"),
+])
+def test_forms_that_are_not_read(tmp_path, location, number):
+    lots = lots_of(tmp_path, cities=BLOCK_CITIES)
+    assert fujilot.read_lot(location, HIRAI, lots) is None
+    assert estimate(lots, location, HIRAI) is None
+    assert estimate(lots, f"函南町平井地番{number}", HIRAI) == BLOCK_EST[number]       # 対照: 同じ行は引ける
