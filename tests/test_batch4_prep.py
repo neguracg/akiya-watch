@@ -10,6 +10,7 @@ import hashlib
 import json
 import socket
 import time
+import urllib.parse
 
 import pytest
 import yaml
@@ -23,6 +24,7 @@ NINE = ["伊豆の国市", "函南町", "三島市", "沼津市", "裾野市", "
 # 採用された順に並べる。足す時は1行追記: (id, 一覧の市町, 所在地の書き出し, 採用裁定のURL)
 CANDIDATES = [
     ("kodate_result_fp_kannami", "函南町", "田方郡函南町", "https://www.fp-housing.com/kodate/shizuoka/result/tagata_kannami-city.html"),
+    ("kodate_result_homepartners_izu", "伊豆市", "伊豆市", "https://www.homepartners-shizuoka.co.jp/kodate/shizuoka/result/izu-city.html"),
 ]
 IDS = [c[0] for c in CANDIDATES]
 
@@ -93,14 +95,54 @@ def _order(sites):
     return [r["id"] for r in carryover._fixed_order([{"id": s["id"]} for s in sites], sites)]
 
 
-@pytest.mark.parametrize("n", range(len(CANDIDATES)), ids=IDS)
-def test_y3_adding_the_site_keeps_the_order_of_existing_sites(n):
-    # Y3: 足しても、既存どうし（基点157件と先に足した候補）の固定の順＝行の代表と★・非表示の引き先が変わらない
-    sid = IDS[n]
-    before = _config()["sites"][:BASE_COUNT] + [_entry(i) for i in IDS[:n]]
+# H150 だけの再確定（docs/review/20261228_akiya_ho09_RV01.md 判定4）。同じドメインが2件になり、清水町の一覧が
+# 次の7件を追い越すことに限って許す。値は追い越される側の (設定の名前の市町, URLの市町の名前)
+H150 = "kodate_result_homepartners_izu"
+H150_MOVED = "kodate_result_homepartners_shimizu"
+H150_OVERTAKEN = {
+    "kodate_result_ozaki_atami": ("熱海市", "atami-city"),
+    "kodate_result_room_mishima": ("三島市", "mishima-city"),
+    "kodate_result_nirafu_izunokuni": ("伊豆の国市", "izunokuni-city"),
+    "kodate_result_coconest_susono": ("裾野市", "susono-city"),
+    "kodate_result_very_susono": ("裾野市", "susono-city"),
+    "kodate_result_kubota_susono": ("裾野市", "susono-city"),
+    "kodate_result_fstyle_mishima": ("三島市", "mishima-city"),
+}
+
+
+def _orders_around(sid):
+    """sid を足す前と後の固定の順。後の順からは sid を除く。"""
+    before = _config()["sites"][:BASE_COUNT] + [_entry(i) for i in IDS[:IDS.index(sid)]]
     added = _order(before + [_entry(sid)])
     assert added.count(sid) == 1
-    assert [i for i in added if i != sid] == _order(before)
+    return _order(before), [i for i in added if i != sid]
+
+
+@pytest.mark.parametrize("sid", [i for i in IDS if i != H150])
+def test_y3_adding_the_site_keeps_the_order_of_existing_sites(sid):
+    # Y3: 足しても、既存どうし（基点157件と先に足した候補）の固定の順＝行の代表と★・非表示の引き先が変わらない
+    old, new = _orders_around(sid)
+    assert new == old
+
+
+def test_y3_h150_changes_only_the_ruled_seven_pairs():
+    # Y3（H150の再確定）: 入れ替わる組は、清水町の一覧が追い越す7件と厳密に一致。ほかの組は0
+    old, new = _orders_around(H150)
+    assert sorted(new) == sorted(old)
+    was = {sid: n for n, sid in enumerate(old)}
+    swapped = {(a, b) for n, a in enumerate(new) for b in new[n + 1:] if was[a] > was[b]}
+    assert swapped == {(H150_MOVED, other) for other in H150_OVERTAKEN}
+
+
+def test_y3_h150_overtaken_lists_are_not_the_shimizu_town_list():
+    # Y3（H150の再確定）・RV01判定4の市町の非重複: 設定の名前とURLで、追い越される側に清水町の一覧が無い
+    moved = _entry(H150_MOVED)
+    assert moved["name"].endswith("清水町") and moved["url"].endswith("/sunto_shimizu-city.html")
+    for sid, (town, slug) in H150_OVERTAKEN.items():
+        site = _entry(sid)
+        path = urllib.parse.urlsplit(site["url"]).path
+        assert site["name"].endswith(town) and path.endswith(f"/{slug}.html"), (sid, site["name"], site["url"])
+        assert "清水" not in site["name"] and "shimizu" not in path, sid
 
 
 # ---------------------------------------------------------------- Y4
