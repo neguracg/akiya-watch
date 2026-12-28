@@ -2,7 +2,7 @@
 
 # @owns ワンストップの一覧の読み取りが、件数の根拠なしに消滅を確定せず、物件を正しく読む事の確認
 
-期待値の根拠は docs/tasks/20261228_ho10_parse_contract.md の単位2と「実物の構造」だけ。
+期待値の根拠は docs/tasks/20261228_ho10_parse_contract.md の単位2と「実物の構造」、「試験と実装の後に確定した事」だけ。
 HTMLは構造だけを写した合成物（物件・住所・文章は架空、ドメインは example.test）。通信しない。
 """
 import functools
@@ -71,11 +71,11 @@ def detail_url(i):
     return HOST + href(i)
 
 
-def yen(man="480"):
+def yen(man="730"):
     return f"<span>{man}</span> <small>万円</small>"
 
 
-def card(i=1, *, ident=None, kind="中古戸建", title=None, price=yen(), detail="土地 202.48㎡／建物 84.46㎡",
+def card(i=1, *, ident=None, kind="中古戸建", title=None, price=yen(), detail="土地 253.17㎡／建物 97.31㎡",
          address=None, badge="", image_inner="", comment="日当たりの良い架空の家です。"):
     """1枚のカード。写真のリンクと題名のリンクは同じ詳細URL（実物の形）。address="" は住所の欄なし。"""
     link = href(i if ident is None else ident)
@@ -91,7 +91,7 @@ def card(i=1, *, ident=None, kind="中古戸建", title=None, price=yen(), detai
         <a class="sales-card__title-link" href="{link}">{title or f"架空の家 その{i}"}</a>
         <span class="sales-card__price-content">{price}</span>
         <p class="sales-card__detail-text">{detail}</p>
-        <p class="sales-card__detail-text">3LDK | 1994年築</p>
+        <p class="sales-card__detail-text">4DK | 1987年築</p>
         {address_html}
         <p class="sales-card__comment">{comment}</p>
       </div>
@@ -150,8 +150,8 @@ def test_o1_cards_are_read_with_every_field():
     for r in out:
         i = int(r["url"][-6:])
         assert r["location"] == f"静岡県熱海市架空町{i}"
-        assert (r["machi"], r["price_man"], r["shubetsu"]) == ("熱海市", 480, "中古戸建")
-        assert r["area_sqm"] == pytest.approx(202.48, abs=0.05)
+        assert (r["machi"], r["price_man"], r["shubetsu"]) == ("熱海市", 730, "中古戸建")
+        assert r["area_sqm"] == pytest.approx(253.17, abs=0.05)
 
 
 def test_o1_read_returns_one_page():
@@ -163,10 +163,10 @@ def test_o1_read_returns_one_page():
 
 # ================================================================ O2
 @pytest.mark.parametrize("detail,expected", [
-    ("土地 202.48㎡", 202.48),
-    ("土地 1,202.48㎡／建物 84.46㎡", 1202.48),
-    ("建物 84.46㎡", None),
-    ("土地 202.48㎡／建物 84.46㎡／車庫 12.00㎡", None),
+    ("土地 253.17㎡", 253.17),
+    ("土地 1,253.17㎡／建物 97.31㎡", 1253.17),
+    ("建物 97.31㎡", None),
+    ("土地 253.17㎡／建物 97.31㎡／車庫 12.00㎡", None),
     ("土地 100㎡／土地 200㎡／建物 80㎡", None),
     ("", None),
 ], ids=["land-only", "comma", "building-only", "three", "three-two-lands", "empty"])
@@ -182,8 +182,8 @@ def test_o2_land_area(detail, expected):
 
 def test_o2_building_area_never_enters_even_if_written_first():
     # O2: 建物の値は入らない
-    got = run(html_page([card(1, detail="建物 84.46㎡／土地 202.48㎡")]))[0]["area_sqm"]
-    assert got is None or got == pytest.approx(202.48, abs=0.05)
+    got = run(html_page([card(1, detail="建物 97.31㎡／土地 253.17㎡")]))[0]["area_sqm"]
+    assert got is None or got == pytest.approx(253.17, abs=0.05)
 
 
 # ================================================================ O3
@@ -208,6 +208,13 @@ def test_o3_out_of_town_cards_alone_do_not_block_completion():
     # O3: 対象外は「読めない」ではないので「完了」
     out = run(html_page([card(1), card(2, address="静岡県伊東市清水町2")]))
     assert (out.state, len(out), out.excluded, out.unreadable) == (fetchstate.DONE, 1, 1, 0)
+
+
+def test_o3_keywords_match_the_leading_town_exactly():
+    # 確定（O3の filter_keywords は先頭の市町と完全一致）: 短縮形「熱海」は熱海市に当たらない
+    out = run(html_page([card(1), card(2, address="静岡県駿東郡清水町伏見2")]), ["熱海", "清水町"])
+    assert urls(out) == [detail_url(2)]
+    assert (out.excluded, out.unreadable) == (1, 0)
 
 
 # ================================================================ O4
@@ -249,13 +256,12 @@ def test_o5_paging_blocks_removal(kind):
     assert re.search("頁|ページ|続き", note(out))
 
 
-def test_o4_o5_paging_with_more_declared_than_cards_never_confirms_removal():
-    # O4・O5: 両方に当たる形は、失敗か「上限・範囲制限」のどちらでも、消滅は確定しない
-    try:
-        out = run(html_page(cards(1, 2, 3), (6, 155), **PAGING["numbered"]))
-    except fetchstate.Incomplete:
-        return
-    assert not fetchstate.vanishes(out.state)
+@pytest.mark.parametrize("kind", list(PAGING))
+def test_o4_o5_paging_wins_over_more_declared_than_cards(kind):
+    # 確定（O4とO5が重なる形はO5）: A＞枚数でも「上限・範囲制限」。読めた物は残し、消滅は確定しない
+    out = run(html_page(cards(1, 2, 3), (6, 155), **PAGING[kind]))
+    assert urls(out) == [detail_url(1), detail_url(2), detail_url(3)]
+    assert_limited(out)
 
 
 # ================================================================ O6
@@ -475,6 +481,12 @@ def test_o9_declared_zero_is_a_normal_zero():
     assert (out.state, len(out)) == (fetchstate.ZERO, 0)
 
 
+@pytest.mark.parametrize("kind", list(PAGING))
+def test_o9_declared_zero_with_paging_is_a_failure(kind):
+    # 確定（O9は頁送りの無い時だけ）: 「0件／155件」でもカード0枚で頁送りがあれば失敗
+    assert_failed(html_page([], (0, 155), **PAGING[kind]))
+
+
 # ================================================================ O10
 def test_o10_two_cards_with_the_same_detail_url_block_removal():
     # O10: 別々のカードが同じ詳細URL → 読めた物は残し、消滅は確定しない。備考で重複と分かる
@@ -500,7 +512,8 @@ def test_o4_o5_o10_each_limited_reason_is_told_apart():
 
 
 # ================================================================ O11
-LABELS = ["成約済", "ご成約済み", "売約済", "会員限定", "非公開"]
+LABELS = ["成約済", "ご成約済み", "売約済", "会員限定", "非公開",
+          "成約御礼", "会員様限定", "非公開物件", "SOLD", "SOLD OUT", "【成約済】", "【SOLD OUT】"]
 PLACES = {
     "badge": lambda w: dict(badge=f'<span class="sales-card__badge">{w}</span>'),
     "block-with-newlines": lambda w: dict(badge=f'<div class="status">\n  <p>\n    {w}\n  </p>\n</div>'),
@@ -531,14 +544,22 @@ def test_o11_words_inside_titles_and_descriptions_do_not_drop_cards():
     assert (out.state, out.unreadable) == (fetchstate.DONE, 0)
 
 
+def test_o11_sold_inside_a_title_does_not_drop_the_card():
+    # O11: 題名の文の中の「SOLD」では落とさない
+    out = run(html_page([card(1, title="SOLD表記の多い地区の架空の家"),
+                         card(2, title="【SOLD OUT続出の地区】架空の家")]))
+    assert urls(out) == [detail_url(1), detail_url(2)]
+    assert (out.state, out.unreadable) == (fetchstate.DONE, 0)
+
+
 # ================================================================ O12
 @pytest.mark.parametrize("price,expected", [
-    (yen("480"), 480),
+    (yen("730"), 730),
     (yen("1,280"), 1280),
     (yen("1億2,000"), 12000),
-    (yen("480〜580"), None),
-    (yen("480万円～580"), None),
-    (yen("480") + " " + yen("520"), None),
+    (yen("730〜830"), None),
+    (yen("730万円～830"), None),
+    (yen("730") + " " + yen("770"), None),
     ("<span>要相談</span>", None),
     ("<span></span> <small>万円</small>", None),
     ("", None),
@@ -549,6 +570,31 @@ def test_o12_price_is_read_only_when_there_is_one_amount(price, expected):
     assert urls(out) == [detail_url(1)]
     assert out[0]["price_man"] == expected
     assert out.state == fetchstate.DONE
+
+
+def as_shown(text):
+    """金額の表記を実物の形（数の span と単位の small）に分ける。"""
+    unit = "万円" if text.endswith("万円") else "円"
+    return f"<span>{text[:-len(unit)]}</span> <small>{unit}</small>"
+
+
+@pytest.mark.parametrize("text", [
+    "9,800万円-1億円", "480万円-1億円", "1億-2億円", "480-580万円",
+    "9,800万円 - 1億円", "480－580万円", "1億~2億円",
+])
+def test_o12_a_range_is_none_however_it_is_written(text):
+    # 確定（O12の範囲は書き方によらず None）。掲載は残す
+    out = run(html_page([card(1, price=as_shown(text))]))
+    assert urls(out) == [detail_url(1)]
+    assert out[0]["price_man"] is None
+    assert out.state == fetchstate.DONE
+
+
+@pytest.mark.parametrize("text,expected", [("1億2,000万円", 12000), ("1億円", 10000)])
+def test_o12_an_oku_amount_is_one_amount(text, expected):
+    # 確定（O12）: 億を含む1つの金額は値を読む
+    out = run(html_page([card(1, price=as_shown(text))]))
+    assert out[0]["price_man"] == expected
 
 
 # ================================================================ O13
