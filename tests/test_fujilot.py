@@ -717,3 +717,225 @@ def test_estimate_without_usable_table(tmp_path):
     assert lots.error
     for location, where in (("函南町平井1689-55", HIRAI), ("富士市今泉１", IMAIZUMI)):
         assert estimate(lots, location, where) is None
+
+
+# ================================================================ L1-6（裁定 L-ヘ。FUJI-20261228-HO05）
+# said が真になるのは、その番号に結び付いた書き方だけ（外部RV ERV01 D1、要件 SPEC §14 AKIYA-FUJI-02）。
+# 下の表と所在地は全部、試験が作った値。否定の例は、L1-5 がほかの理由で None にする字（数字・「外」など）を使わない。
+BLOCK_CITIES = {   # どの行も住居表示の街区の印つき（L5-2: said が真の時だけ推定が出る）
+    "函南町": [
+        line("平井", "123", block=1, r100=(30, 40)),
+        line("平井", "123-4", block=1, r100=(33, 44)),
+        line("平井", "123-4-5", block=1, r100=(35, 46)),
+    ],
+    "富士市": [
+        line("今泉", "37", chome=1, block=1, r100=(13, 14)),
+        line("今泉", "808-2", chome=1, block=1, r100=(15, 16)),
+    ],
+}
+BLOCK_EST = {"123": (30, 40, "100m"), "123-4": (33, 44, "100m"), "123-4-5": (35, 46, "100m")}
+
+
+# L1-6②③: 番号の直前の「地番」（間は空白・コロン）と、番号のすぐ後ろの「地番」だけのかっこは真。街区の行でも推定が出る
+@pytest.mark.parametrize("location,number", [
+    # ②
+    ("函南町平井地番 123-4", "123-4"),
+    ("函南町平井地番：123", "123"),
+    ("函南町平井地番:123", "123"),
+    ("函南町平井地番　123", "123"),
+    ("函南町平井地番  123", "123"),
+    ("函南町平井地番 ： 123", "123"),
+    ("函南町平井 地番123", "123"),
+    ("函南町平井字上ノ原地番123", "123"),
+    ("函南町平井地番123-4-5", "123-4-5"),
+    ("函南町平井地番123番4", "123-4"),
+    ("函南町平井地番１２３－４", "123-4"),
+    # ③（かっこの種類・空白・全角・枝番）
+    ("函南町平井123-4 (地番)", "123-4"),
+    ("函南町平井123番（地番）", "123"),
+    ("函南町平井123番[地番]", "123"),
+    ("函南町平井123番4（地番）", "123-4"),
+    ("函南町平井123-4-5（地番）", "123-4-5"),
+    ("函南町平井123 [地番]", "123"),
+    ("函南町平井123「地番」", "123"),
+    ("函南町平井123【地番】", "123"),
+    ("函南町平井123｢地番｣", "123"),
+    ("函南町平井123（ 地番 ）", "123"),
+    ("函南町平井123（　地番　）", "123"),
+    ("函南町平井123  （地番）", "123"),
+    ("函南町平井123　（地番）", "123"),
+    ("函南町平井１２３（地番）", "123"),
+    ("函南町平井字上ノ原123（地番）", "123"),
+    ("函南町平井123（地番） 富士見荘", "123"),
+    ("函南町平井123（地番）、角地", "123"),
+    # ①（番号の直後の「番地」は、後ろに離れた「地番」の語が在っても真のまま）
+    ("函南町平井123番地（地番図あり）", "123"),
+])
+def test_said_when_tied_to_the_number(tmp_path, location, number):
+    lots = lots_of(tmp_path, cities=BLOCK_CITIES)
+    assert _lot(fujilot.read_lot(location, HIRAI, lots)) == ("平井", 0, number, True)
+    assert estimate(lots, location, HIRAI) == BLOCK_EST[number]
+
+
+# L1-6: それ以外の所の「地番」「番地」は数えない。番地は読むが said は偽で、街区の行は推定を出さない（L5-2）
+@pytest.mark.parametrize("location,number", [
+    # 契約が名指しする例
+    ("函南町平井123（地番図あり）", "123"),
+    ("函南町平井123番（地番不明）", "123"),
+    ("函南町平井123、地番は要確認", "123"),
+    # 番号のすぐ後ろのかっこでも、中が「地番」だけでない
+    ("函南町平井123(地番図あり)", "123"),
+    ("函南町平井123 （地番図あり）", "123"),
+    ("函南町平井123（地番不明）", "123"),
+    ("函南町平井123（地番・宅地）", "123"),
+    ("函南町平井123（地番、宅地）", "123"),
+    ("函南町平井123（地番　地目）", "123"),
+    ("函南町平井123（地番は要確認）", "123"),
+    ("函南町平井123（地番あり）", "123"),
+    ("函南町平井123（地番図）", "123"),
+    ("函南町平井123（旧地番）", "123"),
+    ("函南町平井123（仮地番）", "123"),
+    ("函南町平井123[地番図あり]", "123"),
+    ("函南町平井123「地番図あり」", "123"),
+    ("函南町平井123【地番図あり】", "123"),
+    ("函南町平井123-4（地番図あり）", "123-4"),
+    ("函南町平井123番4（地番不明）", "123-4"),
+    ("函南町平井123-4-5（地番図あり）", "123-4-5"),
+    # 番号との間に、区切り・別のかっこ・ほかの語が在る
+    ("函南町平井123、地番", "123"),
+    ("函南町平井123番 地番", "123"),
+    ("函南町平井123-4 地番", "123-4"),
+    ("函南町平井123-4-5 地番図あり", "123-4-5"),
+    ("函南町平井123、（地番）", "123"),
+    ("函南町平井123・（地番）", "123"),
+    ("函南町平井123／（地番）", "123"),
+    ("函南町平井123（富士見荘）（地番）", "123"),
+    ("函南町平井123（富士見荘） 地番図あり", "123"),
+    # 「番地」も、番号の直後（空白なし）でなければ数えない
+    ("函南町平井123（番地不明）", "123"),
+    ("函南町平井123、番地は要確認", "123"),
+    ("函南町平井123番 番地不明", "123"),
+    ("函南町平井123-4 番地", "123-4"),
+])
+def test_not_said_when_the_word_is_not_tied(tmp_path, location, number):
+    lots = lots_of(tmp_path, cities=BLOCK_CITIES)
+    assert _lot(fujilot.read_lot(location, HIRAI, lots)) == ("平井", 0, number, False)
+    assert estimate(lots, location, HIRAI) is None
+    assert estimate(lots, f"函南町平井地番{number}", HIRAI) == BLOCK_EST[number]       # 対照: 同じ行は引ける
+
+
+# L1-6: 番号より前に離れた「地番」、閉じていない・種類の違うかっこは、読まないか said が偽（どちらでも推定は出ない）
+@pytest.mark.parametrize("location", [
+    "函南町平井字上ノ原地番図あり123", "函南町平井字上ノ原地番は123",
+    "函南町平井123（地番", "函南町平井123（地番]", "函南町平井123(地番」", "函南町平井123）地番（",
+])
+def test_word_before_or_broken_brackets_never_counts(tmp_path, location):
+    lots = lots_of(tmp_path, cities=BLOCK_CITIES)
+    got = fujilot.read_lot(location, HIRAI, lots)
+    assert got is None or got.said is False
+    assert estimate(lots, location, HIRAI) is None
+    assert estimate(lots, "函南町平井字上ノ原地番123", HIRAI) == BLOCK_EST["123"]     # 対照
+
+
+# L5-2: 「N丁目A番」の形も、街区の行は said が真の時だけ推定が出る（L1-4 のかっこの中の番地は真）
+@pytest.mark.parametrize("location,number,said,expected", [
+    ("富士市今泉1丁目37番", "37", False, None),
+    ("富士市今泉1丁目37番（地番図あり）", "37", False, None),
+    ("富士市今泉1丁目37番（地番不明）", "37", False, None),
+    ("富士市今泉1丁目37番、地番は要確認", "37", False, None),
+    ("富士市今泉1丁目37（地番図あり）", "37", False, None),
+    ("富士市今泉1丁目37番地", "37", True, (13, 14, "100m")),
+    ("富士市今泉1丁目37番（地番）", "37", True, (13, 14, "100m")),
+    ("富士市今泉1丁目地番37", "37", True, (13, 14, "100m")),
+    ("富士市今泉1丁目37番（808-2）", "808-2", True, (15, 16, "100m")),
+    ("富士市今泉1丁目37番2号（808-2）", "808-2", True, (15, 16, "100m")),
+])
+def test_block_row_under_a_chome(tmp_path, location, number, said, expected):
+    lots = lots_of(tmp_path, cities=BLOCK_CITIES)
+    assert _lot(fujilot.read_lot(location, CHOME1, lots)) == ("今泉", 1, number, said)
+    assert estimate(lots, location, CHOME1) == expected
+
+
+# L1-5①・L1-6: 離れた「地番」では、数だけの形の後ろの文字（単位・間取り・建物の名前）を無視しない
+SPACE_CITIES = {"函南町": [line("平井", n, r100=(30, 40)) for n in ("2", "3", "5", "10", "123")]}
+
+
+@pytest.mark.parametrize("location,number", [
+    ("函南町平井 3 LDK（地番図あり）", "3"),                 # 外部RV D1 の例
+    ("函南町平井3 LDK (地番図あり)", "3"),
+    ("函南町平井　３　ＬＤＫ（地番図あり）", "3"),
+    ("函南町平井 3\nLDK 地番図あり", "3"),
+    ("函南町平井 5 分（地番不明）", "5"),
+    ("函南町平井 10 年、地番は要確認", "10"),
+    ("函南町平井 2 階建【地番図あり】", "2"),
+    ("函南町平井123 富士見荘（地番）", "123"),               # 契約が名指しする例
+    ("函南町平井123 地番", "123"),
+    ("函南町平井123 地番図あり", "123"),
+    ("函南町平井123 角地 地番は要確認", "123"),
+    ("函南町平井字上ノ原123 富士見荘（地番図あり）", "123"),
+])
+def test_detached_word_does_not_open_text_after_a_bare_number(tmp_path, location, number):
+    lots = lots_of(tmp_path, cities=SPACE_CITIES)
+    assert fujilot.read_lot(location, HIRAI, lots) is None
+    assert estimate(lots, location, HIRAI) is None
+    assert estimate(lots, f"函南町平井地番{number}", HIRAI) == (30, 40, "100m")       # 対照: 同じ行は引ける
+
+
+# L1-5①の対照: 番号に結び付いた「地番」（②③）が在れば、数だけでも後ろの文字を無視する
+@pytest.mark.parametrize("location", ["函南町平井地番3 LDK（地番図あり）", "函南町平井3（地番） LDK"])
+def test_tied_word_keeps_ignoring_text_after(tmp_path, location):
+    lots = lots_of(tmp_path, cities=SPACE_CITIES)
+    assert _lot(fujilot.read_lot(location, HIRAI, lots)) == ("平井", 0, "3", True)
+    assert estimate(lots, location, HIRAI) == (30, 40, "100m")
+
+
+# L1-7・L2・L5: 丁目の在る大字で、読み方が2通りの形と丁目の略
+TWO_WAYS = dict(
+    cities={"富士市": [
+        line("今泉", "1", r100=(63, 64)), line("今泉", "2", r100=(61, 62)), line("今泉", "2-232", r100=(41, 42)),
+        line("今泉", "2-232-1", r100=(43, 44)), line("中之郷", "2-232", r100=(45, 46)),
+    ]},
+    chomes={"富士市": {"今泉": [1, 2], "中之郷": [1, 2]}},
+    guess={"富士市": {"今泉": [1]}},
+)
+
+
+# L1-7: said が偽なら、離れた「地番」が在っても読み方が2通りのまま（読まない）
+@pytest.mark.parametrize("location,where,tied,expected", [
+    ("富士市今泉2（地番図あり）", IMAIZUMI, "富士市今泉地番2", (61, 62, "100m")),
+    ("富士市今泉2 （地番不明）", IMAIZUMI, "富士市今泉2（地番）", (61, 62, "100m")),
+    ("富士市今泉2、地番は要確認", IMAIZUMI, "富士市今泉地番：2", (61, 62, "100m")),
+    ("富士市今泉2-232（地番図あり）", IMAIZUMI, "富士市今泉2-232（地番）", (41, 42, "100m")),
+    ("富士市今泉２-232（地番・宅地）", IMAIZUMI, "富士市今泉地番２-232", (41, 42, "100m")),
+    ("富士市今泉2-232 地番図あり", IMAIZUMI, "富士市今泉地番 2-232", (41, 42, "100m")),
+    ("富士市今泉2-232、地番", IMAIZUMI, "富士市今泉2-232 (地番)", (41, 42, "100m")),
+    ("富士市今泉2-232-1（地番不明）", IMAIZUMI, "富士市今泉2-232-1（地番）", (43, 44, "100m")),
+    ("富士市中之郷2-232（地番図あり）", BUNDLED, "富士市中之郷2-232（地番）", (45, 46, "100m")),
+])
+def test_detached_word_does_not_settle_a_chome_or_lot(tmp_path, location, where, tied, expected):
+    lots = lots_of(tmp_path, **TWO_WAYS)
+    assert fujilot.read_lot(location, where, lots) is None
+    assert estimate(lots, location, where) is None
+    got = fujilot.read_lot(tied, where, lots)                                      # 対照: 結び付いた書き方は読む
+    assert got is not None and got.said is True
+    assert estimate(lots, tied, where) == expected
+
+
+# L1-7: A番の形は番地と読む（離れた「地番」が在っても said は偽のまま。街区の印の無い行は推定が出る）
+def test_ban_form_stays_a_lot_and_is_not_said(tmp_path):
+    lots = lots_of(tmp_path, **TWO_WAYS)
+    assert _lot(fujilot.read_lot("富士市今泉2番（地番不明）", IMAIZUMI, lots)) == ("今泉", 0, "2", False)
+    assert estimate(lots, "富士市今泉2番（地番不明）", IMAIZUMI) == (61, 62, "100m")
+
+
+# L2・L5-1・3: 丁目の略の後ろに離れた「地番」が在れば、丁目の略でも番地1でもない
+@pytest.mark.parametrize("location", [
+    "富士市今泉１（地番図あり）", "富士市今泉１ 地番図あり", "富士市今泉１、地番は要確認",
+])
+def test_chome_shorthand_with_a_detached_word_gives_nothing(tmp_path, location):
+    lots = lots_of(tmp_path, **TWO_WAYS)
+    assert fujilot.read_chome(location, IMAIZUMI) is None
+    assert fujilot.read_lot(location, IMAIZUMI, lots) is None
+    assert estimate(lots, location, IMAIZUMI) is None
+    assert estimate(lots, "富士市今泉１", IMAIZUMI) == (0, 20, "1丁目")             # 対照: 丁目の略の正常
+    assert estimate(lots, "富士市今泉１（地番）", IMAIZUMI) == (63, 64, "100m")       # 対照: 番地1の行は引ける
