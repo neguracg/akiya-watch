@@ -2,7 +2,7 @@
   "keys": {
     "https://10wa.co.jp/baibai/syousai/0/1454dat.html|駿東郡小山町中島": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "駿東郡小山町中島",
       "price_man": 1180,
       "area_sqm": 230.2,
@@ -36,6 +36,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "042554268ab91ba0",
-  "fetched_at": "2026-12-27T10:27:41.563794"
+  "hash": "c9b36688dcacb6b4",
+  "fetched_at": "2026-12-28T11:14:48.391420"
 }

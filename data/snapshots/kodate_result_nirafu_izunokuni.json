@@ -2,7 +2,7 @@
   "keys": {
     "https://www.nirafu.co.jp/kodate/detail-6a9b998d3e48c97c03edace0/|伊豆の国市南條": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "伊豆の国市南條",
       "price_man": 450,
       "area_sqm": 235.5,
@@ -35,7 +35,7 @@
     },
     "https://www.nirafu.co.jp/kodate/detail-685e27baec601224a0e1cca1/|伊豆の国市宗光寺": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "伊豆の国市宗光寺",
       "price_man": 680,
       "area_sqm": 207.9,
@@ -68,7 +68,7 @@
     },
     "https://www.nirafu.co.jp/kodate/detail-69d9cb762b93f9e4dcd584ed/|伊豆の国市中": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "伊豆の国市中",
       "price_man": 1180,
       "area_sqm": 393.0,
@@ -101,7 +101,7 @@
     },
     "https://www.nirafu.co.jp/kodate/detail-67e3acd75664356395f21baf/|伊豆の国市北江間": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "伊豆の国市北江間",
       "price_man": 1350,
       "area_sqm": 150.0,
@@ -134,7 +134,7 @@
     },
     "https://www.nirafu.co.jp/kodate/detail-68510d073604064f287923ed/|伊豆の国市北江間": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "伊豆の国市北江間",
       "price_man": 1930,
       "area_sqm": 258.4,
@@ -167,7 +167,7 @@
     },
     "https://www.nirafu.co.jp/kodate/detail-699ce2a42e8c1bab2ed3964d/|伊豆の国市古奈": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "伊豆の国市古奈",
       "price_man": 2380,
       "area_sqm": 183.6,
@@ -199,6 +199,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "f2e0a65b0a58a1e2",
-  "fetched_at": "2026-12-27T10:21:46.279088"
+  "hash": "8a21aecc8942565e",
+  "fetched_at": "2026-12-28T11:08:07.545481"
 }

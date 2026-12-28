@@ -2,7 +2,7 @@
   "keys": {
     "https://buy.s-est.co.jp/land/378670/|裾野市佐野　売土地　約420坪　富士山見えます！　住宅用地・事業用地・アパート用地・営業所用地・マンション等投資物件に適": {
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県裾野市佐野249-1",
       "price_man": 8500,
       "area_sqm": 1398.6,
@@ -35,7 +35,7 @@
     },
     "https://buy.s-est.co.jp/land/375361/|裾野市桃園　土地が売りに出ました": {
       "first_seen": "2026-10-11",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県裾野市桃園186-3",
       "price_man": 1680,
       "area_sqm": 232.4,
@@ -68,7 +68,7 @@
     },
     "https://buy.s-est.co.jp/land/174884/|裾野市千福が丘　森林浴を楽しめる　約377坪　売土地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県裾野市千福が丘2-22-4",
       "price_man": 1200,
       "area_sqm": 1247.0,
@@ -99,42 +99,9 @@
       "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
-    "https://buy.s-est.co.jp/land/133151/|裾野市岩波　売土地　約90坪　岩波駅徒歩5分": {
-      "first_seen": "2026-09-04",
-      "last_seen": "2026-12-27",
-      "location": "静岡県裾野市岩波56-6",
-      "price_man": 1890,
-      "area_sqm": 298.7,
-      "url": "https://buy.s-est.co.jp/land/133151/",
-      "text": "裾野市岩波　売土地　約90坪　岩波駅徒歩5分",
-      "shubetsu": "更地",
-      "shubetsu_reason": "土地カテゴリ（建物表記なし）",
-      "madori": null,
-      "chikunen": null,
-      "kanrihi": null,
-      "shikikin": null,
-      "reikin": null,
-      "rebuild_mark": "不明",
-      "rebuild_reason": "接道・区分情報なし、詳細/役場で要確認",
-      "chimoku": "—",
-      "toshikeikaku": "—",
-      "setsudo": null,
-      "tsubo_man": 20.9,
-      "verdict": "不適合",
-      "interest": [],
-      "caution": [],
-      "ng_areas": [],
-      "zokujinsei": false,
-      "machi": "裾野市",
-      "tab": "camp",
-      "area_estimated": false,
-      "villa": [],
-      "villa_dict": "2a6928ae2c25",
-      "villa_unnamed": false
-    },
     "https://buy.s-est.co.jp/land/68852/|裾野市須山　約158坪の売土地　富士急十里木別荘地内": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県裾野市須山2255番1327",
       "price_man": 90,
       "area_sqm": 525.0,
@@ -175,7 +142,7 @@
     },
     "https://buy.s-est.co.jp/land/143616/|裾野市須山(十里木高原別荘地あしたか)　　緑あふれる別荘地": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県裾野市須山2255-4895",
       "price_man": 190,
       "area_sqm": 745.0,
@@ -215,6 +182,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "a2c4d606d208ee54",
-  "fetched_at": "2026-12-27T10:12:43.272705"
+  "hash": "4de339d2436a84b1",
+  "fetched_at": "2026-12-28T10:58:45.497457"
 }

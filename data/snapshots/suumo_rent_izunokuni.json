@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/chintai/jnc_000111778265/?bc=100541773513|四日町戸建て": {
       "first_seen": "2026-12-12",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県伊豆の国市四日町",
       "price_man": 14.0,
       "area_sqm": 103.3,
@@ -33,6 +33,6 @@
       "area_estimated": false
     }
   },
-  "hash": "efcbe342f0d213ab",
-  "fetched_at": "2026-12-27T10:10:31.413251"
+  "hash": "638be97103280d95",
+  "fetched_at": "2026-12-28T10:56:56.738468"
 }

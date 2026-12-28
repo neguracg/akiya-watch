@@ -2,7 +2,7 @@
   "keys": {
     "https://www.snjhkk.com/s_r_60546/|静岡県駿東郡清水町八幡": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町八幡",
       "price_man": 2150,
       "area_sqm": null,
@@ -35,7 +35,7 @@
     },
     "https://www.snjhkk.com/s_r_60096/|静岡県駿東郡清水町新宿": {
       "first_seen": "2026-11-09",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町新宿",
       "price_man": 2490,
       "area_sqm": null,
@@ -68,7 +68,7 @@
     },
     "https://www.snjhkk.com/s_r_59849/|静岡県駿東郡清水町伏見": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町伏見",
       "price_man": 3200,
       "area_sqm": 257.4,
@@ -101,7 +101,7 @@
     },
     "https://www.snjhkk.com/s_r_58687/|静岡県駿東郡清水町徳倉": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町徳倉",
       "price_man": 1800,
       "area_sqm": 567.1,
@@ -134,7 +134,7 @@
     },
     "https://www.snjhkk.com/s_r_58601/|静岡県駿東郡清水町湯川": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町湯川",
       "price_man": 1780,
       "area_sqm": 143.5,
@@ -167,7 +167,7 @@
     },
     "https://www.snjhkk.com/s_r_54907/|静岡県駿東郡清水町玉川": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町玉川",
       "price_man": 2020,
       "area_sqm": 165.3,
@@ -200,7 +200,7 @@
     },
     "https://www.snjhkk.com/s_r_53046/|静岡県駿東郡清水町伏見字谷口579-6": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町伏見字谷口579-6",
       "price_man": 2698,
       "area_sqm": 99.3,
@@ -233,7 +233,7 @@
     },
     "https://www.snjhkk.com/s_r_53045/|静岡県駿東郡清水町湯川字五反田9-16": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町湯川字五反田9-16",
       "price_man": 2998,
       "area_sqm": 112.3,
@@ -266,7 +266,7 @@
     },
     "https://www.snjhkk.com/s_r_52860/|静岡県駿東郡清水町湯川字五反田9-15": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町湯川字五反田9-15",
       "price_man": 2598,
       "area_sqm": 111.0,
@@ -299,7 +299,7 @@
     },
     "https://www.snjhkk.com/s_r_52859/|静岡県駿東郡清水町湯川字五反田9-14": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町湯川字五反田9-14",
       "price_man": 2998,
       "area_sqm": 112.2,
@@ -332,7 +332,7 @@
     },
     "https://www.snjhkk.com/s_r_40275/|静岡県駿東郡清水町徳倉": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町徳倉",
       "price_man": 1650,
       "area_sqm": 300.6,
@@ -365,7 +365,7 @@
     },
     "https://www.snjhkk.com/s_r_27858/|静岡県駿東郡清水町徳倉": {
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "location": "静岡県駿東郡清水町徳倉",
       "price_man": 2680,
       "area_sqm": 156.0,
@@ -397,6 +397,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "ffa16c57c9c6f050",
-  "fetched_at": "2026-12-27T10:27:13.881123"
+  "hash": "9ba11ff08d6b7834",
+  "fetched_at": "2026-12-28T11:14:23.977977"
 }
