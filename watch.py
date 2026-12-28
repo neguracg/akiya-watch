@@ -544,7 +544,11 @@ def _expand_camp_tiers(sites: list, filters: dict) -> None:
 
 
 def extract_machi(text: str) -> str:
-    """所在地テキストから対象市町（静岡県）を判定。無ければ空文字。"""
+    """所在地テキストから対象市町を判定。市町村名で始まればその市町（「熱海市清水町」は熱海市）、
+    それ以外は登録順に文の中から探す。無ければ空文字。"""
+    lead = municipality.leading(text, _MACHI_NAMES)
+    if lead in _MACHI_NAMES:
+        return lead
     for m in _MACHI_NAMES:
         if m in text:
             return m
