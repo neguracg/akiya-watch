@@ -108,5 +108,49 @@
     "text": "田方郡函南町平井 (熱海駅)",
     "removed_on": "2026-12-21",
     "site_name": "LIFULL 土地 函南町"
+  },
+  "https://www.homes.co.jp/tochi/b-89420000429/|田方郡函南町平井 (函南駅)": {
+    "first_seen": "2026-11-01",
+    "last_seen": "2026-12-25",
+    "location": "田方郡函南町平井 (函南駅)",
+    "price_man": 1340,
+    "area_sqm": 207.3,
+    "url": "https://www.homes.co.jp/tochi/b-89420000429/",
+    "text": "田方郡函南町平井 (函南駅)",
+    "removed_on": "2026-12-27",
+    "site_name": "LIFULL 土地 函南町"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050002568/|田方郡函南町上沢 (函南駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "田方郡函南町上沢 (函南駅)",
+    "price_man": 99,
+    "area_sqm": 212.0,
+    "url": "https://www.homes.co.jp/tochi/b-1265050002568/",
+    "text": "田方郡函南町上沢 (函南駅)",
+    "removed_on": "2026-12-27",
+    "site_name": "LIFULL 土地 函南町"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050000752/|田方郡函南町平井 (大場駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "田方郡函南町平井 (大場駅)",
+    "price_man": 780,
+    "area_sqm": 128.3,
+    "url": "https://www.homes.co.jp/tochi/b-1265050000752/",
+    "text": "田方郡函南町平井 (大場駅)",
+    "removed_on": "2026-12-27",
+    "site_name": "LIFULL 土地 函南町"
+  },
+  "https://www.homes.co.jp/tochi/b-1265050001568/|田方郡函南町平井 (函南駅)": {
+    "first_seen": "2026-11-10",
+    "last_seen": "2026-12-25",
+    "location": "田方郡函南町平井 (函南駅)",
+    "price_man": 1298,
+    "area_sqm": 999.9,
+    "url": "https://www.homes.co.jp/tochi/b-1265050001568/",
+    "text": "田方郡函南町平井 (函南駅)",
+    "removed_on": "2026-12-27",
+    "site_name": "LIFULL 土地 函南町"
   }
 }

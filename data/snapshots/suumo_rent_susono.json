@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/chintai/jnc_000111942158/?bc=100514712638|ひなたと春色メゾン": {
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県裾野市茶畑",
       "price_man": 6.4,
       "area_sqm": 130.0,
@@ -32,7 +32,7 @@
     },
     "https://suumo.jp/chintai/jnc_000110746355/?bc=100539015387|ひなたと春色メゾン": {
       "first_seen": "2026-11-27",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県裾野市茶畑",
       "price_man": 6.9,
       "area_sqm": 130.0,
@@ -62,7 +62,7 @@
     },
     "https://suumo.jp/chintai/jnc_000109628250/?bc=100515826381|ひなたと春色メゾン": {
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県裾野市茶畑",
       "price_man": 9.9,
       "area_sqm": 130.0,
@@ -91,6 +91,6 @@
       "area_estimated": false
     }
   },
-  "hash": "e1d358cb1e49367e",
-  "fetched_at": "2026-12-26T11:05:52.543958"
+  "hash": "652013020dc4a536",
+  "fetched_at": "2026-12-28T11:01:31.824313"
 }

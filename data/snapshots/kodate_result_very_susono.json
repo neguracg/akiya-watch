@@ -2,7 +2,7 @@
   "keys": {
     "https://www.very-e.jp/kodate/detail-6a7038bd990e336d0b22f035/|裾野市千福が丘１丁目": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "裾野市千福が丘１丁目",
       "price_man": 1299,
       "area_sqm": 235.5,
@@ -30,12 +30,12 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.very-e.jp/kodate/detail-6645a9a5edabdc262300ac47/|裾野市千福が丘１丁目": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "裾野市千福が丘１丁目",
       "price_man": 1398,
       "area_sqm": 206.6,
@@ -63,12 +63,12 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.very-e.jp/kodate/detail-6b2079190b575dff33905f03/|裾野市千福が丘１丁目": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "裾野市千福が丘１丁目",
       "price_man": 1480,
       "area_sqm": 229.9,
@@ -96,12 +96,12 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.very-e.jp/kodate/detail-69b274c76df5fac82a7c6855/|裾野市茶畑": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "裾野市茶畑",
       "price_man": 1588,
       "area_sqm": 207.9,
@@ -131,12 +131,12 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.very-e.jp/kodate/detail-6a388ccc020c085ee5fd16ed/|裾野市千福が丘２丁目": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "裾野市千福が丘２丁目",
       "price_man": 1750,
       "area_sqm": 376.3,
@@ -164,12 +164,12 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.very-e.jp/kodate/detail-6adabaa810f096a1aee7da46/|裾野市二ツ屋": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "裾野市二ツ屋",
       "price_man": 2598,
       "area_sqm": 279.5,
@@ -197,12 +197,12 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.very-e.jp/kodate/detail-682bfa08fcbb5a69b9dbc983/|裾野市須山": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "裾野市須山",
       "price_man": 2980,
       "area_sqm": 3541.0,
@@ -230,12 +230,12 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.very-e.jp/kodate/detail-6a23e6d466816742377b7131/|裾野市須山": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "裾野市須山",
       "price_man": 2980,
       "area_sqm": 492.0,
@@ -263,10 +263,10 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     }
   },
-  "hash": "7266f292a10de343",
-  "fetched_at": "2026-12-26T11:12:01.109636"
+  "hash": "86ede2c7373f419f",
+  "fetched_at": "2026-12-28T11:08:47.940122"
 }

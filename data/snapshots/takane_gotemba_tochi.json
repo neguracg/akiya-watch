@@ -2,7 +2,7 @@
   "keys": {
     "http://www.takane-re.jp/tochi_gotenba/niihashi_1289-621/details.html|静岡県御殿場市板妻 板妻売土地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県御殿場市板妻 板妻売土地",
       "price_man": 1400,
       "area_sqm": 244.9,
@@ -30,12 +30,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "http://www.takane-re.jp/tochi_gotenba/itazuma_233-2/details.html|静岡県御殿場市板妻 板妻売土地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県御殿場市板妻 板妻売土地",
       "price_man": 2000,
       "area_sqm": 556.9,
@@ -63,12 +63,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "http://www.takane-re.jp/tochi_busines/oozeki/details.html|静岡県御殿場市大堰 大堰売農地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県御殿場市大堰 大堰売農地",
       "price_man": 472,
       "area_sqm": 1958.0,
@@ -96,12 +96,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "http://www.takane-re.jp/tochi_gotenba/higashitanaka_02/details.html|静岡県御殿場市東田中 東田中売土地": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県御殿場市東田中 東田中売土地",
       "price_man": 3229,
       "area_sqm": 427.1,
@@ -131,10 +131,10 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     }
   },
   "hash": "16546f79d0335340",
-  "fetched_at": "2026-12-26T11:10:50.557849"
+  "fetched_at": "2026-12-28T11:07:11.031210"
 }

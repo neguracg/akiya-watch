@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22256275/|伊豆急行線河津駅徒歩2分、スーバーやコンビニ、ドラッグストアなども5分圏内": {
       "first_seen": "2026-11-24",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県賀茂郡河津町浜",
       "price_man": 780,
       "area_sqm": 185.7,
@@ -30,12 +30,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22204556/|国道を曲がって1段下がった場所にある海の望める200坪超の土地。": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県賀茂郡河津町見高",
       "price_man": 980,
       "area_sqm": 667.0,
@@ -63,12 +63,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_79108111/|※松崎海水浴場まで約2.6km、車で約５分で行くことができます。": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県賀茂郡松崎町櫻田",
       "price_man": 990,
       "area_sqm": 548.7,
@@ -96,12 +96,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_21429675/|☆　建築条件なし！　　→お好きなハウスメーカーでお家が建てられます。": {
       "first_seen": "2026-08-15",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県賀茂郡西伊豆町仁科",
       "price_man": 1580,
       "area_sqm": 641.4,
@@ -129,12 +129,45 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
+      "villa_unnamed": false
+    },
+    "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22522632/|生活便利な地域・約300坪の平坦地・サウナのある古家付きの土地": {
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "location": "静岡県賀茂郡西伊豆町仁科",
+      "price_man": 1800,
+      "area_sqm": 996.9,
+      "url": "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22522632/",
+      "text": "生活便利な地域・約300坪の平坦地・サウナのある古家付きの土地",
+      "shubetsu": "古家付き土地",
+      "shubetsu_reason": "土地＋古家/上物の表記",
+      "madori": null,
+      "chikunen": null,
+      "kanrihi": null,
+      "shikikin": null,
+      "reikin": null,
+      "rebuild_mark": "不明",
+      "rebuild_reason": "接道・区分情報なし。建物ありだが現行法での再建築可否は役場で要確認",
+      "chimoku": "—",
+      "toshikeikaku": "—",
+      "setsudo": null,
+      "tsubo_man": 6.0,
+      "verdict": "不適合",
+      "interest": [],
+      "caution": [],
+      "ng_areas": [],
+      "zokujinsei": false,
+      "machi": "西伊豆町",
+      "tab": "camp",
+      "area_estimated": false,
+      "villa": [],
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_22204557/|国道135号線から1段下がった約1100坪の広大な古家付き土地、海望む。": {
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県賀茂郡河津町見高",
       "price_man": 3360,
       "area_sqm": 3674.5,
@@ -162,12 +195,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_20783171/|☆　約2000坪の広大な敷地です。　　→住宅用地や事業用地におすすめです。": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県賀茂郡西伊豆町仁科",
       "price_man": 11000,
       "area_sqm": 6593.3,
@@ -195,12 +228,12 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://suumo.jp/tochi/shizuoka/sc_kamogun/nc_21279944/|温暖な気候と山に囲まれた住まいで田舎暮らしを満喫！": {
       "first_seen": "2026-08-01",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-28",
       "location": "静岡県賀茂郡南伊豆町下賀茂600番21",
       "price_man": 480,
       "area_sqm": 248.2,
@@ -228,10 +261,10 @@
       "tab": "camp",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     }
   },
-  "hash": "572306ad0b0da060",
-  "fetched_at": "2026-12-26T11:14:31.490672"
+  "hash": "f658f183ed4b723a",
+  "fetched_at": "2026-12-28T11:12:47.944147"
 }
