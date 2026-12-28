@@ -265,3 +265,26 @@ def test_missing_typo_name_does_not_stop_without_the_city(tmp_path):
         dict(pref="22", city="下田市", name="白浜", rings=[fakemap.square(138.96, 34.69, 0.01)])])
     got = load_regions(tmp_path / "data" / "boundary", ["下田市", "西伊豆町"])
     assert [(r.city, r.name, r.oaza) for r in got] == [("下田市", "白浜", "白浜")]
+
+
+# ---------- 裁定 T-ナ: 町名の終わりの漢数字は丁目の数に取り込まない(丁目の数は正しい漢数字の形 1〜99 の一番後ろだけ) ----------
+@pytest.mark.parametrize("raw, name, oaza", [
+    *[(f"与一{kanji}丁目", f"与一{n}丁目", "与一") for n, kanji in enumerate("一二三四五六", 1)],
+    ("与一十二丁目", "与一12丁目", "与一"),       # 丁目が2桁
+    *[(f"本町{kanji}丁目", f"本町{n}丁目", "本町") for n, kanji in enumerate("一二三四五六七八九", 1)],
+    ("本町十丁目", "本町10丁目", "本町"),
+    ("本町十一丁目", "本町11丁目", "本町"),
+    ("本町二十丁目", "本町20丁目", "本町"),
+    ("本町二十一丁目", "本町21丁目", "本町"),
+    ("本町九十九丁目", "本町99丁目", "本町"),
+])
+def test_chome_number_is_only_a_valid_kanji_number(raw, name, oaza):
+    assert (town_name(raw), oaza_name(raw)) == (name, oaza)
+
+
+# T-ナ: load_regions を通しても大字は「与一」
+def test_load_regions_keeps_a_town_name_ending_in_a_numeral(tmp_path):
+    made, _ = load_coded(tmp_path, [
+        ("静岡市葵区", "与一一丁目", "0100", "01"), ("静岡市葵区", "与一六丁目", "0100", "06"),
+    ])
+    assert made == {("静岡市葵区", "与一1丁目"): "与一", ("静岡市葵区", "与一6丁目"): "与一"}

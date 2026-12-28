@@ -2,7 +2,7 @@
   "keys": {
     "https://www.ieichiba.com/project/P202601110伊豆の国奈古谷I|静岡県伊豆の国市": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "静岡県伊豆の国市",
       "price_man": 1200,
       "area_sqm": null,
@@ -30,12 +30,12 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     },
     "https://www.ieichiba.com/project/P202500691函南町平井A2|静岡県函南町": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
       "location": "静岡県函南町",
       "price_man": 99,
       "area_sqm": null,
@@ -69,10 +69,10 @@
       "tab": "home",
       "area_estimated": false,
       "villa": [],
-      "villa_dict": "e8a0a22d3d43",
+      "villa_dict": "2a6928ae2c25",
       "villa_unnamed": false
     }
   },
-  "hash": "99c852c7ac0d3688",
-  "fetched_at": "2026-12-26T11:02:32.215736"
+  "hash": "b444762b331868cf",
+  "fetched_at": "2026-12-27T10:11:31.181538"
 }
