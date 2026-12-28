@@ -27,6 +27,9 @@ _NUMBER = re.compile(r"(?P<a>[0-9]+)(?:(?P<ji>番地)(?:の?(?P<b1>[0-9]+))?|(?P
                      r"|-(?P<b3>[0-9]+)(?:-(?P<c2>[0-9]+))?)?")
 _HEAD = re.compile(r"(?:字[^0-9\s、,・/()]+\s*)?(?:地番\s*:?\s*)?")
 _IN_PARENS = re.compile(r"[0-9]+番(?:[0-9]+号)?\s*\(([^()]*)\)")
+# 「地番」の文字は、番号に結び付いた時だけ番地の明示と数える(裁定L-ヘ): 直前(間は空白とコロン)か、直後の「地番」だけのかっこ
+_SAID_BEFORE = re.compile(r"地番\s*:?\s*\Z")
+_SAID_AFTER = re.compile(r"\s*(?:\(\s*地番\s*\)|\[\s*地番\s*\]|「\s*地番\s*」|【\s*地番\s*】)")
 # 番地の後ろのどこかに在れば、番地が1つと決まらないので読まない
 _UNCLEAR = re.compile(r"[0-9]|他|外|ほか|一部|の内|付近|周辺|近く|近隣|隣|及び|および|号")
 # 番地の直後に続いてよいのは、終わり・空白と、このかっこ・区切りだけ(裁定L-ニ。NFKC の後の形)
@@ -44,7 +47,7 @@ class Lot:
     oaza: str
     chome: int
     number: str
-    said: bool
+    said: bool   # その番号に結び付いた書き方で、番地だと書いてある
 
 
 @dataclass
@@ -253,8 +256,8 @@ def read_lot(location, place, lots=None):
     if not matched:
         return None
     suffix = after[matched.end():]
-    said = bool(matched["ji"]) or "地番" in text
-    bare = not said and matched[0] == matched["a"]   # 番地・番・枝番・「地番」のどれも無い
+    said = bool(matched["ji"] or _SAID_BEFORE.search(after[:matched.start()]) or _SAID_AFTER.match(suffix))
+    bare = not said and matched[0] == matched["a"]   # 番地・番・枝番・番号に結び付いた「地番」のどれも無い
     if _UNCLEAR.search(suffix) or not _ends_here(suffix, bare):
         return None
     # 「今泉2」「今泉2-232」は、2丁目が在る大字では丁目の番号かもしれない

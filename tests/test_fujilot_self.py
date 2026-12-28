@@ -76,3 +76,9 @@ console.log(JSON.stringify(rows.map(([lo,hi,by,st])=>fujiWrap(fujiSub({fuji_st:s
                                       "函南町平井123番地 Km", "函南町平井123番地 kM", "函南町平井123番地 及び山林"])
 def test_only_breaks_may_follow_the_number(location):
     assert fujilot.read_lot(location, OOAZA) is None
+
+
+# 裁定L-ヘの細かい形: ③のかっこは ()[]「」【】 の1組だけ。〔〕『』と二重のかっこは数えない
+@pytest.mark.parametrize("location", ["函南町平井123番 〔地番〕", "函南町平井123番 『地番』", "函南町平井123((地番))"])
+def test_other_brackets_do_not_say_it_is_a_lot(location):
+    assert fujilot.read_lot(location, OOAZA).said is False
