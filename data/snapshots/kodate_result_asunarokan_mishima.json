@@ -2,7 +2,7 @@
   "keys": {
     "https://www.asunarokan.com/kodate/detail-6ae3049e630be861bca1e168/|三島市谷田": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "三島市谷田",
       "price_man": 1598,
       "area_sqm": 145.7,
@@ -35,7 +35,7 @@
     },
     "https://www.asunarokan.com/kodate/detail-6a558720f31dc746e6d2c42b/|三島市錦が丘": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "三島市錦が丘",
       "price_man": 2199,
       "area_sqm": 187.7,
@@ -68,7 +68,7 @@
     },
     "https://www.asunarokan.com/kodate/detail-6acb1a67864c97f65a8362f1/|三島市萩": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "三島市萩",
       "price_man": 2499,
       "area_sqm": 197.9,
@@ -100,6 +100,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "3a015ed72dd2426d",
-  "fetched_at": "2026-12-28T11:10:48.895669"
+  "hash": "76ea68e15824ef02",
+  "fetched_at": "2026-12-29T13:23:23.136737"
 }

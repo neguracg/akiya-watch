@@ -2,7 +2,7 @@
   "keys": {
     "https://10wa.co.jp/baibai/syousai/0/1457dat.html|御殿場市深沢": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市深沢",
       "price_man": 340,
       "area_sqm": 253.0,
@@ -38,7 +38,7 @@
     },
     "https://10wa.co.jp/baibai/syousai/0/1484dat.html|御殿場市保土沢": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市保土沢",
       "price_man": 811,
       "area_sqm": 167.6,
@@ -73,7 +73,7 @@
     },
     "https://10wa.co.jp/baibai/syousai/0/1501dat.html|御殿場市印野": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市印野",
       "price_man": 960,
       "area_sqm": 269.0,
@@ -108,7 +108,7 @@
     },
     "https://10wa.co.jp/baibai/syousai/0/1504dat.html|御殿場市深沢": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市深沢",
       "price_man": 1080,
       "area_sqm": 360.3,
@@ -144,7 +144,7 @@
     },
     "https://10wa.co.jp/baibai/syousai/0/1393dat.html|御殿場市中山": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市中山",
       "price_man": 1100,
       "area_sqm": 162.7,
@@ -177,7 +177,7 @@
     },
     "https://10wa.co.jp/baibai/syousai/0/1516dat.html|御殿場市深沢": {
       "first_seen": "2026-11-29",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市深沢",
       "price_man": 1170,
       "area_sqm": 216.7,
@@ -213,7 +213,7 @@
     },
     "https://10wa.co.jp/baibai/syousai/0/1502dat.html|御殿場市御殿場": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市御殿場",
       "price_man": 1250,
       "area_sqm": 330.4,
@@ -246,7 +246,7 @@
     },
     "https://10wa.co.jp/baibai/syousai/0/1508dat.html|御殿場市保土沢": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市保土沢",
       "price_man": 1565,
       "area_sqm": 298.2,
@@ -281,7 +281,7 @@
     },
     "https://10wa.co.jp/baibai/syousai/0/91dat.html|御殿場市川島田★": {
       "first_seen": "2026-09-05",
-      "last_seen": "2026-12-28",
+      "last_seen": "2026-12-29",
       "location": "御殿場市川島田★",
       "price_man": 1570,
       "area_sqm": 209.7,
@@ -315,6 +315,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "8e9cf83a96110467",
-  "fetched_at": "2026-12-28T10:59:41.251686"
+  "hash": "6fe41cd8e71ea657",
+  "fetched_at": "2026-12-29T13:11:42.160028"
 }

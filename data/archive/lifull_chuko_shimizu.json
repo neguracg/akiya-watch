@@ -175,26 +175,26 @@
     "removed_on": "2026-12-14",
     "site_name": "LIFULL 中古戸建 清水町"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001971/|清水町徳倉　中古戸建": {
-    "first_seen": "2026-12-23",
-    "last_seen": "2026-12-24",
-    "location": "清水町徳倉　中古戸建",
-    "price_man": 2500,
-    "area_sqm": 161.0,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001971/",
-    "text": "清水町徳倉　中古戸建",
-    "removed_on": "2026-12-25",
+  "https://www.homes.co.jp/kodate/b-1500050000615/|売中古戸建　清水町伏見": {
+    "first_seen": "2026-10-01",
+    "last_seen": "2026-12-25",
+    "location": "売中古戸建　清水町伏見",
+    "price_man": 1980,
+    "area_sqm": 165.3,
+    "url": "https://www.homes.co.jp/kodate/b-1500050000615/",
+    "text": "売中古戸建　清水町伏見",
+    "removed_on": "2026-12-29",
     "site_name": "LIFULL 中古戸建 清水町"
   },
-  "https://www.homes.co.jp/kodate/b-1436870001985/|清水町中徳倉　中古戸建": {
-    "first_seen": "2026-12-23",
-    "last_seen": "2026-12-24",
-    "location": "清水町中徳倉　中古戸建",
-    "price_man": 1880,
-    "area_sqm": 211.6,
-    "url": "https://www.homes.co.jp/kodate/b-1436870001985/",
-    "text": "清水町中徳倉　中古戸建",
-    "removed_on": "2026-12-25",
+  "https://www.homes.co.jp/kodate/b-1265050001723/|清水町徳倉中古住宅": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-12-25",
+    "location": "清水町徳倉中古住宅",
+    "price_man": 1650,
+    "area_sqm": 300.6,
+    "url": "https://www.homes.co.jp/kodate/b-1265050001723/",
+    "text": "清水町徳倉中古住宅",
+    "removed_on": "2026-12-29",
     "site_name": "LIFULL 中古戸建 清水町"
   }
 }
