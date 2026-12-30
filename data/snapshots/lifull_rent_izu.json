@@ -2,7 +2,7 @@
   "keys": {
     "https://www.homes.co.jp/chintai/room/0bc76446b92d8e6ab4d92b8df8bd1a94735bf6a3/|Livello-30": {
       "first_seen": "2026-11-10",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "location": "静岡県伊豆市熊坂415",
       "price_man": 8.5,
       "area_sqm": 105.8,
@@ -31,6 +31,6 @@
       "area_estimated": false
     }
   },
-  "hash": "50617708409a0aac",
-  "fetched_at": "2026-12-29T14:20:44.512794"
+  "hash": "3ea06ee255d05481",
+  "fetched_at": "2026-12-30T12:42:12.966138"
 }

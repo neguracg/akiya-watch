@@ -2,7 +2,7 @@
   "keys": {
     "https://furusato-net.co.jp/bukken/18277a|静岡県 南伊豆町": {
       "first_seen": "2026-07-12",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "location": "静岡県 南伊豆町",
       "price_man": null,
       "area_sqm": 501.8,
@@ -34,6 +34,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "40b123a21255ca15",
-  "fetched_at": "2026-12-29T13:18:40.769688"
+  "hash": "ae2a005af931d84f",
+  "fetched_at": "2026-12-30T11:33:11.658998"
 }

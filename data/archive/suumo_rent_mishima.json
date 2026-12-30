@@ -97921,17 +97921,6 @@
     "removed_on": "2026-12-19",
     "site_name": "SUUMO 賃貸 三島市 4K以上"
   },
-  "https://suumo.jp/chintai/jnc_000111652564/?bc=100496467198|グリーンパレス三島": {
-    "first_seen": "2026-12-19",
-    "last_seen": "2026-12-19",
-    "location": "静岡県三島市幸原町１",
-    "price_man": 12.9,
-    "area_sqm": 107.9,
-    "url": "https://suumo.jp/chintai/jnc_000111652564/?bc=100496467198",
-    "text": "グリーンパレス三島",
-    "removed_on": "2026-12-20",
-    "site_name": "SUUMO 賃貸 三島市 4K以上"
-  },
   "https://suumo.jp/chintai/jnc_000110812109/?bc=100523694695|ロイヤルヒルズ加茂": {
     "first_seen": "2026-12-19",
     "last_seen": "2026-12-19",
@@ -98152,17 +98141,6 @@
     "removed_on": "2026-12-29",
     "site_name": "SUUMO 賃貸 三島市 4K以上"
   },
-  "https://suumo.jp/chintai/jnc_000108742906/?bc=100531710345|グリーンパレス三島": {
-    "first_seen": "2026-12-28",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市幸原町１",
-    "price_man": 13.8,
-    "area_sqm": 107.8,
-    "url": "https://suumo.jp/chintai/jnc_000108742906/?bc=100531710345",
-    "text": "グリーンパレス三島",
-    "removed_on": "2026-12-29",
-    "site_name": "SUUMO 賃貸 三島市 4K以上"
-  },
   "https://suumo.jp/chintai/jnc_000108783922/?bc=100539015173|田村邸": {
     "first_seen": "2026-11-27",
     "last_seen": "2026-12-28",
@@ -98171,17 +98149,6 @@
     "area_sqm": 74.5,
     "url": "https://suumo.jp/chintai/jnc_000108783922/?bc=100539015173",
     "text": "田村邸",
-    "removed_on": "2026-12-29",
-    "site_name": "SUUMO 賃貸 三島市 4K以上"
-  },
-  "https://suumo.jp/chintai/jnc_000111152944/?bc=100523763682|ロイヤルヒルズ加茂": {
-    "first_seen": "2026-12-27",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市加茂",
-    "price_man": 9.5,
-    "area_sqm": 93.0,
-    "url": "https://suumo.jp/chintai/jnc_000111152944/?bc=100523763682",
-    "text": "ロイヤルヒルズ加茂",
     "removed_on": "2026-12-29",
     "site_name": "SUUMO 賃貸 三島市 4K以上"
   },
@@ -98196,28 +98163,6 @@
     "removed_on": "2026-12-29",
     "site_name": "SUUMO 賃貸 三島市 4K以上"
   },
-  "https://suumo.jp/chintai/jnc_000105944336/?bc=100497548493|錦が丘戸建": {
-    "first_seen": "2026-12-27",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市錦が丘",
-    "price_man": 11.0,
-    "area_sqm": 113.8,
-    "url": "https://suumo.jp/chintai/jnc_000105944336/?bc=100497548493",
-    "text": "錦が丘戸建",
-    "removed_on": "2026-12-29",
-    "site_name": "SUUMO 賃貸 三島市 4K以上"
-  },
-  "https://suumo.jp/chintai/jnc_000111485114/?bc=100539847082|サウスウエスト優Ａ・Ｂ・Ｃ・Ｄ": {
-    "first_seen": "2026-12-28",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市長伏",
-    "price_man": 11.0,
-    "area_sqm": 105.7,
-    "url": "https://suumo.jp/chintai/jnc_000111485114/?bc=100539847082",
-    "text": "サウスウエスト優Ａ・Ｂ・Ｃ・Ｄ",
-    "removed_on": "2026-12-29",
-    "site_name": "SUUMO 賃貸 三島市 4K以上"
-  },
   "https://suumo.jp/chintai/jnc_000111044948/?bc=100539015062|ＪＲ東海道本線 三島駅 2階建 築30年": {
     "first_seen": "2026-12-12",
     "last_seen": "2026-12-28",
@@ -98227,6 +98172,61 @@
     "url": "https://suumo.jp/chintai/jnc_000111044948/?bc=100539015062",
     "text": "ＪＲ東海道本線 三島駅 2階建 築30年",
     "removed_on": "2026-12-29",
+    "site_name": "SUUMO 賃貸 三島市 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000111652564/?bc=100495613946|グリーンパレス三島": {
+    "first_seen": "2026-12-28",
+    "last_seen": "2026-12-29",
+    "location": "静岡県三島市幸原町１",
+    "price_man": 12.9,
+    "area_sqm": 107.9,
+    "url": "https://suumo.jp/chintai/jnc_000111652564/?bc=100495613946",
+    "text": "グリーンパレス三島",
+    "removed_on": "2026-12-30",
+    "site_name": "SUUMO 賃貸 三島市 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000108742906/?bc=100529370948|グリーンパレス三島": {
+    "first_seen": "2026-12-29",
+    "last_seen": "2026-12-29",
+    "location": "静岡県三島市幸原町１",
+    "price_man": 13.8,
+    "area_sqm": 107.8,
+    "url": "https://suumo.jp/chintai/jnc_000108742906/?bc=100529370948",
+    "text": "グリーンパレス三島",
+    "removed_on": "2026-12-30",
+    "site_name": "SUUMO 賃貸 三島市 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000111152944/?bc=100538052945|ロイヤルヒルズ加茂": {
+    "first_seen": "2026-12-29",
+    "last_seen": "2026-12-29",
+    "location": "静岡県三島市加茂",
+    "price_man": 9.5,
+    "area_sqm": 93.0,
+    "url": "https://suumo.jp/chintai/jnc_000111152944/?bc=100538052945",
+    "text": "ロイヤルヒルズ加茂",
+    "removed_on": "2026-12-30",
+    "site_name": "SUUMO 賃貸 三島市 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000105944336/?bc=100498445818|錦が丘戸建": {
+    "first_seen": "2026-12-29",
+    "last_seen": "2026-12-29",
+    "location": "静岡県三島市錦が丘",
+    "price_man": 11.0,
+    "area_sqm": 113.8,
+    "url": "https://suumo.jp/chintai/jnc_000105944336/?bc=100498445818",
+    "text": "錦が丘戸建",
+    "removed_on": "2026-12-30",
+    "site_name": "SUUMO 賃貸 三島市 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000111485114/?bc=100540640486|サウスウエスト優Ａ・Ｂ・Ｃ・Ｄ": {
+    "first_seen": "2026-12-29",
+    "last_seen": "2026-12-29",
+    "location": "静岡県三島市長伏",
+    "price_man": 11.0,
+    "area_sqm": 105.7,
+    "url": "https://suumo.jp/chintai/jnc_000111485114/?bc=100540640486",
+    "text": "サウスウエスト優Ａ・Ｂ・Ｃ・Ｄ",
+    "removed_on": "2026-12-30",
     "site_name": "SUUMO 賃貸 三島市 4K以上"
   }
 }

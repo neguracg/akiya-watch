@@ -2,7 +2,7 @@
   "keys": {
     "https://www.shin-rin.net/archives/711|東海　\t\t\t\t\t\t\t\t\t　物件No.037": {
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "location": "静岡県 富士宮市",
       "price_man": null,
       "area_sqm": 69437.0,
@@ -34,6 +34,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "9d8997a8d7117faa",
-  "fetched_at": "2026-12-29T13:18:44.137066"
+  "hash": "51bf1e65ac6a4ebc",
+  "fetched_at": "2026-12-30T11:33:17.085663"
 }

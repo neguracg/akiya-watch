@@ -196,5 +196,27 @@
     "text": "清水町徳倉中古住宅",
     "removed_on": "2026-12-29",
     "site_name": "LIFULL 中古戸建 清水町"
+  },
+  "https://www.homes.co.jp/kodate/b-1436870001971/|清水町徳倉　中古戸建": {
+    "first_seen": "2026-12-29",
+    "last_seen": "2026-12-29",
+    "location": "静岡県駿東郡清水町徳倉",
+    "price_man": 2500,
+    "area_sqm": 161.0,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001971/",
+    "text": "清水町徳倉　中古戸建",
+    "removed_on": "2026-12-30",
+    "site_name": "LIFULL 中古戸建 清水町"
+  },
+  "https://www.homes.co.jp/kodate/b-1436870001985/|清水町中徳倉　中古戸建": {
+    "first_seen": "2026-12-29",
+    "last_seen": "2026-12-29",
+    "location": "静岡県駿東郡清水町中徳倉",
+    "price_man": 1880,
+    "area_sqm": 211.6,
+    "url": "https://www.homes.co.jp/kodate/b-1436870001985/",
+    "text": "清水町中徳倉　中古戸建",
+    "removed_on": "2026-12-30",
+    "site_name": "LIFULL 中古戸建 清水町"
   }
 }

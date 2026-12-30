@@ -2,7 +2,7 @@
   "keys": {
     "https://www.turukame-fudosan.com/kodate/detail-67e2490057fc97262afe1554/|三島市富士見台": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "location": "三島市富士見台",
       "price_man": 1580,
       "area_sqm": 197.3,
@@ -35,7 +35,7 @@
     },
     "https://www.turukame-fudosan.com/kodate/detail-6b027a6ca8122a0a024bcc0b/|沼津市五月町": {
       "first_seen": "2026-12-27",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "location": "沼津市五月町",
       "price_man": 2580,
       "area_sqm": 148.8,
@@ -67,6 +67,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "d284d4cb4078fea8",
-  "fetched_at": "2026-12-29T13:23:28.647655"
+  "hash": "3fdb8974871eb3c3",
+  "fetched_at": "2026-12-30T11:37:12.084847"
 }
