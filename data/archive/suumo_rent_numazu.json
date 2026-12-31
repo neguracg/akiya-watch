@@ -168266,15 +168266,48 @@
     "removed_on": "2026-12-30",
     "site_name": "SUUMO 賃貸 沼津市 4K以上"
   },
-  "https://suumo.jp/chintai/jnc_000101193512/?bc=100529082376|山田様戸建": {
-    "first_seen": "2026-12-29",
-    "last_seen": "2026-12-29",
+  "https://suumo.jp/chintai/jnc_000108539315/?bc=100517030042|西間門戸建": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-12-30",
+    "location": "静岡県沼津市西間門",
+    "price_man": 14.0,
+    "area_sqm": 96.7,
+    "url": "https://suumo.jp/chintai/jnc_000108539315/?bc=100517030042",
+    "text": "西間門戸建",
+    "removed_on": "2026-12-31",
+    "site_name": "SUUMO 賃貸 沼津市 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000108479461/?bc=100520526536|西間門戸建": {
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-30",
+    "location": "静岡県沼津市西間門",
+    "price_man": 14.0,
+    "area_sqm": 96.7,
+    "url": "https://suumo.jp/chintai/jnc_000108479461/?bc=100520526536",
+    "text": "西間門戸建",
+    "removed_on": "2026-12-31",
+    "site_name": "SUUMO 賃貸 沼津市 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000108614577/?bc=100517527767|西間門戸建": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-12-30",
+    "location": "静岡県沼津市西間門",
+    "price_man": 14.0,
+    "area_sqm": 96.7,
+    "url": "https://suumo.jp/chintai/jnc_000108614577/?bc=100517527767",
+    "text": "西間門戸建",
+    "removed_on": "2026-12-31",
+    "site_name": "SUUMO 賃貸 沼津市 4K以上"
+  },
+  "https://suumo.jp/chintai/jnc_000101193512/?bc=100529072654|山田様戸建": {
+    "first_seen": "2026-12-30",
+    "last_seen": "2026-12-30",
     "location": "静岡県沼津市豊町",
     "price_man": 6.0,
     "area_sqm": 74.4,
-    "url": "https://suumo.jp/chintai/jnc_000101193512/?bc=100529082376",
+    "url": "https://suumo.jp/chintai/jnc_000101193512/?bc=100529072654",
     "text": "山田様戸建",
-    "removed_on": "2026-12-30",
+    "removed_on": "2026-12-31",
     "site_name": "SUUMO 賃貸 沼津市 4K以上"
   }
 }

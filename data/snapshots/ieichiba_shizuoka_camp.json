@@ -2,7 +2,7 @@
   "keys": {
     "https://www.ieichiba.com/project/P202601110伊豆の国奈古谷I|静岡県伊豆の国市": {
       "first_seen": "2026-12-26",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "location": "静岡県伊豆の国市",
       "price_man": 1200,
       "area_sqm": null,
@@ -35,7 +35,7 @@
     },
     "https://www.ieichiba.com/project/P202500812伊東宇佐美H|静岡県伊東市": {
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "location": "静岡県伊東市",
       "price_man": 2200,
       "area_sqm": null,
@@ -68,7 +68,7 @@
     },
     "https://www.ieichiba.com/project/P202601076伊東富戸先原|静岡県伊東市": {
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "location": "静岡県伊東市",
       "price_man": 60,
       "area_sqm": null,
@@ -104,7 +104,7 @@
     },
     "https://www.ieichiba.com/project/P202601054熱海上多賀O|静岡県熱海市": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "location": "静岡県熱海市",
       "price_man": 1980,
       "area_sqm": null,
@@ -140,7 +140,7 @@
     },
     "https://www.ieichiba.com/project/P202500691函南町平井A2|静岡県函南町": {
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "location": "静岡県函南町",
       "price_man": 99,
       "area_sqm": null,
@@ -179,7 +179,7 @@
     },
     "https://www.ieichiba.com/project/P202500508南伊豆町入間|静岡県南伊豆町": {
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-30",
+      "last_seen": "2026-12-31",
       "location": "静岡県南伊豆町",
       "price_man": 380,
       "area_sqm": null,
@@ -211,6 +211,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "1202cd6864f2941e",
-  "fetched_at": "2026-12-30T11:43:08.837408"
+  "hash": "00261f76b6813a4b",
+  "fetched_at": "2026-12-31T11:33:44.156318"
 }
