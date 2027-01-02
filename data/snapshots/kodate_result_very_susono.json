@@ -2,7 +2,7 @@
   "keys": {
     "https://www.very-e.jp/kodate/detail-6a7038bd990e336d0b22f035/|裾野市千福が丘１丁目": {
       "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "裾野市千福が丘１丁目",
       "price_man": 1299,
       "area_sqm": 235.5,
@@ -35,7 +35,7 @@
     },
     "https://www.very-e.jp/kodate/detail-6645a9a5edabdc262300ac47/|裾野市千福が丘１丁目": {
       "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "裾野市千福が丘１丁目",
       "price_man": 1398,
       "area_sqm": 206.6,
@@ -68,7 +68,7 @@
     },
     "https://www.very-e.jp/kodate/detail-6b2079190b575dff33905f03/|裾野市千福が丘１丁目": {
       "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "裾野市千福が丘１丁目",
       "price_man": 1480,
       "area_sqm": 229.9,
@@ -101,7 +101,7 @@
     },
     "https://www.very-e.jp/kodate/detail-69b274c76df5fac82a7c6855/|裾野市茶畑": {
       "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "裾野市茶畑",
       "price_man": 1588,
       "area_sqm": 207.9,
@@ -136,7 +136,7 @@
     },
     "https://www.very-e.jp/kodate/detail-6a388ccc020c085ee5fd16ed/|裾野市千福が丘２丁目": {
       "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "裾野市千福が丘２丁目",
       "price_man": 1750,
       "area_sqm": 376.3,
@@ -169,7 +169,7 @@
     },
     "https://www.very-e.jp/kodate/detail-6adabaa810f096a1aee7da46/|裾野市二ツ屋": {
       "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "裾野市二ツ屋",
       "price_man": 2598,
       "area_sqm": 279.5,
@@ -202,7 +202,7 @@
     },
     "https://www.very-e.jp/kodate/detail-682bfa08fcbb5a69b9dbc983/|裾野市須山": {
       "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "裾野市須山",
       "price_man": 2980,
       "area_sqm": 3541.0,
@@ -235,7 +235,7 @@
     },
     "https://www.very-e.jp/kodate/detail-6a23e6d466816742377b7131/|裾野市須山": {
       "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "裾野市須山",
       "price_man": 2980,
       "area_sqm": 492.0,
@@ -267,6 +267,6 @@
       "villa_unnamed": false
     }
   },
-  "hash": "1969ca8195787a85",
-  "fetched_at": "2027-01-01T11:34:23.181679"
+  "hash": "9a1c89ca3526a9be",
+  "fetched_at": "2027-01-02T11:35:43.180738"
 }

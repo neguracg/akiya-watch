@@ -1362,5 +1362,38 @@
     "text": "菖蒲（渋沢駅） 1億8900万円",
     "removed_on": "2026-12-28",
     "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20191985/|緑豊かな開発分譲地国道２４６すぐで交通の便が良い": {
+    "first_seen": "2026-10-09",
+    "last_seen": "2026-12-31",
+    "location": "神奈川県秦野市平沢239-2",
+    "price_man": 1180,
+    "area_sqm": 125.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_20191985/",
+    "text": "緑豊かな開発分譲地国道２４６すぐで交通の便が良い",
+    "removed_on": "2027-01-02",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22242630/|東田原 1290万円": {
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-31",
+    "location": "神奈川県秦野市東田原658",
+    "price_man": 1290,
+    "area_sqm": 139.2,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_22242630/",
+    "text": "東田原 1290万円",
+    "removed_on": "2027-01-02",
+    "site_name": "SUUMO 土地 秦野市"
+  },
+  "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_21973575/|渋沢（渋沢駅） 1380万円～1760万円": {
+    "first_seen": "2026-12-01",
+    "last_seen": "2026-12-31",
+    "location": "神奈川県秦野市渋沢1445",
+    "price_man": 1380,
+    "area_sqm": 149.0,
+    "url": "https://suumo.jp/tochi/kanagawa/sc_hadano/nc_21973575/",
+    "text": "渋沢（渋沢駅） 1380万円～1760万円",
+    "removed_on": "2027-01-02",
+    "site_name": "SUUMO 土地 秦野市"
   }
 }

@@ -2,7 +2,7 @@
   "keys": {
     "https://suumo.jp/chintai/jnc_000112119362/?bc=100544271619|伊豆の国市中條 伊豆長岡駅9分の車庫付き戸建": {
       "first_seen": "2026-12-31",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "静岡県伊豆の国市中條",
       "price_man": 8.8,
       "area_sqm": 101.8,
@@ -34,7 +34,7 @@
     },
     "https://suumo.jp/chintai/jnc_000111778265/?bc=100541773513|四日町戸建て": {
       "first_seen": "2026-12-12",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "location": "静岡県伊豆の国市四日町",
       "price_man": 14.0,
       "area_sqm": 103.3,
@@ -65,6 +65,6 @@
       "area_estimated": false
     }
   },
-  "hash": "21ceeec866c7fc2a",
-  "fetched_at": "2027-01-01T11:24:07.028426"
+  "hash": "34599d900798fd52",
+  "fetched_at": "2027-01-02T11:24:56.122408"
 }

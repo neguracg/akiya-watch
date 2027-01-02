@@ -868,94 +868,6 @@
     "removed_on": "2026-12-28",
     "site_name": "LIFULL 中古戸建 三島市"
   },
-  "https://www.homes.co.jp/kodate/b-1500050000673/|売中古戸建　三島市富士ビレッジ": {
-    "first_seen": "2026-10-01",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市富士ビレッジ",
-    "price_man": 1780,
-    "area_sqm": 103.6,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000673/",
-    "text": "売中古戸建　三島市富士ビレッジ",
-    "removed_on": "2026-12-29",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
-  "https://www.homes.co.jp/kodate/b-1500050000683/|売中古戸建　三島市安久": {
-    "first_seen": "2026-10-01",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市安久",
-    "price_man": 3480,
-    "area_sqm": 153.1,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000683/",
-    "text": "売中古戸建　三島市安久",
-    "removed_on": "2026-12-29",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
-  "https://www.homes.co.jp/kodate/b-1500050000725/|売中古戸建　三島市佐野見晴台2丁目": {
-    "first_seen": "2026-11-21",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市佐野見晴台2丁目",
-    "price_man": 2280,
-    "area_sqm": 241.0,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000725/",
-    "text": "売中古戸建　三島市佐野見晴台2丁目",
-    "removed_on": "2026-12-29",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
-  "https://www.homes.co.jp/kodate/b-1500050000632/|売中古戸建　三島市徳倉3丁目": {
-    "first_seen": "2026-10-01",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市徳倉3丁目",
-    "price_man": 4500,
-    "area_sqm": 200.8,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000632/",
-    "text": "売中古戸建　三島市徳倉3丁目",
-    "removed_on": "2026-12-29",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
-  "https://www.homes.co.jp/kodate/b-1500050000565/|JR東海道本線 函南駅 徒歩23分": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市東大場2丁目",
-    "price_man": 2480,
-    "area_sqm": 190.9,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000565/",
-    "text": "JR東海道本線 函南駅 徒歩23分",
-    "removed_on": "2026-12-29",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
-  "https://www.homes.co.jp/kodate/b-1500050000610/|売中古戸建　三島市東大場2丁目": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市東大場2丁目",
-    "price_man": 1680,
-    "area_sqm": 183.2,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000610/",
-    "text": "売中古戸建　三島市東大場2丁目",
-    "removed_on": "2026-12-29",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
-  "https://www.homes.co.jp/kodate/b-1500050000623/|売中古戸建　三島市若松町": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市若松町",
-    "price_man": 900,
-    "area_sqm": 177.2,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000623/",
-    "text": "売中古戸建　三島市若松町",
-    "removed_on": "2026-12-29",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
-  "https://www.homes.co.jp/kodate/b-1500050000413/|売中古戸建　三島市北沢": {
-    "first_seen": "2026-11-10",
-    "last_seen": "2026-12-28",
-    "location": "静岡県三島市北沢",
-    "price_man": 1200,
-    "area_sqm": 197.8,
-    "url": "https://www.homes.co.jp/kodate/b-1500050000413/",
-    "text": "売中古戸建　三島市北沢",
-    "removed_on": "2026-12-29",
-    "site_name": "LIFULL 中古戸建 三島市"
-  },
   "https://www.homes.co.jp/kodate/b-1436870001783/|三島市徳倉　中古戸建": {
     "first_seen": "2026-12-29",
     "last_seen": "2026-12-29",
@@ -976,6 +888,17 @@
     "url": "https://www.homes.co.jp/kodate/b-1436870001880/",
     "text": "三島市青木 中古戸建",
     "removed_on": "2026-12-30",
+    "site_name": "LIFULL 中古戸建 三島市"
+  },
+  "https://www.homes.co.jp/kodate/b-1540930000233/|中古戸建 三島市徳倉": {
+    "first_seen": "2026-12-29",
+    "last_seen": "2026-12-31",
+    "location": "静岡県三島市徳倉3丁目",
+    "price_man": 4500,
+    "area_sqm": 200.8,
+    "url": "https://www.homes.co.jp/kodate/b-1540930000233/",
+    "text": "中古戸建 三島市徳倉",
+    "removed_on": "2027-01-02",
     "site_name": "LIFULL 中古戸建 三島市"
   }
 }
